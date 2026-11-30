@@ -8,7 +8,8 @@ Sortie : ../son/<film>-bruitages.wav (31 s, stéréo 48 kHz), que outils/musique
 Sources : ElevenLabs Sound Effects pour le toucher de clavier, le clic et le glissement (cache labo : relancer ne
 recoûte rien) ; SYNTHÈSE ici pour la notification, les étoiles (notes de fa majeur, la tonalité de la musique), les tics
 du compteur et le scintillement du logo. Aucun son de marque (pas de sonnerie ni de notification d'iPhone).
-Les instants viennent des index.html (montre(), entrées des plans) : les changer ensemble.
+Les instants viennent des index.html (montre(), entrées des plans, const TEL posé par outils/iphone_avis.py) : les
+changer ensemble.
 """
 import sys
 from pathlib import Path
@@ -101,10 +102,10 @@ NOTES_ETOILES = (698.5, 880.0, 1046.5, 1174.7, 1396.9)
 TEMPS = {
     "contents": dict(
         touches=[4.35 + 0.09 * (n - 1) for n in range(1, 15)] + [5.85 + 0.1 * (n - 15) for n in range(15, 21)],
-        clic=7.0, glisse=[10.0], notif=13.1, etoiles=[19.45 + 0.17 * k for k in range(5)], tics=[], logo=26.45),
+        clic=7.0, glisse=[10.0], notif=13.1, toucher=18.5, etoiles=[19.45 + 0.17 * k for k in range(5)], tics=[], logo=26.45),
     "planity": dict(
         touches=[9.6 + 0.075 * (n - 1) for n in range(1, 15)] + [10.85 + 0.085 * (n - 15) for n in range(15, 21)],
-        clic=11.8, glisse=[], notif=14.4, etoiles=[19.5 + 0.17 * k for k in range(5)],
+        clic=11.8, glisse=[], notif=14.4, toucher=18.65, etoiles=[19.5 + 0.17 * k for k in range(5)],
         tics=[23.0 + 0.28 * k for k in range(5)], logo=26.45),
 }
 
@@ -113,7 +114,7 @@ TEMPS = {
 MUSIQUE = {"contents": SON / "contents-2.wav", "planity": SON / "planity-0.wav"}
 # Écart visé (dB) entre la crête du bruitage et le niveau efficace de la musique autour de l'instant (± 0,15 s) :
 # discret mais audible (mesuré le 24/10 : à gain fixe, le clic sortait à +12 dB sur la vidéo 1, les touches à -11 sur la 2).
-ECARTS = {"touche": -6.0, "clic": 3.0, "glisse": -3.0, "notif": 3.0, "etoile": 0.0, "tic": -5.0, "logo": -2.0}
+ECARTS = {"touche": -6.0, "toucher": -1.0, "clic": 3.0, "glisse": -3.0, "notif": 3.0, "etoile": 0.0, "tic": -5.0, "logo": -2.0}
 
 
 def fabriquer(film):
@@ -138,6 +139,10 @@ def fabriquer(film):
     for t in T["glisse"]:
         poser(glisse, t - 0.08, "glisse")
     poser(notification(), T["notif"], "notif")
+    # 30/11 : le doigt touche le lien du SMS dans l'iPhone (outils/iphone_avis.py), même toucher d'écran que le clavier,
+    # un peu plus présent (geste seul, pas une rafale)
+    if "toucher" in T:
+        poser(touche, T["toucher"], "toucher")
     # un seul son pour les 5 étoiles (24/10). Son attaque est lente : on le cale en niveau EFFICACE sur toute sa durée
     # (6 dB sous la musique), pas sur la crête au départ (mesuré : 12 à 16 dB sous la musique, à peine audible).
     m = normal(montee())
