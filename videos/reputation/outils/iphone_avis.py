@@ -4,7 +4,7 @@ demande de Florian) : le SMS reçu dans un VRAI iPhone (Messages d'iOS, mêmes r
 sur le lien, puis la page d'avis Google ouverte dans Safari, où les 5 étoiles se remplissent.
 
     python3 /opt/vokio-ads/videos/reputation/outils/iphone_avis.py            # vérifie (ne touche à rien)
-    python3 /opt/vokio-ads/videos/reputation/outils/iphone_avis.py --go       # écrit les deux index.html
+    python3 /opt/vokio-ads/videos/reputation/outils/iphone_avis.py --go       # écrit les index.html (9:16 n° 1 et 2, 16:9 n° 1)
 
 Remplace UNIQUEMENT l'ancienne bulle sans téléphone (#exp, #bulle) et les grandes étoiles (#etoiles) : légendes, plans,
 durée et musique inchangés. Les instants (bulle = notification, toucher, étoiles = son de montée) sont ceux de
@@ -22,17 +22,24 @@ FILMS = {
                      sortie=21.6),
     "planity": dict(debut=13.4, fin=21.8, piste=9, haut=610, tel=13.5, bulle=14.38, toucher=18.65, etoiles=19.5,
                     sortie=21.3),
+    # 16:9 du film n° 1 (01/12/2026) : mêmes instants que contents ; iPhone dans la colonne droite (cartes à x 960-1800),
+    # haut aligné sur l'horloge et les cartes (195). K réduit pour que « Publier » tienne dans les 1 080 px (voir NOTES).
+    "contents-16x9": dict(debut=11.75, fin=22.1, piste=10, haut=195, tel=12.0, bulle=13.08, toucher=18.5, etoiles=19.45,
+                          sortie=21.6, k=1.75, gauche=1010, hors=1050, cadre=(1920, 1080), son="contents",
+                          mention=True),
 }
+# valeurs par défaut (9:16) : K = 2,3 px/pt, iPhone à 51 px du bord gauche, sorti du cadre par y + 1 450 px
+DEFAUT = dict(k=2.3, gauche=51, hors=1450, cadre=(1080, 1920), mention=False)
 
 ETOILE = "M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"
 
 CSS = r"""/* ── le téléphone : le VRAI iPhone du film n° 3 « Le ticket » (règle Florian 25/11 : jamais de silhouette), mêmes
    réglages : proportions d'un iPhone 15/16 Pro en points iOS (écran 393 × 852 pt, verre noir 10 pt, cadre titane 6 pt,
-   coins d'écran 55 pt, Dynamic Island 126 × 37 pt à 11 pt du haut) × K = 2,3 px/pt. Messages d'iOS en clair, texte
+   coins d'écran 55 pt, Dynamic Island 126 × 37 pt à 11 pt du haut) × K = __KFR__ px/pt. Messages d'iOS en clair, texte
    « plus grand » (19 pt) ; le bas de l'iPhone sort du cadre. Posé le 30/11 par outils/iphone_avis.py. ── */
 @font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:block;src:url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");}
 #s-tel{z-index:2}
-#tel{--k:2.3;position:absolute;left:51px;top:__HAUT__px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
+#tel{--k:__K__;position:absolute;left:__GAUCHE__px;top:__HAUT__px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
      border-radius:calc(71 * var(--k) * 1px);
      background:linear-gradient(90deg,#77736D 0%,#C9C5BE 1.2%,#9C9891 3%,#8E8A84 50%,#9C9891 97%,#C9C5BE 98.8%,#77736D 100%);
      box-shadow:0 40px 80px rgba(38,32,25,.22),0 8px 20px rgba(38,32,25,.14);font-family:"Inter",system-ui,sans-serif}
@@ -154,14 +161,14 @@ JS = """
   // ── le téléphone (30/11, outils/iphone_avis.py) : entre, reçoit le SMS, le lien est touché, Safari ouvre la page d'avis,
   //    le doigt passe sur les 5 étoiles (une toutes les 0,17 s, sur le son de montée), Publier s'active, il redescend ──
   const TEL = __TEL__;
-  tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: "power3.out" }, TEL.tel);
+  tl.fromTo("#tel", { y: __HORS__ }, { y: 0, duration: 0.75, ease: "power3.out" }, TEL.tel);
   tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, TEL.bulle);
   tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, TEL.bulle);
   // le toucher sur le lien : le disque apparaît, iOS surligne le lien en gris, puis Safari s'ouvre
   const tt = TEL.toucher;
   tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, tt - 0.03);
-  tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 4.6px rgba(0,0,0,0)" },
-            { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 4.6px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
+  tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 __OMBRE__px rgba(0,0,0,0)" },
+            { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 __OMBRE__px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
   tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, tt + 0.2);
   // Safari s'ouvre comme une app iOS : sa fenêtre, opaque, grandit depuis le centre PAR-DESSUS Messages (jamais de fondu
   // enchaîné entre les deux textes), Messages s'efface derrière ; l'heure laisse la place à « ◀ Messages »
@@ -172,7 +179,7 @@ JS = """
   tl.to("#heure", { opacity: 0, duration: 0.12, ease: "power1.out" }, to);
   tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
   // les étoiles : le doigt se pose sur la 1re, glisse de l'une à l'autre ; chaque étoile se remplit à son passage
-  const te = TEL.etoiles, PAS_ETOILE = 68 * 2.3;
+  const te = TEL.etoiles, PAS_ETOILE = 68 * __K__;
   tl.set("#doigt-etoiles", { x: 0 }, 0);
   tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
   tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.05);  // posé au départ du son de montée
@@ -182,7 +189,13 @@ JS = """
   }
   tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
   tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.17 * 4 + 0.1);
-  tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, TEL.sortie);
+  tl.to("#tel", { y: __HORS__, duration: 0.45, ease: "power2.in" }, TEL.sortie);
+__MENTION__"""
+
+# 16:9 : l'iPhone (colonne droite) ne couvre que la moitié droite de la mention du bas, qui se lirait tronquée
+# (« Établissement fictif · captures ») ; elle s'efface pendant que le téléphone est à l'écran (en 9:16, il la couvre en entier)
+MENTION = """  tl.to("#mention", { opacity: 0, duration: 0.3, ease: "power1.out" }, TEL.tel);
+  tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, TEL.sortie + 0.45);
 """
 
 MARQUE = 'id="s-tel"'
@@ -194,7 +207,7 @@ def poser(film, go):
     if MARQUE in src:
         print(film, ": déjà posé, rien à faire")
         return
-    p = FILMS[film]
+    p = {**DEFAUT, **FILMS[film]}
     out = src
 
     def remplace(a, b, n=1):
@@ -210,7 +223,8 @@ def poser(film, go):
     fin = out.index("#etoiles .plein{fill:#EFA424}") + len("#etoiles .plein{fill:#EFA424}")
     vieux = out[debut:fin]
     assert "#bulle" in vieux and "#etoiles" in vieux and len(vieux) < 1400, vieux
-    out = out[:debut] + CSS.replace("__HAUT__", str(p["haut"])) + out[fin:]
+    out = out[:debut] + (CSS.replace("__HAUT__", str(p["haut"])).replace("__K__", str(p["k"]))
+                           .replace("__GAUCHE__", str(p["gauche"])).replace("__KFR__", f"{p['k']:g}".replace(".", ","))) + out[fin:]
     # HTML : #exp/#bulle et #etoiles retirés de leurs plans (légendes gardées), le téléphone dans son propre plan
     i = out.index('    <p id="exp">Vokio</p>')
     j = out.index("</p>", out.index('<p id="bulle">')) + len("</p>\n")
@@ -231,7 +245,8 @@ def poser(film, go):
         remplace(l + "\n", "")
     remplace('["#situ-etoiles", "#etoiles"]', '["#situ-etoiles"]')
     tel = {k: p[k] for k in ("tel", "bulle", "toucher", "etoiles", "sortie")}
-    js = JS.replace("__TEL__", str(tel).replace("'", ""))
+    js = (JS.replace("__TEL__", str(tel).replace("'", "")).replace("__K__", str(p["k"])).replace("__HORS__", str(p["hors"]))
+          .replace("__OMBRE__", f"{2 * p['k']:g}").replace("__MENTION__", MENTION if p["mention"] else ""))
     remplace("\n  window.__timelines = window.__timelines || {};", js + "\n  window.__timelines = window.__timelines || {};")
     # garde-fous : plus aucune trace de l'ancienne bulle ni des grandes étoiles
     for mot in ('id="exp"', 'id="etoiles"', "#e${k}", 'getElementById("etoiles")'):
