@@ -1,0 +1,56 @@
+{
+ "titre": "Prothésistes ongulaires · Le nuancier",
+ "cible": "Prothésistes ongulaires",
+ "bpm": 100,
+ "nom": "L'Atelier des Ongles",
+ "heure": "12:42",
+ "duree": 17.4,
+ "accroche": {
+  "swap": 1.2,
+  "sortie": 2.2
+ },
+ "geste": {
+  "legende": 2.45,
+  "carte": 2.75,
+  "numero": 3.15,
+  "pas": 0.06,
+  "prenom": 4.05,
+  "pas_prenom": 0.07,
+  "pleine": 4.5,
+  "presse": 4.75,
+  "note": 4.9,
+  "sortie": 5.6
+ },
+ "sms": {
+  "legende": 5.85,
+  "tel": 5.95,
+  "bulle": 6.65,
+  "legende2": 9.4,
+  "toucher": 9.75,
+  "etoiles": 10.5,
+  "sortie": 11.95
+ },
+ "fin": {
+  "halo": 12.1,
+  "mot": 12.3,
+  "sous": 13.05,
+  "phrase": 13.65,
+  "cta": 14.45,
+  "site": 15.05
+ },
+ "legendes": {
+  "geste": [
+   "À l'encaissement,",
+   "son numéro."
+  ],
+  "sms": [
+   "Deux heures plus tard,",
+   "elle reçoit ce SMS."
+  ],
+  "etoiles": [
+   "Un toucher sur le lien,",
+   "elle laisse son avis."
+  ]
+ },
+ "phrase": "Une pose, un avis."
+}

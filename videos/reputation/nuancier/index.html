@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Vokio Réputation · Prothésistes ongulaires · Le nuancier</title>
+<!-- Pub courte Vokio Réputation (02/12/2026), fabriquée par outils/courtes.py : NE PAS éditer à la main, changer FILMS
+     dans le script et relancer. Cible nommée dès la 1re image ; corps = vraie saisie de app.vokio.fr, SMS dans le vrai
+     iPhone du film n° 3, page d'avis aux 5 étoiles ; tout ce qui compte tient dans x 100-940, y 270-1248 (zones de
+     sécurité Reels et TikTok). Trois éléments à l'écran au plus. Établissement fictif. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/GeistMono-Regular.woff2") format("woff2");}
+@font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Geist-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");}
+@font-face{font-family:"Ticket";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/DejaVuSansMono-Bold.ttf") format("truetype");}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:#F4F1E8;color:#262019;
+      font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-kerning:normal}
+.scene{position:absolute;inset:0}
+.m{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .14em;margin:0 -.06em -.14em}
+.w{display:inline-block}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* l'accroche : la cible nommée en tête, présente dès la première image (zone sûre : y >= 270, x 100-940) */
+#acc-t{position:absolute;left:100px;right:140px;top:280px;font-size:168px;line-height:.95;letter-spacing:-.03em}
+.bascule{position:absolute;left:100px;right:140px;font-size:80px;line-height:1.1;letter-spacing:-.014em;font-style:italic;height:1.25em;overflow:hidden}
+.bascule span{position:absolute;left:0;top:0;white-space:nowrap}
+
+/* légendes du corps : deux lignes, la seconde en italique */
+.situ{position:absolute;left:100px;right:140px;top:285px;font-size:76px;line-height:1.08;letter-spacing:-.014em}
+.situ em{font-style:italic;display:block}
+
+/* la vraie saisie de app.vokio.fr : une planche de tous les états, qu'on fait défiler (jamais d'image à décoder) */
+.carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
+       background:#F4F1E8;box-shadow:0 3px 9px rgba(38,32,25,.06),0 18px 40px rgba(38,32,25,.06);transform-origin:0 0}
+.carte img{display:block;position:absolute;left:0;top:0}
+#form{left:118px;top:560px;width:1050px;height:777px;transform:scale(.78)}
+
+/* la fin, resserrée dans la zone sûre (y 270-1248) */
+#halo{position:absolute;left:-260px;top:-60px;width:1600px;height:1300px;
+      background:radial-gradient(50% 50% at 50% 50%,rgba(239,164,36,.30) 0%,rgba(248,214,155,.26) 34%,rgba(245,198,119,.12) 62%,rgba(244,241,232,0) 100%)}
+#fin{position:absolute;inset:0;text-align:center}
+#fin > p{position:absolute;left:0;right:40px}
+#mot{top:300px;font-size:236px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
+#mot .seg{display:inline-block;clip-path:inset(-30% -14% -30% -14%)}
+#mot .i{position:relative;font-style:normal}
+#mot-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
+#sous{top:535px;font-size:130px;line-height:1;font-style:italic;letter-spacing:-.02em}
+#phrase{top:745px;font-size:96px;line-height:1.08;letter-spacing:-.012em}
+#fin > p.cta-l{top:905px}
+#cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
+#site{top:1050px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;text-transform:uppercase;color:#262019}
+#mention{top:1150px;font-size:32px;line-height:1;color:#6F695F}
+
+#acc-t{font-size:150px}
+/* le nuancier de vernis : capsules en amande sur leurs tiges, tenues par un anneau */
+#eventail{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.capsule{position:absolute;left:503px;top:640px;width:74px;height:420px;transform-origin:37px 410px}
+.tige{position:absolute;left:31px;top:150px;width:12px;height:260px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(225,218,205,.9))}
+.ongle{position:absolute;left:0;top:0;width:74px;height:170px;border-radius:37px 37px 30px 30px / 70px 70px 26px 26px;
+       box-shadow:inset -8px -10px 18px rgba(0,0,0,.16),0 6px 14px rgba(38,32,25,.16)}
+.ongle::after{content:"";position:absolute;left:15px;top:18px;width:14px;height:92px;border-radius:7px;background:linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,0))}
+#anneau{position:absolute;left:516px;top:1022px;width:48px;height:48px;border-radius:50%;border:9px solid #B9B2A6;background:#F4F1E8;
+        box-shadow:0 3px 8px rgba(38,32,25,.2)}
+#acc-s{top:1110px}
+/* ── le téléphone : le VRAI iPhone du film n° 3 « Le ticket » (règle Florian 25/11 : jamais de silhouette), mêmes
+   réglages : proportions d'un iPhone 15/16 Pro en points iOS (écran 393 × 852 pt, verre noir 10 pt, cadre titane 6 pt,
+   coins d'écran 55 pt, Dynamic Island 126 × 37 pt à 11 pt du haut) × K = 1,9 px/pt. Messages d'iOS en clair, texte
+   « plus grand » (19 pt) ; le bas de l'iPhone sort du cadre. Posé le 30/11 par outils/iphone_avis.py. ── */
+@font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:block;src:url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");}
+#s-tel{z-index:2}
+#tel{--k:1.9;position:absolute;left:128px;top:530px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
+     border-radius:calc(71 * var(--k) * 1px);
+     background:linear-gradient(90deg,#77736D 0%,#C9C5BE 1.2%,#9C9891 3%,#8E8A84 50%,#9C9891 97%,#C9C5BE 98.8%,#77736D 100%);
+     box-shadow:0 40px 80px rgba(38,32,25,.22),0 8px 20px rgba(38,32,25,.14);font-family:"Inter",system-ui,sans-serif}
+#tel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+     background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 6%,rgba(255,255,255,0) 94%,rgba(0,0,0,.12) 100%)}
+.bouton{position:absolute;width:calc(3 * var(--k) * 1px);border-radius:3px;background:linear-gradient(90deg,#6E6A64,#B3AFA8)}
+#verre{position:absolute;inset:calc(6 * var(--k) * 1px);border-radius:calc(65 * var(--k) * 1px);background:#0A0A0B}
+#ecran{position:absolute;inset:calc(16 * var(--k) * 1px);border-radius:calc(55 * var(--k) * 1px);background:#FFFFFF;overflow:hidden;color:#000}
+#ecran > *, #msg > *, #web > *{position:absolute}
+#msg, #web{inset:0}
+#ile{left:calc(133.5 * var(--k) * 1px);top:calc(11 * var(--k) * 1px);width:calc(126 * var(--k) * 1px);height:calc(37 * var(--k) * 1px);
+     border-radius:calc(18.5 * var(--k) * 1px);background:#000;z-index:3}
+#entete{left:0;right:0;top:0;height:calc(134 * var(--k) * 1px);background:rgba(246,246,246,.96);border-bottom:1px solid rgba(60,60,67,.18)}
+#heure{left:calc(30 * var(--k) * 1px);width:calc(72 * var(--k) * 1px);top:calc(17 * var(--k) * 1px);text-align:center;
+       font-size:calc(17 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+/* retour vers l'app d'origine : iOS remplace l'heure par « ◀ Messages » quand un lien ouvre Safari */
+#fil{left:calc(24 * var(--k) * 1px);top:calc(19.5 * var(--k) * 1px);display:flex;align-items:center;gap:calc(2.5 * var(--k) * 1px);
+     font-size:calc(13.5 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3;opacity:0}
+#fil svg{height:calc(9.5 * var(--k) * 1px);width:auto;display:block}
+#etat{right:calc(26 * var(--k) * 1px);top:calc(21 * var(--k) * 1px);height:calc(13 * var(--k) * 1px);display:flex;align-items:center;gap:calc(5 * var(--k) * 1px)}
+#etat svg{height:100%;width:auto;display:block}
+#retour{left:calc(9 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);height:calc(22 * var(--k) * 1px);width:auto}
+#pastille{left:calc(174.5 * var(--k) * 1px);top:calc(58 * var(--k) * 1px);width:calc(44 * var(--k) * 1px);height:calc(44 * var(--k) * 1px);border-radius:50%;
+          background:linear-gradient(180deg,#A6ABB7,#868A96);overflow:hidden}
+#pastille svg{width:100%;height:100%;display:block}
+#nom{left:0;right:0;top:calc(106 * var(--k) * 1px);text-align:center;font-size:calc(13 * var(--k) * 1px);line-height:1.2;color:#000}
+#nom span{color:#A1A1A6;font-size:.9em;margin-left:.2em}
+#horo{left:0;right:0;top:calc(146 * var(--k) * 1px);text-align:center;font-size:calc(12.5 * var(--k) * 1px);line-height:1.3;color:#8A8A8E}
+#horo b{font-weight:600}
+#bulle{left:calc(18 * var(--k) * 1px);top:calc(186 * var(--k) * 1px);max-width:calc(285 * var(--k) * 1px);
+       padding:calc(8 * var(--k) * 1px) calc(13 * var(--k) * 1px) calc(9 * var(--k) * 1px);background:#E9E9EB;
+       border-radius:calc(19 * var(--k) * 1px);font-size:calc(19 * var(--k) * 1px);line-height:1.27;letter-spacing:-.012em;color:#000}
+#bulle::before{content:"";position:absolute;left:calc(-7 * var(--k) * 1px);bottom:0;width:calc(20 * var(--k) * 1px);height:calc(20 * var(--k) * 1px);
+       background:#E9E9EB;border-bottom-right-radius:calc(16 * var(--k) * 1px)}
+#bulle::after{content:"";position:absolute;left:calc(-10 * var(--k) * 1px);bottom:0;width:calc(10 * var(--k) * 1px);height:calc(20 * var(--k) * 1px);
+       background:#FFFFFF;border-bottom-right-radius:calc(10 * var(--k) * 1px)}
+#lien{position:relative;color:#0A6CDC;text-decoration:underline;text-decoration-thickness:calc(1 * var(--k) * 1px);text-underline-offset:.12em;
+      border-radius:calc(5 * var(--k) * 1px);box-shadow:0 0 0 calc(2 * var(--k) * 1px) rgba(0,0,0,0);background-color:rgba(0,0,0,0)}
+/* le toucher : le disque gris d'iOS (« afficher les touchers »), centré sur le point touché */
+.doigt{position:absolute;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);margin:calc(-21 * var(--k) * 1px) 0 0 calc(-21 * var(--k) * 1px);
+       border-radius:50%;background:rgba(60,60,67,.30);box-shadow:0 0 0 calc(1.5 * var(--k) * 1px) rgba(255,255,255,.55) inset;opacity:0;z-index:4}
+#doigt-lien{left:58%;top:55%}
+
+/* ── la page d'avis Google ouverte dans Safari (« Noter et donner votre avis »), reconstruite sans logo : nom de
+   l'établissement, compte de la cliente, 5 étoiles, champ de texte, bouton Publier (grisé tant qu'il n'y a pas de note).
+   La barre d'adresse de Safari est en bas de l'écran, hors du cadre. ── */
+#web{background:#FFFFFF;opacity:0;border-radius:calc(55 * var(--k) * 1px);overflow:hidden;box-shadow:0 0 calc(30 * var(--k) * 1px) rgba(0,0,0,.18)}
+#w-fermer{left:calc(18 * var(--k) * 1px);top:calc(70 * var(--k) * 1px);width:calc(22 * var(--k) * 1px);height:calc(22 * var(--k) * 1px)}
+#w-titre{left:calc(58 * var(--k) * 1px);right:calc(18 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);font-size:calc(22 * var(--k) * 1px);
+         line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#1F1F1F}
+#w-qui{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(128 * var(--k) * 1px);height:calc(42 * var(--k) * 1px)}
+#w-avatar{position:absolute;left:0;top:0;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);border-radius:50%;background:#8E5BC8;
+          color:#fff;font-size:calc(20 * var(--k) * 1px);font-weight:500;display:flex;align-items:center;justify-content:center}
+#w-nom{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(1 * var(--k) * 1px);font-size:calc(16.5 * var(--k) * 1px);font-weight:500;color:#1F1F1F;line-height:1.25}
+#w-public{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(23 * var(--k) * 1px);font-size:calc(13.5 * var(--k) * 1px);color:#5E5E5E;line-height:1.25;
+          display:flex;align-items:center;gap:calc(4 * var(--k) * 1px)}
+#w-public svg{width:calc(14 * var(--k) * 1px);height:calc(14 * var(--k) * 1px);display:block}
+#w-etoiles{left:calc(36.5 * var(--k) * 1px);top:calc(202 * var(--k) * 1px);width:calc(320 * var(--k) * 1px);height:calc(48 * var(--k) * 1px)}
+#w-etoiles svg{position:absolute;top:0;width:calc(48 * var(--k) * 1px);height:calc(48 * var(--k) * 1px);overflow:visible}
+#w-etoiles .vide{fill:none;stroke:#5E5E5E;stroke-width:3.2;stroke-linejoin:round}
+#w-etoiles .pleine{fill:#F6B400;stroke:#F6B400;stroke-width:3.2;stroke-linejoin:round}
+#doigt-etoiles{left:calc(24 * var(--k) * 1px);top:calc(26 * var(--k) * 1px)}
+#w-champ{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(282 * var(--k) * 1px);height:calc(132 * var(--k) * 1px);
+         border:calc(1 * var(--k) * 1px) solid #8E8E8E;border-radius:calc(8 * var(--k) * 1px);padding:calc(14 * var(--k) * 1px) calc(16 * var(--k) * 1px);
+         font-size:calc(16 * var(--k) * 1px);line-height:1.4;color:#6B6B6B}
+#w-publier{right:calc(20 * var(--k) * 1px);top:calc(440 * var(--k) * 1px);padding:calc(10 * var(--k) * 1px) calc(24 * var(--k) * 1px);
+           border-radius:999px;font-size:calc(15 * var(--k) * 1px);font-weight:500;line-height:1.3;background:#E3E3E3;color:#9A9A9A}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.4" data-width="1080" data-height="1920">
+
+  <!-- 0 · l'accroche -->
+  <section id="s-acc" class="scene clip" data-start="0" data-duration="2.85" data-track-index="0">
+    <p id="acc-t" class="serif">Prothésistes<br>ongulaires,</p>
+    <div id="eventail"><div class="capsule" id="cap0"><i class="tige"></i><i class="ongle" style="background:#E9CBB8"></i></div><div class="capsule" id="cap1"><i class="tige"></i><i class="ongle" style="background:#F3A6B0"></i></div><div class="capsule" id="cap2"><i class="tige"></i><i class="ongle" style="background:#E0465A"></i></div><div class="capsule" id="cap3"><i class="tige"></i><i class="ongle" style="background:#8E1F33"></i></div><div class="capsule" id="cap4"><i class="tige"></i><i class="ongle" style="background:#FF8A6B"></i></div><div class="capsule" id="cap5"><i class="tige"></i><i class="ongle" style="background:#B7A2DA"></i></div><div class="capsule" id="cap6"><i class="tige"></i><i class="ongle" style="background:#2B2523"></i></div><i id="anneau"></i></div>
+    <p class="bascule serif" id="acc-s"><span id="v1">Elle adore sa couleur.</span><span id="v2">Google n'en sait rien.</span></p>
+  </section>
+
+  <!-- 1 · le geste à l'encaissement : la vraie app -->
+  <section id="s-geste" class="scene clip" data-start="2.4" data-duration="3.7" data-track-index="1">
+    <p class="situ serif" id="situ-geste"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">À</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">l'encaissement,</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">son</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">numéro.</span></span></em></p>
+    <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche.png" alt=""></div>
+  </section>
+
+  <!-- 2 · le SMS, le toucher, les étoiles : légendes au-dessus de l'iPhone -->
+  <section id="s-sms" class="scene clip" data-start="5.8" data-duration="6.65" data-track-index="3">
+    <p class="situ serif" id="situ-sms"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Deux</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">heures</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">plus</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">tard,</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">elle</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">reçoit</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">ce</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">SMS.</span></span></em></p>
+    <p class="situ serif" id="situ-etoiles"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Un</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">toucher</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">sur</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">le</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">lien,</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">elle</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">laisse</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">son</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">avis.</span></span></em></p>
+  </section>
+
+  <section id="s-halo" class="scene clip" data-start="12.05" data-duration="5.35" data-track-index="5">
+    <div id="halo"></div>
+  </section>
+  <section id="s-fin" class="scene clip" data-start="12.05" data-duration="5.35" data-track-index="6">
+    <div id="fin">
+      <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
+      <p id="sous" class="serif"><span class="m" data-layout-allow-overflow><span class="w r">Réputation</span></span></p>
+      <p id="phrase" class="serif"><span class="m" data-layout-allow-overflow><span class="w p">Une</span></span> <span class="m" data-layout-allow-overflow><span class="w p">pose,</span></span> <span class="m" data-layout-allow-overflow><span class="w p">un</span></span> <span class="m" data-layout-allow-overflow><span class="w p">avis.</span></span></p>
+      <p class="cta-l"><span id="cta">Dès 19,99 € par mois · 14 jours d'essai</span></p>
+      <p id="site">vokio.fr/avis</p>
+      <p id="mention">Établissement fictif · capture réelle de app.vokio.fr</p>
+    </div>
+  </section>
+
+  <!-- le SMS dans un vrai iPhone, le toucher sur le lien, la page d'avis (30/11, outils/iphone_avis.py) -->
+  <section id="s-tel" class="scene clip" data-start="5.85" data-duration="6.7" data-track-index="9">
+    <div id="tel">
+      <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(252 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="right:-6px;top:calc(208 * var(--k) * 1px);height:calc(98 * var(--k) * 1px)"></i>
+      <div id="verre"></div>
+      <div id="ecran">
+        <div id="msg">
+          <div id="entete"></div>
+          <svg id="retour" viewBox="0 0 12 22"><path d="M10.5 1.5 1.5 11l9 9.5" fill="none" stroke="#0A7AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="pastille"><!-- expéditeur alphanumérique (pas un contact) : iOS montre la silhouette grise, pas d'initiale -->
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="37.5" r="17.5" fill="#fff"/><path fill="#fff" d="M14 84.5A50 50 0 0 0 86 84.5C84 70.5 69 61 50 61S16 70.5 14 84.5Z"/></svg></div>
+          <p id="nom">Vokio<span>›</span></p>
+          <p id="horo">SMS<br><b>Aujourd’hui</b> 12:42</p>
+          <p id="bulle">Bonjour Claire, merci pour votre visite. Votre avis compte beaucoup pour L'Atelier des Ongles : <span id="lien">https://vokio.fr/a/k7Qm2Xe<i class="doigt" id="doigt-lien"></i></span></p>
+        </div>
+        <div id="web">
+          <svg id="w-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#444746" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <p id="w-titre">L'Atelier des Ongles</p>
+          <div id="w-qui"><span id="w-avatar">C</span><p id="w-nom">Claire Morel</p>
+            <p id="w-public">Publication publique <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#5E5E5E" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#5E5E5E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="#5E5E5E"/></svg></p></div>
+          <div id="w-etoiles"><svg viewBox="0 0 100 100" style="left:calc(0 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we0" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(68 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we1" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(136 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we2" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(204 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we3" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(272 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we4" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><i class="doigt" id="doigt-etoiles"></i></div>
+          <p id="w-champ">Partagez des détails sur votre expérience dans cet établissement</p>
+          <p id="w-publier">Publier</p>
+        </div>
+        <div id="ile"></div>
+        <p id="heure">12:42</p>
+        <p id="fil"><svg viewBox="0 0 8 12"><path d="M7 .8L1.2 6 7 11.2Z" fill="#000"/></svg>Messages</p>
+        <div id="etat">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+          <svg viewBox="0 0 16 12"><!-- Wi-Fi d'iOS : éventail de 3 niveaux (secteur plein + 2 arcs) sur un même centre, coins adoucis -->
+            <path stroke="#000" stroke-width=".6" stroke-linejoin="round" d="M8 11.5L6.02 9.52A2.8 2.8 0 0 1 9.98 9.52ZM3.19 6.69A6.8 6.8 0 0 1 12.81 6.69L11.11 8.39A4.4 4.4 0 0 0 4.89 8.39ZM0.29 3.79A10.9 10.9 0 0 1 15.71 3.79L13.94 5.56A8.4 8.4 0 0 0 2.06 5.56Z"/></svg>
+          <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="#000" stroke-opacity=".36"/><rect x="2" y="2" width="16" height="9" rx="2.2"/><path d="M25 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2S25.9 4.6 25 4.3z" fill-opacity=".4"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+(function(){
+  const tl = gsap.timeline({ paused: true });
+  const P3o = "power3.out", P3i = "power3.in";
+  const entre = (id, t) => {
+    tl.fromTo(`#${id} .s1`, { yPercent: 160 }, { yPercent: 0, duration: 0.6, ease: P3o, stagger: 0.06 }, t);
+    tl.fromTo(`#${id} .s2`, { yPercent: 160 }, { yPercent: 0, duration: 0.65, ease: P3o, stagger: 0.06 }, t + 0.28);
+  };
+  const sort = (sel, t) => tl.to(sel, { y: -50, opacity: 0, duration: 0.35, ease: P3i, stagger: 0.04 }, t);
+  ["situ-geste", "situ-sms", "situ-etoiles"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
+
+  // 0 · l'accroche, entière dès la première image ; la seconde ligne bascule à 1.2 s
+  tl.set("#v2", { yPercent: 130 }, 0);
+  tl.to("#v1", { yPercent: -130, duration: 0.45, ease: P3i }, 1.0);
+  tl.to("#v2", { yPercent: 0, duration: 0.55, ease: P3o }, 1.3);
+  const ANG = [-45, -30, -15, 0, 15, 30, 45];
+  ANG.forEach((g, k) => tl.fromTo(`#cap${k}`, { rotation: g * 0.9 }, { rotation: g, duration: 2.2, ease: "sine.out" }, 0));
+  sort(["#acc-t", "#acc-s"], 2.2);
+  tl.to("#eventail", { y: -60, opacity: 0, duration: 0.4, ease: P3i }, 2.25);
+
+  // 1 · le geste : numéro à la double croche, prénom, bouton
+  const H = 858;
+  const ETATS = [];
+  for (let n = 0; n <= 20; n++) ETATS.push(`saisie-${String(n).padStart(2, "0")}`);
+  ETATS.push("saisie-pleine", "saisie-presse", "saisie-note");
+  const montre = (e, t) => tl.set("#planche", { y: -H * ETATS.indexOf(e) }, t);
+  tl.set("#planche", { y: 0 }, 0);
+  entre("situ-geste", 2.45);
+  tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: P3o }, 2.75);
+  for (let n = 1; n <= 14; n++) montre(`saisie-${String(n).padStart(2, "0")}`, 3.15 + 0.06 * (n - 1));
+  for (let n = 15; n <= 20; n++) montre(`saisie-${String(n).padStart(2, "0")}`, 4.05 + 0.07 * (n - 15));
+  montre("saisie-pleine", 4.5);
+  montre("saisie-presse", 4.75);
+  montre("saisie-note", 4.9);
+  tl.to("#form", { height: 861, duration: 0.3, ease: P3o }, 4.9);
+  sort(["#situ-geste", "#form"], 5.6);
+
+  // 2 · le SMS puis le toucher : deux légendes au même endroit
+  entre("situ-sms", 5.85);
+  sort("#situ-sms", 9.1);
+  entre("situ-etoiles", 9.4);
+  sort("#situ-etoiles", 11.95);
+
+  // 3 · la fin
+  tl.fromTo("#halo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 1.3, ease: "sine.out" }, 12.1);
+  tl.fromTo("#mot-a", { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.7, ease: P3o }, 12.3);
+  tl.fromTo(["#mot-i", "#mot-o"], { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.42, ease: P3o, stagger: 0.11 }, 12.72);
+  tl.fromTo("#mot-pt", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: P3o }, 13.200000000000001);
+  tl.fromTo("#sous .r", { yPercent: 160 }, { yPercent: 0, duration: 0.7, ease: P3o }, 13.05);
+  tl.fromTo("#phrase .p", { yPercent: 160 }, { yPercent: 0, duration: 0.65, ease: P3o, stagger: 0.06 }, 13.65);
+  tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: P3o }, 14.45);
+  tl.fromTo(["#site", "#mention"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out", stagger: 0.15 }, 15.05);
+  tl.to({}, { duration: 0.01 }, 17.39);
+
+  // ── le téléphone (30/11, outils/iphone_avis.py) : entre, reçoit le SMS, le lien est touché, Safari ouvre la page d'avis,
+  //    le doigt passe sur les 5 étoiles (une toutes les 0,17 s, sur le son de montée), Publier s'active, il redescend ──
+  const TEL = {tel: 5.95, bulle: 6.65, toucher: 9.75, etoiles: 10.5, sortie: 11.95};
+  tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: "power3.out" }, TEL.tel);
+  tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, TEL.bulle);
+  tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, TEL.bulle);
+  // le toucher sur le lien : le disque apparaît, iOS surligne le lien en gris, puis Safari s'ouvre
+  const tt = TEL.toucher;
+  tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, tt - 0.03);
+  tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0)" },
+            { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
+  tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, tt + 0.2);
+  // Safari s'ouvre comme une app iOS : sa fenêtre, opaque, grandit depuis le centre PAR-DESSUS Messages (jamais de fondu
+  // enchaîné entre les deux textes), Messages s'efface derrière ; l'heure laisse la place à « ◀ Messages »
+  const to = tt + 0.3;
+  tl.set("#web", { opacity: 1 }, to);
+  tl.fromTo("#web", { scale: 0.86 }, { scale: 1, duration: 0.42, ease: "power3.out", transformOrigin: "50% 45%" }, to);
+  tl.to("#msg", { opacity: 0, duration: 0.2, ease: "power1.in" }, to + 0.12);
+  tl.to("#heure", { opacity: 0, duration: 0.12, ease: "power1.out" }, to);
+  tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
+  // les étoiles : le doigt se pose sur la 1re, glisse de l'une à l'autre ; chaque étoile se remplit à son passage
+  const te = TEL.etoiles, PAS_ETOILE = 68 * 1.9;
+  tl.set("#doigt-etoiles", { x: 0 }, 0);
+  tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.05);  // posé au départ du son de montée
+  for (let k = 0; k < 5; k++) {
+    if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
+    tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);
+  }
+  tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
+  tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.17 * 4 + 0.1);
+  tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, TEL.sortie);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>

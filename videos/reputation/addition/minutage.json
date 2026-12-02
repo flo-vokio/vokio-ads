@@ -1,0 +1,66 @@
+{
+ "titre": "Restaurateurs · L'addition",
+ "cible": "Restaurateurs",
+ "bpm": 96,
+ "nom": "La Table des Halles",
+ "heure": "10:00",
+ "duree": 20.0,
+ "accroche": {
+  "swap": 1.25,
+  "sortie": 2.3
+ },
+ "geste": {
+  "legende": 2.6,
+  "carte": 2.9,
+  "numero": 3.3,
+  "pas": 0.06,
+  "prenom": 4.2,
+  "pas_prenom": 0.07,
+  "pleine": 4.65,
+  "presse": 4.9,
+  "note": null,
+  "sortie": 5.55
+ },
+ "nuit": {
+  "legende": 5.85,
+  "horloge": 5.95,
+  "roule": 6.9,
+  "sortie": 8.2
+ },
+ "sms": {
+  "legende": 8.45,
+  "tel": 8.55,
+  "bulle": 9.25,
+  "legende2": 11.9,
+  "toucher": 12.25,
+  "etoiles": 13.0,
+  "sortie": 14.8
+ },
+ "fin": {
+  "halo": 15.05,
+  "mot": 15.25,
+  "sous": 16.0,
+  "phrase": 16.6,
+  "cta": 17.4,
+  "site": 18.0
+ },
+ "legendes": {
+  "geste": [
+   "À l'encaissement,",
+   "son numéro."
+  ],
+  "sms": [
+   "Le lendemain,",
+   "elle reçoit ce SMS."
+  ],
+  "etoiles": [
+   "Un toucher sur le lien,",
+   "elle laisse son avis."
+  ],
+  "nuit": [
+   "Addition réglée à 21 h 40 ?",
+   "Le SMS attend 10 h."
+  ]
+ },
+ "phrase": "Une table, un avis."
+}
