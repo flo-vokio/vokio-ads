@@ -24,36 +24,38 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 
 /* l'accroche : présente dès la première image */
-#acc{position:absolute;left:70px;right:60px;top:470px;font-size:178px;line-height:.98;letter-spacing:-.025em}
+/* zones de sécurité Reels + TikTok (audit 02/12) : tout ce qui compte dans x 100-940, y 270-1248 */
+#acc{position:absolute;left:104px;right:136px;top:450px;font-size:170px;line-height:.98;letter-spacing:-.025em}
 #acc em{font-style:italic;display:block}
 
 /* l'horloge de 24 h chez Vokio : quatre bandes qui roulent vers l'avant */
-#horloge{position:absolute;left:70px;top:150px;height:200px;display:flex;align-items:flex-start;
-         font-size:200px;line-height:200px;letter-spacing:-.03em}
-.col{height:200px;overflow:hidden;clip-path:inset(0 -10% 0 -10%)}
+#horloge{position:absolute;left:104px;top:272px;height:130px;display:flex;align-items:flex-start;
+         font-size:130px;line-height:130px;letter-spacing:-.03em}
+.col{height:130px;overflow:hidden;clip-path:inset(0 -10% 0 -10%)}
 .bande{display:flex;flex-direction:column}
-.bande span{display:block;height:200px;text-align:center}
-#dp{padding:0 .02em;height:200px}
+.bande span{display:block;height:130px;text-align:center}
+#dp{padding:0 .02em;height:130px}
 
-.situ{position:absolute;left:70px;right:60px;top:410px;font-size:80px;line-height:1.08;letter-spacing:-.014em}
+.situ{position:absolute;left:104px;right:136px;top:410px;font-size:74px;line-height:1.08;letter-spacing:-.014em}
 .situ em{font-style:italic;display:block}
 
 /* une carte de l'app : l'intérieur vient de la capture, le cadre (.card-v à l'échelle ×3) est redessiné ici */
-.carte{position:absolute;left:70px;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
+.carte{position:absolute;left:100px;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
        background:#F4F1E8;box-shadow:0 3px 9px rgba(38,32,25,.06);transform-origin:0 0}
 .carte img{display:block;position:absolute;left:0;top:0}
-#form{top:640px;width:1050px;height:777px;transform:scale(.9)}
-#liste{top:640px;width:1050px;height:735px;transform:scale(.8)}
+#form{top:610px;width:1050px;height:777px;transform:scale(.72)}
+/* 3 lignes passées (546 px + cadre) puis Claire en tête (+ 207 px) : la carte tient au-dessus de y 1248 */
+#liste{top:610px;width:1050px;height:552px;transform:scale(.8)}
 #liste .avant{top:0}
 #liste .claire{top:0;opacity:0}
 
 /* ── le téléphone : le VRAI iPhone du film n° 3 « Le ticket » (règle Florian 25/11 : jamais de silhouette), mêmes
    réglages : proportions d'un iPhone 15/16 Pro en points iOS (écran 393 × 852 pt, verre noir 10 pt, cadre titane 6 pt,
-   coins d'écran 55 pt, Dynamic Island 126 × 37 pt à 11 pt du haut) × K = 2,3 px/pt. Messages d'iOS en clair, texte
+   coins d'écran 55 pt, Dynamic Island 126 × 37 pt à 11 pt du haut) × K = 1,9 px/pt (recalé le 02/12 pour les zones de sécurité, comme les films 4 à 6). Messages d'iOS en clair, texte
    « plus grand » (19 pt) ; le bas de l'iPhone sort du cadre. Posé le 30/11 par outils/iphone_avis.py. ── */
 @font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:block;src:url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");}
 #s-tel{z-index:2}
-#tel{--k:2.3;position:absolute;left:51px;top:690px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
+#tel{--k:1.9;position:absolute;left:128px;top:592px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
      border-radius:calc(71 * var(--k) * 1px);
      background:linear-gradient(90deg,#77736D 0%,#C9C5BE 1.2%,#9C9891 3%,#8E8A84 50%,#9C9891 97%,#C9C5BE 98.8%,#77736D 100%);
      box-shadow:0 40px 80px rgba(38,32,25,.22),0 8px 20px rgba(38,32,25,.14);font-family:"Inter",system-ui,sans-serif}
@@ -125,20 +127,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 
 /* la fin */
 /* la fin, aérée sur toute la hauteur (retour Florian 24/10 : « ça fait groupé, aère et occupe l'espace ») */
-#halo{position:absolute;left:-260px;top:40px;width:1600px;height:1300px;
+#halo{position:absolute;left:-260px;top:-60px;width:1600px;height:1300px;
       background:radial-gradient(50% 50% at 50% 50%,rgba(239,164,36,.30) 0%,rgba(248,214,155,.26) 34%,rgba(245,198,119,.12) 62%,rgba(244,241,232,0) 100%)}
 #fin{position:absolute;inset:0;text-align:center}
-#fin > p{position:absolute;left:0;right:0}
-#mot{top:330px;font-size:270px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
+#fin > p{position:absolute;left:0;right:40px}
+#mot{top:300px;font-size:236px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
 #mot .seg{display:inline-block;clip-path:inset(-30% -14% -30% -14%)}
 #mot .i{position:relative;font-style:normal}
 #mot-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
-#sous{top:600px;font-size:150px;line-height:1;font-style:italic;letter-spacing:-.02em}
-#phrase{top:880px;margin:0 auto;width:960px;font-size:92px;line-height:1.08;letter-spacing:-.012em}
+#sous{top:535px;font-size:130px;line-height:1;font-style:italic;letter-spacing:-.02em}
+#phrase{top:730px;margin:0 auto;width:900px;font-size:92px;line-height:1.08;letter-spacing:-.012em}
 #phrase em{font-style:italic;display:block}
-#fin > p.cta-l{top:1170px}
-#cta{display:inline-block;padding:34px 64px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:46px}
-#site{top:1325px;font-family:"Geist Mono",monospace;font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:#6F695F}
+#fin > p.cta-l{top:985px}
+#cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
+#site{top:1125px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;color:#262019}
 
 #mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
 </style>
@@ -183,8 +185,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 
   <section id="s-bilan" class="scene clip" data-start="22.0" data-duration="3.4" data-track-index="6">
     <p class="situ serif" id="situ-bilan"></p>
-    <div class="carte" id="liste2" style="top:640px;width:1050px;height:735px;transform:scale(.9)">
-      <img src="assets/captures/liste-avant-net.png" alt="">
+    <div class="carte" id="liste2" style="top:610px;width:1050px;height:735px;transform:scale(.8)">
+      <img src="assets/captures/liste-bilan-net.png" alt="">
     </div>
   </section>
 
@@ -197,7 +199,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m" data-layout-allow-overflow><span class="w r">Réputation</span></span></p>
       <p id="phrase" class="serif"><span class="m" data-layout-allow-overflow><span class="w p">Des</span></span> <span class="m" data-layout-allow-overflow><span class="w p">avis</span></span> <span class="m" data-layout-allow-overflow><span class="w p">Google,</span></span> <em><span class="m" data-layout-allow-overflow><span class="w p">sans</span></span> <span class="m" data-layout-allow-overflow><span class="w p">y</span></span> <span class="m" data-layout-allow-overflow><span class="w p">penser.</span></span></em></p>
-      <p class="cta-l"><span id="cta">19,99 €/mois · 14 jours d'essai</span></p>
+      <p class="cta-l"><span id="cta">Dès 19,99 € par mois · 14 jours d'essai</span></p>
+      <!-- adresse en minuscules (02/12) : https://vokio.fr/AVIS répond 404, le chemin est sensible à la casse -->
       <p id="site">vokio.fr/avis</p>
     </div>
   </section>
@@ -285,7 +288,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   sort("#acc", 2.3);
 
   // 1 · 10:42, la saisie au comptoir
-  [1, 0, 4, 2].forEach((d, i) => tl.set(cols[i], { y: -200 * d }, 0));
+  [1, 0, 4, 2].forEach((d, i) => tl.set(cols[i], { y: -130 * d }, 0));
   tl.fromTo("#horloge", { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, ease: "power4.out" }, 2.75);
   entre("situ-saisie", 3.0);
   tl.set("#planche", { y: 0 }, 0);
@@ -303,13 +306,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   // 2 · la demande rejoint la liste, en tête, comme dans l'app
   entre("situ-liste", 8.45);
   tl.fromTo("#liste", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: P3o }, 9.0);
-  tl.to("#liste", { height: 942, duration: 0.7, ease: "power3.inOut" }, 9.7);
+  tl.to("#liste", { height: 759, duration: 0.7, ease: "power3.inOut" }, 9.7);
   tl.to("#liste .avant", { y: 207, duration: 0.7, ease: "power3.inOut" }, 9.7);
   tl.fromTo("#liste .claire", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.55, ease: P3o }, 10.0);
   sort(["#situ-liste", "#liste"], 11.4);
 
   // 3 · deux heures plus tard : 10:42 → 12:42 (seul le chiffre des heures roule)
-  tl.to(cols[1], { y: -200 * 2, duration: 0.85, ease: "power3.inOut" }, 11.85);
+  tl.to(cols[1], { y: -130 * 2, duration: 0.85, ease: "power3.inOut" }, 11.85);
   entre("situ-sms", 12.0);
   sort(["#horloge", "#situ-sms"], 17.55);
 
@@ -342,8 +345,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   // le toucher sur le lien : le disque apparaît, iOS surligne le lien en gris, puis Safari s'ouvre
   const tt = TEL.toucher;
   tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, tt - 0.03);
-  tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 4.6px rgba(0,0,0,0)" },
-            { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 4.6px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
+  tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0)" },
+            { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
   tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, tt + 0.2);
   // Safari s'ouvre comme une app iOS : sa fenêtre, opaque, grandit depuis le centre PAR-DESSUS Messages (jamais de fondu
   // enchaîné entre les deux textes), Messages s'efface derrière ; l'heure laisse la place à « ◀ Messages »
@@ -354,10 +357,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   tl.to("#heure", { opacity: 0, duration: 0.12, ease: "power1.out" }, to);
   tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
   // les étoiles : le doigt se pose sur la 1re, glisse de l'une à l'autre ; chaque étoile se remplit à son passage
-  const te = TEL.etoiles, PAS_ETOILE = 68 * 2.3;
+  const te = TEL.etoiles, PAS_ETOILE = 68 * 1.9;
   tl.set("#doigt-etoiles", { x: 0 }, 0);
   tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
-  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.05);  // posé au départ du son de montée
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);  // posé au départ du son de montée (02/12 : -0,02 et non -0,05, comme tous les films)
   for (let k = 0; k < 5; k++) {
     if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
     tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);
@@ -365,6 +368,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
   tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.17 * 4 + 0.1);
   tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, TEL.sortie);
+  // l'iPhone (x 128-936) ne couvre plus toute la mention du bas, qui se lirait tronquée : elle s'efface pendant qu'il est là
+  tl.to("#mention", { opacity: 0, duration: 0.3, ease: "power1.out" }, TEL.tel);
+  tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, TEL.sortie + 0.45);
 
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;

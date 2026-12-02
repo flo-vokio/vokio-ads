@@ -52,7 +52,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 #phrase{top:745px;font-size:96px;line-height:1.08;letter-spacing:-.012em}
 #fin > p.cta-l{top:905px}
 #cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
-#site{top:1050px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;text-transform:uppercase;color:#262019}
+/* adresse en minuscules (02/12) : https://vokio.fr/AVIS répond 404, le chemin est sensible à la casse */
+#site{top:1050px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;color:#262019}
 #mention{top:1150px;font-size:32px;line-height:1;color:#6F695F}
 
 /* l'addition : ticket thermique (textures du film n° 3), posé de biais */
@@ -319,7 +320,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   const te = TEL.etoiles, PAS_ETOILE = 68 * 1.9;
   tl.set("#doigt-etoiles", { x: 0 }, 0);
   tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
-  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.05);  // posé au départ du son de montée
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);  // posé au départ du son de montée (02/12 : -0,02 et non -0,05 : à K 1,9 le doigt couvre la 1re étoile et se voyait 41 ms avant le son, plus d'une image)
   for (let k = 0; k < 5; k++) {
     if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
     tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);

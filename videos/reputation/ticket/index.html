@@ -42,27 +42,33 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
 .poste{position:absolute;inset:0}
 .imp-dos{position:absolute;left:30px;width:1020px;top:1292px;height:60px;border-radius:30px 30px 0 0;
          background:linear-gradient(#45403A,#2E2A26)}
-.imp{position:absolute;left:20px;width:1040px;top:1320px;height:640px;border-radius:44px 44px 0 0;
+.imp{position:absolute;left:20px;width:1040px;top:1320px;height:760px;border-radius:44px 44px 0 0;
      background:linear-gradient(180deg,#3A3631 0px,#2A2723 18px,#221F1C 120px,#1C1A17 100%);
      box-shadow:0 -1px 0 rgba(255,255,255,.08) inset, 0 -6px 18px rgba(38,32,25,.18)}
 .imp::before{content:"";position:absolute;left:44px;right:44px;top:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.10)}
 
+/* zones de sécurité Reels + TikTok (audit 02/12) : tout ce qui compte dans x 100-940, y 270-1248. Le poste (imprimante
+   + tickets) et la pile de la semaine sont réduits à 0,94 autour de la fente et remontés de 60 px : la colonne de droite
+   du ticket (heure, prix) finit à x 936 au lieu de 983, la dernière ligne imprimée remonte au-dessus de y 1248.
+   L'imprimante est allongée (760 px) pour toucher toujours le bas de l'image. */
+.echelle{position:absolute;inset:0;transform:translate(-20px,-60px) scale(.94);transform-origin:540px 1320px}
+
 /* ── légendes ─────────────────────────────────────────────────────────── */
-.situ{position:absolute;left:70px;right:60px;top:300px;font-size:86px;line-height:1.08;letter-spacing:-.014em}
+.situ{position:absolute;left:104px;right:136px;top:285px;font-size:80px;line-height:1.08;letter-spacing:-.014em}
 .situ em{font-style:italic;display:block}
 
 /* une carte de l'app : l'intérieur vient de la capture, le cadre est redessiné (comme les films 1 et 2) */
-.carte{position:absolute;left:70px;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
+.carte{position:absolute;left:118px;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
        background:#F4F1E8;box-shadow:0 3px 9px rgba(38,32,25,.08),0 18px 40px rgba(38,32,25,.08);transform-origin:0 0}
 .carte img{display:block;position:absolute;left:0;top:0}
-#form{top:640px;width:1050px;height:777px;transform:scale(.9)}
+#form{top:560px;width:1050px;height:777px;transform:scale(.78)}
 
 /* ── le téléphone : un VRAI iPhone (règle Florian 25/11 : jamais de silhouette), proportions d'un iPhone 15/16 Pro
    en points iOS (écran 393 × 852 pt, verre noir 10 pt, cadre titane 6 pt, coins d'écran 55 pt, Dynamic Island
-   126 × 37 pt à 11 pt du haut) × K = 2,3 px/pt. Messages d'iOS en clair, texte « plus grand » (19 pt) pour être
+   126 × 37 pt à 11 pt du haut) × K = 1,9 px/pt (02/12 : zones de sécurité, comme les films 4 à 6). Messages d'iOS en clair, texte « plus grand » (19 pt) pour être
    lisible sur un téléphone ; le bas de l'iPhone sort du cadre (cadrage serré, pas de grand blanc). ── */
 @font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:block;src:url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");}
-#tel{--k:2.3;position:absolute;left:51px;top:690px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
+#tel{--k:1.9;position:absolute;left:128px;top:530px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
      border-radius:calc(71 * var(--k) * 1px);
      background:linear-gradient(90deg,#77736D 0%,#C9C5BE 1.2%,#9C9891 3%,#8E8A84 50%,#9C9891 97%,#C9C5BE 98.8%,#77736D 100%);
      box-shadow:0 40px 80px rgba(38,32,25,.22),0 8px 20px rgba(38,32,25,.14);font-family:"Inter",system-ui,sans-serif}
@@ -96,7 +102,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
        background:#E9E9EB;border-bottom-right-radius:calc(16 * var(--k) * 1px)}
 #bulle::after{content:"";position:absolute;left:calc(-10 * var(--k) * 1px);bottom:0;width:calc(10 * var(--k) * 1px);height:calc(20 * var(--k) * 1px);
        background:#FFFFFF;border-bottom-right-radius:calc(10 * var(--k) * 1px)}
-#situ-sms{top:410px}
 #lien{color:#0A6CDC;text-decoration:underline;text-decoration-thickness:calc(1 * var(--k) * 1px);text-underline-offset:.12em}
 
 /* ── la semaine : le compteur d'avis (DA Vokio), la pile de tickets ── */
@@ -117,20 +122,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
 
 /* ── la fin (même construction que les films 1 et 2, aérée sur toute la hauteur) ── */
 #fond-fin{position:absolute;inset:0;background:#F4F1E8}
-#halo{position:absolute;left:-260px;top:40px;width:1600px;height:1300px;
+#halo{position:absolute;left:-260px;top:-60px;width:1600px;height:1300px;
       background:radial-gradient(50% 50% at 50% 50%,rgba(239,164,36,.30) 0%,rgba(248,214,155,.26) 34%,rgba(245,198,119,.12) 62%,rgba(244,241,232,0) 100%)}
 #fin{position:absolute;inset:0;text-align:center}
-#fin > p{position:absolute;left:0;right:0}
-#mot{top:330px;font-size:270px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
+#fin > p{position:absolute;left:0;right:40px}
+#mot{top:300px;font-size:236px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
 #mot .seg{display:inline-block;clip-path:inset(-30% -14% -30% -14%)}
 #mot .i{position:relative;font-style:normal}
 #mot-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
-#sous{top:600px;font-size:150px;line-height:1;font-style:italic;letter-spacing:-.02em}
-#phrase{top:880px;margin:0 auto;width:960px;font-size:92px;line-height:1.08;letter-spacing:-.012em}
+#sous{top:535px;font-size:130px;line-height:1;font-style:italic;letter-spacing:-.02em}
+#phrase{top:730px;margin:0 auto;width:900px;font-size:92px;line-height:1.08;letter-spacing:-.012em}
 #phrase em{font-style:italic;display:block}
-#fin > p.cta-l{top:1170px}
-#cta{display:inline-block;padding:34px 64px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:46px}
-#site{top:1325px;font-family:"Geist Mono",monospace;font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:#6F695F}
+#fin > p.cta-l{top:985px}
+#cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
+#site{top:1125px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;color:#262019}
 #mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
 </style>
 </head>
@@ -139,13 +144,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
 
   <!-- 1 + 2 · l'accroche : le ticket de la cliente, puis le petit mot de l'imprimante -->
   <section id="s-poste1" class="scene clip" data-start="0" data-duration="6.5" data-track-index="0">
-    <div class="poste" id="poste1">
+    <div class="echelle"><div class="poste" id="poste1">
       <div class="imp-dos"></div>
       <div class="tk" id="tk1"></div>
       <div class="tk" id="tk2"></div>
       <div class="fente-ombre" id="ombre1"></div>
       <div class="imp"></div>
-    </div>
+    </div></div>
   </section>
 
   <!-- 3 · le geste, à la caisse : la vraie app -->
@@ -185,7 +190,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
 
   <!-- 4 · la semaine -->
   <section id="s-semaine" class="scene clip" data-start="15.4" data-duration="7.5" data-track-index="3">
-    <div id="pile"></div>
+    <div class="echelle"><div id="pile"></div></div>
     <div id="compteur" class="serif">
       <div id="chiffres"><div class="col" id="dz"><div class="bande"></div></div><div class="col" id="un"><div class="bande"></div></div></div>
       <span id="mot-avis">avis</span>
@@ -195,12 +200,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
 
   <!-- 5 · la chute : le total de la semaine -->
   <section id="s-chute" class="scene clip" data-start="22.3" data-duration="4.4" data-track-index="4">
-    <div class="poste" id="poste2">
+    <div class="echelle"><div class="poste" id="poste2">
       <div class="imp-dos"></div>
       <div class="tk" id="tk3"></div>
       <div class="fente-ombre" id="ombre2"></div>
       <div class="imp"></div>
-    </div>
+    </div></div>
   </section>
 
   <!-- 6 · la fin -->
@@ -211,7 +216,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m" data-layout-allow-overflow><span class="w r">Réputation</span></span></p>
       <p id="phrase" class="serif"></p>
-      <p class="cta-l"><span id="cta">19,99 € par mois · 14 jours d'essai</span></p>
+      <p class="cta-l"><span id="cta">Dès 19,99 € par mois · 14 jours d'essai</span></p>
+      <!-- adresse en minuscules (02/12) : https://vokio.fr/AVIS répond 404, le chemin est sensible à la casse -->
       <p id="site">vokio.fr/avis</p>
     </div>
     <p id="mention">Établissement fictif</p>
@@ -311,12 +317,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
   const sort = (sel, t) => tl.to(sel, { y: -50, opacity: 0, duration: 0.35, ease: P3i, stagger: 0.04 }, t);
 
   // le papier avance d'une rangée par pas : départ sec, petite inertie (le papier léger fléchit un rien puis revient)
-  function avances(sel, depart, liste, signe) {
+  function avances(sel, depart, liste, signe, pas = RANG) {
     let px = depart;
     gsap.set(sel, { y: -px });
     liste.forEach(([b, n], k) => {
       const t = Ti(b);
-      px += n * RANG;
+      px += n * pas;
       tl.to(sel, { y: -px, duration: 0.075, ease: "power2.out" }, t);
       const s = (k % 2 ? -1 : 1) * signe;
       tl.set(sel, { transformOrigin: `480px ${px}px` }, t);
@@ -338,7 +344,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
   gsap.set("#tk1", { top: FENTE });
   gsap.set("#tk2", { top: FENTE });
   gsap.set("#tk3", { top: FENTE });
-  const p1 = avances("#tk1", leve(M.ticket1.visibles), M.ticket1.avances, 1);
+  // déjà imprimé à l'image 0 : il ne reste que l'avance jusqu'au massicot (7 petits pas de pas_px)
+  const P1 = M.ticket1.pas_px, n1 = M.ticket1.avances.reduce((s, [, n]) => s + n, 0);
+  const p1 = avances("#tk1", h1 - n1 * P1, M.ticket1.avances, 1, P1);
   console.assert(p1 === h1, "ticket 1 : la coupe doit tomber au ras de la fente", p1, h1);
   retire("#tk1", p1, M.ticket1.coupe, M.ticket1.retire);
   // retiré = parti : il disparaît une fois hors champ (sinon la sortie du poste, qui descend de 1 500 px, le ramenait
@@ -377,7 +385,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
   tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, Ti(S.bulle));
   tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, Ti(S.bulle));
   sort(["#situ-sms"], T(S.sortie));
-  tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, T(S.sortie));
+  // l'iPhone est hors champ avant que le ticket du lundi n'entre par la droite (audit du 02/12 : à 15,47 s le ticket
+  // recouvrait sa barre d'état) ; aucun son n'est attaché à cette sortie
+  tl.to("#tel", { y: 1450, duration: 0.32, ease: "power2.in" }, T(S.sortie) - 0.08);
 
   // 4 · la semaine
   const W = M.semaine;
@@ -401,6 +411,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
     tl.to("#etoile-plein", { scale: 0, duration: 0.35, ease: "power2.in" }, t + 0.75);
   });
   tl.to(["#compteur", "#pile"], { y: 1400, duration: 0.5, ease: "power2.in", stagger: 0.04 }, T(W.sortie));
+  // le compteur n'est pas un objet posé : il s'efface pendant sa chute, avant d'atteindre le corps de l'imprimante qui
+  // remonte (audit du 02/12 : « 56 avis » et l'étoile dessinés sur l'imprimante à 22,80-22,83 s)
+  tl.to("#compteur", { opacity: 0, duration: 0.28, ease: "power1.in" }, T(W.sortie));
 
   // 5 · la chute
   const C = M.chute;
@@ -411,12 +424,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
   tl.to("#tk3", { y: -p3 + 4, duration: 0.05, ease: "power1.in" }, Ti(C.coupe));
   tl.to("#ombre2", { opacity: 0, duration: 0.12 }, T(C.retire) + 0.1);
   tl.fromTo("#s-chute .poste", { scale: 1 }, { keyframes: [{ scale: 1.035, duration: 0.09, ease: "power2.out" }, { scale: 1, duration: 0.6, ease: "sine.out" }], transformOrigin: "50% 60%" }, Ti(C.coupe));
-  tl.to("#tk3", { y: -p3 + 4 - 1600, x: -40, rotation: 3, duration: 0.6, ease: "power2.in" }, T(C.retire));
-  tl.to("#poste2 .imp, #poste2 .imp-dos", { y: 700, duration: 0.5, ease: "power2.in" }, T(C.retire) + 0.15);
+  // ticket et imprimante quittent l'image AVANT le fondu vers la fin (audit du 02/12 : à 26,0-26,25 s le fondu les
+  // laissait voir en gris par-dessus la carte de fin) ; le fondu ne mêle plus que le comptoir et l'ivoire
+  tl.to("#tk3", { y: -p3 + 4 - 1600, x: -40, rotation: 3, duration: 0.36, ease: "power2.in" }, T(C.retire));
+  tl.to("#poste2 .imp, #poste2 .imp-dos", { y: 760, duration: 0.3, ease: "power2.in" }, T(C.retire) + 0.04);
 
   // 6 · la fin
   const F = M.fin;
-  tl.fromTo("#fond-fin", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" }, T(F.halo) - 0.35);
+  tl.fromTo("#fond-fin", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, T(C.retire) + 0.38);
   tl.fromTo("#halo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 1.4, ease: "sine.out" }, T(F.halo));
   tl.fromTo("#mot-a", { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.75, ease: P3o }, T(F.mot));
   tl.fromTo(["#mot-i", "#mot-o"], { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.45, ease: P3o, stagger: 0.12 }, T(F.mot) + 0.45);

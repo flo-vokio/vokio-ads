@@ -142,8 +142,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F4F1E8}
 #phrase{left:1080px;top:300px;width:720px;font-size:88px;line-height:1.08;letter-spacing:-.012em}
 #phrase em{font-style:italic;display:block}
 #fin > p.cta-l{left:1080px;top:552px}
-#cta{display:inline-block;padding:30px 56px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:42px}
-#site{left:1086px;top:695px;font-family:"Geist Mono",monospace;font-size:36px;letter-spacing:.14em;text-transform:uppercase;color:#6F695F}
+#cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
+#site{left:1086px;top:695px;font-family:"Geist Mono",monospace;font-size:36px;letter-spacing:.14em;color:#6F695F}
 
 #mention{position:absolute;left:0;right:0;top:1028px;text-align:center;font-size:26px;line-height:1;color:#6F695F}
 </style>
@@ -188,8 +188,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F4F1E8}
 
   <section id="s-bilan" class="scene clip" data-start="22.0" data-duration="3.4" data-track-index="6">
     <p class="situ serif" id="situ-bilan"></p>
-    <div class="carte" id="liste2" style="top:195px;width:1050px;height:735px;transform:scale(.8)">
-      <img src="assets/captures/liste-avant-net.png" alt="">
+    <!-- Claire en tête, « Lien ouvert » (audit du 02/12 : elle était dans la liste à 11 s, absente à 23 s) -->
+    <div class="carte" id="liste2" style="top:195px;width:1050px;height:918px;transform:scale(.8)">
+      <img src="assets/captures/liste-bilan-5-net.png" alt="">
     </div>
   </section>
 
@@ -202,7 +203,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F4F1E8}
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m" data-layout-allow-overflow><span class="w r">Réputation</span></span></p>
       <p id="phrase" class="serif"><span class="m" data-layout-allow-overflow><span class="w p">Des</span></span> <span class="m" data-layout-allow-overflow><span class="w p">avis</span></span> <span class="m" data-layout-allow-overflow><span class="w p">Google,</span></span> <em><span class="m" data-layout-allow-overflow><span class="w p">sans</span></span> <span class="m" data-layout-allow-overflow><span class="w p">y</span></span> <span class="m" data-layout-allow-overflow><span class="w p">penser.</span></span></em></p>
-      <p class="cta-l"><span id="cta">19,99 €/mois · 14 jours d'essai</span></p>
+      <p class="cta-l"><span id="cta">Dès 19,99 € par mois · 14 jours d'essai</span></p>
+      <!-- adresse en minuscules (02/12) : https://vokio.fr/AVIS répond 404, le chemin est sensible à la casse -->
       <p id="site">vokio.fr/avis</p>
     </div>
   </section>
@@ -362,7 +364,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F4F1E8}
   const te = TEL.etoiles, PAS_ETOILE = 68 * 1.75;
   tl.set("#doigt-etoiles", { x: 0 }, 0);
   tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
-  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.05);  // posé au départ du son de montée
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);  // posé au départ du son de montée (02/12 : -0,02 et non -0,05, comme tous les films)
   for (let k = 0; k < 5; k++) {
     if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
     tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);

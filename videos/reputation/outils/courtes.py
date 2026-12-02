@@ -33,6 +33,9 @@ TEL_GAUCHE = 128             # iPhone de 808 px : x 128-936 (écran 158-906), da
 TEL_HAUT = 530
 SMS = "Bonjour Claire, merci pour votre visite. Votre avis compte beaucoup pour {nom} : "
 
+# Légende du geste à 2,56 s dans « question » et « nuancier » (audit du 02/12) : à 2,45 s l'accent du « À » de
+# « À l'encaissement » apparaissait sous le titre qui s'efface (même endroit, top 285) ; le titre finit son fondu à
+# 2,55 s (sortie 2,2 + 0,35), la légende entre après. Aucun son n'est attaché à la légende.
 # états de la planche (outils/preparer.py des films 1 et 2) : saisie-00…20, pleine, presse, note ; 858 px par état
 H_ETAT = 858
 
@@ -61,7 +64,7 @@ FILMS = {
         titre="Coiffeurs · La question", cible="Coiffeurs", bpm=100, nom="le Salon Marchand", titre_page="Salon Marchand",
         heure="12:42", duree=17.4,
         accroche=dict(swap=1.2, sortie=2.2),
-        geste=dict(legende=2.45, carte=2.75, numero=3.15, pas=0.06, prenom=4.05, pas_prenom=0.07, pleine=4.5, presse=4.75,
+        geste=dict(legende=2.56, carte=2.75, numero=3.15, pas=0.06, prenom=4.05, pas_prenom=0.07, pleine=4.5, presse=4.75,
                    note=4.9, sortie=5.6),
         sms=dict(legende=5.85, tel=5.95, bulle=6.65, legende2=9.4, toucher=9.75, etoiles=10.5, sortie=11.95),
         fin=dict(halo=12.1, mot=12.3, sous=13.05, phrase=13.65, cta=14.45, site=15.05),
@@ -73,7 +76,7 @@ FILMS = {
         titre="Prothésistes ongulaires · Le nuancier", cible="Prothésistes ongulaires", bpm=100, nom="L'Atelier des Ongles",
         heure="12:42", duree=17.4,
         accroche=dict(swap=1.2, sortie=2.2),
-        geste=dict(legende=2.45, carte=2.75, numero=3.15, pas=0.06, prenom=4.05, pas_prenom=0.07, pleine=4.5, presse=4.75,
+        geste=dict(legende=2.56, carte=2.75, numero=3.15, pas=0.06, prenom=4.05, pas_prenom=0.07, pleine=4.5, presse=4.75,
                    note=4.9, sortie=5.6),
         sms=dict(legende=5.85, tel=5.95, bulle=6.65, legende2=9.4, toucher=9.75, etoiles=10.5, sortie=11.95),
         fin=dict(halo=12.1, mot=12.3, sous=13.05, phrase=13.65, cta=14.45, site=15.05),
@@ -149,7 +152,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 #phrase{top:745px;font-size:96px;line-height:1.08;letter-spacing:-.012em}
 #fin > p.cta-l{top:905px}
 #cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
-#site{top:1050px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;text-transform:uppercase;color:#262019}
+/* adresse en minuscules (02/12) : https://vokio.fr/AVIS répond 404, le chemin est sensible à la casse */
+#site{top:1050px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;color:#262019}
 #mention{top:1150px;font-size:32px;line-height:1;color:#6F695F}
 """
 

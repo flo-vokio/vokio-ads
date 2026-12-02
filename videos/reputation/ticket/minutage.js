@@ -9,9 +9,11 @@ window.MINUTAGE = {
   plans: {                        // début de chaque plan, en temps
     accroche: 0, google: 5, geste: 10, sms: 19, semaine: 25, chute: 36, fin: 42
   },
-  // Ticket 1 : les rangées 0 à 2 (en-tête double + ville) sont déjà sorties à l'image 0 ; avance = [temps, rangées]
-  // la première avance tombe à 0 : le bruit de l'imprimante est le premier temps de la musique
-  ticket1: { visibles: 3, avances: [[0, 1], [0.5, 1], [1, 1], [1.5, 1], [2, 1], [2.25, 1], [3, 1]], coupe: 4, retire: 4.25 },
+  // Ticket 1 (audit du 02/12 : accroche lisible dès l'image 0) : le ticket est DÉJÀ imprimé à l'image 0 (« Elle a
+  // adoré. » compris) ; aux mêmes temps que l'impression d'avant, l'imprimante fait avancer le papier jusqu'au massicot,
+  // à petits pas de `pas_px` (comme une vraie imprimante thermique après la dernière ligne), puis coupe.
+  // avance = [temps, pas] ; la première tombe à 0 : le bruit de l'imprimante est le premier temps de la musique
+  ticket1: { pas_px: 8, avances: [[0, 1], [0.5, 1], [1, 1], [1.5, 1], [2, 1], [2.25, 1], [3, 1]], coupe: 4, retire: 4.25 },
   ticket2: { avances: [[5, 1], [5.5, 1], [5.75, 1], [6.5, 1], [6.75, 1], [7.5, 1]], sortie: 9.5 },
   geste: {
     legende: 10.25, carte: 10.75,

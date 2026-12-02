@@ -17,11 +17,15 @@ ICI = Path(__file__).resolve().parent.parent
 
 # Instants par film. tel = entrée du téléphone, bulle = arrivée du SMS (son de notification), toucher = doigt sur le lien,
 # etoiles = 1re étoile (puis + 0,17 s chacune, son de montée), sortie = le téléphone redescend.
+# 02/12/2026 (audit, zones de sécurité Reels + TikTok) : les deux 9:16 ont été recalés À LA MAIN dans leur index.html
+# comme les films 4 à 6 (K 1,9, iPhone x 128-936, haut 592 / 530, mention du bas effacée pendant le téléphone) ; les
+# valeurs ci-dessous décrivent cet état (synchro_iphone.py les lit). Relancé sur les fichiers d'avant le 30/11, l'outil
+# donnerait donc le nouveau placement, pas celui du 30/11.
 FILMS = {
-    "contents": dict(debut=11.75, fin=22.1, piste=10, haut=690, tel=12.0, bulle=13.08, toucher=18.5, etoiles=19.45,
-                     sortie=21.6),
-    "planity": dict(debut=13.4, fin=21.8, piste=9, haut=610, tel=13.5, bulle=14.38, toucher=18.65, etoiles=19.5,
-                    sortie=21.3),
+    "contents": dict(debut=11.75, fin=22.1, piste=10, haut=592, tel=12.0, bulle=13.08, toucher=18.5, etoiles=19.45,
+                     sortie=21.6, k=1.9, gauche=128, mention=True),
+    "planity": dict(debut=13.4, fin=21.8, piste=9, haut=530, tel=13.5, bulle=14.38, toucher=18.65, etoiles=19.5,
+                    sortie=21.3, k=1.9, gauche=128, mention=True),
     # 16:9 du film n° 1 (01/12/2026) : mêmes instants que contents ; iPhone dans la colonne droite (cartes à x 960-1800),
     # haut aligné sur l'horloge et les cartes (195). K réduit pour que « Publier » tienne dans les 1 080 px (voir NOTES).
     "contents-16x9": dict(debut=11.75, fin=22.1, piste=10, haut=195, tel=12.0, bulle=13.08, toucher=18.5, etoiles=19.45,
@@ -182,7 +186,7 @@ JS = """
   const te = TEL.etoiles, PAS_ETOILE = 68 * __K__;
   tl.set("#doigt-etoiles", { x: 0 }, 0);
   tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
-  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.05);  // posé au départ du son de montée
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);  // posé au départ du son de montée (02/12 : -0,02 et non -0,05 : à K 1,9 le doigt couvre la 1re étoile et se voyait 41 ms avant le son, plus d'une image)
   for (let k = 0; k < 5; k++) {
     if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
     tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);
