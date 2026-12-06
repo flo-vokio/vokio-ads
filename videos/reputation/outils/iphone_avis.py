@@ -196,6 +196,7 @@ JS = """
   tl.to("#tel", { y: __HORS__, duration: 0.45, ease: "power2.in" }, TEL.sortie);
 __MENTION__"""
 
+# Mention du bas effacée pendant le téléphone (16:9, 9:16 des films 1-2, films 4-6 via outils/courtes.py depuis le 06/12) :
 # 16:9 : l'iPhone (colonne droite) ne couvre que la moitié droite de la mention du bas, qui se lirait tronquée
 # (« Établissement fictif · captures ») ; elle s'efface pendant que le téléphone est à l'écran (en 9:16, il la couvre en entier)
 MENTION = """  tl.to("#mention", { opacity: 0, duration: 0.3, ease: "power1.out" }, TEL.tel);

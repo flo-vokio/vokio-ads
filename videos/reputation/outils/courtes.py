@@ -154,7 +154,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 #cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
 /* adresse en minuscules (02/12) : https://vokio.fr/AVIS répond 404, le chemin est sensible à la casse */
 #site{top:1050px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;color:#262019}
-#mention{top:1150px;font-size:32px;line-height:1;color:#6F695F}
+/* mention « Établissement fictif » EN CONTINU (06/12, décision de Florian : comme les films 1 et 2) : même texte, taille,
+   couleur et position (top 1840, sous la zone sûre, informative) ; elle s'efface pendant que l'iPhone est là */
+#mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
 """
 
 CSS_ADDITION = r"""
@@ -275,7 +277,7 @@ def iphone(F, piste):
     assert "Camélia" not in html
     tel = {k: t[k] for k in ("tel", "bulle", "toucher", "etoiles", "sortie")}
     js = (IA.JS.replace("__TEL__", str(tel).replace("'", "")).replace("__K__", str(K)).replace("__HORS__", "1450")
-          .replace("__OMBRE__", f"{2 * K:g}").replace("__MENTION__", ""))
+          .replace("__OMBRE__", f"{2 * K:g}").replace("__MENTION__", IA.MENTION))
     return css, html, js
 
 
@@ -314,6 +316,12 @@ def page(film):
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{duree}" data-width="1080" data-height="1920">
 
+  <!-- la mention du bas, de l'image 0 à la fin (une seule : la carte de fin n'a plus la sienne). Première dans le
+       document : les objets qui passent (l'addition qui sort, l'iPhone) passent devant elle -->
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="{duree}" data-track-index="8">
+    <p id="mention">Établissement fictif · captures réelles de app.vokio.fr</p>
+  </section>
+
   <!-- 0 · l'accroche -->
   <section id="s-acc" class="scene clip" data-start="0" data-duration="{acc['sortie'] + 0.65:g}" data-track-index="0">
     {accroche_html(film, F)}
@@ -341,7 +349,6 @@ def page(film):
       <p id="phrase" class="serif">{mots(F['phrase'], 'p')}</p>
       <p class="cta-l"><span id="cta">Dès 19,99 € par mois · 14 jours d'essai</span></p>
       <p id="site">vokio.fr/avis</p>
-      <p id="mention">Établissement fictif · capture réelle de app.vokio.fr</p>
     </div>
   </section>
 
@@ -390,7 +397,7 @@ def page(film):
   tl.fromTo("#sous .r", {{ yPercent: 160 }}, {{ yPercent: 0, duration: 0.7, ease: P3o }}, {fin['sous']});
   tl.fromTo("#phrase .p", {{ yPercent: 160 }}, {{ yPercent: 0, duration: 0.65, ease: P3o, stagger: 0.06 }}, {fin['phrase']});
   tl.fromTo("#cta", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: P3o }}, {fin['cta']});
-  tl.fromTo(["#site", "#mention"], {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.7, ease: "power2.out", stagger: 0.15 }}, {fin['site']});
+  tl.fromTo("#site", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }}, {fin['site']});
   tl.to({{}}, {{ duration: 0.01 }}, {duree - 0.01:g});
 {js_tel}
   window.__timelines = window.__timelines || {{}};

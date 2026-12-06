@@ -136,7 +136,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
 #fin > p.cta-l{top:985px}
 #cta{display:inline-block;padding:26px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:37px;white-space:nowrap}
 #site{top:1125px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;color:#262019}
+/* mention « Établissement fictif » EN CONTINU (06/12, décision de Florian : comme les films 1 et 2) : même texte, taille,
+   couleur et position (top 1840, sous la zone sûre, informative). Par-dessus le décor (comptoir, imprimante, fond de la
+   fin), sous les objets qui passent (la pile de la semaine, z-index 2 ; l'iPhone, z-index 3, comme dans les films 1 et 2) ;
+   elle s'efface pendant que l'iPhone est là */
 #mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
+#s-mention{z-index:1}
+#tel{z-index:3}
 </style>
 </head>
 <body>
@@ -220,7 +226,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
       <!-- adresse en minuscules (02/12) : https://vokio.fr/AVIS répond 404, le chemin est sensible à la casse -->
       <p id="site">vokio.fr/avis</p>
     </div>
-    <p id="mention">Établissement fictif</p>
+  </section>
+
+  <!-- la mention du bas, de l'image 0 à la fin (une seule : la carte de fin n'a plus la sienne) -->
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="31.25" data-track-index="6">
+    <p id="mention">Établissement fictif · captures réelles de app.vokio.fr</p>
   </section>
 </div>
 <script>
@@ -388,6 +398,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
   // l'iPhone est hors champ avant que le ticket du lundi n'entre par la droite (audit du 02/12 : à 15,47 s le ticket
   // recouvrait sa barre d'état) ; aucun son n'est attaché à cette sortie
   tl.to("#tel", { y: 1450, duration: 0.32, ease: "power2.in" }, T(S.sortie) - 0.08);
+  // la mention du bas s'efface pendant que l'iPhone est là (il la couvre en partie), revient quand il est sorti
+  tl.to("#mention", { opacity: 0, duration: 0.3, ease: "power1.out" }, T(S.telephone));
+  tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T(S.sortie) + 0.24);
 
   // 4 · la semaine
   const W = M.semaine;
@@ -440,7 +453,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#E8E1D3}
   tl.fromTo("#phrase .p", { yPercent: 160 }, { yPercent: 0, duration: 0.7, ease: P3o, stagger: 0.06 }, T(F.phrase));
   tl.fromTo("#cta", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.6, ease: P3o }, T(F.cta));
   tl.fromTo("#site", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, T(F.site));
-  tl.fromTo("#mention", { opacity: 0 }, { opacity: 1, duration: 0.6 }, T(F.mention));
   tl.to({}, { duration: 0.01 }, 31.24);
 
   window.__timelines = window.__timelines || {};
