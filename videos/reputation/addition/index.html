@@ -169,13 +169,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   </section>
 
   <!-- 1 · le geste à l'encaissement : la vraie app -->
-  <section id="s-geste" class="scene clip" data-start="2.55" data-duration="3.5" data-track-index="1">
+  <section id="s-geste" class="scene clip" data-start="2.55" data-duration="3.7" data-track-index="1">
     <p class="situ serif" id="situ-geste"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">À</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">l'encaissement,</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">son</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">numéro.</span></span></em></p>
-    <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche.png" alt=""></div>
+    <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche-demain.png" alt=""></div>
   </section>
 
   <!-- la nuit : l'addition est réglée à 21:40, le SMS ne part pas avant 10:00 le lendemain (lib/avis.ts : 9 h - 20 h, report à 10 h) -->
-  <section id="s-nuit" class="scene clip" data-start="5.8" data-duration="2.95" data-track-index="2">
+  <section id="s-nuit" class="scene clip" data-start="6" data-duration="2.75" data-track-index="2">
     <p class="situ serif" id="situ-nuit"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Addition</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">réglée</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">à</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">21</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">h</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">40</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">?</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">Le</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">SMS</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">attend</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">10</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">h.</span></span></em></p>
     <div id="horloge" class="serif"><div class="col" id="c0"><div class="bande"></div></div><div class="col" id="c1"><div class="bande"></div></div><span id="dp">:</span><div class="col" id="c2"><div class="bande"></div></div><div class="col" id="c3"><div class="bande"></div></div></div>
     <p id="lendemain">mer. 02/12</p>
@@ -272,15 +272,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   for (let n = 15; n <= 20; n++) montre(`saisie-${String(n).padStart(2, "0")}`, 4.2 + 0.07 * (n - 15));
   montre("saisie-pleine", 4.65);
   montre("saisie-presse", 4.9);
-  montre("saisie-pleine", 5.050000000000001);
-  sort(["#situ-geste", "#form"], 5.55);
+  montre("saisie-note", 5.05);
+  tl.to("#form", { height: 861, duration: 0.3, ease: P3o }, 5.05);
+  sort(["#situ-geste", "#form"], 5.75);
 
   // 1 bis · la nuit : 21:40 roule jusqu'à 10:00 (chaque colonne vers l'avant), « mer. 02/12 » s'affiche
   const cols = ["#c0", "#c1", "#c2", "#c3"].map(s => document.querySelector(s + " .bande"));
   cols.forEach(b => { for (let r = 0; r < 2; r++) for (let d = 0; d < 10; d++) b.insertAdjacentHTML("beforeend", `<span>${d}</span>`); });
   [2, 1, 4, 0].forEach((d, i) => tl.set(cols[i], { y: -300 * d }, 0));
-  entre("situ-nuit", 5.85);
-  tl.fromTo("#horloge", { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "power4.out" }, 5.95);
+  entre("situ-nuit", 6.05);
+  tl.fromTo("#horloge", { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "power4.out" }, 6.15);
   // 21 → 10 : dizaines 2 → 1 (via 10 + 1), unités 1 → 0 (via 10) ; 40 → 00 : 4 → 10, 0 reste
   [[0, 11], [1, 10], [2, 10]].forEach(([i, d], k) => tl.to(cols[i], { y: -300 * d, duration: 0.75, ease: "power3.inOut" }, 6.9 + 0.08 * k));
   tl.fromTo("#lendemain", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: P3o }, 7.3500000000000005);

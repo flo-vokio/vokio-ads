@@ -50,9 +50,13 @@ FILMS = {
         titre="Restaurateurs · L'addition", cible="Restaurateurs", bpm=96, nom="La Table des Halles",
         heure="10:00", duree=20.0,
         accroche=dict(swap=1.25, sortie=2.3),
+        # 07/12 (Florian : « on ne voit pas l'action faite lors du clic ») : « C’est noté : le SMS partira demain à 10:00. »
+        # 0,15 s après le clic et 0,7 s à l'écran comme les films 5 et 6 (planche de outils/note_demain.py) ; les 0,2 s
+        # sont pris sur l'entrée de la nuit (légende et horloge +0,2 s, roulement et sons inchangés)
+        planche="saisie-planche-demain.png",
         geste=dict(legende=2.6, carte=2.9, numero=3.3, pas=0.06, prenom=4.2, pas_prenom=0.07, pleine=4.65, presse=4.9,
-                   note=None, sortie=5.55),
-        nuit=dict(legende=5.85, horloge=5.95, roule=6.9, sortie=8.2),
+                   note=5.05, sortie=5.75),
+        nuit=dict(legende=6.05, horloge=6.15, roule=6.9, sortie=8.2),
         sms=dict(legende=8.45, tel=8.55, bulle=9.25, legende2=11.9, toucher=12.25, etoiles=13.0, sortie=14.8),
         fin=dict(halo=15.05, mot=15.25, sous=16.0, phrase=16.6, cta=17.4, site=18.0),
         legendes=dict(geste=("À l'encaissement,", "son numéro."), sms=("Le lendemain,", "elle reçoit ce SMS."),
@@ -330,7 +334,7 @@ def page(film):
   <!-- 1 · le geste à l'encaissement : la vraie app -->
   <section id="s-geste" class="scene clip" data-start="{g['legende'] - 0.05:g}" data-duration="{round(g['sortie'] + 0.5 - g['legende'] + 0.05, 2):g}" data-track-index="1">
     {situ("situ-geste", *L["geste"])}
-    <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche.png" alt=""></div>
+    <div class="carte" id="form"><img id="planche" src="assets/captures/{F.get('planche', 'saisie-planche.png')}" alt=""></div>
   </section>
 
 {nuit_html}  <!-- 2 · le SMS, le toucher, les étoiles : légendes au-dessus de l'iPhone -->
@@ -435,6 +439,9 @@ def assets(film):
     for f in (src / "fonts").iterdir():
         shutil.copy2(f, dst / "fonts" / f.name)
     shutil.copy2(src / "captures" / "saisie-planche.png", dst / "captures" / "saisie-planche.png")
+    planche = FILMS[film].get("planche")
+    if planche:                     # planche propre au film (outils/note_demain.py), dans assets/captures (versionné)
+        shutil.copy2(ICI / "assets" / "captures" / planche, dst / "captures" / planche)
     for t in ("papier.png", "encre.png"):
         shutil.copy2(src / "textures" / t, dst / "textures" / t)
 
