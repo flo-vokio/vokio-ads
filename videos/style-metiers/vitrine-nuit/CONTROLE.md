@@ -1,5 +1,8 @@
 # D · Vitrine de nuit · auto-audit (12/12/2026)
 
+> **v2 après audit indépendant : voir la section « Après audit » en fin de fichier.** Les sections suivantes décrivent la
+> v1 (22 s) ; les chiffres à jour (30,0 s, 900 images, MD5, sonie) sont dans « Après audit ».
+
 Livrables : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-onglerie.mp4` (22,0 s, 660 images, 1080 × 1920,
 30 i/s, H.264 + AAC, MD5 a31448fd2c6fc237b7bb970eb38292a6) et `vitrine-nuit-planche.png` (8 images clés : 0 · 2,9 ·
 5,15 · 6,4 · 8,95 · 12,6 · 18,2 · 21,9 s).
@@ -77,3 +80,50 @@ Les deux points les plus faibles :
 2. **Le dessin reste de l'illustration vectorielle 2,5D** : murs en aplats, table et chaise simples, lampe vue de dos.
    La lumière est juste, la matière l'est moins ; à plein écran on sent « motion design », pas « prise de vue ». Il
    faudrait des textures (bois, crépi, verre sablé) et une lumière de bord sur les objets pour atteindre la pub qu'on paie.
+
+
+## Après audit (v2, 12/12/2026)
+Audit : `/root/vokio-uploads/videos/style-metiers/audit-vitrine-nuit/RAPPORT.md` (exécution v1 notée 5/10). Décisions du
+coordinateur : durée libre jusqu'à 28-30 s (0,35 s par mot + 0,5 s, SMS ≥ 4,5 s), pas de mouvement sans information,
+un seul halo crédible par source, voisine asymétrique, lampe de trois quarts, carte sur support ou opaque, wordmark
+jamais « Vol • », « 41 avis » / « en 2 mois. », étoiles en UN appui puis cascade, chaque transition vérifiée image par image.
+
+**Film v2** : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-onglerie.mp4`, **30,0 s**, 900 images, MD5
+1594e38bb2ee803782c821e4cc9ecf0e ; -13,9 LUFS, crête vraie -1,4 dBTP, LRA 9,5 ; `flashs.py` : aucun. Planche refaite
+(0 · 3,5 · 6,2 · 9,5 · 14,3 · 19,0 · 26,2 · 29,8 s). Preuves : `images/transitions-1.png` à `-8.png` (les 62 instants de
+`minutage.js`, ±2 images chacun, regardés un par un), `images/zones-1.png`, `zones-2.png` (30 instants), `images/verif-v2.png`.
+
+| # | Défaut | Correction v2 | Preuve |
+|---|---|---|---|
+| 1 | « 4,8 et 212 avis. » lisible < 0,5 s | bloc entré à 2,2 s (2e ligne 0,12 s après, révélation 0,45 s), tenu jusqu'à 4,85 s : ≈ 2,6 s lisible | zones-1 3,5 s ; transitions-1 |
+| 2 | « Devinez qui on choisit. » ≈ 0,45 s | 5,25 → 6,95 s (+0,35 de sortie), pendant le retour vers Garance et les bips de la lampe | zones-1 5,8 / 6,3 s |
+| 3 | autres phrases trop courtes | « Vos clientes… / Elles oublient… » 7,7 → 10,85 s ; « À l’encaissement… » 11,3 → 13,55 s ; « Deux heures plus tard… » 16,05 → 18,75 s ; **SMS lisible 17,15 → 21,7 s (4,55 s)** ; « 41 avis / en 2 mois. » 23,85 → 26,95 s ; carte de fin complète de 28,65 à 30 s | zones-1, zones-2 |
+| 4 | « C’est noté… 19:30 » 0,7 s, 28 px, ligne qui déborde | la carte grandit d'abord (13,3 s), la confirmation s'affiche à 13,55 s, la caméra s'approche de la ligne (zoom ×1,42 centré sur elle, ≈ 38 px) et la tient jusqu'à 15,2 s (1,65 s) | zones-1 14,3 s ; transitions-4 |
+| 5 | orbes violets à cœur blanc, 3 orbes symétriques chez Lys | dépoli = tache diffuse SANS cœur (sprite sans point saturé), plus large que haute, bord haut plus franc (l'ouverture de la lampe sur la table) ; Lys : lumière d'ambiance de boutique + 2 postes inégaux (taille, intensité, profondeur, l'un plus bleuté), 3 suspensions décalées des postes ; grain du verre sablé | zones-1 0 / 3,5 s |
+| 6 | lampe illisible vue de dos | lampe de trois quarts avant : arche de LED, plaque, afficheur « 60 » sur le dessus, flanc visible ; **repose-main** (coussin + serviette pliée) devant l'ouverture ; la cliente était assise côté vitrine (sa place = la caméra), la chaise de la praticienne est reculée | zones-1 8,8 / 10,5 s |
+| 7 | carte flottante, fondus qui laissent voir la lampe | la saisie est l'écran d'une **tablette sur pied posée sur le comptoir, à côté d'un TPE** (pied, socle, plateau de noyer, lumière de l'écran sur le bois) ; l'ensemble entre et sort par le bas, opaque, sans aucun fondu ; arrière-plan flou | zones-1 11,8-13,4 s ; verif-v2 11,27 / 11,35 s |
+| 8 | « Ongles Garan… » tronqué | toutes les poussées et reculs sur l'axe x 540 (centre de l'enseigne), lettrage ramené à 72 px : l'enseigne sort du cadre par le haut, entière (aller 7,0-7,4 s, retour 15,8-16 s) ; fin : la caméra monte d'abord puis redescend sur l'ampoule | verif-v2 7,2 / 7,4 / 27,3 s |
+| 9 | traversées du dépoli vides + fantôme | plus de fondu enchaîné : passage net au plan du verre ; reste 3 à 5 images de verre sablé (grain visible) à l'aller, 2 au retour | transitions-2 (229-233), transitions-4 |
+| 10 | « Vol • » | le mot apparaît d'un bloc, entier ; l'ampoule devenue disque se pose sur le « ı » quand il finit d'apparaître (28,1 s) | transitions-8 ; zones-2 28,1 s |
+| 11 | « 4l avis » | interlettrage des chiffres neutre (+0,02 em au lieu de -0,03 em) sur 5,0, 13, 41, 4,8, 212 | zones-2 25,5 s |
+| 12 | « 41 avis. / en 2 mois » | « 41 avis » / « en 2 mois. » (version proposée par le coordinateur) | zones-2 26,5 s |
+
+Détails traités aussi : 13 (mention effacée 0,3 s AVANT l'iPhone) ; 15 (la bulle arrive 0,45 s après le départ de
+l'iPhone) ; 16 (« Publier » remonté dans la zone sûre, y ≈ 1 210, et touché à 23,15 s avec son) ; étoiles : **un seul
+appui sur la 5e, puis cascade de 0,06 s** (son : un toucher + la montée) ; 17 (souffle aussi sur la traversée de sortie) ;
+18 (tache chaude sans source sur la porte supprimée) ; 19 (révélations raccourcies à 0,45 s, 2 à 3 images de mot coupé).
+Chevauchements trouvés à MA vérification image par image et corrigés : « Devinez » qui entrait avant la fin de la sortie
+de « La voisine » (5,05 → 5,25 s), « À l’encaissement » sur « Vos clientes… » (11,25 → 11,3 s, sortie avancée à 10,85 s),
+tablette zoomée qui restait visible à 19 s (sortie plus longue), clips HTML encore bornés à 22 s (tout disparaissait après).
+
+**Son v2** : 72 bruitages (minutage commun), musique « lit-1 » jouée sans saut : Rhodes seul dans la rue, balais à
+l'intérieur, chute de la piste à 25,0 s quand le compteur atteint 41, accord final sous la carte. Aucun appel payant.
+
+**Ce qui reste faible (honnête)**
+- 7,5-7,7 s : 3 à 5 images de verre sablé uni avant l'intérieur (inévitable si l'on traverse un dépoli ; passer par le
+  haut clair aurait recoupé l'enseigne et fait passer la suspension sur la légende).
+- L'iPhone reste 3 s immobile pendant la lecture du SMS (17,15-21,7 s) : c'est le temps de lecture demandé.
+- La tablette montre la carte de saisie mobile en plein écran (l'app sur tablette aurait une autre mise en page) ;
+  choix assumé : c'est la vraie capture, posée sur un vrai support.
+- Le dessin reste vectoriel (aplats) ; la lumière est juste, la matière l'est moins.
+**Note v2 : 7/10** (exécution remontée ; le plafond tient au dessin en aplats).

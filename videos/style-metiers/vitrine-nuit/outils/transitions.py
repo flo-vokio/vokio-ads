@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Planche des transitions de « Vitrine de nuit », image par image (±2 images autour de chaque instant du minutage).
+"""Planches des transitions de « Vitrine de nuit », image par image (±2 images autour de CHAQUE instant de minutage.js).
 
     python3 /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/transitions.py film.mp4 sortie.png
 
@@ -13,11 +13,31 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-INSTANTS = [("accroche sort", 1.62), ("panoramique", 1.88), ("voisine sort", 3.05), ("devinez", 3.3), ("retour", 3.95),
-            ("lampe éteinte", 5.3), ("vitre", 5.92), ("vers le comptoir", 6.75), ("carte", 7.12), ("note", 9.0),
-            ("carte sort", 9.45), ("recul", 9.6), ("loquet", 10.28), ("plafonnier", 10.72), ("enseigne", 10.84),
-            ("iPhone", 10.95), ("SMS", 11.65), ("toucher", 14.4), ("page", 14.7), ("iPhone sort", 16.15), ("net", 16.3),
-            ("résultat sort", 18.5), ("éclat", 19.05), ("ivoire", 19.3), ("point", 19.85)]
+ICI = Path(__file__).resolve().parent.parent
+
+
+def instants():
+    """Tous les instants du minutage (v2 : lus dans minutage.js, pour qu'aucune transition n'échappe à la planche)."""
+    import json
+    t = (ICI / "minutage.js").read_text()
+    m = json.loads(t[t.index("/*JSON*/") + 8:t.index("/*FIN*/")])
+    out = []
+    for plan, d in m.items():
+        if not isinstance(d, dict):
+            continue
+        for k, v in d.items():
+            if isinstance(v, list):
+                out += [(f"{plan}.{k}{i}", x) for i, x in enumerate(v)]
+            elif isinstance(v, (int, float)) and k not in ("pas", "pas_prenom", "cascade", "de", "a") and 0 < v < m["duree"]:
+                out.append((f"{plan}.{k}", float(v)))
+    vus, res = set(), []
+    for nom, t in sorted(out, key=lambda x: x[1]):
+        if round(t * 30) not in vus:
+            vus.add(round(t * 30)); res.append((nom, t))
+    return res
+
+
+INSTANTS = instants()
 
 
 def main():
@@ -36,14 +56,17 @@ def main():
             bande.paste(im, (0, 26))
             ImageDraw.Draw(bande).text((6, 6), f"{nom} · {t:.2f} s · images {idx[0]}-{idx[-1]}", fill=(0, 0, 0))
             rangs.append(bande)
-    # deux colonnes de rangées
-    col = (len(rangs) + 1) // 2
+    # planches de 8 transitions (une rangée chacune) : sortie-1.png, sortie-2.png…
     w, h = rangs[0].width, rangs[0].height
-    planche = Image.new("RGB", (2 * w + 20, col * h), "white")
-    for k, r in enumerate(rangs):
-        planche.paste(r, ((k // col) * (w + 20), (k % col) * h))
-    planche.save(sortie)
-    print(sortie, planche.size)
+    base = sortie[:-4] if sortie.endswith(".png") else sortie
+    for k in range(0, len(rangs), 8):
+        lot = rangs[k:k + 8]
+        planche = Image.new("RGB", (w, len(lot) * h), "white")
+        for i, r in enumerate(lot):
+            planche.paste(r, (0, i * h))
+        f = f"{base}-{k // 8 + 1}.png"
+        planche.save(f)
+        print(f, planche.size)
 
 
 if __name__ == "__main__":

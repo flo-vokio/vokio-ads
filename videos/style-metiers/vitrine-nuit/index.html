@@ -41,10 +41,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 .situ .it{font-style:italic}
 
 /* la vraie saisie de app.vokio.fr : une planche de tous les états qu'on fait défiler (jamais d'image à décoder) */
-.carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);background:#F4F1E8;
-       box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:0 0}
+/* la tablette de caisse sur son pied, posée sur le comptoir (le pied, le comptoir et le TPE sont peints par le canvas,
+   au même décalage) ; son écran montre la vraie saisie de app.vokio.fr, opaque */
+#tablette{position:absolute;left:110px;top:520px;width:860px;padding:22px;border-radius:46px;background:#0E0E11;
+          box-shadow:inset 0 0 0 2px #2B2B30,0 34px 60px rgba(0,0,0,.55);transform-origin:430px 615px;transform:translate(0px,1500px)}
+#t-ecran{position:relative;width:816px;height:676px;border-radius:26px;background:#F1EEE6;overflow:hidden}
+.carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);background:#F4F1E8;transform-origin:0 0}
 .carte img{display:block;position:absolute;left:0;top:0}
-#form{left:118px;top:560px;width:1050px;height:777px;transform:scale(.78)}
+#form{left:16px;top:16px;width:1050px;height:777px;transform:scale(.7467)}
+.ch{letter-spacing:.02em}
 
 /* mention, de l'image 0 à la fin (effacée pendant l'iPhone) */
 #mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
@@ -117,38 +122,39 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 #w-etoiles svg{position:absolute;top:0;width:calc(48 * var(--k) * 1px);height:calc(48 * var(--k) * 1px);overflow:visible}
 #w-etoiles .vide{fill:none;stroke:#8E8E93;stroke-width:3.2;stroke-linejoin:round}
 #w-etoiles .pleine{fill:#EFA424;stroke:#EFA424;stroke-width:3.2;stroke-linejoin:round}
-#doigt-etoiles{left:calc(24 * var(--k) * 1px);top:calc(26 * var(--k) * 1px)}
-#w-champ{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(248 * var(--k) * 1px);height:calc(120 * var(--k) * 1px);
+#doigt-etoiles{left:calc(296 * var(--k) * 1px);top:calc(26 * var(--k) * 1px)}
+#doigt-publier{left:50%;top:50%}
+#w-champ{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(238 * var(--k) * 1px);height:calc(74 * var(--k) * 1px);
          border:calc(1 * var(--k) * 1px) solid #C7C7CC;border-radius:calc(12 * var(--k) * 1px);padding:calc(14 * var(--k) * 1px) calc(16 * var(--k) * 1px);
          font-size:calc(16 * var(--k) * 1px);line-height:1.4;color:#8E8E93}
-#w-publier{right:calc(20 * var(--k) * 1px);top:calc(392 * var(--k) * 1px);padding:calc(10 * var(--k) * 1px) calc(26 * var(--k) * 1px);
+#w-publier{right:calc(20 * var(--k) * 1px);top:calc(326 * var(--k) * 1px);padding:calc(10 * var(--k) * 1px) calc(26 * var(--k) * 1px);
            border-radius:999px;font-size:calc(16 * var(--k) * 1px);font-weight:600;line-height:1.3;background:#E5E5EA;color:#AEAEB2}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="22" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="30" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="22" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="30" data-track-index="1">
     <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="22" data-track-index="2">
-    <p class="txt serif" id="acc"><span class="l"><span class="m"><span class="w">5,0</span></span> <span class="m"><span class="w">étoiles.</span></span></span><span class="l"><span class="m"><span class="w">13</span></span> <span class="m"><span class="w">avis.</span></span></span></p>
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="30" data-track-index="2">
+    <p class="txt serif" id="acc"><span class="l"><span class="m"><span class="w ch">5,0</span></span> <span class="m"><span class="w">étoiles.</span></span></span><span class="l"><span class="m"><span class="w ch">13</span></span> <span class="m"><span class="w">avis.</span></span></span></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="devinez"></p>
     <p class="txt serif situ" id="ravies"></p>
     <p class="txt serif situ" id="encaisse"></p>
     <p class="txt serif situ" id="deuxh"></p>
-    <p class="txt serif" id="res"><span class="l"><span class="m"><span class="w"><span id="compte">13</span>&nbsp;avis.</span></span></span><span class="l it"><span class="m"><span class="w">en 2 mois</span></span></span></p>
-    <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche-ines.png" alt=""></div>
+    <p class="txt serif" id="res"><span class="l"><span class="m"><span class="w"><span id="compte" class="ch">13</span>&nbsp;avis</span></span></span><span class="l it"><span class="m"><span class="w">en 2 mois.</span></span></span></p>
+    <div id="tablette"><div id="t-ecran"><div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche-ines.png" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="22" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="30" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r">Réputation</span></span></p>
@@ -158,7 +164,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone de la cliente, deux heures plus tard -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="22" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="30" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -180,7 +186,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
           <p id="w-sous">Votre avis</p>
           <div id="w-etoiles"></div>
           <p id="w-champ">Racontez votre visite</p>
-          <p id="w-publier">Publier</p>
+          <p id="w-publier">Publier<i class="doigt" id="doigt-publier"></i></p>
         </div>
         <div id="ile"></div>
         <p id="heure">19:30</p>
@@ -242,6 +248,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     g.fillStyle = r; g.fillRect(0, 0, 256, 256);
     return (lueurs[cle] = s);
   }
+  // tache diffuse (verre sablé) : dégradé doux, sans cœur saturé
+  const diffusC = {};
+  function diffus(c) {
+    const cle = c.join(","); if (diffusC[cle]) return diffusC[cle];
+    const s = document.createElement("canvas"); s.width = s.height = 256;
+    const g = s.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    r.addColorStop(0, css(c, 0.42)); r.addColorStop(0.35, css(c, 0.32)); r.addColorStop(0.7, css(c, 0.12)); r.addColorStop(1, css(c, 0));
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256); return (diffusC[cle] = s);
+  }
   // halo additif (lumière qui s'ajoute) dans le repère courant
   function halo(x, y, r, c, a, dur = 0.5, sy = 1) {
     if (a <= 0.002 || r <= 0) return;
@@ -261,21 +276,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   // ---------- caméra perspective ----------
   const C = { x: 540, y: 960, z: 0 };
   function camera(t) {
-    const m = MZ;
-    C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin) + (360 - 1720) * seg(t, m.retour.pan, m.retour.pan_fin)
-        + (860 - 360) * seg(t, m.comptoir.pan, m.comptoir.pan_fin)
-        // recul : d'abord vers la vitre de gauche (loin du battant de la porte et du meneau), puis le centre de la rue
-        + (300 - 860) * seg(t, m.sortie.recul, m.sortie.recul + 0.5) + (540 - 300) * seg(t, m.sortie.recul + 0.5, m.sortie.recul_fin)
-        + (310 - 540) * seg(t, m.fin.pousse, m.fin.pousse_fin, quint);
-    C.y = 960 + 330 * seg(t, m.retour.pousse, m.retour.monte_fin)   // monte avant la vitre : la suspension est déjà au-dessus des textes
-        - 330 * seg(t, m.sortie.recul, m.sortie.recul_fin)
-        + 40 * seg(t, m.fin.pousse, m.fin.pousse_fin, quint);
+    const m = MZ, r = m.retour, so = m.sortie, f = m.fin;
+    // axe x 540 (centre de la boutique, centre de l'enseigne) pour entrer et sortir : l'enseigne sort du cadre par le
+    // haut, entière ; le meneau (x 295-305) reste loin des traversées de vitre
+    C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin) - 1180 * seg(t, r.pan, r.pan_fin)
+        + (500 - 540) * seg(t, f.pousse + 0.45, f.pousse_fin);                    // vers l'ampoule, une fois dedans
+    C.y = 960 + 330 * seg(t, r.pousse, r.monte_fin) - 330 * seg(t, so.recul, so.recul_fin)
+        // fin : la caméra monte d'abord (l'enseigne sort du cadre par le haut avant d'être plus large que lui), puis
+        // redescend sur l'ampoule
+        + 190 * seg(t, f.pousse, f.pousse + 0.3) - 150 * seg(t, f.pousse + 0.3, f.pousse_fin);
     C.z = 40 * seg(t, 0, m.voisine.pan, sine) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin)
-        + 10 * seg(t, m.voisine.pan_fin, m.retour.pan, sine) + 1025 * seg(t, m.retour.pousse, m.retour.pousse_fin)
-        + 20 * seg(t, m.retour.pousse_fin, m.comptoir.pan, sine) + 20 * seg(t, m.comptoir.pan, m.comptoir.pan_fin)
-        + 15 * seg(t, m.comptoir.pan_fin, m.sortie.recul, sine) - 1115 * seg(t, m.sortie.recul, m.sortie.recul_fin)
-        - 40 * seg(t, m.sortie.recul_fin, m.tel.net, sine) + 40 * seg(t, m.tel.net, m.tel.net + 0.5)
-        + 30 * seg(t, m.tel.net + 0.5, m.fin.pousse, sine) + 1270 * seg(t, m.fin.pousse, m.fin.pousse_fin, quint);
+        + 10 * seg(t, m.voisine.pan_fin, r.pan, sine) - 35 * seg(t, r.pan, r.pan_fin)
+        + 1080 * seg(t, r.pousse, r.pousse_fin, quint)
+        + 20 * seg(t, r.pousse_fin, so.recul, sine) - 1100 * seg(t, so.recul, so.recul_fin, quint)
+        - 40 * seg(t, so.recul_fin, m.tel.net, sine) + 40 * seg(t, m.tel.net, m.tel.net + 0.5)
+        + 30 * seg(t, m.tel.net + 0.5, f.pousse, sine) + 1270 * seg(t, f.pousse, f.pousse_fin, quint);
   }
   const P = (X, Y, Z) => { const s = FOC / Math.max(1, Z - C.z); return [(540 + s * (X - C.x)) * BK, (960 + s * (Y - C.y)) * BK, s * BK]; };
   // dessin dans un plan parallèle aux façades, à la profondeur Z (unités du monde)
@@ -312,7 +327,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const SOLR = 1560, SOLB = 1540, PLAF = 700;
   const G = { x0: 0, x1: 1080, vit: [70, 760], porte: [790, 1010], haut: 840, depoli: 1080, bas: 1540 };
   const L2 = { x0: 1180, x1: 2260, vit: [1230, 2010], porte: [2040, 2230], haut: 840, depoli: 1080, bas: 1540 };
-  const SUSP1 = [310, 1000, 1350], SUSP2 = [760, 1000, 1350], LAMPE1 = [360, 1306, 1360], LAMPE2 = [740, 1306, 1360];
+  const SUSP1 = [500, 1000, 1350], SUSP2 = [150, 1000, 1350], LAMPE1 = [520, 1306, 1360], LAMPE2 = [170, 1306, 1360];
   const LAMPADAIRE = [1130, 262, 930];
   const NUANCES = ["#7B1C2E", "#A3263A", "#C8323F", "#D9576A", "#E48A93", "#EDB2B0", "#D9A08C", "#C98E7E", "#B47562",
     "#8E4E3F", "#5A2A33", "#2B1D24", "#E9D4C6", "#F1E3DA", "#9C2F55", "#6D2C4A", "#B8434E", "#D46A5A"];
@@ -339,20 +354,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // mur du fond
     plan(1860, () => {
       ctx.fillStyle = css(eclaire("#2A2422", amb + 0.05 * p1)); ctx.fillRect(-300, 560, 1700, 1000);
-      halo(310, 1080, 620, SOL, 0.20 * p1, 0.7); halo(760, 1080, 620, SOL, 0.20 * p2, 0.7);
+      halo(500, 1080, 620, SOL, 0.20 * p1, 0.7); halo(150, 1080, 620, SOL, 0.20 * p2, 0.7);
       halo(895, 1150, 500, SOL, 0.10 * p1, 0.7);
       // le nuancier : planche de capsules (les pointes de couleur), éclairé par la suspension
       const kN = 0.10 + 0.55 * p1 + 0.30 * p2;
-      ctx.fillStyle = css(eclaire("#D8D0C4", kN)); rr(430, 960, 300, 172, 6); ctx.fill();
+      ctx.fillStyle = css(eclaire("#D8D0C4", kN)); rr(150, 960, 300, 172, 6); ctx.fill();
       for (let r = 0; r < 5; r++) for (let c = 0; c < 11; c++) {
         const col = NUANCES[(r * 11 + c * 7 + r * r) % NUANCES.length];
         ctx.fillStyle = css(eclaire(col, kN * 0.95));
-        ctx.beginPath(); ctx.ellipse(452 + c * 25.6, 985 + r * 31, 8.5, 11, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(172 + c * 25.6, 985 + r * 31, 8.5, 11, 0, 0, Math.PI * 2); ctx.fill();
       }
       // étagère sous le nuancier, flacons en rang
-      ctx.fillStyle = css(eclaire("#3A2E26", 0.2 + 0.6 * p1)); ctx.fillRect(420, 1160, 320, 9);
+      ctx.fillStyle = css(eclaire("#3A2E26", 0.2 + 0.6 * p1)); ctx.fillRect(140, 1160, 320, 9);
       for (let k = 0; k < 13; k++) {
-        const col = NUANCES[(k * 5 + 3) % NUANCES.length], x = 432 + k * 23.5;
+        const col = NUANCES[(k * 5 + 3) % NUANCES.length], x = 152 + k * 23.5;
         ctx.fillStyle = css(eclaire(col, kN * 0.8)); rr(x, 1138, 15, 22, 2); ctx.fill();
         ctx.fillStyle = css(eclaire("#141214", 1)); ctx.fillRect(x + 4, 1124, 7, 15);
       }
@@ -370,10 +385,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = css(eclaire("#7A563C", kB * 1.2)); ctx.fillRect(790, 1240, 220, 6);
       for (let k = 1; k < 6; k++) { ctx.fillStyle = css(eclaire("#3A281C", kB)); ctx.fillRect(790 + k * 36.6, 1252, 2, 288); }
     });
-    // la chaise de la cliente, de l'autre côté de la table, reculée et de biais (elle vient de se lever)
+    // la chaise de la praticienne, de l'autre côté de la table, reculée et de biais (elle est partie encaisser) ;
+    // la cliente était assise côté vitrine, face à l'ouverture de la lampe : sa place est celle de la caméra
     plan(1490, () => {
       const kc = 0.10 + 0.55 * p1;
-      ctx.save(); ctx.translate(455, 1400); ctx.transform(1, 0, -0.10, 1, 0, 0); ctx.rotate(0.05);
+      ctx.save(); ctx.translate(655, 1400); ctx.transform(1, 0, -0.10, 1, 0, 0); ctx.rotate(0.05);
       ctx.fillStyle = css(eclaire("#141114", 1)); ctx.fillRect(-58, 20, 5, 120); ctx.fillRect(52, 20, 5, 120);
       ctx.fillStyle = css(eclaire("#5A3442", kc * 0.8)); rr(-62, -150, 124, 128, 30); ctx.fill();
       ctx.fillStyle = css(eclaire("#6C3E50", kc)); rr(-62, -150, 124, 18, 12); ctx.fill();
@@ -381,8 +397,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.restore();
     });
     // les deux postes de pose (table blanche, lampe LED, flacons)
-    poste(t, 200, 500, LAMPE1, p1, Lm.l1, true);
-    poste(t, 640, 840, LAMPE2, p2 * 0.8 + p1 * 0.2, Lm.l2, false);
+    poste(t, 360, 660, LAMPE1, p1, Lm.l1, true);
+    poste(t, 80, 280, LAMPE2, p2 * 0.8 + p1 * 0.2, Lm.l2, false);
     // les suspensions (cordon, abat-jour laiton, ampoule)
     suspension(SUSP1, p1); suspension(SUSP2, p2);
   }
@@ -391,20 +407,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const kk = 0.08 + 0.7 * k;
     // dessus de table (stratifié blanc) et chant
     poly([[x0, 1326, 1290], [x1, 1326, 1290], [x1, 1326, 1420], [x0, 1326, 1420]], css(eclaire("#E3DFD7", kk)));
-    // lumière violette de la lampe allumée sur la table (elle sort par l'ouverture, côté cliente)
-    if (lampe > 0.01) { const [x, y, s] = P(lp[0], 1326, lp[2] + 30); halo(x, y, 150 * s, VIOLET, 0.55 * lampe, 0.6, 0.35); }
-    plan(lp[2], () => lampeLED(lp[0], lp[1], k, lampe));
-    if (objets) plan(1330, () => {
+    // lampe allumée : la lumière sort par l'ouverture, vers la cliente (côté vitrine), et tombe sur la table
+    if (lampe > 0.01) { const [x, y, s] = P(lp[0], 1326, lp[2] - 50); halo(x, y, 120 * s, VIOLET, 0.5 * lampe, 0.6, 0.3); }
+    plan(lp[2], () => lampeLED(lp[0], k, lampe));
+    if (objets) plan(1335, () => {
       // deux flacons de vernis (verre carré, liquide coloré, bouchon noir) et la lime posée à plat
-      [[246, "#7B1C2E"], [270, "#D9A08C"]].forEach(([x, c]) => {
+      [[x0 + 30, "#7B1C2E"], [x0 + 54, "#D9A08C"]].forEach(([x, c]) => {
         ctx.fillStyle = css(eclaire(c, kk * 0.9)); rr(x, 1309, 17, 17, 2.5); ctx.fill();
         ctx.fillStyle = `rgba(255,255,255,${0.35 * k})`; ctx.fillRect(x + 3, 1311, 2, 12);
         ctx.fillStyle = css(eclaire("#121012", 1)); rr(x + 5, 1293, 7, 17, 1.5); ctx.fill();
       });
-      ctx.fillStyle = css(eclaire("#CFBFA4", kk)); rr(418, 1322, 62, 4, 2); ctx.fill();
-      // serviette pliée devant la lampe
-      ctx.fillStyle = css(eclaire("#E9E4DA", kk * 0.95)); rr(296, 1318, 120, 9, 3); ctx.fill();
+      ctx.fillStyle = css(eclaire("#CFBFA4", kk)); rr(x1 - 92, 1322, 62, 4, 2); ctx.fill();
     });
+    // le repose-main devant l'ouverture : coussin incliné recouvert d'une serviette pliée
+    plan(1306, () => reposeMain(lp[0], kk));
     plan(1290, () => {
       ctx.fillStyle = css(eclaire("#CFCAC1", kk * 0.85)); ctx.fillRect(x0, 1326, x1 - x0, 20);
       ctx.fillStyle = css(eclaire("#D5D0C7", kk * 0.07)); ctx.fillRect(x0 + 6, 1346, 96, 194);   // caisson à tiroirs (sous la table : dans l'ombre)
@@ -413,21 +429,48 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     });
   }
 
-  // la lampe LED de séchage, vue de dos (son ouverture regarde la cliente) : dôme de plastique blanc, câble à l'arrière
-  function lampeLED(x, y, k, allume) {
-    const kk = 0.08 + 0.75 * k;
-    ctx.save(); ctx.translate(x, 1326);
-    ctx.beginPath(); ctx.moveTo(-46, 0); ctx.lineTo(-46, -12);
-    ctx.bezierCurveTo(-46, -36, -30, -44, 0, -44); ctx.bezierCurveTo(30, -44, 46, -36, 46, -12); ctx.lineTo(46, 0); ctx.closePath();
-    const g = ctx.createLinearGradient(0, -44, 0, 0);
-    g.addColorStop(0, css(eclaire("#F4F2EE", kk * 1.05))); g.addColorStop(1, css(eclaire("#B9B4AC", kk * 0.8)));
-    ctx.fillStyle = g; ctx.fill();
-    // fente d'aération et socle
-    ctx.fillStyle = css(eclaire("#8F8A82", kk * 0.6)); rr(-22, -30, 44, 3, 1.5); ctx.fill();
-    ctx.fillStyle = css(eclaire("#D2CDC5", kk * 0.7)); ctx.fillRect(-50, -3, 100, 3);
-    // allumée : la lumière déborde autour du dôme (vue de dos, on ne voit pas l'ouverture)
-    if (allume > 0.01) { ctx.restore(); halo(x, 1318, 80, VIOLET, 0.6 * allume, 0.55, 0.5); return; }
+  function reposeMain(x, kk) {
+    ctx.save(); ctx.translate(x - 8, 1326);
+    ctx.fillStyle = css(eclaire("#B9A6A2", kk * 0.8));
+    ctx.beginPath(); ctx.moveTo(-34, 0); ctx.bezierCurveTo(-34, -16, -20, -19, 0, -19); ctx.bezierCurveTo(20, -19, 34, -14, 34, 0); ctx.closePath(); ctx.fill();
+    // serviette éponge pliée posée dessus, un pan qui retombe à gauche
+    ctx.fillStyle = css(eclaire("#EEE9E0", kk));
+    ctx.beginPath(); ctx.moveTo(-26, -15); ctx.bezierCurveTo(-14, -20, 14, -20, 26, -15); ctx.lineTo(24, -9); ctx.bezierCurveTo(10, -13, -10, -13, -24, -8); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-26, -15); ctx.lineTo(-24, -8); ctx.lineTo(-30, 0); ctx.lineTo(-36, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = css(eclaire("#C9C2B6", kk * 0.9)); ctx.fillRect(-22, -12, 44, 1.2);
     ctx.restore();
+  }
+
+  // la lampe LED de séchage, de trois quarts avant : dôme blanc, ouverture en arche tournée vers la cliente (côté
+  // vitrine), rangée de LED sous la voûte, plaque de fond, afficheur du minuteur sur le dessus
+  function lampeLED(x, k, allume) {
+    const kk = 0.08 + 0.75 * k;
+    const dome = (dx, dy, w, hh) => { ctx.beginPath(); ctx.moveTo(dx - w, dy); ctx.lineTo(dx - w, dy - hh * 0.3);
+      ctx.bezierCurveTo(dx - w, dy - hh * 0.85, dx - w * 0.62, dy - hh, dx, dy - hh); ctx.bezierCurveTo(dx + w * 0.62, dy - hh, dx + w, dy - hh * 0.85, dx + w, dy - hh * 0.3);
+      ctx.lineTo(dx + w, dy); ctx.closePath(); };
+    ctx.save(); ctx.translate(x, 1326);
+    // flanc droit (trois quarts : on voit le côté, plus sombre)
+    dome(14, -3, 50, 48); ctx.fillStyle = css(eclaire("#AEA9A1", kk * 0.75)); ctx.fill();
+    // face avant
+    dome(0, 0, 50, 48);
+    const g = ctx.createLinearGradient(0, -48, 0, 0);
+    g.addColorStop(0, css(eclaire("#F6F4F0", kk * 1.05))); g.addColorStop(1, css(eclaire("#C9C4BC", kk * 0.85)));
+    ctx.fillStyle = g; ctx.fill();
+    // l'ouverture en arche (intérieur sombre, ou violet si allumée)
+    dome(0, 0, 37, 31);
+    const gi = ctx.createLinearGradient(0, -31, 0, 0);
+    gi.addColorStop(0, css(allume > 0.01 ? [150, 120, 255] : eclaire("#3A3740", 0.6), 1)); gi.addColorStop(1, css(eclaire("#1A1920", 0.6 + 0.3 * allume)));
+    ctx.fillStyle = gi; ctx.fill();
+    // plaque de fond
+    ctx.fillStyle = css(eclaire("#D8D3CB", kk * 0.75)); ctx.fillRect(-34, -4, 68, 4);
+    // LED sous la voûte
+    for (let i = 0; i < 7; i++) { const a = Math.PI * (0.18 + 0.64 * i / 6), lx = -27 * Math.cos(a), ly = -4 - 23 * Math.sin(a);
+      ctx.fillStyle = allume > 0.01 ? "rgba(225,215,255,0.95)" : css(eclaire("#8C8894", kk * 0.6)); ctx.beginPath(); ctx.arc(lx, ly, 1.7, 0, Math.PI * 2); ctx.fill(); }
+    // afficheur du minuteur, sur le dessus (« 60 » en veille)
+    ctx.fillStyle = "#151418"; rr(-14, -47.5, 28, 9, 2); ctx.fill();
+    ctx.font = '600 7.2px "Inter"'; ctx.textAlign = "center"; ctx.fillStyle = `rgba(200,215,255,${0.45 + 0.45 * allume})`; ctx.fillText("60", 0, -40.6);
+    ctx.restore();
+    if (allume > 0.01) halo(x, 1310, 60, VIOLET, 0.45 * allume, 0.55, 0.6);
   }
 
   function suspension([X, Y, Z], on) {
@@ -459,7 +502,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       }
     });
     poly([[1220, PLAF, 1000], [2220, PLAF, 1000], [2220, PLAF, 1700], [1220, PLAF, 1700]], css(eclaire("#3A342E", 0.42)));
-    [1420, 1700, 1980].forEach(X => plan(1330, () => {
+    [1380, 1655, 1990].forEach(X => plan(1330, () => {
       ctx.fillStyle = "#0C0B0C"; ctx.fillRect(X - 1.2, PLAF, 2.4, 1000 - 42 - PLAF);
       ctx.fillStyle = css(eclaire("#D8D3CA", 0.55)); ctx.beginPath(); ctx.moveTo(X - 7, 958); ctx.lineTo(X + 7, 958);
       ctx.lineTo(X + 30, 994); ctx.lineTo(X - 30, 994); ctx.closePath(); ctx.fill();
@@ -474,11 +517,24 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     plan(1000, () => {
       ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
       ctx.globalAlpha = Math.min(1, voile * 1.04); ctx.fillStyle = base; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.globalAlpha = 1;
-      sources.forEach(([X, Y, Z, c, r, a, dur]) => {
+      // le verre sablé étale toute source en une tache SANS cœur net (jamais de point blanc) ; la lampe LED, posée sur
+      // la table, éclaire vers le bas : sa tache est plus large que haute, avec un bord haut plus franc (le bord de son
+      // ouverture), et un reste très faible au-dessus
+      sources.forEach(([X, Y, Z, c, r, a, type]) => {
+        if (a <= 0.002) return;
         const k = (1000 - C.z) / Math.max(1, Z - C.z);           // le rayon caméra → source coupe le verre ici
         const gx = C.x + (X - C.x) * k, gy = C.y + (Y - C.y) * k;
-        halo(gx, gy, r, c, a * voile, dur || 0.6);
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        if (type === "lampe") {
+          ctx.globalAlpha = cl(a * voile * 0.18); ctx.drawImage(diffus(c), gx - r * 1.1, gy - r * 0.75, r * 2.2, r * 1.5);
+          [[0.0, 0.45], [0.05, 0.3], [0.1, 0.25]].forEach(([d, al]) => { ctx.save();
+            ctx.beginPath(); ctx.rect(gx - r * 2, gy - r * (0.2 - d), r * 4, r * 2); ctx.clip();
+            ctx.globalAlpha = cl(a * voile * al * 1.6); ctx.drawImage(diffus(c), gx - r, gy - r * 0.5, r * 2, r * 1.0); ctx.restore(); });
+        } else { ctx.globalAlpha = cl(a * voile); ctx.drawImage(diffus(c), gx - r, gy - r, 2 * r, 2 * r); }
+        ctx.restore();
       });
+      if (!motifCrepi) motifCrepi = ctx.createPattern(crepi, "repeat");
+      ctx.globalAlpha = 0.9 * voile; ctx.fillStyle = motifCrepi; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.globalAlpha = 1;
       // bord du film sablé, très légèrement plus clair
       ctx.fillStyle = `rgba(255,255,255,${0.05 * voile})`; ctx.fillRect(x0, y0, x1 - x0, 2);
       ctx.restore();
@@ -513,7 +569,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       halo(300, 700, 300, SOL, 0.32 * Lm.ens, 0.6, 0.55); halo(780, 700, 300, SOL, 0.32 * Lm.ens, 0.6, 0.55);
       ctx.restore();
       ctx.strokeStyle = `rgba(210,190,150,${0.10 + 0.14 * Lm.ens})`; ctx.lineWidth = 2; ctx.strokeRect(62, 702, 956, 88);
-      ctx.font = 'italic 84px "Instrument Serif"'; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      ctx.font = 'italic 72px "Instrument Serif"'; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
       ctx.fillStyle = `rgba(231,221,198,${0.22 + 0.70 * Lm.ens})`; ctx.fillText("Ongles Garance", 540, 773);
       [300, 780].forEach(x => {
         ctx.fillStyle = "#08080A"; ctx.fillRect(x - 10, 626, 20, 10);
@@ -533,16 +589,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
   // menuiseries, dépolis et reflets (devant l'intérieur)
   function menuiseries(t, Lm) {
-    const voile = 1 - lisse(880, 995, C.z);
+    // passage NET à travers le verre (un fondu enchaîné laissait voir l'intérieur en surimpression, « fantôme »)
+    const voile = C.z < 990 ? 1 : 0;
     // dépoli de Garance (vitrine + porte) : les lueurs suivent les sources (parallaxe vraie)
-    const srcG = [[...SUSP1, CHAUD, 300, 0.30 * Lm.p1, 0.7], [...SUSP2, CHAUD, 300, 0.30 * Lm.p2, 0.7],
-                  [LAMPE1[0], 1318, LAMPE1[2] + 20, VIOLET, 210, 0.85 * Lm.l1, 0.55], [LAMPE1[0], 1318, LAMPE1[2] + 20, VCOEUR, 70, 0.55 * Lm.l1, 0.5],
-                  [LAMPE2[0], 1318, LAMPE2[2] + 20, VIOLET, 210, 0.85 * Lm.l2, 0.55], [LAMPE2[0], 1318, LAMPE2[2] + 20, VCOEUR, 70, 0.55 * Lm.l2, 0.5],
-                  [895, 1200, 1540, CHAUD, 260, 0.12 * Lm.p1, 0.7]];
+    const srcG = [[...SUSP1, CHAUD, 330, 0.55 * Lm.p1], [...SUSP2, CHAUD, 300, 0.5 * Lm.p2],
+                  [LAMPE1[0], 1320, LAMPE1[2] - 40, VIOLET, 170, 1.0 * Lm.l1, "lampe"],
+                  [LAMPE2[0], 1320, LAMPE2[2] - 40, VIOLET, 150, 0.85 * Lm.l2, "lampe"]];
     depoli(G.vit[0], G.vit[1], G.depoli, G.bas, srcG, "#1D1B21", voile);
-    const srcL = [[1420, 1000, 1330, NEUTRE, 320, 0.32], [1700, 1000, 1330, NEUTRE, 320, 0.32], [1980, 1000, 1330, NEUTRE, 320, 0.32],
-                  [1420, 1318, 1380, VIOLET, 210, 0.85, 0.55], [1700, 1318, 1380, VIOLET, 210, 0.85, 0.55], [1980, 1318, 1380, VIOLET, 210, 0.85, 0.55],
-                  [1420, 1318, 1380, VCOEUR, 70, 0.55, 0.5], [1700, 1318, 1380, VCOEUR, 70, 0.55, 0.5], [1980, 1318, 1380, VCOEUR, 70, 0.55, 0.5]];
+    // la voisine : une lumière d'ambiance de boutique bien éclairée (plafonniers), deux postes en séance, inégaux
+    // (l'un plus près de la vitre et plus bleuté, l'autre plus loin et plus faible), suspensions décalées des postes
+    const srcL = [[1700, 960, 1500, NEUTRE, 720, 0.55], [1380, 1000, 1330, NEUTRE, 380, 0.35], [1655, 1000, 1360, NEUTRE, 330, 0.3],
+                  [1990, 1000, 1310, NEUTRE, 300, 0.28],
+                  [1500, 1322, 1340, VIOLET, 175, 1.0, "lampe"], [1870, 1312, 1470, [112, 104, 255], 130, 0.6, "lampe"]];
     depoli(L2.vit[0], L2.vit[1], L2.depoli, L2.bas, srcL, "#2A2730", 1);
     depoli(L2.porte[0], L2.porte[1], L2.depoli, L2.bas, srcL, "#2A2730", 1);
     plan(1000, () => {
@@ -557,7 +615,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       const cadre = (x0, x1, y0, y1, e) => { ctx.fillStyle = "#0B0B0F"; ctx.fillRect(x0 - e, y0 - e, x1 - x0 + 2 * e, e); ctx.fillRect(x0 - e, y1, x1 - x0 + 2 * e, e);
         ctx.fillRect(x0 - e, y0, e, y1 - y0); ctx.fillRect(x1, y0, e, y1 - y0);
         ctx.fillStyle = "rgba(233,220,196,0.09)"; ctx.fillRect(x0 - e, y0 - e, x1 - x0 + 2 * e, 2); };
-      cadre(G.vit[0], G.vit[1], G.haut, G.bas, 16); ctx.fillStyle = "#0B0B0F"; ctx.fillRect(495, G.haut, 10, G.bas - G.haut);
+      cadre(G.vit[0], G.vit[1], G.haut, G.bas, 16); ctx.fillStyle = "#0B0B0F"; ctx.fillRect(295, G.haut, 10, G.bas - G.haut);
       cadre(L2.vit[0], L2.vit[1], L2.haut, L2.bas, 16); ctx.fillStyle = "#0B0B0F"; ctx.fillRect(1615, L2.haut, 10, L2.bas - L2.haut);
       cadre(G.porte[0], G.porte[1], G.haut, G.bas, 14); cadre(L2.porte[0], L2.porte[1], L2.haut, L2.bas, 14);
       ctx.fillStyle = "#1A1A20"; ctx.fillRect(L2.porte[0] + 24, 1150, 8, 200);
@@ -570,8 +628,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       const pts = [[xb + 18 * Math.cos(a), G.depoli, zb - 18 * Math.sin(a)], [1010, G.depoli, 1000], [1010, G.bas, 1000], [xb + 18 * Math.cos(a), G.bas, zb - 18 * Math.sin(a)]];
       if (voile > 0.001) {
         ctx.save(); ctx.globalAlpha = voile; poly(pts, "#1D1B21"); ctx.restore();
-        const [cx, cy, s] = P((xb + 1010) / 2, 1300, (zb + 1000) / 2);
-        halo(cx, cy, 230 * s, CHAUD, 0.10 * Lm.p1 * voile, 0.7);
       }
       // montants du battant
       ctx.fillStyle = "#0B0B0F";
@@ -607,7 +663,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // flaques : lampadaire, vitrines (la lumière qui sort par le verre tombe sur le trottoir)
     const flaque = (X, Z, r, c, a) => { const [x, y, s] = P(X, SOLR, Z); halo(x, y, r * s, c, a, 0.6, 0.30); };
     flaque(1130, 900, 520, RUE, 0.20);
-    flaque(415, 930, 520, SOL, 0.09 * Lm.p1 + 0.03); flaque(415, 930, 340, VIOLET, 0.06 * Lm.l1); flaque(740, 930, 300, VIOLET, 0.05 * Lm.l2);
+    flaque(415, 930, 520, SOL, 0.09 * Lm.p1 + 0.03); flaque(500, 930, 340, VIOLET, 0.06 * Lm.l1); flaque(170, 930, 300, VIOLET, 0.05 * Lm.l2);
     flaque(1620, 930, 640, NEUTRE, 0.10); flaque(1620, 930, 420, VIOLET, 0.06);
   }
 
@@ -652,7 +708,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     ctx = ctx0; BK = 1;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     const flou = lisse(m.tel.flou, m.tel.flou + 0.4, t) * (1 - lisse(m.tel.net, m.tel.net + 0.4, t));
-    const c4 = m.comptoir, flouC = lisse(c4.carte - 0.1, c4.carte + 0.35, t) * (1 - lisse(c4.sortie, c4.sortie + 0.4, t));
+    const c4 = m.comptoir, flouC = lisse(c4.entre - 0.05, c4.entre + 0.3, t) * (1 - lisse(c4.sortie, c4.sortie + 0.35, t));
     const fl2 = Math.max(flou, flouC);
     if (fl2 < 0.999) monde(t, Lm);
     if (fl2 > 0.001) {
@@ -662,6 +718,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.drawImage(fl, 0, 0, W, H);
       ctx.fillStyle = `rgba(6,6,10,${0.35 * fl2})`; ctx.fillRect(0, 0, W, H); ctx.restore();
     }
+    // le comptoir au premier plan, net : pied de la tablette, TPE, lumière de l'écran sur le bois
+    comptoir(t);
     // l'écran de l'iPhone éclaire la nuit autour de lui (source réelle) : halo froid derrière le téléphone
     const telY = telDecalage(t);
     if (telY < 1440) {
@@ -684,15 +742,65 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       g.addColorStop(0, "rgba(239,164,36,.30)"); g.addColorStop(.34, "rgba(248,214,155,.26)"); g.addColorStop(.62, "rgba(245,198,119,.12)"); g.addColorStop(1, "rgba(251,249,242,0)");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
     }
-    if (POINT && t >= m.fin.eclat + 0.3) {
+    if (POINT && t >= m.fin.eclat + 0.3 && t < m.fin.ivoire + 0.05) {
       // l'ampoule (même place, même taille qu'à l'image où l'ivoire la recouvre) file vers le point du « ı »
       const tb = m.fin.eclat + 0.3; camera(tb); const [bx, by, bs] = P(SUSP1[0], SUSP1[1] - 2, SUSP1[2]); camera(t);
-      const p = cubic(inv(m.fin.eclat + 0.38, m.fin.ivoire, t));
+      const p = cubic(inv(m.fin.eclat + 0.35, m.fin.ivoire, t));   // le point se pose quand le mot finit d'apparaître
       const r0 = 8.5 * bs, x = lerp(bx, POINT.x, p), y = lerp(by, POINT.y, p), r = lerp(r0, POINT.r, p);
       const c = [0, 1, 2].map(i => lerp([255, 236, 200][i], SOL[i], p));
       halo(x, y, r * 3.2, CHAUD, 0.6 * (1 - p), 0.5);
       ctx.fillStyle = css(c); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
+  }
+
+  // ---------- le comptoir : la tablette (DOM) et ce qui l'entoure (canvas) montent ensemble depuis le bas, opaques ;
+  //            pour « C’est noté », la caméra s'approche de la ligne de confirmation (zoom autour de y 1135) ----------
+  const ORIG = [540, 1135];
+  function comptoirPos(t) {
+    const c = MZ.comptoir;
+    let y = 1500;
+    if (t >= c.entre && t < c.sortie) y = 1500 * (1 - outQ(inv(c.entre, c.entre + 0.4, t)));
+    else if (t >= c.sortie) y = 2700 * Math.pow(inv(c.sortie, c.sortie + 0.3, t), 1.6);   // zoomée, la tablette dépasse : elle descend plus loin
+    const k = 1 + 0.42 * cubic(inv(c.zoom, c.zoom + 0.5, t));
+    return [t < c.entre ? 1500 : y, k];
+  }
+  const tab = document.getElementById("tablette");
+  const c_entre = () => MZ.comptoir.entre;
+  function comptoir(t) {
+    const [y, k] = comptoirPos(t);
+    tab.style.transform = `translate(0px, ${y.toFixed(2)}px) scale(${k.toFixed(4)})`;
+    if (t < c_entre() || y >= 2690) { tab.style.visibility = "hidden"; return; }
+    tab.style.visibility = "visible";
+    ctx.save(); ctx.translate(ORIG[0], ORIG[1] + y); ctx.scale(k, k); ctx.translate(-ORIG[0], -ORIG[1]);
+    // plateau du comptoir (noyer sombre), bord arrière éclairé par la suspension, veinage à graine fixe
+    const g = ctx.createLinearGradient(0, 1296, 0, 1980);
+    g.addColorStop(0, "#3E2B1F"); g.addColorStop(0.25, "#2C1E16"); g.addColorStop(1, "#140E0A");
+    ctx.fillStyle = g; ctx.fillRect(-400, 1296, 1880, 900);
+    ctx.fillStyle = "rgba(255,214,160,0.16)"; ctx.fillRect(-400, 1296, 1880, 2);
+    for (let i = 0; i < 26; i++) { const yy = 1310 + h(i, 21) * 600, a = 0.04 + 0.05 * h(i, 22);
+      ctx.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`; ctx.fillRect(-400, yy, 1880, 1 + 2 * h(i, 23)); }
+    // lumière de l'écran de la tablette, tombée sur le bois devant elle (source : l'écran)
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.20;
+    ctx.drawImage(diffus([236, 232, 220]), 540 - 470, 1300 - 70, 940, 220); ctx.restore();
+    // pied de la tablette : colonne et socle
+    const gp = ctx.createLinearGradient(518, 0, 562, 0);
+    gp.addColorStop(0, "#151518"); gp.addColorStop(0.45, "#3A3A40"); gp.addColorStop(1, "#111114");
+    ctx.fillStyle = gp; ctx.fillRect(522, 1200, 36, 118);
+    ctx.fillStyle = "#0F0F12"; ctx.beginPath(); ctx.ellipse(540, 1320, 96, 15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(220,220,230,0.10)"; ctx.beginPath(); ctx.ellipse(540, 1316, 92, 9, 0, Math.PI, 2 * Math.PI); ctx.fill();
+    // le TPE, à droite, devant le pied
+    ctx.save(); ctx.translate(800, 1352); ctx.rotate(-0.06);
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.ellipse(6, 232, 84, 14, 0, 0, Math.PI * 2); ctx.fill();
+    const gt = ctx.createLinearGradient(-75, 0, 75, 0); gt.addColorStop(0, "#141417"); gt.addColorStop(0.5, "#232328"); gt.addColorStop(1, "#121215");
+    ctx.fillStyle = gt; rr(-75, 0, 150, 232, 24); ctx.fill();
+    ctx.fillStyle = "#1D2628"; rr(-58, 18, 116, 66, 8); ctx.fill();
+    ctx.fillStyle = "rgba(150,190,180,0.10)"; rr(-58, 18, 116, 66, 8); ctx.fill();
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+      ctx.fillStyle = r === 3 && c !== 1 ? (c === 0 ? "#3A1C1C" : "#1C3A24") : "#2C2C33"; rr(-52 + c * 38, 100 + r * 30, 28, 20, 5); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fillRect(-50 + c * 38, 101 + r * 30, 24, 1.5); }
+    ctx.fillStyle = "#0A0A0C"; ctx.fillRect(-40, 226, 80, 3);
+    ctx.restore();
+    ctx.restore();
   }
 
   // ---------- position verticale de l'iPhone (la même que la timeline GSAP) ----------
@@ -707,7 +815,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   // ---------- textes : mots qui montent derrière leur cache ----------
   function legende(id, l1, l2) {
     const el = document.getElementById(id);
-    const mots = (s, cls) => s.split(" ").map(w => `<span class="m"><span class="w">${w}</span></span>`).join(" ");
+    const mots = (s) => s.split(" ").map(w => `<span class="m"><span class="w${/^[\d,]+$/.test(w) ? " ch" : ""}">${w}</span></span>`).join(" ");
     el.innerHTML = `<span class="l">${mots(l1)}</span>` + (l2 ? `<span class="l it">${mots(l2)}</span>` : "");
   }
   const NNBSP = " ";
@@ -726,8 +834,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function construire() {
     const tl = gsap.timeline({ paused: true, onUpdate: () => rendu(tl.time()) });
     const m = MZ, P3o = "power3.out", P3i = "power3.in";
-    const entre = (sel, t, stag = 0.06) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.62, ease: P3o, stagger: stag, immediateRender: false }, t);
-    const entreL = (id, t) => { entre(`#${id} .l:first-child`, t); if (document.querySelector(`#${id} .l.it`)) entre(`#${id} .l.it`, t + 0.28); };
+    // révélation courte (0,45 s, mots décalés de 0,04 s) : l'état « mot à moitié sorti » ne dure que 2 à 3 images
+    const entre = (sel, t, stag = 0.04) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: stag, immediateRender: false }, t);
+    const entreL = (id, t) => { entre(`#${id} .l:first-child`, t); if (document.querySelector(`#${id} .l.it`)) entre(`#${id} .l.it`, t + 0.12); };
     const sort = (sel, t) => tl.to(sel, { y: -50, opacity: 0, duration: 0.35, ease: P3i }, t);
     ["voisine", "devinez", "ravies", "encaisse", "deuxh"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
     tl.set("#res .w", { yPercent: 160 }, 0);
@@ -740,17 +849,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // P2-P3 · ravies, puis oublient (2e ligne quand la caméra a passé la vitre)
     entre("#ravies .l:first-child", m.retour.legende); entre("#ravies .l.it", m.interieur.legende2); sort("#ravies", m.interieur.sortie);
     // P4 · l'encaissement : la vraie saisie (planche, un état par position)
-    entreL("encaisse", m.comptoir.legende);
+    entreL("encaisse", m.comptoir.legende); sort("#encaisse", m.comptoir.legende_sortie);
     const HP = 858, c = m.comptoir;
     const etat = (k, t) => tl.set("#planche", { y: -HP * k }, t);
     tl.set("#planche", { y: 0 }, 0);
-    tl.set("#form", { opacity: 0, height: 777 }, 0);
-    tl.fromTo("#form", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: P3o, immediateRender: false }, c.carte);
+    tl.set("#form", { height: 777 }, 0);   // carte opaque : c'est la tablette entière qui entre (comptoir(t))
     for (let n = 1; n <= 14; n++) etat(n, c.numero + c.pas * (n - 1));
     for (let n = 15; n <= 18; n++) etat(n, c.prenom + c.pas_prenom * (n - 15));
     etat(19, c.pleine); etat(20, c.presse); etat(21, c.note);
-    tl.fromTo("#form", { height: 777 }, { height: 861, duration: 0.3, ease: P3o, immediateRender: false }, c.note);
-    sort(["#encaisse", "#form"], c.sortie);
+    // la carte grandit AVANT que la confirmation s'affiche (jamais de texte qui déborde)
+    tl.fromTo("#form", { height: 777 }, { height: 861, duration: 0.22, ease: P3o, immediateRender: false }, c.grandit);
     // P5 · deux heures plus tard
     entreL("deuxh", m.sortie.legende); sort("#deuxh", m.tel.legende_sortie);
     // P6 · l'iPhone (mêmes gestes que les films Réputation)
@@ -772,18 +880,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.to("#msg", { opacity: 0, duration: 0.2, ease: "power1.in" }, to + 0.12);
     tl.to("#heure", { opacity: 0, duration: 0.12, ease: "power1.out" }, to);
     tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, to + 0.15);
-    const te = T.etoiles, PAS = 68 * 1.9;
-    tl.set("#doigt-etoiles", { x: 0, opacity: 0 }, 0);
+    // les étoiles : UN appui sur la 5e, puis les cinq se remplissent en cascade rapide (comme sur une vraie page)
+    const te = T.etoile5;
+    tl.set("#doigt-etoiles", { opacity: 0 }, 0);
     tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
-    tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, te - 0.02);
-    for (let k = 0; k < 5; k++) {
-      if (k) tl.to("#doigt-etoiles", { x: PAS * k, duration: 0.12, ease: "power1.inOut" }, te + T.pas_etoile * k - 0.1);
-      tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + T.pas_etoile * k);
-    }
-    tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + T.pas_etoile * 4 + 0.18);
-    tl.fromTo("#w-publier", { backgroundColor: "#E5E5EA", color: "#AEAEB2" }, { backgroundColor: "#1C1C1E", color: "#FFFFFF", duration: 0.25, ease: "power1.out", immediateRender: false }, te + T.pas_etoile * 4 + 0.1);
+    tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, te - 0.03);
+    for (let k = 0; k < 5; k++)
+      tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2.2)", immediateRender: false }, te + 0.04 + T.cascade * k);
+    tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, te + 0.2);
+    tl.fromTo("#w-publier", { backgroundColor: "#E5E5EA", color: "#AEAEB2" }, { backgroundColor: "#1C1C1E", color: "#FFFFFF", duration: 0.2, ease: "power1.out", immediateRender: false }, te + 0.04 + T.cascade * 4 + 0.1);
+    // puis un appui sur « Publier »
+    tl.set("#doigt-publier", { opacity: 0 }, 0);
+    tl.fromTo("#doigt-publier", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, T.publier - 0.03);
+    tl.fromTo("#w-publier", { backgroundColor: "#1C1C1E" }, { backgroundColor: "#3A3A3C", duration: 0.06, ease: "none", immediateRender: false }, T.publier);
+    tl.to("#doigt-publier", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, T.publier + 0.18);
     tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, T.sortie);
-    tl.to("#mention", { opacity: 0, duration: 0.3, ease: "power1.out" }, T.tel);
+    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel - 0.3);   // effacée avant que l'iPhone ne la croise
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.sortie + 0.45);
     // P7 · le résultat : 13 → 41 avis, en 2 mois
     const R = m.resultat;
@@ -797,10 +909,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // P8 · la fin
     const Fn = m.fin;
     tl.set("#fin", { opacity: 0 }, 0); tl.set("#fin", { opacity: 1 }, Fn.mot - 0.01);
+    // le mot apparaît d'un bloc, ENTIER ; le point solaire (l'ampoule) ne se pose qu'après sur le « ı »
     tl.set("#mot-pt", { opacity: 0 }, 0); tl.set("#mot-pt", { opacity: 1 }, Fn.ivoire);
-    tl.fromTo("#mot-a", { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.7, ease: P3o, immediateRender: false }, Fn.mot);
-    tl.fromTo(["#mot-i", "#mot-o"], { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.42, ease: P3o, stagger: 0.11, immediateRender: false }, Fn.mot + 0.42);
-    tl.set(["#mot-a", "#mot-i", "#mot-o"], { clipPath: "inset(-30% 114% -30% -14%)" }, 0);
+    tl.fromTo("#mot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: P3o, immediateRender: false }, Fn.mot);
+    tl.set("#mot", { opacity: 0 }, 0);
     tl.fromTo("#sous .r", { yPercent: 160 }, { yPercent: 0, duration: 0.7, ease: P3o, immediateRender: false }, Fn.sous);
     tl.set("#sous .r", { yPercent: 160 }, 0);
     tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: P3o, immediateRender: false }, Fn.prix);

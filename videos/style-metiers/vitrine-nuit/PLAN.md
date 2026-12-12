@@ -2,7 +2,8 @@
 
 Héritière de « Tout s'explique » (DA « Spectre » : fond nuit, matière plein cadre, lumière additive, caméra continue,
 image = fonction pure du temps), adaptée à Vokio et au métier : **la vitrine d'une onglerie un soir de décembre, vue de
-la rue, puis l'intérieur dans la pénombre.** 9:16, 1080 × 1920, 30 i/s, **22,0 s** (660 images), sans voix off.
+la rue, puis l'intérieur dans la pénombre.** 9:16, 1080 × 1920, 30 i/s, sans voix off. **v2 après audit : 30,0 s (900 images)** ; le tableau des plans ci-dessous
+décrit la v1 (22 s) : les instants à jour sont dans `minutage.js` (source unique), les changements dans CONTROLE.md « Après audit ».
 
 ## 1. Guide de style
 

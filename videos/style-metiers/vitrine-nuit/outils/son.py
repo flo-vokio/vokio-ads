@@ -6,7 +6,7 @@
 
 Musique : « lit-1 » déjà produite pour « Le ticket » (Rhodes, contrebasse, balais, 96 BPM, fa majeur) : l'ambiance d'un
 soir de semaine. Les 6,25 premières secondes sont sans batterie (la rue), les balais entrent à 6,25 s (l'intérieur).
-Saut sur la grille au temps 30 du film (18,75 s) vers le temps 42 de la piste (accord final), comme son_courtes.py.
+v2 (30 s) : piste jouée sans saut (voir musique()).
 Bruitages : cache labo SEULEMENT (cache() refuse tout son absent : il faudrait le payer) et synthèse (bips de la
 lampe LED, clochette de porte, interrupteurs, tics du compteur, notification, montée des étoiles, scintillement) ;
 « lueur-montee » vient de la banque Tout s'explique (synthèse). Rumeur de rue : bruit rose filtré, sous la musique.
@@ -29,7 +29,7 @@ from son_courtes import cache  # noqa: E402  (refuse tout son hors cache)
 
 SR = labo.SR
 MUS = Path("/opt/vokio-ads/videos/reputation/ticket/son/lit-1.wav")
-BPM, PHASE, DEBUT, SAUT, ARRIVEE = 96, 0.011, 0, 30, 42
+BPM = 96
 BANQUE_TSE = Path("/opt/studio-video/projets/tout-s-explique/son")
 # écart (dB) entre la crête du bruitage et le niveau efficace de la musique autour de l'instant
 ECARTS = dict(B.ECARTS, souffle=-6.0, bip=-4.0, clochette=-1.0, loquet=-4.0, inter=-5.0, compte=-9.0, vitre=-8.0, lueur=-3.0, tel=-6.0)
@@ -41,26 +41,13 @@ def minutage():
 
 
 def musique(duree):
-    assert (DEBUT + SAUT - ARRIVEE) % 4 == 0, "le saut doit relier deux instants au même temps de la mesure"
+    """v2 (30 s) : la piste jouée d'un bout à l'autre, sans saut. Sa structure tombe sur le film : Rhodes seul dans la
+    rue (0-6,25 s), balais à l'intérieur, montée pendant l'iPhone, chute à 25,0 s quand le compteur atteint 41, accord
+    final sous la carte de fin. Fondu final de 1 s, fondu d'entrée de 10 ms."""
     x = labo.lire(MUS)
-    b = 60 / BPM
-    i0, n1 = int((PHASE + DEBUT * b) * SR), int(SAUT * b * SR)
-    i2 = int((PHASE + ARRIVEE * b) * SR)
-    n2 = int(duree * SR) - n1
-    xf = int(0.08 * SR)
-    a = x[i0:i0 + n1 + xf].copy()
-    c = x[i2 - xf:i2 + n2].copy()
-    assert len(c) == n2 + xf, "piste trop courte pour la fin"
-    th = np.linspace(0, np.pi / 2, xf)[:, None]
-    out = np.zeros((int(duree * SR), 2))
-    out[:n1] = a[:n1]
-    out[n1 - xf:n1] = a[n1 - xf:n1] * np.cos(th) + c[:xf] * np.sin(th)
-    out[n1:] = c[xf:xf + len(out) - n1]
-    # l'accord d'arrivée (temps 42 de la piste) sort 14 dB au-dessus de ce qui précède : adouci de 5 dB autour du saut
-    t = np.arange(len(out)) / SR
-    ts = SAUT * b
-    env = 1 - (1 - 10 ** (-5 / 20)) * np.clip((t - (ts - 0.15)) / 0.15, 0, 1) * np.clip(((ts + 1.2) - t) / 0.6, 0, 1)
-    out *= env[:, None]
+    n = int(duree * SR)
+    assert len(x) >= n, "piste trop courte"
+    out = x[:n].copy()
     f = int(1.0 * SR)
     out[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
     out[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
@@ -176,8 +163,9 @@ def fabriquer():
         poser(bip(), tb, "bip", pan=-0.1)
     poser(inter() * 0.5, r["lampe_off"], "inter", pan=-0.1, plus=-4)
     poser(glisse, r["vitre"], "vitre")
+    poser(glisse, s["vitre"], "vitre", plus=-2)                        # la traversée de sortie a aussi son souffle
     # le comptoir : la vraie saisie (touches), le bouton
-    poser(glisse, c["pan"], "souffle", pan=0.2, plus=-3)
+    poser(glisse, c["entre"], "souffle", pan=0.2, plus=-3)        # la tablette entre
     for n in range(14):
         poser(touche * (0.85 + 0.15 * ((n * 7) % 3) / 2), c["numero"] + c["pas"] * n, "touche", pan=0.12 if n % 2 else -0.12)
     for n in range(4):
@@ -193,12 +181,14 @@ def fabriquer():
     poser(glisse, T["tel"] - 0.05, "tel")
     poser(B.notification(), T["bulle"] + 0.03, "notif")
     poser(touche, T["toucher"], "toucher")
+    poser(touche, T["etoile5"], "toucher")                             # un seul appui, sur la 5e étoile
     mt = B.normal(B.montee())
-    t0 = T["etoiles"] - 0.05
+    t0 = T["etoile5"] - 0.02
     i, j = int(t0 * SR), int((t0 + 1.6) * SR)
     rms = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9)
     labo.placer(piste, mt, t0, gain_db=rms(mono[i:j]) - 6.0 - rms(mt[:int(1.6 * SR)].mean(axis=1)))
     journal.append((round(t0, 3), "montee"))
+    poser(touche, T["publier"], "toucher")                             # appui sur « Publier »
     poser(glisse, T["sortie"], "tel", plus=-3)
     # le résultat : un tic par avis (28), le deuxième poste s'allume
     for k, tc in enumerate(instants_compteur(R)):
