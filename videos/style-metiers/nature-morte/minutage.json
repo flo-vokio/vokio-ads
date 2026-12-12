@@ -1,0 +1,102 @@
+{
+ "duree": 22.0,
+ "pose": 0.4,
+ "leve": 0.1333,
+ "part": 0.3333,
+ "fiches": {
+  "flacon": 0.2,
+  "flacon_reprise": 1.2,
+  "b": 1.6667,
+  "devinez": 3.1,
+  "b_reprise": 3.8667,
+  "devinez_sortie": 4.35
+ },
+ "pan1": {
+  "debut": 4.4667,
+  "duree": 0.7
+ },
+ "poste": {
+  "ravies": 5.15,
+  "bip": 6.0667,
+  "creux": 6.3333,
+  "oublient": 6.45,
+  "sortie": 7.2
+ },
+ "pan2": {
+  "debut": 7.2667,
+  "duree": 0.7
+ },
+ "caisse": {
+  "legende": 8.0,
+  "carte": 8.0667,
+  "numero": 8.6,
+  "pas": 0.06,
+  "prenom": 9.5,
+  "pas_prenom": 0.08,
+  "pleine": 9.9,
+  "presse": 10.1,
+  "note": 10.25,
+  "ticket": 9.7333,
+  "carte_reprise": 10.8667,
+  "sortie": 10.9
+ },
+ "sms": {
+  "legende": 11.2,
+  "tel": 11.4,
+  "bulle": 12.1,
+  "toucher": 14.4,
+  "etoiles": 15.15,
+  "sortie": 16.45
+ },
+ "resultat": {
+  "legende": 16.85,
+  "fiche": 17.0,
+  "compte": 17.45,
+  "fin_compte": 18.7,
+  "sortie": 19.0,
+  "reprise": 19.0667
+ },
+ "fin": {
+  "halo": 19.45,
+  "mot": 19.55,
+  "sous": 20.2,
+  "cta": 20.6,
+  "site": 20.95
+ },
+ "contacts": {
+  "flacon": 0.6,
+  "fiche_b": 2.0667,
+  "carte_app": 8.4667,
+  "fiche_retour": 17.4
+ },
+ "tics": [
+  17.6,
+  17.6667,
+  17.7,
+  17.7667,
+  17.8,
+  17.8333,
+  17.8667,
+  17.9,
+  17.9333,
+  17.9667,
+  18.0,
+  18.0333,
+  18.0667,
+  18.1,
+  18.1333,
+  18.1667,
+  18.2,
+  18.2333,
+  18.2667,
+  18.3,
+  18.3333,
+  18.3667,
+  18.4,
+  18.4333,
+  18.4667,
+  18.5,
+  18.5333,
+  18.7
+ ]
+}

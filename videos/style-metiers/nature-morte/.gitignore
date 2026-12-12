@@ -1,0 +1,5 @@
+# fichiers régénérables (outils/*.py) ou copiés : non versionnés
+assets/fonts/
+assets/captures/banc/
+son/*.wav
+outils/__pycache__/
