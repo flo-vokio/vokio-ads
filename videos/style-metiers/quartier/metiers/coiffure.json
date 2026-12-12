@@ -1,0 +1,46 @@
+{
+ "metier": "coiffure",
+ "nom": "Capucine Coiffure",
+ "concurrent": "Salon Opaline",
+ "note": 4.8,
+ "avis": 44,
+ "c_note": 4.6,
+ "c_avis": 318,
+ "final_avis": 79,
+ "concurrent_phrase": [
+  "Le salon d’en face :",
+  "4,6 et 318 avis."
+ ],
+ "ravies": [
+  [
+   "Vos clientes",
+   "sont ravies."
+  ],
+  [
+   "Elles oublient",
+   "de le dire."
+  ]
+ ],
+ "geste": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "heures": [
+  "Deux heures plus tard,",
+  "toujours impeccable :"
+ ],
+ "prenom": "Sarah",
+ "nom_client": "Sarah Lemoine",
+ "sms_texte": "Bonjour Sarah, merci pour votre visite. Votre avis compte beaucoup pour Capucine Coiffure :",
+ "lien": "https://vokio.fr/a/p2Hx6",
+ "plan": {
+  "modele": "centre",
+  "rue": "RUE DU MAIL",
+  "client_x": 140,
+  "client_cote": -1,
+  "conc_x": 430,
+  "conc_cote": 1
+ },
+ "marqueur": "rond",
+ "sortie": "porte"
+}
