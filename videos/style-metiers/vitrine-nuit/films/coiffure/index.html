@@ -600,10 +600,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function reglettes(on) {
     [1220, 1440, 1660].forEach(Z => plan(Z, () => {
       [260, 540, 820].forEach(x => {
-        ctx.fillStyle = "#0C0C0E"; ctx.fillRect(x - 70, PLAF, 2, 186); ctx.fillRect(x + 68, PLAF, 2, 186);   // chaînes
-        ctx.fillStyle = css(eclaire("#2A2C30", 0.5)); ctx.fillRect(x - 90, 884, 180, 10);
-        ctx.fillStyle = css(eclaire("#F2F6FF", 0.15 + 0.85 * on)); ctx.fillRect(x - 84, 892, 168, 6);
-        halo(x, 898, 170, NEON, 0.4 * on, 0.6, 0.5);
+        ctx.fillStyle = "#0C0C0E"; ctx.fillRect(x - 70, PLAF, 2, 156); ctx.fillRect(x + 68, PLAF, 2, 156);   // chaînes
+        ctx.fillStyle = css(eclaire("#2A2C30", 0.5)); ctx.fillRect(x - 90, 854, 180, 10);
+        ctx.fillStyle = css(eclaire("#F2F6FF", 0.15 + 0.85 * on)); ctx.fillRect(x - 84, 862, 168, 6);
+        halo(x, 868, 170, NEON, 0.4 * on, 0.6, 0.5);
       });
     }));
   }
