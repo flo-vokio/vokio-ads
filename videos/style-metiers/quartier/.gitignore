@@ -1,0 +1,5 @@
+# reconstruits par les outils (voir PLAN.md / CONTROLE.md) : polices et captures copiées, sons rendus, images de travail
+assets/
+son/*.wav
+images/t-*.png
+__pycache__/

@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Vokio Réputation · style C « Le quartier » · onglerie</title>
+<!-- Ébauche « C · Le quartier » (12/12/2026) : l'écriture de « Carte sur table » (risographie, deux encres, grain,
+     défaut de repérage) ramenée à Vokio : noir #262019 et solaire #EFA424 sur l'ivoire #FBF9F2. Un plan de quartier
+     FICTIF vu de dessus ; une épingle = un disque solaire d'aire proportionnelle au nombre d'avis. Corps commun des films
+     Réputation : vraie saisie de app.vokio.fr (prénom « Inès » fabriqué sur banc étalonné, outils/saisie_ines.py), vrai
+     iPhone et Messages d'iOS, page d'avis. Instants : minutage.js (lu aussi par outils/son.py). Style et plans : PLAN.md.
+     Tout est une fonction du temps (rendu(t) + timeline GSAP aux valeurs absolues) : seek dans n'importe quel ordre. -->
+<script src="assets/gsap.min.js"></script>
+<script src="minutage.js"></script>
+<style>
+@font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/GeistMono-Regular.woff2") format("woff2");}
+@font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Geist-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:block;src:url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");}
+:root{--papier:#FBF9F2;--noir:#262019;--solaire:#EFA424}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--papier);color:var(--noir);
+      font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-kerning:normal}
+.scene{position:absolute;inset:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.cache{display:none}
+
+/* le plan : une bande pleine largeur, bord haut net (une planche imprimée), tout l'utile dans y 660-1240 */
+#plan{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#plan text{font-family:"Geist",system-ui,sans-serif;font-size:38px;fill:var(--noir);stroke:var(--papier);stroke-width:12px;
+           stroke-linejoin:round;paint-order:stroke;letter-spacing:-.005em}
+.solaire{mix-blend-mode:multiply}
+
+/* titres : encre noire, ombre de repérage solaire (passe d'impression) */
+.titre{position:absolute;left:106px;right:100px;top:285px;line-height:.98;letter-spacing:-.02em;white-space:nowrap;
+       mix-blend-mode:multiply;text-shadow:5px 4px 0 var(--solaire)}
+.titre.grand{font-size:150px;line-height:.95;letter-spacing:-.03em}
+.titre.moyen{font-size:96px}
+.titre .ital{font-style:italic;font-size:96px;letter-spacing:-.015em;display:block;margin-top:14px;text-shadow:none}
+
+/* la vraie saisie de app.vokio.fr : une planche de tous les états, qu'on fait défiler (jamais d'image à décoder) */
+.carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
+       background:#F4F1E8;box-shadow:0 3px 9px rgba(38,32,25,.06),0 18px 40px rgba(38,32,25,.06);transform-origin:0 0}
+.carte img{display:block;position:absolute;left:0;top:0}
+#form{left:118px;top:560px;width:1050px;height:777px;transform:scale(.78)}
+
+/* l'horloge deux encres et le disque qui vole vers le point du ı : SVG plein cadre */
+.plein{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+
+/* la fin : copie du wordmark du site (point solaire à left 63,5 %) */
+#fin{position:absolute;inset:0;text-align:center}
+#fin > p{position:absolute;left:0;right:40px}
+#mot{top:430px;font-size:236px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
+#mot .i{position:relative;font-style:normal}
+#mot-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
+#sous{top:665px;font-size:130px;line-height:1;font-style:italic;letter-spacing:-.02em}
+#prix{top:900px;font-size:52px;letter-spacing:-.01em}
+#site{top:1010px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em}
+
+/* mention « Établissement fictif » EN CONTINU (règle des films Réputation 3 à 6), effacée pendant l'iPhone */
+#mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
+
+/* grain de papier (Carte sur table), par-dessus tout sauf l'iPhone */
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;opacity:.30;pointer-events:none}
+
+/* ── le téléphone : le VRAI iPhone des films Réputation (outils/iphone_avis.py, K = 1,9), sans changement de réglage ── */
+#s-tel{z-index:2}
+#tel{--k:1.9;position:absolute;left:128px;top:530px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
+     border-radius:calc(71 * var(--k) * 1px);
+     background:linear-gradient(90deg,#77736D 0%,#C9C5BE 1.2%,#9C9891 3%,#8E8A84 50%,#9C9891 97%,#C9C5BE 98.8%,#77736D 100%);
+     box-shadow:0 40px 80px rgba(38,32,25,.22),0 8px 20px rgba(38,32,25,.14);font-family:"Inter",system-ui,sans-serif}
+#tel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+     background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 6%,rgba(255,255,255,0) 94%,rgba(0,0,0,.12) 100%)}
+.bouton{position:absolute;width:calc(3 * var(--k) * 1px);border-radius:3px;background:linear-gradient(90deg,#6E6A64,#B3AFA8)}
+#verre{position:absolute;inset:calc(6 * var(--k) * 1px);border-radius:calc(65 * var(--k) * 1px);background:#0A0A0B}
+#ecran{position:absolute;inset:calc(16 * var(--k) * 1px);border-radius:calc(55 * var(--k) * 1px);background:#FFFFFF;overflow:hidden;color:#000}
+#ecran > *, #msg > *, #web > *{position:absolute}
+#msg, #web{inset:0}
+#ile{left:calc(133.5 * var(--k) * 1px);top:calc(11 * var(--k) * 1px);width:calc(126 * var(--k) * 1px);height:calc(37 * var(--k) * 1px);
+     border-radius:calc(18.5 * var(--k) * 1px);background:#000;z-index:3}
+#entete{left:0;right:0;top:0;height:calc(134 * var(--k) * 1px);background:rgba(246,246,246,.96);border-bottom:1px solid rgba(60,60,67,.18)}
+#heure{left:calc(30 * var(--k) * 1px);width:calc(72 * var(--k) * 1px);top:calc(17 * var(--k) * 1px);text-align:center;
+       font-size:calc(17 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+#fil{left:calc(24 * var(--k) * 1px);top:calc(19.5 * var(--k) * 1px);display:flex;align-items:center;gap:calc(2.5 * var(--k) * 1px);
+     font-size:calc(13.5 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3;opacity:0}
+#fil svg{height:calc(9.5 * var(--k) * 1px);width:auto;display:block}
+#etat{right:calc(26 * var(--k) * 1px);top:calc(21 * var(--k) * 1px);height:calc(13 * var(--k) * 1px);display:flex;align-items:center;gap:calc(5 * var(--k) * 1px)}
+#etat svg{height:100%;width:auto;display:block}
+#retour{left:calc(9 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);height:calc(22 * var(--k) * 1px);width:auto}
+#pastille{left:calc(174.5 * var(--k) * 1px);top:calc(58 * var(--k) * 1px);width:calc(44 * var(--k) * 1px);height:calc(44 * var(--k) * 1px);border-radius:50%;
+          background:linear-gradient(180deg,#A6ABB7,#868A96);overflow:hidden}
+#pastille svg{width:100%;height:100%;display:block}
+#nom{left:0;right:0;top:calc(106 * var(--k) * 1px);text-align:center;font-size:calc(13 * var(--k) * 1px);line-height:1.2;color:#000}
+#nom span{color:#A1A1A6;font-size:.9em;margin-left:.2em}
+#horo{left:0;right:0;top:calc(146 * var(--k) * 1px);text-align:center;font-size:calc(12.5 * var(--k) * 1px);line-height:1.3;color:#8A8A8E}
+#horo b{font-weight:600}
+#bulle{left:calc(18 * var(--k) * 1px);top:calc(186 * var(--k) * 1px);max-width:calc(285 * var(--k) * 1px);
+       padding:calc(8 * var(--k) * 1px) calc(13 * var(--k) * 1px) calc(9 * var(--k) * 1px);background:#E9E9EB;
+       border-radius:calc(19 * var(--k) * 1px);font-size:calc(19 * var(--k) * 1px);line-height:1.27;letter-spacing:-.012em;color:#000}
+#bulle::before{content:"";position:absolute;left:calc(-7 * var(--k) * 1px);bottom:0;width:calc(20 * var(--k) * 1px);height:calc(20 * var(--k) * 1px);
+       background:#E9E9EB;border-bottom-right-radius:calc(16 * var(--k) * 1px)}
+#bulle::after{content:"";position:absolute;left:calc(-10 * var(--k) * 1px);bottom:0;width:calc(10 * var(--k) * 1px);height:calc(20 * var(--k) * 1px);
+       background:#FFFFFF;border-bottom-right-radius:calc(10 * var(--k) * 1px)}
+#lien{position:relative;color:#0A6CDC;text-decoration:underline;text-decoration-thickness:calc(1 * var(--k) * 1px);text-underline-offset:.12em;
+      border-radius:calc(5 * var(--k) * 1px);box-shadow:0 0 0 calc(2 * var(--k) * 1px) rgba(0,0,0,0);background-color:rgba(0,0,0,0)}
+.doigt{position:absolute;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);margin:calc(-21 * var(--k) * 1px) 0 0 calc(-21 * var(--k) * 1px);
+       border-radius:50%;background:rgba(60,60,67,.30);box-shadow:0 0 0 calc(1.5 * var(--k) * 1px) rgba(255,255,255,.55) inset;opacity:0;z-index:4}
+#doigt-lien{left:58%;top:55%}
+#web{background:#FFFFFF;opacity:0;border-radius:calc(55 * var(--k) * 1px);overflow:hidden;box-shadow:0 0 calc(30 * var(--k) * 1px) rgba(0,0,0,.18)}
+#w-fermer{left:calc(18 * var(--k) * 1px);top:calc(70 * var(--k) * 1px);width:calc(22 * var(--k) * 1px);height:calc(22 * var(--k) * 1px)}
+#w-titre{left:calc(58 * var(--k) * 1px);right:calc(18 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);font-size:calc(22 * var(--k) * 1px);
+         line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#1F1F1F}
+#w-qui{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(128 * var(--k) * 1px);height:calc(42 * var(--k) * 1px)}
+#w-avatar{position:absolute;left:0;top:0;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);border-radius:50%;background:#8E5BC8;
+          color:#fff;font-size:calc(20 * var(--k) * 1px);font-weight:500;display:flex;align-items:center;justify-content:center}
+#w-nom{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(1 * var(--k) * 1px);font-size:calc(16.5 * var(--k) * 1px);font-weight:500;color:#1F1F1F;line-height:1.25}
+#w-public{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(23 * var(--k) * 1px);font-size:calc(13.5 * var(--k) * 1px);color:#5E5E5E;line-height:1.25;
+          display:flex;align-items:center;gap:calc(4 * var(--k) * 1px)}
+#w-public svg{width:calc(14 * var(--k) * 1px);height:calc(14 * var(--k) * 1px);display:block}
+#w-etoiles{left:calc(36.5 * var(--k) * 1px);top:calc(202 * var(--k) * 1px);width:calc(320 * var(--k) * 1px);height:calc(48 * var(--k) * 1px)}
+#w-etoiles svg{position:absolute;top:0;width:calc(48 * var(--k) * 1px);height:calc(48 * var(--k) * 1px);overflow:visible}
+#w-etoiles .vide{fill:none;stroke:#5E5E5E;stroke-width:3.2;stroke-linejoin:round}
+#w-etoiles .pleine{fill:#F6B400;stroke:#F6B400;stroke-width:3.2;stroke-linejoin:round}
+#doigt-etoiles{left:calc(24 * var(--k) * 1px);top:calc(26 * var(--k) * 1px)}
+#w-champ{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(282 * var(--k) * 1px);height:calc(132 * var(--k) * 1px);
+         border:calc(1 * var(--k) * 1px) solid #8E8E8E;border-radius:calc(8 * var(--k) * 1px);padding:calc(14 * var(--k) * 1px) calc(16 * var(--k) * 1px);
+         font-size:calc(16 * var(--k) * 1px);line-height:1.4;color:#6B6B6B}
+#w-publier{right:calc(20 * var(--k) * 1px);top:calc(440 * var(--k) * 1px);padding:calc(10 * var(--k) * 1px) calc(24 * var(--k) * 1px);
+           border-radius:999px;font-size:calc(15 * var(--k) * 1px);font-weight:500;line-height:1.3;background:#E3E3E3;color:#9A9A9A}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+
+  <!-- tout le film imprimé : plan, titres, saisie, horloge, fin (rendu(t) choisit ce qui est affiché, par display) -->
+  <section id="s-film" class="scene clip" data-start="0" data-duration="22" data-track-index="0">
+    <svg id="plan" viewBox="0 0 1080 1920"></svg>
+    <div id="titres"></div>
+    <div id="s-geste" class="scene cache">
+      <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche-ines.png" alt=""></div>
+    </div>
+    <svg id="horloge" class="plein cache" viewBox="0 0 1080 1920"></svg>
+    <div id="fin" class="cache">
+      <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
+      <p id="sous" class="serif">Réputation</p>
+      <p id="prix">Dès 19,99&#8239;€ par mois</p>
+      <p id="site">vokio.fr/avis</p>
+    </div>
+    <svg id="vol" class="plein cache" viewBox="0 0 1080 1920"><circle id="vol-disque" cx="0" cy="0" r="10" fill="#EFA424"></circle></svg>
+    <p id="mention">Établissement fictif · captures réelles de app.vokio.fr</p>
+    <img id="grain" src="assets/grain.png" alt="">
+  </section>
+
+  <!-- le SMS dans le vrai iPhone, le toucher sur le lien, la page d'avis (gabarit de reputation/outils/iphone_avis.py) -->
+  <section id="s-tel" class="scene clip" data-start="11.4" data-duration="5.7" data-track-index="1">
+    <div id="tel">
+      <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(252 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="right:-6px;top:calc(208 * var(--k) * 1px);height:calc(98 * var(--k) * 1px)"></i>
+      <div id="verre"></div>
+      <div id="ecran">
+        <div id="msg">
+          <div id="entete"></div>
+          <svg id="retour" viewBox="0 0 12 22"><path d="M10.5 1.5 1.5 11l9 9.5" fill="none" stroke="#0A7AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="pastille"><svg viewBox="0 0 100 100"><circle cx="50" cy="37.5" r="17.5" fill="#fff"/><path fill="#fff" d="M14 84.5A50 50 0 0 0 86 84.5C84 70.5 69 61 50 61S16 70.5 14 84.5Z"/></svg></div>
+          <p id="nom">Vokio<span>›</span></p>
+          <p id="horo">SMS<br><b>Aujourd’hui</b> 12:42</p>
+          <p id="bulle">Bonjour Inès, merci pour votre visite. Votre avis compte beaucoup pour Ongles Garance&nbsp;: <span id="lien">https://vokio.fr/a/k7Qm2<i class="doigt" id="doigt-lien"></i></span></p>
+        </div>
+        <div id="web">
+          <svg id="w-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#444746" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <p id="w-titre">Ongles Garance</p>
+          <div id="w-qui"><span id="w-avatar">I</span><p id="w-nom">Inès Morel</p>
+            <p id="w-public">Publication publique <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#5E5E5E" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#5E5E5E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="#5E5E5E"/></svg></p></div>
+          <div id="w-etoiles"></div>
+          <p id="w-champ">Partagez des détails sur votre expérience dans cet établissement</p>
+          <p id="w-publier">Publier</p>
+        </div>
+        <div id="ile"></div>
+        <p id="heure">12:42</p>
+        <p id="fil"><svg viewBox="0 0 8 12"><path d="M7 .8L1.2 6 7 11.2Z" fill="#000"/></svg>Messages</p>
+        <div id="etat">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+          <svg viewBox="0 0 16 12"><path stroke="#000" stroke-width=".6" stroke-linejoin="round" d="M8 11.5L6.02 9.52A2.8 2.8 0 0 1 9.98 9.52ZM3.19 6.69A6.8 6.8 0 0 1 12.81 6.69L11.11 8.39A4.4 4.4 0 0 0 4.89 8.39ZM0.29 3.79A10.9 10.9 0 0 1 15.71 3.79L13.94 5.56A8.4 8.4 0 0 0 2.06 5.56Z"/></svg>
+          <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="#000" stroke-opacity=".36"/><rect x="2" y="2" width="16" height="9" rx="2.2"/><path d="M25 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2S25.9 4.6 25 4.3z" fill-opacity=".4"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+(function () {
+  const M = window.M, D = M.duree;
+  const NOIR = "#262019", SOL = "#EFA424", PAPIER = "#FBF9F2";
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.querySelector(s);
+  const f1 = (v) => (+v).toFixed(1), f2 = (v) => (+v).toFixed(2);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const p3o = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const p2i = (x) => Math.pow(clamp(x), 2);
+  const sio = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));               // sine.inOut
+  const p2io = (x) => { x = clamp(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  // ressort amorti en forme close (cours Movez) ; une valeur à plusieurs cibles = somme d'un ressort par changement
+  function ressort(t, k = 38, d = 12.5) {
+    if (t <= 0) return 0;
+    const w = Math.sqrt(k), z = d / (2 * w);
+    if (z < 1) { const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+    return 1 - Math.exp(-w * t) * (1 + w * t);
+  }
+  const suivre = (t, cles, k, d) => cles.slice(1).reduce((v, [ti, x], i) => v + (x - cles[i][1]) * ressort(t - ti, k, d), cles[0][1]);
+
+  // ── le quartier : grille de rues déformée (graine fixe), avenue en biais, place, jardin ─────────────────────────────
+  let graine = 7;
+  const alea = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
+  const XS = [-760, -395, -110, 215, 540, 905, 1195, 1560, 1850, 2170];
+  const YS = [-980, -690, -330, -10, 320, 610, 960, 1250, 1610, 1930];
+  const V = XS.map((x, i) => YS.map((y, j) => [x + (alea() - 0.5) * 46 + (j - 4) * 9 + 55 * Math.sin(y / 520 + 0.7),
+                                                 y + (alea() - 0.5) * 46 + (i - 4) * 4 + 48 * Math.sin(x / 610 + 1.9)]));
+  const LX = XS.map((_, i) => (i === 3 ? 22 : 16));          // demi-largeur des rues nord-sud (la 3 est plus large)
+  const LY = YS.map((_, j) => (j === 4 ? 30 : 16));          // demi-largeur des rues est-ouest (la 4 : rue principale)
+  const AV = { a: [520, 1950], b: [2200, 300], l: 30 };       // avenue en biais (sud-est)
+  // découpe d'un polygone par un demi-plan n·p >= c (Sutherland-Hodgman)
+  function couper(poly, n, c) {
+    const out = [], s = (p) => n[0] * p[0] + n[1] * p[1] - c;
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length], sp = s(p), sq = s(q);
+      if (sp >= 0) out.push(p);
+      if ((sp >= 0) !== (sq >= 0)) { const u = sp / (sp - sq); out.push([p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])]); }
+    }
+    return out;
+  }
+  function aire(poly) { let a = 0; for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a / 2); }
+  function retrait(quad, larg) {      // quad dans le sens horaire (écran : y vers le bas) ; chaque côté rentre de sa demi-rue
+    let P = quad;
+    for (let e = 0; e < 4; e++) {
+      const a = quad[e], b = quad[(e + 1) % 4], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      const n = [-dy / L, dx / L];                       // normale intérieure (sens horaire, y vers le bas)
+      P = couper(P, n, n[0] * a[0] + n[1] * a[1] + larg[e]);
+    }
+    return P;
+  }
+  const PLACE = [2, 4], JARDIN = [5, 4];
+  const ILOTS = [], JARDINS = [];
+  let placePoly = null;
+  {
+    const ad = [AV.b[0] - AV.a[0], AV.b[1] - AV.a[1]], L = Math.hypot(ad[0], ad[1]), n = [-ad[1] / L, ad[0] / L];
+    const c0 = n[0] * AV.a[0] + n[1] * AV.a[1];
+    for (let i = 0; i < XS.length - 1; i++) for (let j = 0; j < YS.length - 1; j++) {
+      const q = [V[i][j], V[i + 1][j], V[i + 1][j + 1], V[i][j + 1]];
+      const r = retrait(q, [LY[j], LX[i + 1], LY[j + 1], LX[i]]);
+      if (i === PLACE[0] && j === PLACE[1]) { placePoly = r; continue; }
+      let morceaux = [couper(r, n, c0 + AV.l), couper(r, [-n[0], -n[1]], -c0 + AV.l)];
+      const tirage = alea(), frac = 0.35 + alea() * 0.3;
+      if (tirage < 0.42 && !(i === JARDIN[0] && j === JARDIN[1])) {      // ruelle de 18 unités, nord-sud ou est-ouest
+        const ns = tirage < 0.21, a = ns ? entre_(q[0], q[1], frac) : entre_(q[0], q[3], frac), b = ns ? entre_(q[3], q[2], frac) : entre_(q[1], q[2], frac);
+        const dx = b[0] - a[0], dy = b[1] - a[1], L2 = Math.hypot(dx, dy), m = [-dy / L2, dx / L2], c = m[0] * a[0] + m[1] * a[1];
+        morceaux = morceaux.flatMap((x) => [couper(x, m, c + 9), couper(x, [-m[0], -m[1]], -c + 9)]);
+      }
+      morceaux.forEach((m) => { if (m.length > 2 && aire(m) > 2500) (i === JARDIN[0] && j === JARDIN[1] ? JARDINS : ILOTS).push(m); });
+    }
+  }
+  function entre_(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+  const chemin = (poly) => "M" + poly.map((p) => f1(p[0]) + " " + f1(p[1])).join("L") + "Z";
+  // un point sur l'axe d'une rue : sommet (i, j) de la grille, ou part u entre deux sommets
+  const S = (i, j) => V[i][j];
+  const entre = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+  // façades : Ongles Garance au nord de la rue principale, Nail Studio Lys au nord de la rue 3
+  const facade = (i, j, u, recul) => { const p = entre(S(i, j), S(i + 1, j), u); return [p[0], p[1] - recul]; };
+  const GARANCE = facade(3, 4, 0.5, LY[4] + 8);
+  const LYS = facade(5, 3, 0.52, LY[3] + 8);
+  const rayon = (avis) => 30 * Math.sqrt(avis / 13);         // AIRE proportionnelle au nombre d'avis
+
+  // trajets (axes des rues) : passants vers Lys, Inès vers la place, passants vers Ongles Garance (deux mois plus tard)
+  const piedLys = entre(S(5, 3), S(6, 3), 0.52), piedGar = entre(S(3, 4), S(4, 4), 0.5);
+  const centrePlace = (() => { let x = 0, y = 0; placePoly.forEach((p) => { x += p[0]; y += p[1]; }); return [x / placePoly.length, y / placePoly.length]; })();
+  const TRAJETS_LYS = [
+    [S(7, 3), S(6, 3), piedLys, LYS],
+    [S(6, 1), S(6, 2), S(6, 3), piedLys, LYS],
+    [S(5, 5), S(5, 4), S(5, 3), piedLys, LYS],
+    [S(3, 2), S(4, 2), S(5, 2), S(5, 3), piedLys, LYS],
+  ];
+  const TRAJET_INES = [GARANCE, piedGar, S(3, 4), entre(S(3, 4), S(3, 5), 0.18), [centrePlace[0] + 40, centrePlace[1] + 30]];
+  const TRAJETS_GAR = [
+    [entre(S(2, 4), S(3, 4), 0.1), S(3, 4), piedGar, GARANCE],
+    [entre(S(4, 3), S(4, 4), 0.05), S(4, 4), piedGar, GARANCE],
+    [entre(S(3, 5), S(3, 4), 0.3), S(3, 4), piedGar, GARANCE],
+    [entre(S(5, 4), S(4, 4), 0.2), S(4, 4), piedGar, GARANCE],
+    [entre(S(3, 3), S(3, 4), 0.25), S(3, 4), piedGar, GARANCE],
+  ];
+  const longueurs = (T) => { const l = [0]; for (let i = 1; i < T.length; i++) l.push(l[i - 1] + Math.hypot(T[i][0] - T[i - 1][0], T[i][1] - T[i - 1][1])); return l; };
+  function surTrajet(T, s) {          // point à la distance s du départ, et le morceau de trajet parcouru
+    const l = longueurs(T), tot = l[l.length - 1]; s = clamp(s, 0, tot);
+    let i = 1; while (i < T.length - 1 && l[i] < s) i++;
+    const u = (s - l[i - 1]) / Math.max(1e-6, l[i] - l[i - 1]);
+    return { p: entre(T[i - 1], T[i], u), fait: T.slice(0, i).concat([entre(T[i - 1], T[i], u)]), tot };
+  }
+
+  // ── le plan en SVG : calque noir, calque solaire (multiply, décalé = défaut de repérage), noms en surimpression ───────
+  const plan = $("#plan");
+  const BANDE = [640, 1800];
+  const trame = (id, couleur, pas, r) => `<pattern id="${id}" width="${pas}" height="${pas}" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">` +
+    `<circle cx="${pas / 2}" cy="${pas / 2}" r="${r}" fill="${couleur}"></circle></pattern>`;
+  let svg = `<defs><clipPath id="bande"><rect x="-10" y="${BANDE[0]}" width="1100" height="${BANDE[1] - BANDE[0]}"></rect></clipPath>` +
+    trame("tn", NOIR, 15, 3.3) + trame("ts", SOL, 15, 4.7) + `</defs>`;
+  svg += `<g id="cadre-plan" clip-path="url(#bande)"><g id="monde">`;
+  // noir : trames des îlots, contours doublés décalés, place (fontaine + arbres), passants
+  svg += `<g id="noir">`;
+  svg += `<path d="${ILOTS.map(chemin).join("")}" fill="url(#tn)"></path>`;
+  svg += `<path d="${ILOTS.map(chemin).join("")}" fill="none" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round" transform="translate(-3 -2.5)"></path>`;
+  svg += `<path d="${JARDINS.map(chemin).join("")}" fill="none" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round" transform="translate(-3 -2.5)"></path>`;
+  svg += `<path d="${chemin(placePoly)}" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"></path>`;
+  {
+    const [cx, cy] = centrePlace;
+    svg += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="44" fill="none" stroke="${NOIR}" stroke-width="5"></circle>` +
+      `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="20" fill="url(#tn)" stroke="${NOIR}" stroke-width="3"></circle>`;
+    // arbres : un cercle tramé par arbre, sur le pourtour de la place (positions tirées une fois, pas de symétrie)
+    for (let k = 0; k < 9; k++) {
+      const a = (k / 9) * 2 * Math.PI + 0.35 + (alea() - 0.5) * 0.3, rr = 118 + (alea() - 0.5) * 24;
+      svg += `<circle cx="${f1(cx + Math.cos(a) * rr * 1.05)}" cy="${f1(cy + Math.sin(a) * rr)}" r="${f1(17 + alea() * 6)}" fill="url(#tn)" stroke="${NOIR}" stroke-width="2.5"></circle>`;
+    }
+  }
+  svg += `<circle id="reserve-gar" cx="${f1(GARANCE[0])}" cy="${f1(GARANCE[1])}" r="${rayon(13) + 4}" fill="${PAPIER}"></circle>`;
+  svg += `<circle id="reserve-lys" cx="${f1(LYS[0])}" cy="${f1(LYS[1])}" r="${f2(rayon(212) + 4)}" fill="${PAPIER}"></circle>`;
+  svg += `<g id="passants"></g><circle id="ines" r="11" fill="${NOIR}"></circle>`;
+  svg += `<circle id="adr-gar" cx="${f1(GARANCE[0] - 3)}" cy="${f1(GARANCE[1] - 2.5)}" r="${rayon(13)}" fill="none" stroke="${NOIR}" stroke-width="3"></circle>`;
+  svg += `<circle id="adr-lys" cx="${f1(LYS[0] - 3)}" cy="${f1(LYS[1] - 2.5)}" r="${f2(rayon(212))}" fill="none" stroke="${NOIR}" stroke-width="3.5"></circle>`;
+  svg += `</g>`;
+  // solaire : jardin tramé, chemin d'Inès en pointillé, épingles (disques pleins)
+  svg += `<g id="sol" class="solaire" transform="translate(4 3.5)">`;
+  svg += `<path d="${JARDINS.map(chemin).join("")}" fill="url(#ts)"></path>`;
+  svg += `<path id="trace" d="" fill="none" stroke="${SOL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 19"></path>`;
+  svg += `<g id="ep-gar"><circle id="disque-gar" cx="${f1(GARANCE[0])}" cy="${f1(GARANCE[1])}" r="${rayon(13)}" fill="${SOL}"></circle></g>`;
+  svg += `<g id="ep-lys"><circle cx="${f1(LYS[0])}" cy="${f1(LYS[1])}" r="${f2(rayon(212))}" fill="${SOL}"></circle></g>`;
+  svg += `</g></g></g>`;
+  svg += `<text id="nom-gar" text-anchor="middle">Ongles Garance</text><text id="nom-lys" text-anchor="middle">Nail Studio Lys</text>`;
+  plan.innerHTML = svg;
+
+  // passants : un point noir par trajet
+  const passants = $("#passants");
+  const PASSANTS = [];
+  TRAJETS_LYS.forEach((T, k) => PASSANTS.push({ T, t0: M.devinez.passants[k], d: M.devinez.marche * (0.92 + 0.08 * k), cible: "lys" }));
+  TRAJETS_GAR.forEach((T, k) => PASSANTS.push({ T, t0: M.mois.passants[k], d: M.mois.marche * (0.95 + 0.07 * k), cible: "gar" }));
+  PASSANTS.forEach((p, k) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "12"); c.setAttribute("fill", NOIR); passants.appendChild(c); p.el = c; });
+
+  // ── titres (bascules instantanées, ombre solaire posée par une passe) ─────────────────────────────────────────────
+  const FINE = " ";
+  const TITRES = [
+    { id: "t-acc", de: 0, a: M.voisine.legende, cls: "grand", lignes: ["5,0 étoiles.", "13 avis."] },
+    { id: "t-voi", de: M.voisine.legende, a: M.devinez.legende, cls: "moyen", lignes: ["La voisine" + FINE + ":", "4,8 et 212 avis."] },
+    { id: "t-dev", de: M.devinez.legende, a: M.ravies.legende, cls: "moyen", lignes: ["Devinez qui", "on choisit."] },
+    { id: "t-rav", de: M.ravies.legende, a: M.oublient.legende, cls: "moyen", lignes: ["Vos clientes", "sont ravies."] },
+    { id: "t-oub", de: M.oublient.legende, a: M.geste.coupe, cls: "moyen", lignes: ["Elles oublient", "de le dire."] },
+    { id: "t-enc", de: M.geste.coupe, a: M.heures.coupe, cls: "moyen", lignes: ["À l’encaissement,", "son numéro."] },
+    { id: "t-hrs", de: M.heures.coupe, a: M.mois.coupe, cls: "moyen", lignes: ["Deux heures plus tard,", "vernis sec" + FINE + ":"] },
+    { id: "t-moi", de: M.mois.coupe, a: M.fin.coupe, cls: "grand", lignes: ["<span id='compte'>13</span> avis."], ital: "en 2 mois." },
+  ];
+  $("#titres").innerHTML = TITRES.map((T) => `<div class="titre serif ${T.cls}" id="${T.id}">` + T.lignes.map((l) => `<div>${l}</div>`).join("") +
+    (T.ital ? `<span class="ital" id="${T.id}-ital">${T.ital}</span>` : "") + `</div>`).join("");
+
+  // ── l'horloge deux encres (géométrie de l'horloge de Carte sur table, rayon 215) ──────────────────────────────────
+  const HC = [540, 860], HR = 215;
+  {
+    let rep = "";
+    for (let i = 0; i < 12; i++) rep += `<path d="M0 -186V${i % 3 ? -168 : -154}" transform="rotate(${i * 30})"></path>`;
+    $("#horloge").innerHTML = `<defs>${trame("tc", NOIR, 15, 3.0)}</defs><g id="h-tout">` +
+      `<circle cx="${HC[0]}" cy="${HC[1]}" r="198" fill="url(#tc)"></circle>` +
+      `<g id="h-sol" class="solaire"><circle cx="${HC[0] + 12}" cy="${HC[1] + 9}" r="${HR}" fill="none" stroke="${SOL}" stroke-width="6"></circle></g>` +
+      `<circle cx="${HC[0]}" cy="${HC[1]}" r="${HR}" fill="none" stroke="${NOIR}" stroke-width="32"></circle>` +
+      `<g transform="translate(${HC[0]} ${HC[1]})"><g stroke="${NOIR}" stroke-width="12">${rep}</g>` +
+      `<path id="h-petite" d="M0 22V-104" stroke="${NOIR}" stroke-width="30"></path>` +
+      `<g id="h-sol2" class="solaire"><path id="h-grande" d="M0 26V-150" stroke="${SOL}" stroke-width="18"></path></g>` +
+      `<circle cx="0" cy="0" r="22" fill="${NOIR}"></circle></g></g>`;
+  }
+  const reglerHorloge = (minutesDepuis10h) => {
+    const m = 42 + minutesDepuis10h, h = 10 + m / 60;
+    $("#h-petite").setAttribute("transform", `rotate(${f2((h % 12) * 30)})`);
+    $("#h-grande").setAttribute("transform", `rotate(${f2((m % 60) * 6)})`);
+  };
+
+  // étoiles de la page d'avis (gabarit iphone_avis.py)
+  {
+    const E = "M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z";
+    $("#w-etoiles").innerHTML = [0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 100 100" style="left:calc(${68 * k} * var(--k) * 1px)"><path class="vide" d="${E}"/><path class="pleine" id="we${k}" d="${E}"/></svg>`).join("") +
+      `<i class="doigt" id="doigt-etoiles"></i>`;
+  }
+
+  window.__evenements = () => PASSANTS.map((p) => {
+    const C = p.cible === "lys" ? LYS : GARANCE, L = surTrajet(p.T, 0).tot;
+    for (let t = p.t0; t < p.t0 + p.d + 0.5; t += 0.001) {
+      const avis = p.cible === "lys" ? 212 : 13 + 28 * p2io((t - M.mois.compte[0]) / (M.mois.compte[1] - M.mois.compte[0]));
+      const q = surTrajet(p.T, L * sio((t - p.t0) / p.d)).p;
+      if (Math.hypot(q[0] - C[0], q[1] - C[1]) <= rayon(avis) + 10) return { cible: p.cible, depart: p.t0, entree: +t.toFixed(3) };
+    }
+    return { cible: p.cible, depart: p.t0, entree: null };
+  });
+
+  // ── la caméra : centre (unités du plan) et échelle ; le centre se place au point F de l'écran ─────────────────────
+  const F = [540, 950];
+  // plans larges : Ongles Garance à x 275 de l'écran ; le nom de Lys (≈ 280 px de large, centré sous son disque) finit
+  // ainsi avant x 940 (zone sûre), tant que l'échelle reste sous 0,8
+  const large = (k, dy) => ({ x: GARANCE[0] + (F[0] - 275) / k, y: (GARANCE[1] + LYS[1]) / 2 + dy, k });
+  const milieu = [large(0.74, 20).x, large(0.74, 20).y];
+  const CAM = [
+    [0, { x: GARANCE[0], y: GARANCE[1] + 20, k: 1.45 }],
+    [M.voisine.camera, { x: milieu[0], y: milieu[1], k: 0.74 }],
+    [M.ravies.camera, { x: (GARANCE[0] + centrePlace[0]) / 2 + 20, y: (GARANCE[1] + centrePlace[1]) / 2 + 10, k: 1.08 }],
+  ];
+  function camera(t) {
+    if (t >= M.mois.coupe) {        // deux mois plus tard : plan large, la caméra glisse à peine vers Ongles Garance
+      const u = sio((t - M.mois.coupe - 0.1) / 1.7), b = large(0.78, 45);
+      return { x: milieu[0] + (b.x - milieu[0]) * u, y: milieu[1] + (b.y - milieu[1]) * u, k: 0.74 + 0.04 * u };
+    }
+    const c = (cle) => suivre(t, CAM.map(([ti, v]) => [ti, v[cle]]), 38, 12.5);
+    const derive = 1 - 0.045 * sio(t / 1.9);             // l'accroche respire : léger recul
+    return { x: c("x"), y: c("y"), k: c("k") * (t < M.voisine.camera + 0.3 ? derive : 1 - 0.045 * Math.max(0, 1 - ressort(t - M.voisine.camera, 38, 12.5))) };
+  }
+  const ecran = (cam, p) => [F[0] + (p[0] - cam.x) * cam.k, F[1] + (p[1] - cam.y) * cam.k];
+
+  // ── fin : position du point du ı (mesurée une fois les polices chargées) ────────────────────────────────────────
+  let POINT = null;
+
+  // ── construction de la timeline (après le chargement des polices) ─────────────────────────────────────────────────
+  Promise.all([document.fonts.load('150px "Instrument Serif"'), document.fonts.load('italic 96px "Instrument Serif"'),
+               document.fonts.load('38px "Geist"'), document.fonts.load('42px "Geist Mono"'), document.fonts.load('600 32px "Inter"')])
+    .then(() => document.fonts.ready).then(monter);
+
+  function monter() {
+    $("#fin").classList.remove("cache");
+    const r = $("#mot-pt").getBoundingClientRect(), rr = $("#root").getBoundingClientRect();
+    POINT = { x: r.left - rr.left + r.width / 2, y: r.top - rr.top + r.height / 2, r: r.width / 2 };
+    $("#fin").classList.add("cache");
+
+    const tl = gsap.timeline({ paused: true, onUpdate: () => rendu(tl.time()) });
+    const P3o = "power3.out";
+    const g = M.geste, s = M.sms;
+
+    // la saisie : numéro à la double croche, prénom, champ quitté, bouton, « C’est noté »
+    const H = 858;
+    const ETATS = [];
+    for (let n = 0; n <= 14; n++) ETATS.push(`saisie-${String(n).padStart(2, "0")}`);
+    ETATS.push("ines-1", "ines-2", "ines-3", "ines-4", "ines-pleine", "ines-presse", "saisie-note");
+    const montre = (e, t) => tl.set("#planche", { y: -H * ETATS.indexOf(e) }, t);
+    tl.set("#planche", { y: 0 }, 0);
+    tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: P3o }, g.carte);
+    for (let n = 1; n <= 14; n++) montre(`saisie-${String(n).padStart(2, "0")}`, g.numero + g.pas * (n - 1));
+    for (let n = 1; n <= 4; n++) montre(`ines-${n}`, g.prenom + g.pas_prenom * (n - 1));
+    montre("ines-pleine", g.pleine);
+    montre("ines-presse", g.presse);
+    montre("saisie-note", g.note);
+    tl.fromTo("#form", { height: 777 }, { height: 861, duration: 0.3, ease: P3o, immediateRender: false }, g.note);
+
+    // le téléphone (gabarit iphone_avis.py : mêmes gestes, mêmes durées)
+    tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: "power3.out" }, s.tel);
+    tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, s.bulle);
+    tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, s.bulle);
+    const tt = s.toucher;
+    tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, tt - 0.03);
+    tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0)" },
+              { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
+    tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, tt + 0.2);
+    const to = tt + 0.3;
+    tl.set("#web", { opacity: 1 }, to);
+    tl.fromTo("#web", { scale: 0.86 }, { scale: 1, duration: 0.42, ease: "power3.out", transformOrigin: "50% 45%" }, to);
+    tl.to("#msg", { opacity: 0, duration: 0.2, ease: "power1.in" }, to + 0.12);
+    tl.to("#heure", { opacity: 0, duration: 0.12, ease: "power1.out" }, to);
+    tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
+    const te = s.etoiles, PAS_ETOILE = 68 * 1.9;
+    tl.set("#doigt-etoiles", { x: 0 }, 0);
+    gsap.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" });
+    tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);
+    for (let k = 0; k < 5; k++) {
+      if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
+      tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);
+    }
+    tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
+    tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.17 * 4 + 0.1);
+    tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, s.sortie);
+    tl.fromTo("#mention", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.out", immediateRender: false }, s.tel);
+    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, M.mois.coupe);
+
+    tl.to({}, { duration: 0.001 }, D - 0.001);
+    rendu(0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+  }
+
+  // ── rendu(t) : fonction pure du temps (plan, caméra, passants, compteur, horloge, fin) ────────────────────────────
+  const montrer = (sel, oui) => { const e = typeof sel === "string" ? $(sel) : sel; e.style.display = oui ? (e.classList.contains("cache") ? "block" : "") : "none"; };
+  // passe d'impression : l'encre arrive d'un coup, décalée, puis glisse à sa place en 0,26 s
+  const passe = (t, t0, dx = 16, dy = 14) => { const u = 1 - p3o((t - t0) / 0.26); return [dx * u, dy * u]; };
+
+  window.__rendu = (t) => rendu(t);
+  function rendu(t) {
+    const enCarte = t < M.geste.coupe || (t >= M.mois.coupe && t < M.fin.coupe);
+    montrer("#plan", enCarte);
+    montrer("#s-geste", t >= M.geste.coupe && t < M.heures.coupe);
+    montrer("#horloge", t >= M.heures.coupe && t < M.heures.sortie);     // l'iPhone monte PAR-DESSUS l'horloge, qui disparaît une fois couverte
+    montrer("#fin", t >= M.fin.coupe);
+    montrer("#vol", t >= M.fin.coupe && t < M.fin.coupe + M.fin.vol);
+
+    // titres
+    TITRES.forEach((T) => {
+      const el = $("#" + T.id), vis = t >= T.de && t < T.a;
+      montrer(el, vis);
+      if (!vis) return;
+      const [dx, dy] = T.de === 0 ? [0, 0] : passe(t, T.de + 0.08, 6, 5), [ox, oy] = T.cls === "grand" ? [5, 4] : [4, 3];
+      el.style.textShadow = `${f1(ox + dx)}px ${f1(oy + dy)}px 0 ${SOL}`;
+      if (T.ital) montrer("#" + T.id + "-ital", t >= M.mois.sous);
+    });
+
+    if (enCarte) {
+      const cam = camera(t), m = $("#monde");
+      m.setAttribute("transform", `matrix(${cam.k.toFixed(5)} 0 0 ${cam.k.toFixed(5)} ${f2(F[0] - cam.x * cam.k)} ${f2(F[1] - cam.y * cam.k)})`);
+      const mois = t >= M.mois.coupe;
+      // épingles : Ongles Garance dès l'image 0, Nail Studio Lys à son instant ; passes d'impression
+      // Ongles Garance est là, au repos, dès l'image 0 (l'accroche se lit entière) et à la coupe des deux mois
+      const lysVis = mois || t >= M.voisine.lys;
+      montrer("#ep-lys", lysVis); montrer("#adr-lys", lysVis); montrer("#reserve-lys", lysVis);
+      const [lx, ly] = mois ? [0, 0] : passe(t, M.voisine.lys, 22, 19);
+      $("#ep-lys").setAttribute("transform", `translate(${f2(lx / cam.k)} ${f2(ly / cam.k)})`);
+      // compteur et aire de l'épingle d'Ongles Garance
+      let avis = 13;
+      if (mois) avis = 13 + 28 * p2io((t - M.mois.compte[0]) / (M.mois.compte[1] - M.mois.compte[0]));
+      $("#disque-gar").setAttribute("r", f2(rayon(avis)));
+      $("#adr-gar").setAttribute("r", f2(rayon(avis)));
+      $("#reserve-gar").setAttribute("r", f2(rayon(avis) + 4));
+      if (mois) $("#compte").textContent = String(Math.floor(avis + 1e-6));
+      // noms (repère de l'écran, halo papier) sous les épingles
+      const pg = ecran(cam, GARANCE), pl = ecran(cam, LYS);
+      const ng = $("#nom-gar"), nl = $("#nom-lys");
+      ng.setAttribute("x", f1(pg[0])); ng.setAttribute("y", f1(pg[1] - rayon(avis) * cam.k - 22));     // au-dessus : le chemin d'Inès part dessous
+      nl.setAttribute("x", f1(pl[0])); nl.setAttribute("y", f1(pl[1] + rayon(212) * cam.k + 44));
+      montrer(nl, mois || t >= M.voisine.nom_lys);
+      // passants
+      PASSANTS.forEach((p) => {
+        const actif = p.cible === "lys" ? !mois && t >= p.t0 : mois && t >= p.t0;
+        let vis = false;
+        if (actif) {
+          const L = surTrajet(p.T, 0).tot, s = L * sio((t - p.t0) / p.d), q = surTrajet(p.T, s).p;
+          const C = p.cible === "lys" ? LYS : GARANCE, R = p.cible === "lys" ? rayon(212) : rayon(avis);
+          vis = Math.hypot(q[0] - C[0], q[1] - C[1]) > R + 10;   // entré : il disparaît sous l'épingle
+          p.el.setAttribute("cx", f1(q[0])); p.el.setAttribute("cy", f1(q[1]));
+        }
+        montrer(p.el, vis);
+      });
+      // Inès sort d'Ongles Garance et descend vers la place ; son chemin se dessine derrière elle
+      const [m0, m1] = M.ravies.marche, total = surTrajet(TRAJET_INES, 0).tot, depart = rayon(13) + 12;
+      const inesVis = !mois && t >= M.ravies.porte;
+      montrer("#ines", inesVis);
+      if (inesVis) {
+        const s = depart + (total - depart) * sio((t - m0) / (m1 - m0));
+        const r = surTrajet(TRAJET_INES, s);
+        $("#ines").setAttribute("cx", f1(r.p[0])); $("#ines").setAttribute("cy", f1(r.p[1]));
+        const debut = surTrajet(TRAJET_INES, depart).p;
+        const fait = surTrajet(TRAJET_INES, s).fait.filter((p, i) => i > 0 || true);
+        // le pointillé part du bord de l'épingle (pas de solaire sur solaire)
+        const pts = [debut].concat(fait.filter((p) => Math.hypot(p[0] - GARANCE[0], p[1] - GARANCE[1]) > depart));
+        $("#trace").setAttribute("d", s > depart + 1 ? "M" + pts.map((p) => f1(p[0]) + " " + f1(p[1])).join("L") : "");
+      } else $("#trace").setAttribute("d", "");
+    }
+
+    // l'horloge : 10:42, deux tours de grande aiguille, 12:42 ; sortie par le bas
+    if (t >= M.heures.coupe && t < M.heures.sortie) {
+      const [a0, a1] = M.heures.tourne;
+      reglerHorloge(120 * p2io((t - a0) / (a1 - a0)));
+      montrer("#h-sol", t >= M.heures.solaire); montrer("#h-sol2", t >= M.heures.solaire);
+      const [sx, sy] = passe(t, M.heures.solaire);
+      $("#h-sol").setAttribute("transform", `translate(${f1(sx)} ${f1(sy)})`);
+      $("#h-sol2").setAttribute("transform", `translate(${f1(sx)} ${f1(sy)})`);
+    }
+
+    // la fin : l'épingle d'Ongles Garance vole jusqu'au point du ı, puis le wordmark s'imprime autour
+    if (t >= M.fin.coupe && POINT) {
+      const cam = camera(M.fin.coupe - 1e-4), dep = ecran(cam, GARANCE);
+      dep[0] += 4 * cam.k; dep[1] += 3.5 * cam.k;                         // le disque est sur le calque solaire, décalé
+      const r0 = rayon(41) * cam.k, u = ressort(t - M.fin.coupe, 120, 22);
+      const x = dep[0] + (POINT.x - dep[0]) * u, y = dep[1] + (POINT.y - dep[1]) * u - 160 * Math.sin(Math.PI * clamp((t - M.fin.coupe) / M.fin.vol)) * 0.5;
+      const d = $("#vol-disque");
+      d.setAttribute("cx", f1(x)); d.setAttribute("cy", f1(y)); d.setAttribute("r", f2(r0 + (POINT.r - r0) * u));
+      const arrive = t >= M.fin.coupe + M.fin.vol;
+      montrer("#mot-pt", arrive);
+      ["#mot-a", "#mot-i", "#mot-o"].forEach((s) => ($(s).style.opacity = t >= M.fin.mot ? 1 : 0));
+      $("#mot-i").style.opacity = 1;                                         // le ı garde son point ; sa lettre suit
+      $("#mot-i").style.color = t >= M.fin.mot ? NOIR : "transparent";
+      montrer("#sous", t >= M.fin.sous); montrer("#prix", t >= M.fin.prix); montrer("#site", t >= M.fin.site);
+    }
+  }
+})();
+</script>
+</body>
+</html>

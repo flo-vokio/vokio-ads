@@ -1,0 +1,47 @@
+[
+ {
+  "cible": "lys",
+  "depart": 3.7,
+  "entree": 4.324
+ },
+ {
+  "cible": "lys",
+  "depart": 3.95,
+  "entree": 4.64
+ },
+ {
+  "cible": "lys",
+  "depart": 4.2,
+  "entree": 5.006
+ },
+ {
+  "cible": "lys",
+  "depart": 4.45,
+  "entree": 5.381
+ },
+ {
+  "cible": "gar",
+  "depart": 17.75,
+  "entree": 18.169
+ },
+ {
+  "cible": "gar",
+  "depart": 17.9,
+  "entree": 18.347
+ },
+ {
+  "cible": "gar",
+  "depart": 18.05,
+  "entree": 18.509
+ },
+ {
+  "cible": "gar",
+  "depart": 18.2,
+  "entree": 18.698
+ },
+ {
+  "cible": "gar",
+  "depart": 18.3,
+  "entree": 18.828
+ }
+]
