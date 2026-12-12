@@ -9,7 +9,11 @@ minutage.json : image et son partent de la même source.
 Le comptoir d'Ongles Garance vu exactement de dessus. Objets en papier découpé (aplats, texture papier à graine fixe,
 ombre portée courte qui se resserre à la pose), posés et repris par une main hors champ ; ils avancent « à pas » (15 i/s,
 chaque image tenue deux fois). Texte, vraie capture de l'app et iPhone restent à 30 i/s. Le comptoir est une longue
-table qu'on parcourt par trois panoramiques : les fiches (y 0), le poste (y 1600), la caisse (y 3200).
+table qu'on parcourt par deux panoramiques : les fiches (y 0), le poste (y 1600), la caisse (y 3200).
+12/12, après l'audit indépendant (audit-nature-morte/RAPPORT.md) : 29 s (temps de lecture ≈ 0,35 s par mot + 0,5 s,
+SMS ≥ 4,5 s, « C’est noté » ≥ 1,5 s, prix et adresse ≥ 3 s) ; la lampe est remplacée par le nuancier de capsules vu de
+dessus ; le flacon sert au poste (la couleur choisie) ; décor fixe (lime, cotons) dans la moitié basse des fiches ;
+étoiles en un seul appui ; wordmark entier d'un coup ; GSAP local.
 L'iPhone, Messages, le toucher et la page d'avis sont ceux de reputation/outils/iphone_avis.py (films 1 à 6), K 1,9.
 """
 import json
@@ -31,20 +35,20 @@ def g(t):
 # ── minutage (secondes). Les objets de papier sont sur la grille de 1/15 s (g) ; « contact » = l'image où l'objet
 #    touche le comptoir (le son y est attaché). Pose : 0,40 s ; reprise : 0,13 s de soulèvement + 0,33 s de départ. ──
 M = dict(
-    duree=22.0,
-    pose=0.4, leve=g(0.13), part=g(0.33),
-    fiches=dict(flacon=g(0.2), flacon_reprise=g(1.2), b=g(1.67), devinez=3.1, b_reprise=g(3.87), devinez_sortie=4.35),
-    pan1=dict(debut=g(4.47), duree=0.7),
-    poste=dict(ravies=5.15, bip=g(6.07), creux=g(6.33), oublient=6.45, sortie=7.2),
-    pan2=dict(debut=g(7.27), duree=0.7),
-    caisse=dict(legende=8.0, carte=g(8.07), numero=8.6, pas=0.06, prenom=9.5, pas_prenom=0.08, pleine=9.9, presse=10.1,
-                note=10.25, ticket=g(9.73), carte_reprise=g(10.87), sortie=10.9),
-    sms=dict(legende=11.2, tel=11.4, bulle=12.1, toucher=14.4, etoiles=15.15, sortie=16.45),
-    resultat=dict(legende=16.85, fiche=g(17.0), compte=17.45, fin_compte=18.7, sortie=19.0, reprise=g(19.07)),
-    fin=dict(halo=19.45, mot=19.55, sous=20.2, cta=20.6, site=20.95),
+    duree=29.0,
+    pose=0.4, leve=g(0.13), part=g(0.53),
+    fiches=dict(b=g(1.2), devinez=3.95, b_reprise=g(5.0), devinez_sortie=6.0),
+    pan1=dict(debut=g(6.07), duree=0.7),
+    poste=dict(ravies=6.75, choisie=g(7.07), flacon=g(7.53), oublient=8.7, ferme=g(9.47), sortie=10.95),
+    pan2=dict(debut=g(11.07), duree=0.7),
+    caisse=dict(legende=11.75, carte=g(11.8), numero=12.3, pas=0.06, prenom=13.2, pas_prenom=0.08, ticket=g(13.47),
+                pleine=13.65, presse=13.85, note=14.0, carte_reprise=g(15.53), sortie=15.45),
+    sms=dict(legende=15.85, tel=16.0, bulle=16.65, toucher=21.15, etoiles=21.9, sortie=22.75),
+    resultat=dict(legende=23.2, fiche=g(23.07), compte=23.75, fin_compte=24.95, sortie=25.05, reprise=g(25.07)),
+    fin=dict(halo=25.4, mot=25.55, sous=25.8, cta=25.95, site=26.2),
 )
 M["contacts"] = {
-    "flacon": g(M["fiches"]["flacon"] + M["pose"]),
+    "flacon": g(M["poste"]["flacon"] + M["pose"]),
     "fiche_b": g(M["fiches"]["b"] + M["pose"]),
     "carte_app": g(M["caisse"]["carte"] + M["pose"]),
     "fiche_retour": g(M["resultat"]["fiche"] + M["pose"]),
@@ -126,33 +130,49 @@ FLACON = """<div class="obj" id="flacon"><svg viewBox="0 0 120 290" width="120" 
       {TEX}
     </svg></div>"""
 
-# lampe LED vue de dessus : coque en arche (dos arrondi, ouverture devant), dôme, afficheur du minuteur, deux touches
-LAMPE = """<div class="obj" id="lampe"><svg viewBox="0 0 690 560" width="690" height="560">
-      <defs><path id="sil-lampe" d="M70 560H40a20 20 0 0 1-20-20V250C20 110 165 20 345 20s325 90 325 230v290a20 20 0 0 1-20 20h-30v-34H100v34z"/></defs>
-      <use href="#sil-lampe" fill="#FFFDF8"/>
-      <path class="c" d="M345 62c-150 0-276 80-276 196v262h552V258c0-116-126-196-276-196z" fill="#F7F3EA"/>
-      <rect class="c" x="100" y="520" width="490" height="12" rx="4" fill="#E6DFD2"/>
-      <rect id="interieur-off" x="100" y="532" width="490" height="28" fill="#CFC7B8"/>
-      <rect id="interieur" x="100" y="532" width="490" height="28" fill="#F4F6FF"/>
-      <rect class="c" x="262" y="300" width="166" height="96" rx="16" fill="#262019"/>
-      <text id="minuteur" x="345" y="368" text-anchor="middle" font-family="Geist Mono" font-size="58" fill="#FFF7E6" letter-spacing="2">01</text>
-      <circle class="c" cx="205" cy="348" r="22" fill="#ECE6DA"/>
-      <circle class="c" cx="485" cy="348" r="22" fill="#ECE6DA"/>
-      {TEX}
+# ── le nuancier de capsules vu de dessus (objet plat : sa vue de dessus EST sa vraie forme) : 7 capsules en amande sur
+#    leurs tiges, tenues par un anneau ; la capsule solaire (indice 4) est la couleur choisie, celle du flacon.
+#    Remplace la lampe LED (audit : vue de face dans un monde vu de dessus, « visage » involontaire, lumière absente).
+VERNIS = ["#E9CBB8", "#F3A6B0", "#E0465A", "#8E1F33", "#E5701F", "#B7A2DA", "#2B2523"]
+ANGLES = [-54, -36, -18, 0, 18, 36, 54]
+CHOISIE = 4
+PIVOT = (320, 470)
+
+
+def nuancier():
+    caps = []
+    for k, c in enumerate(VERNIS):
+        caps.append(f"""<g id="cap{k}"><g id="cap{k}-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="{c}"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g>""")
+    return f"""<div class="obj" id="nuancier"><svg viewBox="0 0 640 520" width="640" height="520">
+      {"".join(caps)}
+      <circle class="c" cx="{PIVOT[0]}" cy="{PIVOT[1]}" r="24" fill="none" stroke="#B9B2A6" stroke-width="10"/>
     </svg></div>"""
 
-# repose-main : boudin de simili cuir noir, couture, creux laissé par le poignet
-COUSSIN = """<div class="obj" id="coussin"><svg viewBox="0 0 780 300" width="780" height="300">
-      <defs><rect id="sil-coussin" x="0" y="0" width="780" height="300" rx="150"/></defs>
-      <use href="#sil-coussin" fill="#2B251F"/>
-      <rect class="c" x="56" y="44" width="668" height="92" rx="46" fill="#3B342C"/>
-      <rect x="22" y="22" width="736" height="256" rx="128" fill="none" stroke="#6F695F" stroke-width="3" stroke-dasharray="9 9" opacity=".75"/>
-      <ellipse id="creux" cx="360" cy="158" rx="170" ry="74" fill="#16120E"/>
-      <ellipse id="creux-bord" cx="352" cy="140" rx="150" ry="44" fill="#211C17"/>
-      {TEX}
+
+# lime à ongles (178 × 19 mm) et disques de coton (57 mm), décor FIXE de la moitié basse : ils ne bougent jamais
+def lime(id_):
+    return f"""<div class="obj decor" id="{id_}"><svg viewBox="0 0 620 70" width="620" height="70">
+      <defs><rect id="sil-{id_}" x="0" y="0" width="620" height="70" rx="35"/></defs>
+      <use href="#sil-{id_}" fill="#B8A69C"/>
+      <rect class="c" x="6" y="6" width="608" height="58" rx="29" fill="#C7B6AC"/>
+      <use href="#sil-{id_}" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/>
     </svg></div>"""
 
-TICKET_L = [("t-nom", "Ongles Garance"), ("", "Pose gel"), ("t-tot", "10:42   35,00 €")]
+
+def coton(id_):
+    return f"""<div class="obj decor" id="{id_}"><svg viewBox="0 0 194 194" width="194" height="194">
+      <defs><pattern id="pique-{id_}" patternUnits="userSpaceOnUse" width="15" height="15"><circle cx="7.5" cy="7.5" r="2.3" fill="#E7E1D6"/></pattern>
+      <clipPath id="clip-{id_}"><circle cx="97" cy="97" r="86"/></clipPath></defs>
+      <circle cx="97" cy="97" r="97" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="194" height="194" fill="url(#pique-{id_})" clip-path="url(#clip-{id_})"/>
+    </svg></div>"""
+
+
+TICKET_L = [("t-nom", "Ongles Garance"), ("t-tot", "10:42   35,00 €")]   # 2 lignes : tout tient au-dessus de y 1248
 
 
 def ticket():
@@ -186,7 +206,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 .c{filter:drop-shadow(0 1.5px 1.2px rgba(38,32,25,.26))}
 
 /* les fiches : cartes de papier épais, dans notre DA (jamais une interface Google) */
-.fiche{width:820px;padding:36px 46px 40px;border-radius:7px;background:#FFFDF8 url("assets/textures/papier.png") 0 0/512px 512px;
+.fiche{width:800px;padding:36px 46px 40px;border-radius:7px;background:#FFFDF8 url("assets/textures/papier.png") 0 0/512px 512px;
        background-blend-mode:multiply}
 .f-tete{display:flex;justify-content:space-between;align-items:center;height:48px}
 .f-nom{font-size:36px;color:#6F695F;letter-spacing:-.005em}
@@ -199,14 +219,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 .cpt-bande{display:flex;flex-direction:column}
 .cpt-bande span{display:block;height:104px;line-height:104px}
 #fiche-a{left:130px;top:395px;transform:rotate(-1.2deg)}
-#fiche-b{left:120px;top:850px}
+#fiche-b{left:140px;top:850px}
 #fiche-a2{left:130px;top:3670px}
 
-#flacon{left:740px;top:880px}
-#lampe{left:195px;top:1600px}
-#coussin{left:150px;top:1600px}
-/* la flaque de lumière devant l'ouverture de la lampe (blanc froid des lampes LED), éteinte au bip */
-#flaque{display:none}
+#flacon{left:770px;top:2330px}
+#nuancier{left:90px;top:2140px}
+/* décor fixe, sous la zone du message (y > 1248) : jamais animé, ne compte pas parmi les éléments à lire */
+#lime-1{left:150px;top:1450px;transform:rotate(-9deg)}
+#coton-1{left:700px;top:1300px}
+#coton-2{left:820px;top:1385px}
+#lime-2{left:330px;top:4720px;transform:rotate(7deg)}
+#coton-4{left:660px;top:2950px}
+#lime-3{left:150px;top:3020px;transform:rotate(11deg)}
+#coton-3{left:120px;top:4560px}
 
 /* le ticket de caisse : papier thermique, police de reçu (celle du film « Le ticket ») */
 #ticket{left:520px;top:3200px}
@@ -298,7 +323,19 @@ def iphone():
   tl.fromTo("#tel", { scale: 0.992 }, { scale: 1, duration: 0.14, ease: "power1.out", immediateRender: false }, TEL.tel + 0.55);""")
     js = js.replace(sortie, """tl.fromTo("#tel", { scale: 1, "--ox": 3, "--oy": 6, "--ob": 10, "--oa": 0.26 }, { scale: 1.035, "--ox": 12, "--oy": 30, "--ob": 36, "--oa": 0.15, duration: 0.14, ease: "power2.out", immediateRender: false }, TEL.sortie);
   tl.fromTo("#tel", { x: 0, y: 0, rotation: 0 }, { x: 90, y: 1450, rotation: 5, duration: 0.42, ease: "power3.in", immediateRender: false }, TEL.sortie + 0.12);""")
-    # le doigt passe sur les étoiles : déjà au point (02/12) ; la mention s'efface pendant le téléphone (IA.MENTION)
+    # étoiles (audit C8) : UN appui sur la 5e étoile, puis les cinq se remplissent en cascade rapide (0,05 s) ; jamais
+    # trois étoiles figées sous un doigt qui balaie. Page d'avis : gabarit des films Réputation, inchangé.
+    i = js.index('  tl.set("#doigt-etoiles", { x: 0 }, 0);')
+    j = js.index("\n", js.index('tl.fromTo("#w-publier"')) + 1
+    js = js[:i] + """  tl.set("#doigt-etoiles", { x: PAS_ETOILE * 4 }, 0);
+  tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.04);
+  for (let k = 0; k < 5; k++)
+    tl.fromTo("#we" + k, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: false }, te + 0.05 * k);
+  tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.16);
+  tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.32);
+""" + js[j:]
+    # la mention s'efface pendant le téléphone (IA.MENTION)
     return css, html, js
 
 
@@ -306,8 +343,7 @@ def page():
     css_tel, html_tel, js_tel = iphone()
     d = M["duree"]
     F, P, C, S, R, Fi = M["fiches"], M["poste"], M["caisse"], M["sms"], M["resultat"], M["fin"]
-    sil = {"flacon": "sil-flacon", "lampe": "sil-lampe", "coussin": "sil-coussin"}
-    obj = {n: v.replace("{TEX}", tex(sil[n], 0, 0)) for n, v in (("flacon", FLACON), ("lampe", LAMPE), ("coussin", COUSSIN))}
+    obj = {"flacon": FLACON.replace("{TEX}", tex("sil-flacon", 0, 0))}
     html = f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -316,7 +352,7 @@ def page():
 <title>Vokio Réputation · Style A · Nature morte · onglerie</title>
 <!-- Fabriqué par outils/fabriquer.py (12/12/2026) : NE PAS éditer à la main. Comptoir vu de dessus, objets en papier
      découpé posés par une main hors champ (15 i/s), texte, app et iPhone à 30 i/s. Établissement fictif. -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="assets/gsap.min.js"></script><!-- GSAP 3.14.2 en copie locale : le rendu ne dépend plus du réseau -->
 <style>{CSS}{css_tel}
 </style>
 </head>
@@ -332,17 +368,18 @@ def page():
   </section>
 
   <section id="s-mention" class="scene clip" data-start="0" data-duration="{d}" data-track-index="8">
-    <p id="mention">Établissement fictif</p>
+    <p id="mention">Établissements fictifs</p>
   </section>
 
   <section id="s-table" class="scene clip" data-start="0" data-duration="{d}" data-track-index="0">
     <div id="table">
+      {lime("lime-1")}{coton("coton-1")}{coton("coton-2")}
       {fiche("fiche-a", "Ongles Garance", 5.0, "5,0 étoiles.", "13 avis.")}
-      {obj["flacon"]}
       {fiche("fiche-b", "Nail Studio Lys", 4.8, f"La voisine{NB}:", "4,8 et 212 avis.", i1=True)}
-      {obj["coussin"]}
-      <div id="flaque"></div>
-      {obj["lampe"]}
+      {nuancier()}
+      {obj["flacon"]}
+      {lime("lime-3")}{coton("coton-4")}
+      {lime("lime-2")}{coton("coton-3")}
       {ticket()}
       <div class="obj" id="form"><img id="planche" src="assets/captures/saisie-planche-ines.png" alt=""></div>
       {fiche("fiche-a2", "Ongles Garance", 5.0, "5,0 étoiles.", "", compteur=True)}
@@ -396,27 +433,28 @@ def page():
   const reprend = (sel, t, dx, dy, r, dr) => {{
     const L = M.leve, A = M.part;
     tl.fromTo(sel, {{ scale: 1, ...POSE }}, {{ scale: 1.04, ...TENU, duration: L, ease: apas("power2.out", L), immediateRender: false }}, t);
-    tl.fromTo(sel, {{ x: 0, y: 0, rotation: r }}, {{ x: dx, y: dy, rotation: r + dr, duration: A, ease: apas("power3.in", A), immediateRender: false }}, t + L);
+    tl.fromTo(sel, {{ x: 0, y: 0, rotation: r }}, {{ x: dx, y: dy, rotation: r + dr, duration: A, ease: apas("power2.in", A), immediateRender: false }}, t + L);
     tl.set(sel, {{ autoAlpha: 0 }}, t + L + A);
   }};
   // ── légendes : mot par mot sous leur cache (30 i/s) ──
   const entre = (id, t, t2) => {{
-    tl.fromTo(`#${{id}} .s1`, {{ yPercent: 160 }}, {{ yPercent: 0, duration: 0.6, ease: P3o, stagger: 0.06, immediateRender: false }}, t);
+    // (audit D1 : pendant la montée sous le cache, l'accent de « À » ou le haut des lettres restaient seuls deux images ;
+    //  le mot apparaît désormais en fondu pendant qu'il monte)
+    tl.fromTo(`#${{id}} .s1`, {{ yPercent: 160, opacity: 0 }}, {{ yPercent: 0, opacity: 1, duration: 0.6, ease: P3o, stagger: 0.06, immediateRender: false }}, t);
     if (document.getElementById(id).querySelector(".s2"))
-      tl.fromTo(`#${{id}} .s2`, {{ yPercent: 160 }}, {{ yPercent: 0, duration: 0.65, ease: P3o, stagger: 0.06, immediateRender: false }}, t2 === undefined ? t + 0.28 : t2);
+      tl.fromTo(`#${{id}} .s2`, {{ yPercent: 160, opacity: 0 }}, {{ yPercent: 0, opacity: 1, duration: 0.65, ease: P3o, stagger: 0.06, immediateRender: false }}, t2 === undefined ? t + 0.28 : t2);
   }};
   const sort = (sel, t) => tl.fromTo(sel, {{ y: 0, opacity: 1 }}, {{ y: -50, opacity: 0, duration: 0.35, ease: P3i, stagger: 0.04, immediateRender: false }}, t);
-  document.querySelectorAll(".situ .w").forEach(w => gsap.set(w, {{ yPercent: 160 }}));
+  document.querySelectorAll(".situ .w").forEach(w => gsap.set(w, {{ yPercent: 160, opacity: 0 }}));
 
-  // 1 · l'accroche : la fiche d'Ongles Garance est déjà posée (image 0) ; on pose un flacon de vernis à côté
+  // 1 · l'accroche : la fiche d'Ongles Garance est déjà posée (image 0), avec le décor fixe du comptoir en bas
   tl.set("#fiche-a", {{ rotation: -1.2 }}, 0);
-  pose("#flacon", M.fiches.flacon, 420, 140, 24, 14);
-  // 2 · la voisine : le flacon est repris, sa fiche est posée sous la nôtre
-  reprend("#flacon", M.fiches.flacon_reprise, 520, 60, 24, 10);
+  // 2 · la voisine : sa fiche est posée sous la nôtre
   pose("#fiche-b", M.fiches.b, 160, 760, 1.4, 5);
-  // 3 · « Devinez qui on choisit. » : c'est sa fiche qu'on emporte
+  // 3 · « Devinez qui on choisit. » : c'est sa fiche qu'on emporte, vers la droite, en 8 positions (sans passer sur
+  //     la nôtre ; audit C2 : elle disparaissait en une image)
   entre("situ-devinez", M.fiches.devinez);
-  reprend("#fiche-b", M.fiches.b_reprise, 640, -1050, 1.4, 9);
+  reprend("#fiche-b", M.fiches.b_reprise, 1180, -90, 1.4, 7);
   sort("#situ-devinez", M.fiches.devinez_sortie);
 
   // panoramiques : la caméra parcourt le comptoir
@@ -425,22 +463,19 @@ def page():
   tl.set(["#fond", "#table"], {{ y: 0 }}, 0);
   pan(M.pan1.debut, M.pan1.duree, 0, -1600);
 
-  // 4 · le poste : lampe allumée, minuteur à 1, le poignet encore sur le repose-main ; bip, la lampe s'éteint
-  gsap.set("#lampe", {{ y: 470 }}); gsap.set("#coussin", {{ y: 930 }}); gsap.set("#flaque", {{ y: 900 }});
-  entre("situ-ravies", M.poste.ravies, M.poste.oublient);   // la seconde ligne attend le bip et la main qui part
-  const minuteur = document.getElementById("minuteur");
-  // le chiffre du minuteur : trois textes superposés, un seul visible (jamais de texte réécrit au rendu)
-  ["00", "60"].forEach((v, k) => {{ const c = minuteur.cloneNode(); c.id = "minuteur-" + v; c.textContent = v; c.setAttribute("opacity", "0"); minuteur.after(c); }});
-  tl.set("#minuteur", {{ opacity: 1 }}, 0);
-  tl.set("#minuteur", {{ opacity: 0 }}, M.poste.bip);
-  tl.set("#minuteur-00", {{ opacity: 1 }}, M.poste.bip);
-  tl.set("#minuteur-00", {{ opacity: 0 }}, M.poste.bip + 0.4);
-  tl.set("#minuteur-60", {{ opacity: 1 }}, M.poste.bip + 0.4);
-  tl.set(["#interieur"], {{ visibility: "visible" }}, 0);
-  tl.set(["#interieur"], {{ visibility: "hidden" }}, M.poste.bip);
-  // la cliente retire sa main : le creux du repose-main se regonfle (à pas)
-  tl.fromTo(["#creux", "#creux-bord"], {{ opacity: 1 }}, {{ opacity: 0, duration: 0.53, ease: apas("power2.out", 0.53), immediateRender: false }}, M.poste.creux);
-  tl.fromTo("#coussin", {{ scaleY: 0.985 }}, {{ scaleY: 1, duration: 0.53, ease: apas("back.out(2)", 0.53), immediateRender: false }}, M.poste.creux);
+  // 4 · le poste : le nuancier ouvert ; la capsule solaire (la couleur choisie) sort un peu de l'éventail, le flacon de
+  //     cette couleur est posé à côté ; puis l'éventail se referme : la pose est finie, la cliente est partie
+  entre("situ-ravies", M.poste.ravies, M.poste.oublient);
+  const ANG = {ANGLES}, PIV = "{PIVOT[0]} {PIVOT[1]}";
+  ANG.forEach((a, k) => tl.set(`#cap${{k}}`, {{ rotation: a, svgOrigin: PIV }}, 0));
+  tl.set("#cap{CHOISIE}-in", {{ y: 0 }}, 0);
+  tl.fromTo("#cap{CHOISIE}-in", {{ y: 0 }}, {{ y: -46, duration: 0.4, ease: apas("back.out(1.4)", 0.4), immediateRender: false }}, M.poste.choisie);
+  pose("#flacon", M.poste.flacon, 420, 160, 10, 12);
+  {{
+    const t = M.poste.ferme, D = 0.6;
+    tl.fromTo("#cap{CHOISIE}-in", {{ y: -46 }}, {{ y: 0, duration: 0.27, ease: apas("power2.in", 0.27), immediateRender: false }}, t);
+    ANG.forEach((a, k) => tl.fromTo(`#cap${{k}}`, {{ rotation: a }}, {{ rotation: a * 0.06, svgOrigin: PIV, duration: D, ease: apas("back.out(1.2)", D), immediateRender: false }}, t + 0.2));
+  }}
   sort("#situ-ravies", M.poste.sortie);
   pan(M.pan2.debut, M.pan2.duree, -1600, -3200);
 
@@ -474,7 +509,7 @@ def page():
   {{
     const t = M.caisse.carte_reprise, L = M.leve, A = M.part;
     tl.fromTo("#form", {{ scale: 0.78, ...POSE }}, {{ scale: 0.78 * 1.04, ...TENU, duration: L, ease: apas("power2.out", L), immediateRender: false }}, t);
-    tl.fromTo("#form", {{ x: 0, y: 520, rotation: 0 }}, {{ x: -900, y: 520 + 180, rotation: -8, duration: A, ease: apas("power3.in", A), immediateRender: false }}, t + L);
+    tl.fromTo("#form", {{ x: 0, y: 520, rotation: 0 }}, {{ x: -900, y: 520 + 180, rotation: -8, duration: A, ease: apas("power2.in", A), immediateRender: false }}, t + L);
     tl.set("#form", {{ autoAlpha: 0 }}, t + L + A);
   }}
   sort("#situ-caisse", M.caisse.sortie);
@@ -491,13 +526,14 @@ def page():
   // (posé 5 ms avant l'image : à l'instant exact, l'arrondi faisait parfois tomber le changement sur l'image suivante)
   M.tics.forEach((t, k) => tl.set(".cpt-bande", {{ y: -104 * (k + 1) }}, t - 0.005));
   sort("#situ-resultat", M.resultat.sortie);
-  reprend("#fiche-a2", M.resultat.reprise, 0, -1100, -1.2, -4);
+  reprend("#fiche-a2", M.resultat.reprise, 60, 1450, -1.2, 5);   // emportée vers le BAS : elle ne croise pas le wordmark qui arrive en haut
 
   // 8 · la fin
   tl.fromTo("#halo", {{ opacity: 0, scale: 0.86 }}, {{ opacity: 1, scale: 1, duration: 1.3, ease: "sine.out" }}, M.fin.halo);
-  tl.fromTo("#mot-a", {{ clipPath: "inset(-30% 114% -30% -14%)" }}, {{ clipPath: "inset(-30% -14% -30% -14%)", duration: 0.7, ease: P3o }}, M.fin.mot);
-  tl.fromTo(["#mot-i", "#mot-o"], {{ clipPath: "inset(-30% 114% -30% -14%)" }}, {{ clipPath: "inset(-30% -14% -30% -14%)", duration: 0.42, ease: P3o, stagger: 0.11 }}, M.fin.mot + 0.42);
-  tl.fromTo("#mot-pt", {{ scale: 0, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.45, ease: P3o }}, M.fin.mot + 0.9);
+  // le wordmark entier d'un coup, point solaire compris (audit C3 : l'écriture lettre à lettre donnait « Vol » puis
+  // « Vokıo » sans point) ; le point fait seulement un petit battement après
+  tl.fromTo("#mot", {{ opacity: 0, y: 26 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: P3o }}, M.fin.mot);
+  tl.fromTo("#mot-pt", {{ scale: 1 }}, {{ scale: 1.35, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }}, M.fin.mot + 0.35);
   tl.fromTo("#sous .r", {{ yPercent: 160 }}, {{ yPercent: 0, duration: 0.7, ease: P3o }}, M.fin.sous);
   tl.fromTo("#cta", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: P3o }}, M.fin.cta);
   tl.fromTo("#site", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }}, M.fin.site);

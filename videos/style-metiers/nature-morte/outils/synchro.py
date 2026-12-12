@@ -26,9 +26,8 @@ M = json.loads((ICI / "minutage.json").read_text())
 K = M["contacts"]
 # (nom, instant prévu, genre, zone x0, y0, x1, y1 en px 1080 × 1920)
 EVTS = [
-    ("flacon posé", K["flacon"], "pose", (600, 800, 1080, 1300)),
     ("fiche B posée", K["fiche_b"], "pose", (100, 820, 1000, 1260)),
-    ("bip, minuteur à 00", M["poste"]["bip"], "etat", (420, 740, 660, 900)),
+    ("flacon posé (poste)", K["flacon"], "pose", (700, 700, 1000, 1100)),
     ("carte de l'app posée", K["carte_app"], "pose", (100, 480, 960, 1160)),
     ("clic du bouton", M["caisse"]["presse"], "etat", (140, 960, 940, 1070)),
     ("SMS reçu", M["sms"]["bulle"], "etat", (180, 930, 900, 1250)),

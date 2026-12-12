@@ -45,47 +45,43 @@ ombre qui s'allonge, +4 %), puis part vers un bord (0,30 s, power3.in). Jamais d
 **Zones de sécurité.** Tout ce qui compte dans x 100-940, y 270-1248. Mention « Établissement fictif » en Geist 36 px
 #6F695F à top 1840, présente en continu, effacée pendant l'iPhone.
 
-## Les plans (secondes, état final après corrections ; « p » = à pas 15 i/s, « c » = continu 30 i/s)
+## Les plans (version après audit, 29,0 s ; « p » = à pas 15 i/s, « c » = continu 30 i/s)
 
-Source unique : `outils/fabriquer.py` (dictionnaire M) → `minutage.json`, relu par `outils/son.py`.
+Source unique : `outils/fabriquer.py` (dictionnaire M) → `minutage.json`, relu par `outils/son.py`. Temps de lecture
+visés : ≈ 0,35 s par mot + 0,5 s ; SMS ≥ 4,5 s ; « C’est noté » ≥ 1,5 s ; prix et adresse ≥ 3 s.
+La première version (22 s, lampe LED) est décrite dans l'historique git ; l'audit l'a remplacée.
 
 | Instant | Plan | Ce qu'on voit | Son |
 |---|---|---|---|
-| 0,0 | 1 Accroche | Comptoir ; fiche A « Ongles Garance », 5 étoiles, « 5,0 étoiles. » / « 13 avis. » (y 395-760), déjà posée : accroche lisible à l'image 0 | musique dès 0 (lit-1 à partir du temps 11, entrée adoucie 0,25 s) |
-| 0,20-0,60 p | | Flacon de vernis solaire posé en bas à droite (contact 0,60) | glissement + toc à 0,60 |
-| 1,20-1,67 p | 2 Voisine | Le flacon est repris (soulevé 0,13 s, part à droite) | glissement |
-| 1,67-2,07 p | | Fiche B « Nail Studio Lys », 4,8 étoiles, « La voisine : » / « 4,8 et 212 avis. » posée sous A (contact 2,07) | papier + contact à 2,07 |
-| 3,10 c | 3 Choix | « Devinez qui on choisit. » (le groove entre à 3,1 s) | |
-| 3,87-4,33 p | | Fiche B soulevée puis emportée vers le haut à droite : c'est elle qu'on choisit | papier |
-| 4,35 c | | légende sortie | |
-| 4,47-5,17 c | panoramique | Le comptoir glisse jusqu'au poste (caméra continue, power3.inOut) | souffle à peine audible |
-| 5,15 c | 4 Poste | Lampe LED, minuteur « 01 », repose-main creusé ; « Vos clientes sont ravies. » | |
-| 6,07 | | Bip : « 00 » puis « 60 » à 6,47, l'intérieur éclairé de la lampe s'éteint | bip-bip 6,07 |
-| 6,33-6,87 p | | Le creux du repose-main se regonfle (la cliente a retiré sa main) | bulle douce |
-| 6,45 c | | « Elles oublient de le dire. » | |
-| 7,27-7,97 c | panoramique | Le comptoir glisse jusqu'à la caisse ; ticket « Ongles Garance / Pose gel / 10:42 35,00 € » | souffle |
-| 8,00 c | 5 Caisse | « À l’encaissement, » / « son numéro. » | |
-| 8,07-8,47 p | | Carte de l'app (vraie capture) posée au-dessus du ticket (contact 8,47) | papier + contact |
-| 8,60-9,38 c | | 06 39 98 41 78 tapé (14 états, 0,06 s) | 14 touches |
-| 9,50-9,74 c | | « Inès » (4 états montés sur la vraie capture, banc étalonné à 75 dB) | 4 touches |
-| 9,73-10,13 p | | Le ticket est tiré de sous la carte : la cliente part avec | ticket qui glisse |
-| 9,90 / 10,10 / 10,25 c | | Rempli, bouton enfoncé, « C’est noté : le SMS partira aujourd’hui à 12:42. » | clic 10,10 |
-| 10,87-11,33 p | | La carte est reprise ; légende sortie à 10,90 | papier |
-| 11,20 c | 6 SMS | « Deux heures plus tard, » / « vernis sec : » | |
-| 11,40-11,95 c | | L'iPhone (vrai, Messages d'iOS) posé à plat, de biais puis droit, ombre qui se resserre | verre qui glisse + contact |
-| 12,10 c | | SMS reçu à 12:42, texte exact | notification |
-| 14,40 / 14,70 c | | Toucher du lien, Safari s'ouvre (page d'avis, « Ongles Garance », « Inès Morel ») | toucher |
-| 15,15-15,83 c | | 5 étoiles (0,17 s chacune), « Publier » passe au bleu | montée |
-| 16,45-16,99 c | | L'iPhone est repris et sort par le bas ; légende sortie | |
-| 16,85 c | 7 Résultat | « En 2 mois : » | |
-| 17,00-17,40 p | | La fiche A revient (contact 17,40), « 13 avis. » | papier + contact |
-| 17,50-18,70 c | | 13 → 41 avis, un par image au plus (sine.inOut), accord final de la musique à 18,75 | 28 tics, le dernier plus présent |
-| 19,00 / 19,07-19,53 | | Légende sortie, fiche reprise vers le haut | papier |
-| 19,45 c | 8 Fin | Halo solaire, « Vokıo » (copie du site), « Réputation » 20,2, « Dès 19,99 € par mois » 20,6, « vokio.fr/avis » 20,95 | scintillement 20,45 |
-| 22,00 | | fin (660 images) | fondu 1 s |
-
-Éléments simultanés (hors mention et comptoir) : au plus 3 (fiche A + flacon ; A + B ; légende + A + B ; légende + lampe
-+ repose-main ; légende + carte + ticket ; légende + iPhone ; légende + fiche ; mot + prix + adresse).
+| 0,0 | 1 Accroche | Fiche A « 5,0 étoiles. / 13 avis. » déjà posée ; décor fixe en bas (lime, deux cotons) | musique (lit-1 dès le temps 12) |
+| 1,20-1,60 p | 2 Voisine | Fiche B « La voisine : / 4,8 et 212 avis. » posée sous A | papier + contact 1,60 |
+| 3,95 c | 3 Choix | « Devinez qui on choisit. » (lisible ~4,2 → 6,0) | |
+| 5,00-5,67 p | | Fiche B soulevée puis emportée vers la droite en 8 positions | papier |
+| 6,07-6,77 c | panoramique | vers le poste | souffle |
+| 6,75 c | 4 Poste | Nuancier de capsules ouvert ; « Vos clientes sont ravies. » | |
+| 7,07 p | | La capsule solaire (sa couleur) sort de l'éventail | glissement |
+| 7,53-7,93 p | | Le flacon de cette couleur est posé à côté | glissement + toc de verre |
+| 8,70 c | | « Elles oublient de le dire. » (lisible jusqu'à 10,95) | |
+| 9,47-10,27 p | | La capsule rentre, l'éventail se referme : la pose est finie | papier + petit contact |
+| 11,07-11,77 c | panoramique | vers la caisse (cotons, lime et ticket défilent) | souffle |
+| 11,75 c | 5 Caisse | « À l’encaissement, / son numéro. » ; ticket « Ongles Garance / 10:42 35,00 € » | |
+| 11,80-12,20 p | | Carte de l'app posée | papier + contact |
+| 12,30-13,64 c | | numéro (14 états) puis « Inès » (4 états) | touches |
+| 13,47-13,87 p | | le ticket part (la cliente s'en va) | ticket |
+| 13,65 / 13,85 / 14,00 c | | rempli, bouton enfoncé, « C’est noté : … aujourd’hui à 12:42. » (1,5 s) | clic |
+| 15,53-16,20 p | | carte reprise (chevauche de 0,2 s l'arrivée de l'iPhone : aucune image vide) | papier |
+| 15,85 c | 6 SMS | « Deux heures plus tard, / vernis sec : » | |
+| 16,00-16,55 c | | iPhone posé à plat | verre + contact |
+| 16,65 c | | SMS à 12:42 (lisible 4,5 s) | notification |
+| 21,15 / 21,45 c | | toucher du lien, Safari | toucher |
+| 21,90 c | | UN appui sur la 5e étoile, les cinq se remplissent en cascade (0,05 s), « Publier » au bleu | toucher + montée |
+| 22,75-23,29 c | | iPhone repris | verre |
+| 23,07-23,47 p | 7 Résultat | Fiche A revient ; « En 2 mois : » (23,2) | papier + contact |
+| 23,75-24,95 c | | 13 → 41 avis, un nombre par image au plus | 28 tics |
+| 25,07-25,73 p | | Fiche emportée vers le bas | papier |
+| 25,55 c | 8 Fin | Wordmark entier avec son point (fondu + montée), accord final de la musique | scintillement |
+| 25,8 / 25,95 / 26,2 c | | « Réputation », « Dès 19,99 € par mois », « vokio.fr/avis » (3 s jusqu'à la fin) | |
+| 29,0 | | fin (870 images) | fondu 0,5 s |
 
 ## Cohérence des chiffres
 Fiche A : 5,0 / 13 avis → 41 avis en 2 mois (28 avis pour ~140 clientes, 1 sur 5 : plausible). Fiche B : 4,8 / 212.

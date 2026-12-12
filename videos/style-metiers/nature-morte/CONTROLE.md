@@ -1,5 +1,57 @@
 # Style A · Nature morte · onglerie : auto-audit (12/12/2026)
 
+## Après audit (version en vigueur : 29,0 s, 870 images)
+Audit indépendant : `/root/vokio-uploads/videos/style-metiers/audit-nature-morte/RAPPORT.md` (exécution notée 5/10).
+Les sections plus bas décrivent la 1re version (22 s, lampe LED) et restent pour l'historique.
+Preuves de cette version : `/root/vokio-uploads/videos/style-metiers/controle-nature-morte/`, avec
+`zones-1..3.png`, `image-0.png`, `prix.png`, `mention.png`, `sms.png`, `synchro.txt`, `gestes.txt`, `sonie.txt` et
+`images-vides.txt`. Chaque transition a été regardée image par image (bandes de 30 images) : sortie de la fiche voisine,
+panoramiques 1 et 2, capsule et flacon, fermeture du nuancier, sortie de la carte et entrée de l'iPhone, étoiles, sortie
+de l'iPhone et retour de la fiche, passage à la fin.
+
+| Point de l'audit | État | Ce qui a été fait |
+|---|---|---|
+| B1 « Elles oublient de le dire. » 0,55 s | corrigé | durée portée à 29 s ; la 2e ligne entre à 8,70 et reste jusqu'au panoramique de 11,07 (≈ 2,1 s pleine) ; chaque phrase est calée sur ≈ 0,35 s par mot + 0,5 s |
+| B2 lampe LED (vue de face, visage, sans lumière, glyphe) | corrigé | lampe et repose-main retirés ; à la place, le **nuancier de capsules vu de dessus** (objet plat, aucune forme de visage) : la capsule solaire sort de l'éventail (la couleur choisie), le flacon de cette couleur est posé à côté, puis l'éventail se referme |
+| C1 bruitages inaudibles | corrigé | musique baissée de 5 dB sous chaque geste (40 ms avant, 0,25 s, retour en 0,12 s), bruitages remontés ; `son.py --mesurer` : **72 gestes, 0 sous le seuil** (crête ≥ +3 dB au-dessus de la musique ; tics et touches ≥ -3 dB ; souffles de caméra ≥ -6 dB) ; mesure : `gestes.txt` |
+| C2 fiche voisine qui disparaît en une image | corrigé | soulevée puis emportée vers la DROITE en 0,53 s, 8 positions à pas, sans passer sur la fiche Garance, son de papier audible |
+| C3 fin trop courte, « Vol », « Vokıo » sans point | corrigé | wordmark entier d'un coup, point compris (fondu + petite montée), le point fait un battement ; prix à 25,95 et adresse à 26,2 jusqu'à 29,0 (3 s) ; l'accord final de la musique tombe sur le wordmark et tient jusqu'au bout (fondu de 0,5 s seulement) |
+| C4 SMS 2,2 s | corrigé | SMS lisible de 16,65 à 21,15 (4,5 s) |
+| C5 « Devinez » 1,3 s | corrigé | lisible ~4,2 → 6,0 ; la fiche voisine part à 5,0, sur le côté |
+| C6 images vides (19,53 et 11,33 s) | corrigé | la fiche part pendant que le wordmark arrive, la carte de l'app pendant que l'iPhone arrive, l'iPhone pendant que la fiche revient. Détecteur (`images-vides.txt`) : il signale encore 3 images (11,50-11,57 s) au milieu du panoramique 2, mais elles montrent le ticket et un coton qui défilent (vérifié image par image). Ce sont des objets blancs sur ivoire, sous le seuil du détecteur |
+| C7 flacon sans rôle | corrigé | retiré de l'accroche ; au poste, il est la couleur choisie (même solaire que la capsule) |
+| C8 « 3 étoiles » sous un doigt qui balaie | corrigé | un seul appui sur la 5e étoile, les cinq se remplissent en cascade en 0,25 s ; page d'avis = gabarit des films Réputation, inchangé |
+| D1 accent de « À » seul pendant la révélation | corrigé | les mots montent en fondu (opacité 0 → 1) sous leur cache |
+| D2 bord des fiches à x 952, total du ticket à y 1290 | corrigé | fiches de 800 px (x 130-930) ; ticket à 2 lignes, tout au-dessus de y 1248. Débordent encore, comme dans les films 4-6 : le bas de l'iPhone et la mention |
+| D3 « Inès Morel » | laissé | décision du coordinateur : la page d'avis reste le gabarit validé (« Claire Morel » dans les films 1-6) |
+| D4 codes Google de la page d'avis | laissé | même décision (gabarit validé par Florian) |
+| D6 moitié basse vide | corrigé | décor fixe posé sur le comptoir sous y 1248 (lime 178 × 19 mm, disques de coton), jamais animé, sous la mention ; il ne s'ajoute pas aux trois éléments à lire |
+| D8 GSAP depuis le réseau | corrigé | copie locale `assets/gsap.min.js` (3.14.2) |
+| Mention | corrigé | « Établissements fictifs » (pluriel : Ongles Garance et Nail Studio Lys) |
+
+Contrôles finaux :
+- `flashs.py` : aucun.
+- Sonie du livrable : -14,1 LUFS, crête -1,3 dBTP.
+- Micro-coupures : aucune. Un seul saut de musique (temps 36 → 24 à 15,0 s), sur la même position dans la mesure.
+- Synchro (`synchro.txt`) :
+
+| Geste | Écart |
+|---|---|
+| flacon | -5 ms |
+| clic | -7 ms |
+| SMS | +13 ms |
+
+- Sur les cartes posées, la mesure trouve 67 à 100 ms. L'instrument lit la fin du petit écrasement après le contact, et la frappe qui suit fausse la lecture de la carte de l'app. Pour le 41e avis, il trouve -100 ms : il prend le passage 40 → 41 de l'image précédente.
+- Zones de sécurité : `zones-1..3.png`.
+
+Note honnête de cette version : **7/10**. La lampe et le flacon ne trahissent plus le film. Les temps de lecture sont
+tenus et chaque geste s'entend. Points encore faibles :
+1. la fermeture de l'éventail dit « fin de la pose » de façon abstraite ;
+2. le décor du bas (lime, cotons) est le même dans les deux plans de fiches ;
+3. la cadence à pas a été jugée sur des bandes d'images, pas en lecture continue sur un téléphone.
+
+## Première version (22 s), pour l'historique
+
 Livrables : `/root/vokio-uploads/videos/style-metiers/nature-morte-onglerie.mp4` (22,0 s, 660 images, 1080 × 1920,
 30 i/s, H.264 + AAC 256 k) et `/root/vokio-uploads/videos/style-metiers/nature-morte-planche.png` (8 images clés).
 Preuves : `/root/vokio-uploads/videos/style-metiers/controle-nature-morte/` (planches de zones `zones-1..3.png`,

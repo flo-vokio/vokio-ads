@@ -6,7 +6,7 @@
 <title>Vokio Réputation · Style A · Nature morte · onglerie</title>
 <!-- Fabriqué par outils/fabriquer.py (12/12/2026) : NE PAS éditer à la main. Comptoir vu de dessus, objets en papier
      découpé posés par une main hors champ (15 i/s), texte, app et iPhone à 30 i/s. Établissement fictif. -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="assets/gsap.min.js"></script><!-- GSAP 3.14.2 en copie locale : le rendu ne dépend plus du réseau -->
 <style>
 @font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/GeistMono-Regular.woff2") format("woff2");}
 @font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Geist-Regular.woff2") format("woff2");}
@@ -33,7 +33,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 .c{filter:drop-shadow(0 1.5px 1.2px rgba(38,32,25,.26))}
 
 /* les fiches : cartes de papier épais, dans notre DA (jamais une interface Google) */
-.fiche{width:820px;padding:36px 46px 40px;border-radius:7px;background:#FFFDF8 url("assets/textures/papier.png") 0 0/512px 512px;
+.fiche{width:800px;padding:36px 46px 40px;border-radius:7px;background:#FFFDF8 url("assets/textures/papier.png") 0 0/512px 512px;
        background-blend-mode:multiply}
 .f-tete{display:flex;justify-content:space-between;align-items:center;height:48px}
 .f-nom{font-size:36px;color:#6F695F;letter-spacing:-.005em}
@@ -46,14 +46,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 .cpt-bande{display:flex;flex-direction:column}
 .cpt-bande span{display:block;height:104px;line-height:104px}
 #fiche-a{left:130px;top:395px;transform:rotate(-1.2deg)}
-#fiche-b{left:120px;top:850px}
+#fiche-b{left:140px;top:850px}
 #fiche-a2{left:130px;top:3670px}
 
-#flacon{left:740px;top:880px}
-#lampe{left:195px;top:1600px}
-#coussin{left:150px;top:1600px}
-/* la flaque de lumière devant l'ouverture de la lampe (blanc froid des lampes LED), éteinte au bip */
-#flaque{display:none}
+#flacon{left:770px;top:2330px}
+#nuancier{left:90px;top:2140px}
+/* décor fixe, sous la zone du message (y > 1248) : jamais animé, ne compte pas parmi les éléments à lire */
+#lime-1{left:150px;top:1450px;transform:rotate(-9deg)}
+#coton-1{left:700px;top:1300px}
+#coton-2{left:820px;top:1385px}
+#lime-2{left:330px;top:4720px;transform:rotate(7deg)}
+#coton-4{left:660px;top:2950px}
+#lime-3{left:150px;top:3020px;transform:rotate(11deg)}
+#coton-3{left:120px;top:4560px}
 
 /* le ticket de caisse : papier thermique, police de reçu (celle du film « Le ticket ») */
 #ticket{left:520px;top:3200px}
@@ -168,24 +173,77 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <pattern id="tex-papier" patternUnits="userSpaceOnUse" width="512" height="512"><image href="assets/textures/papier.png" width="512" height="512"/></pattern>
 </defs></svg>
-<div id="root" data-composition-id="main" data-start="0" data-duration="22.0" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.0" data-width="1080" data-height="1920">
 
   <!-- le comptoir (le papier seul), puis la mention, puis ce qui est posé dessus : un objet qui passe couvre la mention -->
-  <section id="s-fond" class="scene clip" data-start="0" data-duration="22.0" data-track-index="2">
+  <section id="s-fond" class="scene clip" data-start="0" data-duration="29.0" data-track-index="2">
     <div id="fond"></div>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="22.0" data-track-index="8">
-    <p id="mention">Établissement fictif</p>
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="29.0" data-track-index="8">
+    <p id="mention">Établissements fictifs</p>
   </section>
 
-  <section id="s-table" class="scene clip" data-start="0" data-duration="22.0" data-track-index="0">
+  <section id="s-table" class="scene clip" data-start="0" data-duration="29.0" data-track-index="0">
     <div id="table">
+      <div class="obj decor" id="lime-1"><svg viewBox="0 0 620 70" width="620" height="70">
+      <defs><rect id="sil-lime-1" x="0" y="0" width="620" height="70" rx="35"/></defs>
+      <use href="#sil-lime-1" fill="#B8A69C"/>
+      <rect class="c" x="6" y="6" width="608" height="58" rx="29" fill="#C7B6AC"/>
+      <use href="#sil-lime-1" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/>
+    </svg></div><div class="obj decor" id="coton-1"><svg viewBox="0 0 194 194" width="194" height="194">
+      <defs><pattern id="pique-coton-1" patternUnits="userSpaceOnUse" width="15" height="15"><circle cx="7.5" cy="7.5" r="2.3" fill="#E7E1D6"/></pattern>
+      <clipPath id="clip-coton-1"><circle cx="97" cy="97" r="86"/></clipPath></defs>
+      <circle cx="97" cy="97" r="97" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="194" height="194" fill="url(#pique-coton-1)" clip-path="url(#clip-coton-1)"/>
+    </svg></div><div class="obj decor" id="coton-2"><svg viewBox="0 0 194 194" width="194" height="194">
+      <defs><pattern id="pique-coton-2" patternUnits="userSpaceOnUse" width="15" height="15"><circle cx="7.5" cy="7.5" r="2.3" fill="#E7E1D6"/></pattern>
+      <clipPath id="clip-coton-2"><circle cx="97" cy="97" r="86"/></clipPath></defs>
+      <circle cx="97" cy="97" r="97" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="194" height="194" fill="url(#pique-coton-2)" clip-path="url(#clip-coton-2)"/>
+    </svg></div>
       <div class="obj fiche" id="fiche-a">
       <div class="f-tete"><span class="f-nom">Ongles Garance</span><span class="f-et"><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg></span></div>
       <p class="f-l serif">5,0 étoiles.</p>
       <p class="f-l serif">13 avis.</p>
     </div>
+      <div class="obj fiche" id="fiche-b">
+      <div class="f-tete"><span class="f-nom">Nail Studio Lys</span><span class="f-et"><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><clipPath id="et-48-4"><rect x="0" y="0" width="76.8" height="100"/></clipPath><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#E4DCCD"/><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424" clip-path="url(#et-48-4)"/></svg></span></div>
+      <p class="f-l serif"><em>La voisine :</em></p>
+      <p class="f-l serif">4,8 et 212 avis.</p>
+    </div>
+      <div class="obj" id="nuancier"><svg viewBox="0 0 640 520" width="640" height="520">
+      <g id="cap0"><g id="cap0-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="#E9CBB8"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g><g id="cap1"><g id="cap1-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="#F3A6B0"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g><g id="cap2"><g id="cap2-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="#E0465A"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g><g id="cap3"><g id="cap3-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="#8E1F33"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g><g id="cap4"><g id="cap4-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="#E5701F"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g><g id="cap5"><g id="cap5-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="#B7A2DA"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g><g id="cap6"><g id="cap6-in">
+        <rect class="c" x="314" y="214" width="12" height="262" rx="6" fill="#F4EFE6"/>
+        <path class="c" d="M289 222V150C289 104 305 78 320 78S351 104 351 150V222Q320 230 289 222Z" fill="#2B2523"/>
+        <path d="M299 196V150C299 120 306 100 313 92" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g></g>
+      <circle class="c" cx="320" cy="470" r="24" fill="none" stroke="#B9B2A6" stroke-width="10"/>
+    </svg></div>
       <div class="obj" id="flacon"><svg viewBox="0 0 120 290" width="120" height="290">
       <defs><path id="sil-flacon" d="M36 0h48a10 10 0 0 1 10 10v140h-8v12h-52v-12h-8V10A10 10 0 0 1 36 0z M28 160h64a22 22 0 0 1 22 22v82a22 22 0 0 1-22 22H28a22 22 0 0 1-22-22v-82a22 22 0 0 1 22-22z"/></defs>
       <!-- verre épais (papier calque ivoire), vernis solaire dedans, reflet ; col ; long bouchon noir -->
@@ -197,35 +255,29 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
       <rect class="c" x="35" y="10" width="9" height="128" rx="4.5" fill="#4A4239"/>
       <use href="#sil-flacon" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/>
     </svg></div>
-      <div class="obj fiche" id="fiche-b">
-      <div class="f-tete"><span class="f-nom">Nail Studio Lys</span><span class="f-et"><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><clipPath id="et-48-4"><rect x="0" y="0" width="76.8" height="100"/></clipPath><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#E4DCCD"/><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424" clip-path="url(#et-48-4)"/></svg></span></div>
-      <p class="f-l serif"><em>La voisine :</em></p>
-      <p class="f-l serif">4,8 et 212 avis.</p>
-    </div>
-      <div class="obj" id="coussin"><svg viewBox="0 0 780 300" width="780" height="300">
-      <defs><rect id="sil-coussin" x="0" y="0" width="780" height="300" rx="150"/></defs>
-      <use href="#sil-coussin" fill="#2B251F"/>
-      <rect class="c" x="56" y="44" width="668" height="92" rx="46" fill="#3B342C"/>
-      <rect x="22" y="22" width="736" height="256" rx="128" fill="none" stroke="#6F695F" stroke-width="3" stroke-dasharray="9 9" opacity=".75"/>
-      <ellipse id="creux" cx="360" cy="158" rx="170" ry="74" fill="#16120E"/>
-      <ellipse id="creux-bord" cx="352" cy="140" rx="150" ry="44" fill="#211C17"/>
-      <use href="#sil-coussin" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/>
+      <div class="obj decor" id="lime-3"><svg viewBox="0 0 620 70" width="620" height="70">
+      <defs><rect id="sil-lime-3" x="0" y="0" width="620" height="70" rx="35"/></defs>
+      <use href="#sil-lime-3" fill="#B8A69C"/>
+      <rect class="c" x="6" y="6" width="608" height="58" rx="29" fill="#C7B6AC"/>
+      <use href="#sil-lime-3" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/>
+    </svg></div><div class="obj decor" id="coton-4"><svg viewBox="0 0 194 194" width="194" height="194">
+      <defs><pattern id="pique-coton-4" patternUnits="userSpaceOnUse" width="15" height="15"><circle cx="7.5" cy="7.5" r="2.3" fill="#E7E1D6"/></pattern>
+      <clipPath id="clip-coton-4"><circle cx="97" cy="97" r="86"/></clipPath></defs>
+      <circle cx="97" cy="97" r="97" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="194" height="194" fill="url(#pique-coton-4)" clip-path="url(#clip-coton-4)"/>
     </svg></div>
-      <div id="flaque"></div>
-      <div class="obj" id="lampe"><svg viewBox="0 0 690 560" width="690" height="560">
-      <defs><path id="sil-lampe" d="M70 560H40a20 20 0 0 1-20-20V250C20 110 165 20 345 20s325 90 325 230v290a20 20 0 0 1-20 20h-30v-34H100v34z"/></defs>
-      <use href="#sil-lampe" fill="#FFFDF8"/>
-      <path class="c" d="M345 62c-150 0-276 80-276 196v262h552V258c0-116-126-196-276-196z" fill="#F7F3EA"/>
-      <rect class="c" x="100" y="520" width="490" height="12" rx="4" fill="#E6DFD2"/>
-      <rect id="interieur-off" x="100" y="532" width="490" height="28" fill="#CFC7B8"/>
-      <rect id="interieur" x="100" y="532" width="490" height="28" fill="#F4F6FF"/>
-      <rect class="c" x="262" y="300" width="166" height="96" rx="16" fill="#262019"/>
-      <text id="minuteur" x="345" y="368" text-anchor="middle" font-family="Geist Mono" font-size="58" fill="#FFF7E6" letter-spacing="2">01</text>
-      <circle class="c" cx="205" cy="348" r="22" fill="#ECE6DA"/>
-      <circle class="c" cx="485" cy="348" r="22" fill="#ECE6DA"/>
-      <use href="#sil-lampe" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/>
+      <div class="obj decor" id="lime-2"><svg viewBox="0 0 620 70" width="620" height="70">
+      <defs><rect id="sil-lime-2" x="0" y="0" width="620" height="70" rx="35"/></defs>
+      <use href="#sil-lime-2" fill="#B8A69C"/>
+      <rect class="c" x="6" y="6" width="608" height="58" rx="29" fill="#C7B6AC"/>
+      <use href="#sil-lime-2" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/>
+    </svg></div><div class="obj decor" id="coton-3"><svg viewBox="0 0 194 194" width="194" height="194">
+      <defs><pattern id="pique-coton-3" patternUnits="userSpaceOnUse" width="15" height="15"><circle cx="7.5" cy="7.5" r="2.3" fill="#E7E1D6"/></pattern>
+      <clipPath id="clip-coton-3"><circle cx="97" cy="97" r="86"/></clipPath></defs>
+      <circle cx="97" cy="97" r="97" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="194" height="194" fill="url(#pique-coton-3)" clip-path="url(#clip-coton-3)"/>
     </svg></div>
-      <div class="obj" id="ticket"><div class="t-papier"><p class="t-nom">Ongles Garance</p><p class="">Pose gel</p><p class="t-tot">10:42   35,00 €</p></div></div>
+      <div class="obj" id="ticket"><div class="t-papier"><p class="t-nom">Ongles Garance</p><p class="t-tot">10:42   35,00 €</p></div></div>
       <div class="obj" id="form"><img id="planche" src="assets/captures/saisie-planche-ines.png" alt=""></div>
       <div class="obj fiche" id="fiche-a2">
       <div class="f-tete"><span class="f-nom">Ongles Garance</span><span class="f-et"><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg></span></div>
@@ -235,7 +287,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
     </div>
   </section>
 
-  <section id="s-legendes" class="scene clip" data-start="0" data-duration="22.0" data-track-index="1">
+  <section id="s-legendes" class="scene clip" data-start="0" data-duration="29.0" data-track-index="1">
     <p class="situ serif" id="situ-devinez"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Devinez</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">qui</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">on</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">choisit.</span></span></span></p>
     <p class="situ serif" id="situ-ravies"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Vos</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">clientes</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">sont</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">ravies.</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">Elles</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">oublient</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">de</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">le</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">dire.</span></span></em></p>
     <p class="situ serif" id="situ-caisse"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">À</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">l’encaissement,</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">son</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">numéro.</span></span></em></p>
@@ -243,7 +295,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
     <p class="situ serif" id="situ-resultat"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">En</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">2</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">mois :</span></span></span></p>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="19.4" data-duration="2.6" data-track-index="6">
+  <section id="s-fin" class="scene clip" data-start="25.35" data-duration="3.65" data-track-index="6">
     <div id="halo"></div>
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
@@ -254,7 +306,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   </section>
 
   <!-- le SMS dans un vrai iPhone, le toucher sur le lien, la page d'avis (30/11, outils/iphone_avis.py) -->
-  <section id="s-tel" class="scene clip" data-start="11.35" data-duration="5.7" data-track-index="9">
+  <section id="s-tel" class="scene clip" data-start="15.95" data-duration="7.4" data-track-index="9">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -296,7 +348,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 </div>
 <script>
 (function(){
-  const M = {"duree": 22.0, "pose": 0.4, "leve": 0.1333, "part": 0.3333, "fiches": {"flacon": 0.2, "flacon_reprise": 1.2, "b": 1.6667, "devinez": 3.1, "b_reprise": 3.8667, "devinez_sortie": 4.35}, "pan1": {"debut": 4.4667, "duree": 0.7}, "poste": {"ravies": 5.15, "bip": 6.0667, "creux": 6.3333, "oublient": 6.45, "sortie": 7.2}, "pan2": {"debut": 7.2667, "duree": 0.7}, "caisse": {"legende": 8.0, "carte": 8.0667, "numero": 8.6, "pas": 0.06, "prenom": 9.5, "pas_prenom": 0.08, "pleine": 9.9, "presse": 10.1, "note": 10.25, "ticket": 9.7333, "carte_reprise": 10.8667, "sortie": 10.9}, "sms": {"legende": 11.2, "tel": 11.4, "bulle": 12.1, "toucher": 14.4, "etoiles": 15.15, "sortie": 16.45}, "resultat": {"legende": 16.85, "fiche": 17.0, "compte": 17.45, "fin_compte": 18.7, "sortie": 19.0, "reprise": 19.0667}, "fin": {"halo": 19.45, "mot": 19.55, "sous": 20.2, "cta": 20.6, "site": 20.95}, "contacts": {"flacon": 0.6, "fiche_b": 2.0667, "carte_app": 8.4667, "fiche_retour": 17.4}, "tics": [17.6, 17.6667, 17.7, 17.7667, 17.8, 17.8333, 17.8667, 17.9, 17.9333, 17.9667, 18.0, 18.0333, 18.0667, 18.1, 18.1333, 18.1667, 18.2, 18.2333, 18.2667, 18.3, 18.3333, 18.3667, 18.4, 18.4333, 18.4667, 18.5, 18.5333, 18.7]};
+  const M = {"duree": 29.0, "pose": 0.4, "leve": 0.1333, "part": 0.5333, "fiches": {"b": 1.2, "devinez": 3.95, "b_reprise": 5.0, "devinez_sortie": 6.0}, "pan1": {"debut": 6.0667, "duree": 0.7}, "poste": {"ravies": 6.75, "choisie": 7.0667, "flacon": 7.5333, "oublient": 8.7, "ferme": 9.4667, "sortie": 10.95}, "pan2": {"debut": 11.0667, "duree": 0.7}, "caisse": {"legende": 11.75, "carte": 11.8, "numero": 12.3, "pas": 0.06, "prenom": 13.2, "pas_prenom": 0.08, "ticket": 13.4667, "pleine": 13.65, "presse": 13.85, "note": 14.0, "carte_reprise": 15.5333, "sortie": 15.45}, "sms": {"legende": 15.85, "tel": 16.0, "bulle": 16.65, "toucher": 21.15, "etoiles": 21.9, "sortie": 22.75}, "resultat": {"legende": 23.2, "fiche": 23.0667, "compte": 23.75, "fin_compte": 24.95, "sortie": 25.05, "reprise": 25.0667}, "fin": {"halo": 25.4, "mot": 25.55, "sous": 25.8, "cta": 25.95, "site": 26.2}, "contacts": {"flacon": 7.9333, "fiche_b": 1.6, "carte_app": 12.2, "fiche_retour": 23.4667}, "tics": [23.9, 23.9667, 24.0, 24.0333, 24.0667, 24.1333, 24.1667, 24.2, 24.2333, 24.2667, 24.3, 24.3333, 24.3667, 24.4, 24.4333, 24.4667, 24.5, 24.5333, 24.5667, 24.6, 24.6333, 24.6667, 24.7, 24.7333, 24.7667, 24.8, 24.8333, 24.9333]};
   const tl = gsap.timeline({ paused: true });
   const P3o = "power3.out", P3i = "power3.in";
   // ── cadence « à pas » des objets de papier : la valeur n'avance que toutes les 1/15 s (image tenue deux fois) ──
@@ -322,27 +374,28 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   const reprend = (sel, t, dx, dy, r, dr) => {
     const L = M.leve, A = M.part;
     tl.fromTo(sel, { scale: 1, ...POSE }, { scale: 1.04, ...TENU, duration: L, ease: apas("power2.out", L), immediateRender: false }, t);
-    tl.fromTo(sel, { x: 0, y: 0, rotation: r }, { x: dx, y: dy, rotation: r + dr, duration: A, ease: apas("power3.in", A), immediateRender: false }, t + L);
+    tl.fromTo(sel, { x: 0, y: 0, rotation: r }, { x: dx, y: dy, rotation: r + dr, duration: A, ease: apas("power2.in", A), immediateRender: false }, t + L);
     tl.set(sel, { autoAlpha: 0 }, t + L + A);
   };
   // ── légendes : mot par mot sous leur cache (30 i/s) ──
   const entre = (id, t, t2) => {
-    tl.fromTo(`#${id} .s1`, { yPercent: 160 }, { yPercent: 0, duration: 0.6, ease: P3o, stagger: 0.06, immediateRender: false }, t);
+    // (audit D1 : pendant la montée sous le cache, l'accent de « À » ou le haut des lettres restaient seuls deux images ;
+    //  le mot apparaît désormais en fondu pendant qu'il monte)
+    tl.fromTo(`#${id} .s1`, { yPercent: 160, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: P3o, stagger: 0.06, immediateRender: false }, t);
     if (document.getElementById(id).querySelector(".s2"))
-      tl.fromTo(`#${id} .s2`, { yPercent: 160 }, { yPercent: 0, duration: 0.65, ease: P3o, stagger: 0.06, immediateRender: false }, t2 === undefined ? t + 0.28 : t2);
+      tl.fromTo(`#${id} .s2`, { yPercent: 160, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.65, ease: P3o, stagger: 0.06, immediateRender: false }, t2 === undefined ? t + 0.28 : t2);
   };
   const sort = (sel, t) => tl.fromTo(sel, { y: 0, opacity: 1 }, { y: -50, opacity: 0, duration: 0.35, ease: P3i, stagger: 0.04, immediateRender: false }, t);
-  document.querySelectorAll(".situ .w").forEach(w => gsap.set(w, { yPercent: 160 }));
+  document.querySelectorAll(".situ .w").forEach(w => gsap.set(w, { yPercent: 160, opacity: 0 }));
 
-  // 1 · l'accroche : la fiche d'Ongles Garance est déjà posée (image 0) ; on pose un flacon de vernis à côté
+  // 1 · l'accroche : la fiche d'Ongles Garance est déjà posée (image 0), avec le décor fixe du comptoir en bas
   tl.set("#fiche-a", { rotation: -1.2 }, 0);
-  pose("#flacon", M.fiches.flacon, 420, 140, 24, 14);
-  // 2 · la voisine : le flacon est repris, sa fiche est posée sous la nôtre
-  reprend("#flacon", M.fiches.flacon_reprise, 520, 60, 24, 10);
+  // 2 · la voisine : sa fiche est posée sous la nôtre
   pose("#fiche-b", M.fiches.b, 160, 760, 1.4, 5);
-  // 3 · « Devinez qui on choisit. » : c'est sa fiche qu'on emporte
+  // 3 · « Devinez qui on choisit. » : c'est sa fiche qu'on emporte, vers la droite, en 8 positions (sans passer sur
+  //     la nôtre ; audit C2 : elle disparaissait en une image)
   entre("situ-devinez", M.fiches.devinez);
-  reprend("#fiche-b", M.fiches.b_reprise, 640, -1050, 1.4, 9);
+  reprend("#fiche-b", M.fiches.b_reprise, 1180, -90, 1.4, 7);
   sort("#situ-devinez", M.fiches.devinez_sortie);
 
   // panoramiques : la caméra parcourt le comptoir
@@ -351,22 +404,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   tl.set(["#fond", "#table"], { y: 0 }, 0);
   pan(M.pan1.debut, M.pan1.duree, 0, -1600);
 
-  // 4 · le poste : lampe allumée, minuteur à 1, le poignet encore sur le repose-main ; bip, la lampe s'éteint
-  gsap.set("#lampe", { y: 470 }); gsap.set("#coussin", { y: 930 }); gsap.set("#flaque", { y: 900 });
-  entre("situ-ravies", M.poste.ravies, M.poste.oublient);   // la seconde ligne attend le bip et la main qui part
-  const minuteur = document.getElementById("minuteur");
-  // le chiffre du minuteur : trois textes superposés, un seul visible (jamais de texte réécrit au rendu)
-  ["00", "60"].forEach((v, k) => { const c = minuteur.cloneNode(); c.id = "minuteur-" + v; c.textContent = v; c.setAttribute("opacity", "0"); minuteur.after(c); });
-  tl.set("#minuteur", { opacity: 1 }, 0);
-  tl.set("#minuteur", { opacity: 0 }, M.poste.bip);
-  tl.set("#minuteur-00", { opacity: 1 }, M.poste.bip);
-  tl.set("#minuteur-00", { opacity: 0 }, M.poste.bip + 0.4);
-  tl.set("#minuteur-60", { opacity: 1 }, M.poste.bip + 0.4);
-  tl.set(["#interieur"], { visibility: "visible" }, 0);
-  tl.set(["#interieur"], { visibility: "hidden" }, M.poste.bip);
-  // la cliente retire sa main : le creux du repose-main se regonfle (à pas)
-  tl.fromTo(["#creux", "#creux-bord"], { opacity: 1 }, { opacity: 0, duration: 0.53, ease: apas("power2.out", 0.53), immediateRender: false }, M.poste.creux);
-  tl.fromTo("#coussin", { scaleY: 0.985 }, { scaleY: 1, duration: 0.53, ease: apas("back.out(2)", 0.53), immediateRender: false }, M.poste.creux);
+  // 4 · le poste : le nuancier ouvert ; la capsule solaire (la couleur choisie) sort un peu de l'éventail, le flacon de
+  //     cette couleur est posé à côté ; puis l'éventail se referme : la pose est finie, la cliente est partie
+  entre("situ-ravies", M.poste.ravies, M.poste.oublient);
+  const ANG = [-54, -36, -18, 0, 18, 36, 54], PIV = "320 470";
+  ANG.forEach((a, k) => tl.set(`#cap${k}`, { rotation: a, svgOrigin: PIV }, 0));
+  tl.set("#cap4-in", { y: 0 }, 0);
+  tl.fromTo("#cap4-in", { y: 0 }, { y: -46, duration: 0.4, ease: apas("back.out(1.4)", 0.4), immediateRender: false }, M.poste.choisie);
+  pose("#flacon", M.poste.flacon, 420, 160, 10, 12);
+  {
+    const t = M.poste.ferme, D = 0.6;
+    tl.fromTo("#cap4-in", { y: -46 }, { y: 0, duration: 0.27, ease: apas("power2.in", 0.27), immediateRender: false }, t);
+    ANG.forEach((a, k) => tl.fromTo(`#cap${k}`, { rotation: a }, { rotation: a * 0.06, svgOrigin: PIV, duration: D, ease: apas("back.out(1.2)", D), immediateRender: false }, t + 0.2));
+  }
   sort("#situ-ravies", M.poste.sortie);
   pan(M.pan2.debut, M.pan2.duree, -1600, -3200);
 
@@ -400,7 +450,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   {
     const t = M.caisse.carte_reprise, L = M.leve, A = M.part;
     tl.fromTo("#form", { scale: 0.78, ...POSE }, { scale: 0.78 * 1.04, ...TENU, duration: L, ease: apas("power2.out", L), immediateRender: false }, t);
-    tl.fromTo("#form", { x: 0, y: 520, rotation: 0 }, { x: -900, y: 520 + 180, rotation: -8, duration: A, ease: apas("power3.in", A), immediateRender: false }, t + L);
+    tl.fromTo("#form", { x: 0, y: 520, rotation: 0 }, { x: -900, y: 520 + 180, rotation: -8, duration: A, ease: apas("power2.in", A), immediateRender: false }, t + L);
     tl.set("#form", { autoAlpha: 0 }, t + L + A);
   }
   sort("#situ-caisse", M.caisse.sortie);
@@ -417,21 +467,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   // (posé 5 ms avant l'image : à l'instant exact, l'arrondi faisait parfois tomber le changement sur l'image suivante)
   M.tics.forEach((t, k) => tl.set(".cpt-bande", { y: -104 * (k + 1) }, t - 0.005));
   sort("#situ-resultat", M.resultat.sortie);
-  reprend("#fiche-a2", M.resultat.reprise, 0, -1100, -1.2, -4);
+  reprend("#fiche-a2", M.resultat.reprise, 60, 1450, -1.2, 5);   // emportée vers le BAS : elle ne croise pas le wordmark qui arrive en haut
 
   // 8 · la fin
   tl.fromTo("#halo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 1.3, ease: "sine.out" }, M.fin.halo);
-  tl.fromTo("#mot-a", { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.7, ease: P3o }, M.fin.mot);
-  tl.fromTo(["#mot-i", "#mot-o"], { clipPath: "inset(-30% 114% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.42, ease: P3o, stagger: 0.11 }, M.fin.mot + 0.42);
-  tl.fromTo("#mot-pt", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: P3o }, M.fin.mot + 0.9);
+  // le wordmark entier d'un coup, point solaire compris (audit C3 : l'écriture lettre à lettre donnait « Vol » puis
+  // « Vokıo » sans point) ; le point fait seulement un petit battement après
+  tl.fromTo("#mot", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: P3o }, M.fin.mot);
+  tl.fromTo("#mot-pt", { scale: 1 }, { scale: 1.35, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, M.fin.mot + 0.35);
   tl.fromTo("#sous .r", { yPercent: 160 }, { yPercent: 0, duration: 0.7, ease: P3o }, M.fin.sous);
   tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: P3o }, M.fin.cta);
   tl.fromTo("#site", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, M.fin.site);
-  tl.to({}, { duration: 0.01 }, 21.99);
+  tl.to({}, { duration: 0.01 }, 28.99);
 
   // ── le téléphone (30/11, outils/iphone_avis.py) : entre, reçoit le SMS, le lien est touché, Safari ouvre la page d'avis,
   //    le doigt passe sur les 5 étoiles (une toutes les 0,17 s, sur le son de montée), Publier s'active, il redescend ──
-  const TEL = {tel: 11.4, bulle: 12.1, toucher: 14.4, etoiles: 15.15, sortie: 16.45};
+  const TEL = {tel: 16.0, bulle: 16.65, toucher: 21.15, etoiles: 21.9, sortie: 22.75};
   tl.set("#tel", { x: 150, y: 1150, rotation: 7, scale: 1.05, "--ox": 14, "--oy": 34, "--ob": 40, "--oa": 0.14 }, 0);   // état de repos avant l'entrée (seek dans n'importe quel ordre)
   tl.fromTo("#tel", { x: 150, y: 1150, rotation: 7, scale: 1.05 }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.55, ease: "back.out(1.15)" }, TEL.tel);
   tl.fromTo("#tel", { "--ox": 14, "--oy": 34, "--ob": 40, "--oa": 0.14 }, { "--ox": 3, "--oy": 6, "--ob": 10, "--oa": 0.26, duration: 0.55, ease: "power2.in" }, TEL.tel);
@@ -454,15 +505,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
   // les étoiles : le doigt se pose sur la 1re, glisse de l'une à l'autre ; chaque étoile se remplit à son passage
   const te = TEL.etoiles, PAS_ETOILE = 68 * 1.9;
-  tl.set("#doigt-etoiles", { x: 0 }, 0);
+  tl.set("#doigt-etoiles", { x: PAS_ETOILE * 4 }, 0);
   tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
-  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);  // posé au départ du son de montée (02/12 : -0,02 et non -0,05 : à K 1,9 le doigt couvre la 1re étoile et se voyait 41 ms avant le son, plus d'une image)
-  for (let k = 0; k < 5; k++) {
-    if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
-    tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);
-  }
-  tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
-  tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.17 * 4 + 0.1);
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.04);
+  for (let k = 0; k < 5; k++)
+    tl.fromTo("#we" + k, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: false }, te + 0.05 * k);
+  tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.16);
+  tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.32);
   tl.fromTo("#tel", { scale: 1, "--ox": 3, "--oy": 6, "--ob": 10, "--oa": 0.26 }, { scale: 1.035, "--ox": 12, "--oy": 30, "--ob": 36, "--oa": 0.15, duration: 0.14, ease: "power2.out", immediateRender: false }, TEL.sortie);
   tl.fromTo("#tel", { x: 0, y: 0, rotation: 0 }, { x: 90, y: 1450, rotation: 5, duration: 0.42, ease: "power3.in", immediateRender: false }, TEL.sortie + 0.12);
   tl.to("#mention", { opacity: 0, duration: 0.3, ease: "power1.out" }, TEL.tel);
