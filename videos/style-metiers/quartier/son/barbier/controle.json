@@ -1,0 +1,65 @@
+{
+ "images": 749,
+ "duree": 24.967,
+ "titres": [
+  {
+   "titre": "4,8 étoiles. / 27 avis.",
+   "debut": 0.0,
+   "immobile": 1.6,
+   "regle": 1.6
+  },
+  {
+   "titre": "Le voisin : / 4,7 et 241 avis.",
+   "debut": 1.6,
+   "immobile": 2.1,
+   "regle": 2.1
+  },
+  {
+   "titre": "Devinez qui / on choisit.",
+   "debut": 3.7,
+   "immobile": 1.6,
+   "regle": 1.6
+  },
+  {
+   "titre": "Vos clients / sont ravis.",
+   "debut": 5.3,
+   "immobile": 1.6,
+   "regle": 1.6
+  },
+  {
+   "titre": "Ils oublient / de le dire.",
+   "debut": 6.9,
+   "immobile": 1.87,
+   "regle": 1.85
+  },
+  {
+   "titre": "À l’encaissement, / son numéro.",
+   "debut": 8.767,
+   "immobile": 3.1,
+   "regle": 1.6
+  },
+  {
+   "titre": "Deux heures plus tard, / la barbe encore nette :",
+   "debut": 11.867,
+   "immobile": 6.4,
+   "regle": 2.4
+  },
+  {
+   "titre": "4,8 étoiles. / 27 avis.",
+   "debut": 20.267,
+   "immobile": 1.6,
+   "regle": 2.1
+  }
+ ],
+ "note_visible": 1.2,
+ "sms": {
+  "bulle": 13.733,
+  "toucher": 16.033,
+  "toucher_apres_bulle": 2.3,
+  "etoile5": 17.133,
+  "etoiles_tenues": 0.67,
+  "scene_iphone": 5.21
+ },
+ "en_2_mois": 1.6,
+ "fin_prix_adresse": 2.57
+}

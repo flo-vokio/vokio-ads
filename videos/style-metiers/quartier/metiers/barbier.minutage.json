@@ -1,0 +1,189 @@
+{
+ "voisine": {
+  "legende": 1.6,
+  "camera": 1.5,
+  "stamp": 1.95,
+  "nom": 2.05
+ },
+ "devinez": {
+  "legende": 3.7,
+  "passants": [
+   3.15,
+   3.35,
+   3.55,
+   3.75,
+   3.95,
+   4.15
+  ],
+  "marche": 1.3
+ },
+ "ravies": {
+  "legende": 5.3,
+  "camera": 5.2,
+  "sorties": [
+   5.6,
+   6.25
+  ],
+  "marche": 2.2
+ },
+ "oublient": {
+  "legende": 6.9
+ },
+ "geste": {
+  "coupe": 8.75,
+  "camera": 8.65,
+  "carte": 8.85,
+  "numero": 9.1,
+  "pas": 0.045,
+  "prenom": 9.835,
+  "pas_prenom": 0.07,
+  "bouton": 10.235,
+  "pleine": 10.235,
+  "presse": 10.485,
+  "note": 10.635
+ },
+ "heures": {
+  "coupe": 11.835,
+  "camera": 11.785,
+  "porte": 11.985,
+  "marche": [
+   12.085,
+   13.085
+  ],
+  "tourne": [
+   12.035,
+   12.935
+  ],
+  "passants": [
+   11.885,
+   12.085,
+   12.285,
+   12.485
+  ]
+ },
+ "sms": {
+  "tel": 13.035,
+  "bulle": 13.635,
+  "approche": 14.835,
+  "toucher": 15.985,
+  "safari": 16.285,
+  "etoiles": 16.785,
+  "sortie": 17.785
+ },
+ "mois": {
+  "coupe": 18.235,
+  "compte": [
+   18.435,
+   20.235
+  ],
+  "passants": [
+   18.385,
+   18.635,
+   18.885,
+   19.135,
+   19.385,
+   19.635
+  ],
+  "marche": 1.4
+ },
+ "fin": {
+  "coupe": 21.835,
+  "vol": 0.3,
+  "mot": 22.035,
+  "sous": 22.185,
+  "prix": 22.385
+ },
+ "duree": 24.985,
+ "musique": {
+  "piste": "/opt/vokio-ads/videos/reputation/ticket/son/lit-1.wav",
+  "bpm": 96,
+  "phase": 0.011,
+  "decalage": 8.226,
+  "creux": [
+   [
+    9.0,
+    10.584999999999999
+   ],
+   [
+    18.384999999999998,
+    20.335
+   ]
+  ]
+ },
+ "titres": [
+  {
+   "de": 0,
+   "a": 1.6,
+   "cls": "grand",
+   "lignes": [
+    "4,8 étoiles.",
+    "27 avis."
+   ]
+  },
+  {
+   "de": 1.6,
+   "a": 3.7,
+   "cls": "moyen",
+   "lignes": [
+    "Le voisin :",
+    "4,7 et 241 avis."
+   ]
+  },
+  {
+   "de": 3.7,
+   "a": 5.3,
+   "cls": "moyen",
+   "lignes": [
+    "Devinez qui",
+    "on choisit."
+   ]
+  },
+  {
+   "de": 5.3,
+   "a": 6.9,
+   "cls": "moyen",
+   "lignes": [
+    "Vos clients",
+    "sont ravis."
+   ]
+  },
+  {
+   "de": 6.9,
+   "a": 8.75,
+   "cls": "moyen",
+   "lignes": [
+    "Ils oublient",
+    "de le dire."
+   ]
+  },
+  {
+   "de": 8.75,
+   "a": 11.835,
+   "cls": "moyen",
+   "lignes": [
+    "À l’encaissement,",
+    "son numéro."
+   ]
+  },
+  {
+   "de": 11.835,
+   "a": 18.235,
+   "cls": "moyen",
+   "lignes": [
+    "Deux heures plus tard,",
+    "la barbe encore nette :"
+   ]
+  },
+  {
+   "de": 18.235,
+   "a": 21.835,
+   "cls": "grand",
+   "resultat": true,
+   "ital": "en 2 mois.",
+   "lignes": [
+    "<span id='note'>4,8</span> étoiles.",
+    "<span id='compte'>27</span> avis."
+   ]
+  }
+ ]
+}

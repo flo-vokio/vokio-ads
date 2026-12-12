@@ -1,0 +1,46 @@
+{
+ "metier": "barbier",
+ "nom": "Barbier Hélix",
+ "concurrent": "Le Comptoir du Barbier",
+ "note": 4.8,
+ "avis": 27,
+ "c_note": 4.7,
+ "c_avis": 241,
+ "final_avis": 58,
+ "concurrent_phrase": [
+  "Le voisin :",
+  "4,7 et 241 avis."
+ ],
+ "ravies": [
+  [
+   "Vos clients",
+   "sont ravis."
+  ],
+  [
+   "Ils oublient",
+   "de le dire."
+  ]
+ ],
+ "geste": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "heures": [
+  "Deux heures plus tard,",
+  "la barbe encore nette :"
+ ],
+ "prenom": "Yanis",
+ "nom_client": "Yanis Belkacem",
+ "sms_texte": "Bonjour Yanis, merci pour votre visite. Votre avis compte beaucoup pour Barbier Hélix :",
+ "lien": "https://vokio.fr/a/m9Kc3",
+ "plan": {
+  "modele": "centre",
+  "rue": "RUE DU PORTAIL",
+  "client_x": 150,
+  "client_cote": 1,
+  "conc_x": 560,
+  "conc_cote": 1
+ },
+ "marqueur": "rond",
+ "sortie": "porte"
+}
