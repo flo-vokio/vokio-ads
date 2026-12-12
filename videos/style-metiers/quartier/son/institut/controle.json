@@ -1,0 +1,65 @@
+{
+ "images": 753,
+ "duree": 25.1,
+ "titres": [
+  {
+   "titre": "5,0 étoiles. / 20 avis.",
+   "debut": 0.0,
+   "immobile": 1.6,
+   "regle": 1.6
+  },
+  {
+   "titre": "La voisine : / 4,7 et 186 avis.",
+   "debut": 1.6,
+   "immobile": 2.1,
+   "regle": 2.1
+  },
+  {
+   "titre": "Devinez qui / on choisit.",
+   "debut": 3.7,
+   "immobile": 1.6,
+   "regle": 1.6
+  },
+  {
+   "titre": "Vos clientes / sont ravies.",
+   "debut": 5.3,
+   "immobile": 1.6,
+   "regle": 1.6
+  },
+  {
+   "titre": "Elles oublient / de le dire.",
+   "debut": 6.9,
+   "immobile": 1.87,
+   "regle": 1.85
+  },
+  {
+   "titre": "À l’encaissement, / son numéro.",
+   "debut": 8.767,
+   "immobile": 3.23,
+   "regle": 1.6
+  },
+  {
+   "titre": "Deux heures plus tard, / encore toute détendue :",
+   "debut": 12.0,
+   "immobile": 6.4,
+   "regle": 2.35
+  },
+  {
+   "titre": "5,0 étoiles. / 20 avis.",
+   "debut": 20.4,
+   "immobile": 1.6,
+   "regle": 2.1
+  }
+ ],
+ "note_visible": 1.2,
+ "sms": {
+  "bulle": 13.867,
+  "toucher": 16.167,
+  "toucher_apres_bulle": 2.3,
+  "etoile5": 17.267,
+  "etoiles_tenues": 0.67,
+  "scene_iphone": 5.21
+ },
+ "en_2_mois": 1.6,
+ "fin_prix_adresse": 2.57
+}

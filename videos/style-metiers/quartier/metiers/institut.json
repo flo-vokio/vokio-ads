@@ -1,0 +1,46 @@
+{
+ "metier": "institut",
+ "nom": "Institut Soline",
+ "concurrent": "Spa Azurine",
+ "note": 5.0,
+ "avis": 20,
+ "c_note": 4.7,
+ "c_avis": 186,
+ "final_avis": 48,
+ "concurrent_phrase": [
+  "La voisine :",
+  "4,7 et 186 avis."
+ ],
+ "ravies": [
+  [
+   "Vos clientes",
+   "sont ravies."
+  ],
+  [
+   "Elles oublient",
+   "de le dire."
+  ]
+ ],
+ "geste": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "heures": [
+  "Deux heures plus tard,",
+  "encore toute détendue :"
+ ],
+ "prenom": "Mélanie",
+ "nom_client": "Mélanie Roux",
+ "sms_texte": "Bonjour Mélanie, merci pour votre visite. Votre avis compte beaucoup pour Institut Soline :",
+ "lien": "https://vokio.fr/a/r4Vt8",
+ "plan": {
+  "modele": "quartier",
+  "rue": "RUE DES ORMES",
+  "client_x": -300,
+  "client_cote": 1,
+  "conc_x": 250,
+  "conc_cote": -1
+ },
+ "marqueur": "rond",
+ "sortie": "porte"
+}
