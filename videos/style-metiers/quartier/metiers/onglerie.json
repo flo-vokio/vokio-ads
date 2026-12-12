@@ -1,0 +1,46 @@
+{
+ "metier": "onglerie",
+ "nom": "Ongles Garance",
+ "concurrent": "Nail Studio Lys",
+ "note": 5.0,
+ "avis": 13,
+ "c_note": 4.8,
+ "c_avis": 212,
+ "final_avis": 41,
+ "concurrent_phrase": [
+  "La voisine :",
+  "4,8 et 212 avis."
+ ],
+ "ravies": [
+  [
+   "Vos clientes",
+   "sont ravies."
+  ],
+  [
+   "Elles oublient",
+   "de le dire."
+  ]
+ ],
+ "geste": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "heures": [
+  "Deux heures plus tard,",
+  "vernis sec :"
+ ],
+ "prenom": "Inès",
+ "nom_client": "Inès Morel",
+ "sms_texte": "Bonjour Inès, merci pour votre visite. Votre avis compte beaucoup pour Ongles Garance :",
+ "lien": "https://vokio.fr/a/k7Qm2",
+ "plan": {
+  "modele": "quartier",
+  "rue": "RUE NEUVE",
+  "client_x": 150,
+  "client_cote": -1,
+  "conc_x": 700,
+  "conc_cote": 1
+ },
+ "marqueur": "rond",
+ "sortie": "porte"
+}

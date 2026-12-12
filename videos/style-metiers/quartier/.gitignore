@@ -3,3 +3,4 @@ assets/
 son/*.wav
 images/t-*.png
 __pycache__/
+son/*/*.wav

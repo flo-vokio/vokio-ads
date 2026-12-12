@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Bande son de l'ébauche « C · Le quartier » : AUCUN appel payant.
+"""Bande son de la série « C · Le quartier » (un film par métier) : AUCUN appel payant.
 
-    python3 outils/son.py                         → son/musique.wav, son/bruitages.wav, son/mix.wav + mesures
-    python3 outils/son.py --livrer muet.mp4 sortie.mp4
+    python3 outils/son.py <métier>                         → son/<métier>/musique.wav, bruitages.wav, mix.wav + mesures
+    python3 outils/son.py <métier> --livrer muet.mp4 sortie.mp4
 
-Musique : reputation/ticket/son/lit-1.wav (Rhodes, contrebasse, balais, 96 BPM, fa majeur ; déjà payée le 25/11),
-lue d'un trait avec un décalage de 3,0 s (minutage.js, clé « musique ») : groove à 3,26 s (Lys), tension à 18,26 s
-(lecture du SMS), résolution à 22,0 s (étoiles), accord final jusqu'à la dernière image. Creux de 5 dB sous la saisie
-et le compteur.
-Bruitages : prises DÉJÀ en cache du labo (fichiers nommés, jamais l'API) et synthèse (reputation/outils/bruitages.py
-et ci-dessous : clochette de porte). Instants : minutage.js (la même source que l'image) et son/evenements.json
-(entrées des passants, calculées par la composition : outils/evenements.py).
+Musique : reputation/ticket/son/lit-1.wav (Rhodes, contrebasse, balais, 96 BPM, fa majeur ; déjà payée le 25/11), lue
+d'un trait avec le décalage calculé par outils/decliner.py : la « résolution » de la piste tombe sur l'appui des étoiles,
+l'accord final sur la dernière image. Nivellement lent vers -17 dB efficaces, creux de 5 dB sous la saisie et le compteur.
+Bruitages : prises DÉJÀ en cache du labo (fichiers nommés, jamais l'API) et synthèse (clochette de porte, moteur du
+garage, et reputation/outils/bruitages.py). Instants : metiers/<métier>.minutage.json (la même source que l'image) et
+son/<métier>/evenements.json (entrées des passants, outils/evenements.py).
 Sonie : gain linéaire vers -14 LUFS puis limiteur doux (crête visée ≤ -1 dBTP).
 """
 import json
@@ -43,7 +42,7 @@ PRISES = {
 # écart visé (dB) entre la crête du bruitage et le niveau efficace de la musique autour de l'instant
 ECARTS = {"encre": 4.0, "coup": 3.0, "papier": 6.0, "plume": -3.0, "porte": 3.0, "tic": 4.0, "entree": 6.0,
           "touche": 3.0, "clic": 5.0, "verre": 8.0, "notif": 4.0, "toucher": 3.0, "souffle": 4.0, "logo": 0.0,
-          "compte": 2.0}
+          "compte": 2.0, "moteur": 2.0}
 
 
 def prise(nom):
@@ -70,15 +69,37 @@ def porte():
     return B.normal(labo.reverbe(np.stack([s, s], 1), secondes=0.9, mix=0.2))
 
 
-def lire_minutage():
-    txt = (ICI / "minutage.js").read_text()
-    return json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+def moteur(duree=2.4):
+    """Voiture qui démarre et s'éloigne : quatre-cylindres au ralenti (~ 27 Hz d'allumage), montée en régime, puis
+    éloignement (niveau et brillance qui baissent). Synthèse sobre, sous la musique."""
+    n = int(duree * SR)
+    t = np.arange(n) / SR
+    regime = 27 + 18 * np.clip((t - 0.35) / 0.8, 0, 1) ** 0.7
+    ph = 2 * np.pi * np.cumsum(regime) / SR
+    rng = np.random.default_rng(5)
+    s = sum((0.9 ** k) * np.sin(k * ph + rng.uniform(0, 6)) for k in range(1, 9))
+    s += 0.25 * np.convolve(rng.standard_normal(n), np.ones(40) / 40, "same") * (1 + np.sin(ph))
+    env = np.clip(t / 0.12, 0, 1) * np.where(t < 0.9, 1.0, np.exp(-(t - 0.9) / 0.6))
+    # éloignement : passe-bas à une pôle dont la coupure descend
+    out = np.zeros(n)
+    y = 0.0
+    for i in range(n):
+        fc = 2400 * (1 - 0.8 * min(1, max(0, (t[i] - 0.8) / 1.4)))
+        a = 1 - np.exp(-2 * np.pi * fc / SR)
+        y += a * (s[i] - y)
+        out[i] = y
+    out *= env
+    return B.normal(np.stack([out, out * 0.96], 1))
+
+
+def lire_minutage(metier):
+    return json.loads((ICI / "metiers" / f"{metier}.minutage.json").read_text())
 
 
 def musique(M):
-    """lit-1 lue d'un trait, décalée (film t = piste t + décalage) : le groove entre sur l'arrivée de Lys, la « tension »
-    (batterie coupée, contrebasse qui monte) tombe pendant la lecture du SMS, la « résolution » sur les étoiles, l'accord
-    final finit le film. Puis nivellement lent, creux sous les gestes (saisie, compteur), fondu final court."""
+    """lit-1 lue d'un trait, décalée (film t = piste t + décalage) : la « résolution » de la piste tombe sur l'appui des
+    étoiles, l'accord final sur la dernière image. Puis nivellement lent, creux sous les gestes (saisie, compteur), fondu
+    final court."""
     mu = M["musique"]
     x = labo.lire(mu["piste"])
     D, o = M["duree"], mu["decalage"]
@@ -103,10 +124,10 @@ def musique(M):
     return out
 
 
-def fabriquer():
-    M = lire_minutage()
-    ev = json.loads((ICI / "son" / "evenements.json").read_text())
-    D = M["duree"]
+def fabriquer(metier):
+    M = lire_minutage(metier)
+    F = json.loads((ICI / "metiers" / f"{metier}.json").read_text())
+    ev = json.loads((ICI / "son" / metier / "evenements.json").read_text())
     mus = musique(M)
     mono = mus.mean(axis=1)
     piste = np.zeros_like(mus)
@@ -122,87 +143,81 @@ def fabriquer():
         journal.append((round(t, 3), genre))
 
     P = {k: prise(k) for k in PRISES}
+    sortie = (lambda t, k=0: poser(moteur(), t, "moteur", pan=-0.2 + 0.1 * k, plus=-3 * k)) if F["sortie"] == "moteur" \
+        else (lambda t, k=0: poser(porte(), t, "porte", pan=-0.15, plus=-2 * k))
     v, r, g, h, s, mo, fi = (M[k] for k in ("voisine", "ravies", "geste", "heures", "sms", "mois", "fin"))
-    # 1 · accroche : l'épingle d'Ongles Garance (encre)
-    poser(P["encre"], 0.0, "encre")
-    # 2 · la voisine : la caméra recule (papier), Lys s'imprime (coup mat + encre)
-    poser(P["papier"], v["camera"] + 0.05, "papier", pan=0.1)
-    poser(P["coup"], v["lys"], "coup", pan=0.2)
-    poser(P["encre"], v["lys"] + 0.01, "encre", pan=0.2)
-    # 3 et 8 · chaque passant qui entre dans une épingle (chez Lys, puis deux mois plus tard chez Ongles Garance)
-    for e in ev:
+    poser(P["encre"], 0.0, "encre")                                      # l'épingle du client, image 0
+    poser(P["papier"], v["camera"] + 0.05, "papier", pan=0.1)            # la caméra recule
+    poser(P["coup"], v["stamp"], "coup", pan=0.2)                        # le concurrent s'imprime
+    poser(P["encre"], v["stamp"] + 0.01, "encre", pan=0.2)
+    for e in ev:                                                         # chaque passant qui entre dans une épingle
         if e["entree"] is not None:
-            poser(P["feutre"][:int(0.3 * SR)], e["entree"], "entree", pan=0.25 if e["cible"] == "lys" else -0.15)
-    # 4 · ravies : la caméra revient, la porte, la plume qui trace le chemin d'Inès
-    poser(P["papier"], r["camera"] + 0.05, "papier", pan=-0.1)
-    poser(porte(), r["porte"], "porte", pan=-0.15)
-    plume = P["plume"].copy()
-    m0, m1 = r["marche"]
-    nn = min(len(plume), int((m1 - m0) * SR))
-    plume = plume[:nn] * np.sin(np.linspace(0, np.pi, nn))[:, None] ** 0.6
-    poser(plume, m0, "plume", pan=-0.2)
-    # 5 · l'encaissement : coupe (papier), touches, clic
-    poser(P["papier"], g["coupe"] - 0.04, "papier")
+            poser(P["feutre"][:int(0.3 * SR)], e["entree"], "entree", pan=0.25 if e["cible"] == "conc" else -0.15)
+    poser(P["papier"], r["camera"] + 0.05, "papier", pan=-0.1)           # retour chez le client
+    for k, t0 in enumerate(r["sorties"]):                                # des clientes sortent (porte) / des voitures partent
+        sortie(t0, 1)
+    poser(P["papier"], g["camera"] + 0.05, "papier")                     # la carte de saisie se pose
     for n in range(14):
         poser(P["touche"] * (0.85 + 0.15 * ((n * 7) % 3) / 2), g["numero"] + g["pas"] * n, "touche", pan=0.12 if n % 2 else -0.12)
-    for n in range(4):
+    for n in range(len(F["prenom"])):
         poser(P["touche"], g["prenom"] + g["pas_prenom"] * n, "touche", pan=0.12 if n % 2 else -0.12)
     poser(P["clic"], g["presse"], "clic")
-    # 6 · deux heures : l'horloge s'imprime, un tic à chaque quart d'heure parcouru
-    poser(P["encre"], h["coupe"], "encre")
+    poser(P["encre"], h["coupe"], "encre")                               # l'horloge s'imprime
+    sortie(h["porte"], 0)                                                # le client de l'histoire s'en va
     a0, a1 = h["tourne"]
-    for q in range(1, 9):                                      # 15, 30 … 120 minutes : inverse de power2.inOut
+    for q in range(1, 9):                                                # un tic par quart d'heure (inverse de power2.inOut)
         x = q / 8
         u = np.sqrt(x / 2) if x <= 0.5 else 1 - np.sqrt((1 - x) / 2)
         poser(B.tic(), a0 + (a1 - a0) * u, "tic", pan=0.1 if q % 2 else -0.1)
-    # 7 · l'iPhone (gabarit des films Réputation)
     poser(P["verre"], s["tel"] - 0.03, "verre")
     poser(B.notification(), s["bulle"] + 0.03, "notif")
     poser(P["touche"], s["toucher"], "toucher")
+    poser(P["touche"], s["etoiles"], "toucher")                          # l'appui sur la 5e étoile
     m = B.normal(B.montee())
-    t0 = s["etoiles"] - 0.05
+    t0 = s["etoiles"] - 0.02
     i, j = int(t0 * SR), int((t0 + 1.6) * SR)
     rms = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9)
     labo.placer(piste, m, t0, gain_db=rms(mono[i:j]) - 3.0 - rms(m[:int(1.6 * SR)].mean(axis=1)))
     journal.append((round(t0, 3), "montee"))
     poser(P["souffle"], s["sortie"], "souffle")
-    # 8 · deux mois : coupe (papier), un tic par avis (inverse de power2.inOut)
     poser(P["papier"], mo["coupe"] - 0.04, "papier")
     c0, c1 = mo["compte"]
-    for k in range(1, 29):
-        x = (k - 1e-6) / 28
+    nn = F["final_avis"] - F["avis"]
+    for k in range(1, nn + 1):                                           # un tic par avis (inverse de power2.inOut)
+        x = (k - 1e-6) / nn
         u = np.sqrt(x / 2) if x <= 0.5 else 1 - np.sqrt((1 - x) / 2)
         poser(B.tic(), c0 + (c1 - c0) * u, "compte", pan=-0.15)
-    # 9 · fin : l'épingle s'envole (souffle), se pose en point du ı (encre), le mot (scintillement)
     poser(P["souffle"], fi["coupe"], "souffle")
     poser(P["encre"], fi["coupe"] + fi["vol"] - 0.02, "encre")
     poser(B.scintillement(), fi["mot"], "logo")
 
-    d = ICI / "son"
+    d = ICI / "son" / metier
+    d.mkdir(parents=True, exist_ok=True)
     labo.ecrire(d / "musique.wav", mus)
     labo.ecrire(d / "bruitages.wav", piste)
     mix = mus + piste
     brut = d / "mix-brut.wav"
     labo.ecrire(brut, mix / max(1.0, np.abs(mix).max() / 0.98))
     me = labo.mesurer(brut)
-    sortie = d / "mix.wav"
+    sortie_ = d / "mix.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(brut), "-af",
                     f"volume={-14.0 - me['lufs']:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=disabled",
-                    "-ar", str(SR), "-c:a", "pcm_s16le", str(sortie)], check=True)
+                    "-ar", str(SR), "-c:a", "pcm_s16le", str(sortie_)], check=True)
     (d / "journal-sons.json").write_text(json.dumps(sorted(journal), ensure_ascii=False))
-    return sortie, labo.mesurer(sortie)
+    return sortie_, labo.mesurer(sortie_)
 
 
-def livrer(muet, sortie):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(muet), "-i", str(ICI / "son" / "mix.wav"),
+def livrer(metier, muet, sortie):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(muet), "-i", str(ICI / "son" / metier / "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest",
                     "-movflags", "+faststart", str(sortie)], check=True)
     return sortie
 
 
 if __name__ == "__main__":
+    metier = sys.argv[1]
     if "--livrer" in sys.argv:
         i = sys.argv.index("--livrer")
-        print(livrer(sys.argv[i + 1], sys.argv[i + 2]))
+        print(livrer(metier, sys.argv[i + 1], sys.argv[i + 2]))
     else:
-        print(*fabriquer())
+        print(*fabriquer(metier))

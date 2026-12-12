@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Vokio Réputation · style C « Le quartier » · {{METIER}}</title>
+<!-- Série « C · Le quartier » (12/12/2026) : MODÈLE commun aux 5 métiers. NE PAS rendre ce fichier : outils/decliner.py
+     <métier> en fait un dossier de rendu (index.html + fiche.js + minutage.js + assets) à partir de metiers/<métier>.json.
+     Risographie deux encres (noir #262019, solaire #EFA424) sur l'ivoire #FBF9F2 ; un plan FICTIF vu de dessus, présent
+     tout le film (sous la saisie, l'horloge et l'iPhone) ; une épingle = un disque solaire d'aire proportionnelle au
+     nombre d'avis ; vraie saisie de app.vokio.fr (prénom fabriqué sur banc étalonné, outils/saisie.py), vrai iPhone,
+     page d'avis des films Réputation. Tout est une fonction du temps : seek dans n'importe quel ordre. -->
+<script src="assets/gsap.min.js"></script>
+<script src="fiche.js"></script>
+<script src="minutage.js"></script>
+<style>
+@font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/GeistMono-Regular.woff2") format("woff2");}
+@font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Geist-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:block;src:url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");}
+:root{--papier:#FBF9F2;--noir:#262019;--solaire:#EFA424}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--papier);color:var(--noir);
+      font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-kerning:normal}
+.scene{position:absolute;inset:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.cache{display:none}
+
+/* le plan : une bande pleine largeur, bord haut net (une planche imprimée), tout l'utile dans y 660-1240 */
+#plan{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#plan text.rue{font-family:"Geist Mono",monospace;font-size:36px;letter-spacing:.06em;stroke:none;fill:var(--noir)}
+#plan text{font-family:"Geist",system-ui,sans-serif;font-size:38px;fill:var(--noir);stroke:var(--papier);stroke-width:12px;
+           stroke-linejoin:round;paint-order:stroke;letter-spacing:-.005em}
+.solaire{mix-blend-mode:multiply}
+
+/* titres : encre noire, ombre de repérage solaire (passe d'impression) */
+.titre{position:absolute;left:106px;right:100px;top:285px;line-height:.98;letter-spacing:-.02em;white-space:nowrap;
+       mix-blend-mode:multiply;text-shadow:5px 4px 0 var(--solaire)}
+.titre.grand{font-size:140px;line-height:.95;letter-spacing:-.03em}
+.titre.moyen{font-size:96px}
+.titre .dp{margin-left:.07em}
+.titre .ital{font-style:italic;font-size:84px;letter-spacing:-.015em;display:block;margin-top:6px;text-shadow:none}
+
+/* la vraie saisie de app.vokio.fr : une planche de tous les états, qu'on fait défiler (jamais d'image à décoder) */
+.carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
+       background:#F4F1E8;box-shadow:0 3px 9px rgba(38,32,25,.06),0 18px 40px rgba(38,32,25,.06);transform-origin:0 0}
+.carte img{display:block;position:absolute;left:0;top:0}
+/* recadrée (après audit) : marges intérieures rognées de 36 px de chaque côté, échelle 0,865 (x 100-941) ; la carte
+   s'ouvre avec le geste (champ du numéro seul, puis le prénom, puis le bouton) : « Julie » n'apparaît jamais */
+#form{left:100px;top:500px;width:978px;height:316px;transform:scale(.865)}
+#form img{left:-33px}
+
+/* l'horloge deux encres et le disque qui vole vers le point du ı : SVG plein cadre */
+.plein{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+
+/* la fin : copie du wordmark du site (point solaire à left 63,5 %) */
+#fin{position:absolute;inset:0;text-align:center}
+#fin > p{position:absolute;left:0;right:40px}
+#mot{top:430px;font-size:236px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
+#mot .i{position:relative;font-style:normal}
+#mot-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
+#sous{top:665px;font-size:130px;line-height:1;font-style:italic;letter-spacing:-.02em}
+#prix{top:900px;font-size:52px;letter-spacing:-.01em}
+#site{top:1010px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em}
+
+/* mention « Établissements fictifs » EN CONTINU (règle des films Réputation 3 à 6), effacée pendant l'iPhone */
+#mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
+
+/* grain de papier (Carte sur table), par-dessus tout sauf l'iPhone */
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;opacity:.30;pointer-events:none}
+
+/* ── le téléphone : le VRAI iPhone des films Réputation (outils/iphone_avis.py, K = 1,9), sans changement de réglage ── */
+#s-tel{z-index:2}
+#tel{--k:1.9;position:absolute;left:128px;top:530px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
+     border-radius:calc(71 * var(--k) * 1px);
+     background:linear-gradient(90deg,#77736D 0%,#C9C5BE 1.2%,#9C9891 3%,#8E8A84 50%,#9C9891 97%,#C9C5BE 98.8%,#77736D 100%);
+     box-shadow:0 40px 80px rgba(38,32,25,.22),0 8px 20px rgba(38,32,25,.14);font-family:"Inter",system-ui,sans-serif}
+#tel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+     background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 6%,rgba(255,255,255,0) 94%,rgba(0,0,0,.12) 100%)}
+.bouton{position:absolute;width:calc(3 * var(--k) * 1px);border-radius:3px;background:linear-gradient(90deg,#6E6A64,#B3AFA8)}
+#verre{position:absolute;inset:calc(6 * var(--k) * 1px);border-radius:calc(65 * var(--k) * 1px);background:#0A0A0B}
+#ecran{position:absolute;inset:calc(16 * var(--k) * 1px);border-radius:calc(55 * var(--k) * 1px);background:#FFFFFF;overflow:hidden;color:#000}
+#ecran > *, #msg > *, #web > *{position:absolute}
+#msg, #web{inset:0}
+#ile{left:calc(133.5 * var(--k) * 1px);top:calc(11 * var(--k) * 1px);width:calc(126 * var(--k) * 1px);height:calc(37 * var(--k) * 1px);
+     border-radius:calc(18.5 * var(--k) * 1px);background:#000;z-index:3}
+#entete{left:0;right:0;top:0;height:calc(134 * var(--k) * 1px);background:rgba(246,246,246,.96);border-bottom:1px solid rgba(60,60,67,.18)}
+#heure{left:calc(30 * var(--k) * 1px);width:calc(72 * var(--k) * 1px);top:calc(17 * var(--k) * 1px);text-align:center;
+       font-size:calc(17 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+#fil{left:calc(24 * var(--k) * 1px);top:calc(19.5 * var(--k) * 1px);display:flex;align-items:center;gap:calc(2.5 * var(--k) * 1px);
+     font-size:calc(13.5 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3;opacity:0}
+#fil svg{height:calc(9.5 * var(--k) * 1px);width:auto;display:block}
+#etat{right:calc(26 * var(--k) * 1px);top:calc(21 * var(--k) * 1px);height:calc(13 * var(--k) * 1px);display:flex;align-items:center;gap:calc(5 * var(--k) * 1px)}
+#etat svg{height:100%;width:auto;display:block}
+#retour{left:calc(9 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);height:calc(22 * var(--k) * 1px);width:auto}
+#pastille{left:calc(174.5 * var(--k) * 1px);top:calc(58 * var(--k) * 1px);width:calc(44 * var(--k) * 1px);height:calc(44 * var(--k) * 1px);border-radius:50%;
+          background:linear-gradient(180deg,#A6ABB7,#868A96);overflow:hidden}
+#pastille svg{width:100%;height:100%;display:block}
+#nom{left:0;right:0;top:calc(106 * var(--k) * 1px);text-align:center;font-size:calc(13 * var(--k) * 1px);line-height:1.2;color:#000}
+#nom span{color:#A1A1A6;font-size:.9em;margin-left:.2em}
+#horo{left:0;right:0;top:calc(146 * var(--k) * 1px);text-align:center;font-size:calc(12.5 * var(--k) * 1px);line-height:1.3;color:#8A8A8E}
+#horo b{font-weight:600}
+#bulle{left:calc(18 * var(--k) * 1px);top:calc(186 * var(--k) * 1px);max-width:calc(285 * var(--k) * 1px);
+       padding:calc(8 * var(--k) * 1px) calc(13 * var(--k) * 1px) calc(9 * var(--k) * 1px);background:#E9E9EB;
+       border-radius:calc(19 * var(--k) * 1px);font-size:calc(19 * var(--k) * 1px);line-height:1.27;letter-spacing:-.012em;color:#000}
+#bulle::before{content:"";position:absolute;left:calc(-7 * var(--k) * 1px);bottom:0;width:calc(20 * var(--k) * 1px);height:calc(20 * var(--k) * 1px);
+       background:#E9E9EB;border-bottom-right-radius:calc(16 * var(--k) * 1px)}
+#bulle::after{content:"";position:absolute;left:calc(-10 * var(--k) * 1px);bottom:0;width:calc(10 * var(--k) * 1px);height:calc(20 * var(--k) * 1px);
+       background:#FFFFFF;border-bottom-right-radius:calc(10 * var(--k) * 1px)}
+#lien{position:relative;color:#0A6CDC;text-decoration:underline;text-decoration-thickness:calc(1 * var(--k) * 1px);text-underline-offset:.12em;
+      border-radius:calc(5 * var(--k) * 1px);box-shadow:0 0 0 calc(2 * var(--k) * 1px) rgba(0,0,0,0);background-color:rgba(0,0,0,0)}
+.doigt{position:absolute;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);margin:calc(-21 * var(--k) * 1px) 0 0 calc(-21 * var(--k) * 1px);
+       border-radius:50%;background:rgba(60,60,67,.30);box-shadow:0 0 0 calc(1.5 * var(--k) * 1px) rgba(255,255,255,.55) inset;opacity:0;z-index:4}
+#doigt-lien{left:58%;top:55%}
+/* le doigt qui approche (avant le contact : ombre douce, pas de main dessinée), puis le disque d'iOS au contact */
+#approche{position:absolute;width:calc(46 * var(--k) * 1px);height:calc(46 * var(--k) * 1px);margin:calc(-23 * var(--k) * 1px) 0 0 calc(-23 * var(--k) * 1px);
+          border-radius:50%;background:radial-gradient(closest-side,rgba(40,40,48,.20),rgba(40,40,48,.10) 60%,rgba(40,40,48,0));opacity:0;z-index:4}
+#web{background:#FFFFFF;opacity:0;border-radius:calc(55 * var(--k) * 1px);overflow:hidden;box-shadow:0 0 calc(30 * var(--k) * 1px) rgba(0,0,0,.18)}
+#w-fermer{left:calc(18 * var(--k) * 1px);top:calc(70 * var(--k) * 1px);width:calc(22 * var(--k) * 1px);height:calc(22 * var(--k) * 1px)}
+#w-titre{left:calc(58 * var(--k) * 1px);right:calc(18 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);font-size:calc(22 * var(--k) * 1px);
+         line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#1F1F1F}
+#w-qui{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(128 * var(--k) * 1px);height:calc(42 * var(--k) * 1px)}
+#w-avatar{position:absolute;left:0;top:0;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);border-radius:50%;background:#8E5BC8;
+          color:#fff;font-size:calc(20 * var(--k) * 1px);font-weight:500;display:flex;align-items:center;justify-content:center}
+#w-nom{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(1 * var(--k) * 1px);font-size:calc(16.5 * var(--k) * 1px);font-weight:500;color:#1F1F1F;line-height:1.25}
+#w-public{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(23 * var(--k) * 1px);font-size:calc(13.5 * var(--k) * 1px);color:#5E5E5E;line-height:1.25;
+          display:flex;align-items:center;gap:calc(4 * var(--k) * 1px)}
+#w-public svg{width:calc(14 * var(--k) * 1px);height:calc(14 * var(--k) * 1px);display:block}
+#w-etoiles{left:calc(36.5 * var(--k) * 1px);top:calc(202 * var(--k) * 1px);width:calc(320 * var(--k) * 1px);height:calc(48 * var(--k) * 1px)}
+#w-etoiles svg{position:absolute;top:0;width:calc(48 * var(--k) * 1px);height:calc(48 * var(--k) * 1px);overflow:visible}
+#w-etoiles .vide{fill:none;stroke:#5E5E5E;stroke-width:3.2;stroke-linejoin:round}
+#w-etoiles .pleine{fill:#F6B400;stroke:#F6B400;stroke-width:3.2;stroke-linejoin:round}
+#doigt-etoiles{left:calc(24 * var(--k) * 1px);top:calc(26 * var(--k) * 1px)}
+#w-champ{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(282 * var(--k) * 1px);height:calc(132 * var(--k) * 1px);
+         border:calc(1 * var(--k) * 1px) solid #8E8E8E;border-radius:calc(8 * var(--k) * 1px);padding:calc(14 * var(--k) * 1px) calc(16 * var(--k) * 1px);
+         font-size:calc(16 * var(--k) * 1px);line-height:1.4;color:#6B6B6B}
+#w-publier{right:calc(20 * var(--k) * 1px);top:calc(440 * var(--k) * 1px);padding:calc(10 * var(--k) * 1px) calc(24 * var(--k) * 1px);
+           border-radius:999px;font-size:calc(15 * var(--k) * 1px);font-weight:500;line-height:1.3;background:#E3E3E3;color:#9A9A9A}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUREE}}" data-width="1080" data-height="1920">
+
+  <!-- tout le film imprimé : plan, titres, saisie, horloge, fin (rendu(t) choisit ce qui est affiché, par display) -->
+  <section id="s-film" class="scene clip" data-start="0" data-duration="{{DUREE}}" data-track-index="0">
+    <svg id="plan" viewBox="0 0 1080 1920"></svg>
+    <div id="titres"></div>
+    <div id="s-geste" class="scene cache">
+      <div class="carte" id="form"><img id="planche" src="assets/planche.png" alt=""></div>
+    </div>
+    <svg id="horloge" class="plein cache" viewBox="0 0 1080 1920"></svg>
+    <div id="fin" class="cache">
+      <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
+      <p id="sous" class="serif">Réputation</p>
+      <p id="prix">Dès 19,99&#8239;€ par mois</p>
+      <p id="site">vokio.fr/avis</p>
+    </div>
+    <svg id="vol" class="plein cache" viewBox="0 0 1080 1920"><circle id="vol-disque" cx="0" cy="0" r="10" fill="#EFA424"></circle></svg>
+    <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
+    <img id="grain" src="assets/grain.png" alt="">
+  </section>
+
+  <!-- le SMS dans le vrai iPhone, le toucher sur le lien, la page d'avis (gabarit de reputation/outils/iphone_avis.py) -->
+  <section id="s-tel" class="scene clip" data-start="{{TEL_DEBUT}}" data-duration="{{TEL_DUREE}}" data-track-index="1">
+    <div id="tel">
+      <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(252 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="right:-6px;top:calc(208 * var(--k) * 1px);height:calc(98 * var(--k) * 1px)"></i>
+      <div id="verre"></div>
+      <div id="ecran">
+        <div id="msg">
+          <div id="entete"></div>
+          <svg id="retour" viewBox="0 0 12 22"><path d="M10.5 1.5 1.5 11l9 9.5" fill="none" stroke="#0A7AFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="pastille"><svg viewBox="0 0 100 100"><circle cx="50" cy="37.5" r="17.5" fill="#fff"/><path fill="#fff" d="M14 84.5A50 50 0 0 0 86 84.5C84 70.5 69 61 50 61S16 70.5 14 84.5Z"/></svg></div>
+          <p id="nom">Vokio<span>›</span></p>
+          <p id="horo">SMS<br><b>Aujourd’hui</b> 12:42</p>
+          <p id="bulle"><span id="sms-texte"></span><span id="lien"><span id="lien-texte"></span><i class="doigt" id="doigt-lien"></i></span></p>
+          <i id="approche"></i>
+        </div>
+        <div id="web">
+          <svg id="w-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#444746" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <p id="w-titre"></p>
+          <div id="w-qui"><span id="w-avatar"></span><p id="w-nom"></p>
+            <p id="w-public">Publication publique <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#5E5E5E" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#5E5E5E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="#5E5E5E"/></svg></p></div>
+          <div id="w-etoiles"></div>
+          <p id="w-champ">Partagez des détails sur votre expérience dans cet établissement</p>
+          <p id="w-publier">Publier</p>
+        </div>
+        <div id="ile"></div>
+        <p id="heure">12:42</p>
+        <p id="fil"><svg viewBox="0 0 8 12"><path d="M7 .8L1.2 6 7 11.2Z" fill="#000"/></svg>Messages</p>
+        <div id="etat">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+          <svg viewBox="0 0 16 12"><path stroke="#000" stroke-width=".6" stroke-linejoin="round" d="M8 11.5L6.02 9.52A2.8 2.8 0 0 1 9.98 9.52ZM3.19 6.69A6.8 6.8 0 0 1 12.81 6.69L11.11 8.39A4.4 4.4 0 0 0 4.89 8.39ZM0.29 3.79A10.9 10.9 0 0 1 15.71 3.79L13.94 5.56A8.4 8.4 0 0 0 2.06 5.56Z"/></svg>
+          <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="#000" stroke-opacity=".36"/><rect x="2" y="2" width="16" height="9" rx="2.2"/><path d="M25 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2S25.9 4.6 25 4.3z" fill-opacity=".4"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+(function () {
+  const M = window.M, FI = window.FICHE, D = M.duree;
+  const NOIR = "#262019", SOL = "#EFA424", PAPIER = "#FBF9F2";
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.querySelector(s);
+  const f1 = (v) => (+v).toFixed(1), f2 = (v) => (+v).toFixed(2);
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const p3o = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const sio = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
+  const p2io = (x) => { x = clamp(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  // ressort en forme close ; réglage « caméra » : k 90 / d 19 (posé en 0,6 s environ, grille de rythme : 0,4 à 0,8 s)
+  function ressort(t, k = 90, d = 19) {
+    if (t <= 0) return 0;
+    const w = Math.sqrt(k), z = d / (2 * w);
+    if (z < 1) { const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
+    return 1 - Math.exp(-w * t) * (1 + w * t);
+  }
+  const suivre = (t, cles) => cles.slice(1).reduce((v, [ti, x], i) => v + (x - cles[i][1]) * ressort(t - ti), cles[0][1]);
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const entre = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+  const virgule = (x) => x.toFixed(1).replace(".", ",");
+
+  // ── trois plans fictifs (fiche.plan.modele) : quartier résidentiel, centre ancien serré, zone d'activité ───────────
+  const PLANS = {
+    quartier: {
+      HS: [{ y: (x) => -430 + 28 * Math.sin(x / 720 + 0.4), l: 20 }, { y: (x) => 300 + 38 * Math.sin((x + 300) / 820), l: 36 },
+           { y: (x) => 1010 + 22 * Math.sin(x / 640 + 1.1), l: 20 }],
+      HAUT: -1400, BAS: 2000, principale: 1,
+      VS: [[-1520, 0.02, 18], [-1020, 0.05, 18], [-560, -0.03, 18], [-80, 0.04, 22], [360, 0.02, 18], [820, -0.035, 18], [1300, 0.03, 18], [1800, 0, 18], [2300, 0.02, 18]],
+      ABSENT: { 0: [4, 6], 1: [6], 2: [7], 3: [3, 5] }, PLACE: [2, 3], cours: 1,
+    },
+    centre: {
+      HS: [{ y: (x) => -560 + 20 * Math.sin(x / 500 + 0.3), l: 14 }, { y: (x) => 220 + 55 * Math.sin((x + 200) / 600), l: 28 },
+           { y: (x) => 790 + 25 * Math.sin(x / 450 + 1), l: 14 }, { y: (x) => 1330 + 15 * Math.sin(x / 500), l: 14 }],
+      HAUT: -1500, BAS: 2100, principale: 1,
+      VS: [[-1690, 0.03, 13], [-1350, -0.02, 13], [-1000, 0.04, 13], [-640, -0.03, 13], [-330, 0.05, 16], [-20, -0.02, 13], [300, 0.03, 13],
+           [620, -0.04, 13], [950, 0.02, 13], [1290, -0.03, 13], [1650, 0.02, 13], [2000, 0, 13]],
+      ABSENT: { 0: [3, 7, 9], 1: [2, 8], 2: [6, 9], 3: [1, 7], 4: [5, 8] }, PLACE: [2, 4], cours: 2,
+    },
+    zone: {
+      HS: [{ y: () => -820, l: 26 }, { y: (x) => 300 + 14 * Math.sin(x / 1500), l: 52 }, { y: () => 1420, l: 26 }],
+      HAUT: -2000, BAS: 2500, principale: 1,
+      VS: [[-2300, 0, 28], [-1500, 0.01, 28], [-700, -0.01, 28], [100, 0, 30], [900, 0.01, 28], [1700, 0, 28], [2500, 0, 28]],
+      ABSENT: {}, PLACE: null, cours: 0, zone: true, ROND: 2,
+    },
+  };
+  const PL = PLANS[FI.plan.modele];
+  const HS = PL.HS, VS = PL.VS.map(([x0, s, l]) => ({ x0, s, l })), NR = HS.length + 1;
+  const vx = (v, y) => v.x0 + v.s * y;
+  const haut = (r) => (r === 0 ? () => PL.HAUT : (x) => HS[r - 1].y(x) + HS[r - 1].l);
+  const bas = (r) => (r === HS.length ? () => PL.BAS : (x) => HS[r].y(x) - HS[r].l);
+  function ilot(r, a, b) {
+    const yt = haut(r), yb = bas(r), A = VS[a], B = VS[b], P = [], N = 10;
+    const xg = (fy) => { let x = vx(A, fy(vx(A, 0))); x = vx(A, fy(x)); return x + A.l; };
+    const xd = (fy) => { let x = vx(B, fy(vx(B, 0))); x = vx(B, fy(x)); return x - B.l; };
+    const x0 = xg(yt), x1 = xd(yt), x2 = xd(yb), x3 = xg(yb);
+    for (let i = 0; i <= N; i++) { const x = lerp(x0, x1, i / N); P.push([x, yt(x)]); }
+    for (let i = 0; i <= N; i++) { const x = lerp(x2, x3, i / N); P.push([x, yb(x)]); }
+    return P;
+  }
+  const bornes = (P) => { const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+  const ILOTS = [], COURS = [], HANGARS = [], LOTS = [], PLACES_PARK = [];
+  let PLACE = null;
+  for (let r = 0; r < NR; r++) {
+    const pres = VS.map((_, i) => i).filter((i) => !(PL.ABSENT[r] || []).includes(i));
+    for (let k = 0; k < pres.length - 1; k++) {
+      const P = ilot(r, pres[k], pres[k + 1]);
+      if (PL.PLACE && r === PL.PLACE[0] && pres[k] === PL.PLACE[1]) { PLACE = P; continue; }
+      const [x0, y0, x1, y1] = bornes(P), lx = x1 - x0, ly = y1 - y0;
+      if (PL.zone) {
+        // zone d'activité : la parcelle (clôture en pointillé), un hangar tramé en retrait, un parking côté avenue
+        LOTS.push(P);
+        const cote = r === PL.principale ? 1 : r === PL.principale + 1 ? -1 : 0;     // côté de l'avenue : 1 = au sud du lot
+        const m = 70, park = 170;
+        const hy0 = y0 + m + (cote === -1 ? park : 0), hy1 = y1 - m - (cote === 1 ? park : 0);
+        const hx0 = x0 + m + ((r + k) % 2 ? 40 : 0), hx1 = x1 - m - ((r + k) % 2 ? 0 : 60);
+        HANGARS.push([[hx0, hy0], [hx1, hy0], [hx1, hy1], [hx0, hy1]]);
+        if (cote) { const py0 = cote === 1 ? y1 - park + 10 : y0 + 20, py1 = py0 + park - 40;
+          for (let x = hx0 + 20; x < hx1 - 20; x += 46) PLACES_PARK.push([[x, py0], [x, py1]]); }
+        continue;
+      }
+      ILOTS.push(P);
+      if (lx > 330 && ly > 330 && (r + k) % PL.cours === 0) {
+        const cx = (x0 + x1) / 2 + lx * 0.08, cy = (y0 + y1) / 2 - ly * 0.06, w = lx * 0.26, h = ly * 0.22;
+        COURS.push([[cx - w, cy - h], [cx + w * 0.9, cy - h * 1.05], [cx + w, cy + h], [cx - w * 1.05, cy + h * 0.92]]);
+      }
+    }
+  }
+  const centre = (P) => { let x = 0, y = 0; P.forEach((p) => { x += p[0]; y += p[1]; }); return [x / P.length, y / P.length]; };
+  const CP = PLACE ? centre(PLACE) : null;
+  const ARBRES = [];
+  if (PLACE) { const [bx0, by0, bx1, by1] = bornes(PLACE), rx = (bx1 - bx0) * 0.36, ry = (by1 - by0) * 0.3;
+    let g = 11; const al = () => { g = (g * 16807) % 2147483647; return (g - 1) / 2147483646; };
+    for (let k = 0; k < 9; k++) { const a = (k / 9) * 2 * Math.PI + 0.35 + (al() - 0.5) * 0.3, s = 0.92 + (al() - 0.5) * 0.12;
+      ARBRES.push([CP[0] + Math.cos(a) * rx * s, CP[1] + Math.sin(a) * ry * s, 17 + al() * 6]); } }
+  const RUE = HS[PL.principale], yRue = RUE.y;
+  const ROND = PL.ROND !== undefined ? [vx(VS[PL.ROND], yRue(VS[PL.ROND].x0)), yRue(VS[PL.ROND].x0)] : null;
+
+  // établissements : sur la rue principale, côté nord (-1) ou sud (+1)
+  const facade = (x, c) => [x, yRue(x) + c * (RUE.l + 8)];
+  const CLIENT = facade(FI.plan.client_x, FI.plan.client_cote), CONC = facade(FI.plan.conc_x, FI.plan.conc_cote);
+  const rayon = (avis) => 30 * Math.sqrt(avis / 13);                              // AIRE ∝ avis, même échelle pour les 5 films
+  const voie = (c) => c * (PL.zone ? RUE.l - 26 : RUE.l + 4);                  // trottoir le long des façades (gens, loin du nom de la rue) ou voie (voitures)
+  const ligne = (x0, x1, c) => { const P = []; for (let i = 0; i <= 12; i++) { const x = lerp(x0, x1, i / 12); P.push([x, yRue(x) + voie(c)]); } return P; };
+  const voiture = FI.marqueur === "voiture";
+  const sens = (x0, x1) => (voiture ? (x1 > x0 ? 1 : -1) : null);                // à droite : vers l'est = voie sud
+  const trajet = (x0, x1, c, porte) => { const cc = voiture ? sens(x0, x1) : c; const P = ligne(x0, x1, cc); if (porte) P.push(porte); return P; };
+  const depuis = (porte, x1, c) => { const cc = voiture ? sens(porte[0], x1) : c; return [porte].concat(ligne(porte[0], x1, cc)); };
+
+  const PASSANTS = [];
+  const dc = FI.plan.conc_x, cc = FI.plan.conc_cote, xc = FI.plan.client_x, ccl = FI.plan.client_cote;
+  // « Devinez qui on choisit. » : tous entrent chez le concurrent (ceux de l'ouest passent devant chez le client)
+  M.devinez.passants.forEach((t0, k) => { const ouest = k % 2 === 0, x0 = ouest ? xc - 520 - 60 * k : dc + 560 + 60 * k;
+    PASSANTS.push({ T: trajet(x0, dc + (ouest ? -60 : 60), cc, CONC), t0, d: M.devinez.marche * (0.94 + 0.03 * (k % 3)), cible: "conc" }); });
+  // « Vos clientes sont ravies. » : deux clientes sortent de chez le client et s'en vont (rien ne se passe)
+  M.ravies.sorties.forEach((t0, k) => PASSANTS.push({ T: depuis(CLIENT, xc - 700 - 100 * k, ccl), t0, d: M.ravies.marche, cible: "sort" }));
+  // « Deux heures plus tard » : le temps passe (passants rapides) ; le client part vers la place (ou la voiture s'en va)
+  M.heures.passants.forEach((t0, k) => { const ouest = k % 2 === 0;
+    PASSANTS.push({ T: trajet(ouest ? xc - 700 : xc + 700, ouest ? xc + 700 : xc - 700, k % 3 ? 1 : -1), t0, d: 0.7, cible: "passe" }); });
+  // deux mois plus tard : la moitié entre chez le client, l'autre passe vers le concurrent
+  M.mois.passants.forEach((t0, k) => {
+    const entre_ = k % 2 === 0, x0 = k % 4 === 0 ? xc - 560 : xc + 560;
+    PASSANTS.push(entre_ ? { T: trajet(x0, xc + (x0 < xc ? -40 : 40), ccl, CLIENT), t0, d: M.mois.marche, cible: "client" }
+                        : { T: trajet(xc - 600, xc + 650, -ccl), t0, d: M.mois.marche * 1.1, cible: "passe" });
+  });
+  const DEST = voiture ? null : CP ? [CP[0] + 40, CP[1] - (bornes(PLACE)[3] - bornes(PLACE)[1]) * 0.28] : facade(xc - 600, ccl);
+  const TRAJET_CLIENT = voiture ? depuis(CLIENT, xc + 900, ccl)
+    : [CLIENT, [CLIENT[0], yRue(CLIENT[0]) + voie(ccl)], [CLIENT[0] - 40, yRue(CLIENT[0] - 40) + voie(-ccl)], DEST];
+  const longueurs = (T) => { const l = [0]; for (let i = 1; i < T.length; i++) l.push(l[i - 1] + Math.hypot(T[i][0] - T[i - 1][0], T[i][1] - T[i - 1][1])); return l; };
+  function surTrajet(T, s) {
+    const l = longueurs(T), tot = l[l.length - 1]; s = clamp(s, 0, tot);
+    let i = 1; while (i < T.length - 1 && l[i] < s) i++;
+    const u = (s - l[i - 1]) / Math.max(1e-6, l[i] - l[i - 1]);
+    return { p: entre(T[i - 1], T[i], u), dir: Math.atan2(T[i][1] - T[i - 1][1], T[i][0] - T[i - 1][0]), fait: T.slice(0, i).concat([entre(T[i - 1], T[i], u)]), tot };
+  }
+  const N0 = FI.avis, N1 = FI.final_avis;
+  const avisA = (t) => (t >= M.mois.coupe ? N0 + (N1 - N0) * p2io((t - M.mois.compte[0]) / (M.mois.compte[1] - M.mois.compte[0])) : N0);
+  const noteA = (n) => Math.round(((FI.note * N0 + 5 * (n - N0)) / n) * 10) / 10;   // les nouveaux avis sont des 5 étoiles
+  function etatPassant(p, t) {
+    const mois = t >= M.mois.coupe;
+    if (t < p.t0 || t > p.t0 + p.d + 0.05) return null;
+    if (p.cible === "client" ? !mois : mois) return null;
+    const L = surTrajet(p.T, 0).tot, depart = p.cible === "sort" ? rayon(N0) * 0.8 : 0;
+    const r = surTrajet(p.T, depart + (L - depart) * sio((t - p.t0) / p.d)), q = r.p;
+    if (p.cible === "conc" && Math.hypot(q[0] - CONC[0], q[1] - CONC[1]) < rayon(FI.c_avis) * 0.8) return null;
+    if (p.cible === "client" && Math.hypot(q[0] - CLIENT[0], q[1] - CLIENT[1]) < rayon(avisA(t)) * 0.8) return null;
+    return r;
+  }
+  window.__evenements = () => PASSANTS.filter((p) => p.cible === "conc" || p.cible === "client").map((p) => {
+    for (let t = p.t0 + 0.05; t < p.t0 + p.d + 0.1; t += 0.001) if (!etatPassant(p, t)) return { cible: p.cible, entree: +t.toFixed(3) };
+    return { cible: p.cible, entree: null };
+  });
+
+  // ── le plan en SVG, recalculé en coordonnées ÉCRAN à chaque image (trame fixe sur le papier) ────────────────────────
+  const BANDE = [690, 1800];
+  const trame = (id, couleur, pas, r) => `<pattern id="${id}" width="${pas}" height="${pas}" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">` +
+    `<circle cx="${pas / 2}" cy="${pas / 2}" r="${r}" fill="${couleur}"></circle></pattern>`;
+  let svg = `<defs><clipPath id="bande"><rect x="-10" y="${BANDE[0]}" width="1100" height="${BANDE[1] - BANDE[0]}"></rect></clipPath>` +
+    trame("tn", NOIR, 13, 3.0) + `</defs><g clip-path="url(#bande)">`;
+  svg += `<g id="noir"><path id="p-ilots" fill="url(#tn)"></path><path id="p-cours" fill="${PAPIER}"></path>` +
+    `<path id="p-contours" fill="none" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round" transform="translate(-3 -2.5)"></path>` +
+    `<path id="p-lots" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"></path>` +
+    `<path id="p-park" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-linecap="round"></path>` +
+    `<path id="p-place" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 11" stroke-linecap="round"></path>` +
+    `<path id="p-rond" fill="${PAPIER}" stroke="none"></path><path id="p-ilot-rond" fill="url(#tn)" stroke="${NOIR}" stroke-width="3"></path>` +
+    `<path id="p-fontaine" fill="none" stroke="${NOIR}" stroke-width="4"></path><path id="p-arbres" fill="url(#tn)" stroke="${NOIR}" stroke-width="2.5"></path>` +
+    `<circle id="reserve-cl" fill="${PAPIER}"></circle><circle id="reserve-co" fill="${PAPIER}"></circle>` +
+    `<circle id="anneau-cl" fill="none" stroke="${NOIR}" stroke-width="3"></circle><circle id="anneau-co" fill="none" stroke="${NOIR}" stroke-width="3.5"></circle></g>`;
+  svg += `<g id="sol" class="solaire" transform="translate(4 3.5)"><path id="trace" fill="none" stroke="${SOL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 19"></path>` +
+    `<circle id="disque-cl" fill="${SOL}"></circle><circle id="disque-co" fill="${SOL}"></circle></g>`;
+  svg += `<circle id="avant-cl" fill="none" stroke="${NOIR}" stroke-width="3" stroke-dasharray="7 9"></circle><g id="gens"></g></g>`;
+  svg += `<text id="nom-rue" class="rue" text-anchor="end" dominant-baseline="central">${FI.plan.rue}</text>`;
+  svg += `<text id="nom-cl" text-anchor="middle">${FI.nom}</text><text id="nom-co" text-anchor="middle">${FI.concurrent}</text>`;
+  $("#plan").innerHTML = svg;
+  const gens = $("#gens");
+  const marqueur = () => {
+    const c = document.createElementNS(NS, voiture ? "rect" : "circle");
+    if (voiture) { c.setAttribute("width", "50"); c.setAttribute("height", "26"); c.setAttribute("x", "-25"); c.setAttribute("y", "-13"); c.setAttribute("rx", "9"); }
+    else c.setAttribute("r", "17");
+    c.setAttribute("fill", NOIR); c.setAttribute("stroke", PAPIER); c.setAttribute("stroke-width", "6"); c.setAttribute("paint-order", "stroke");
+    gens.appendChild(c); return c;
+  };
+  PASSANTS.forEach((p) => (p.el = marqueur()));
+  const CLIENTE = marqueur();
+  const placer = (el, e, dir) => { if (voiture) el.setAttribute("transform", `translate(${f1(e[0])} ${f1(e[1])}) rotate(${f1(dir * 180 / Math.PI)})`);
+    else { el.setAttribute("cx", f1(e[0])); el.setAttribute("cy", f1(e[1])); } };
+
+  // ── titres (bascule nette, ombre de repérage solaire fixe) ─────────────────────────────────────────────────────────
+  const DP = " <span class='dp'>:</span>";
+  const tx = (s) => s.replace(/\s:$/, DP);
+  const TITRES = M.titres.map((T, i) => Object.assign({ id: "t" + i }, T));
+  $("#titres").innerHTML = TITRES.map((T) => `<div class="titre serif ${T.cls}" id="${T.id}" style="text-shadow:${T.cls === "grand" ? "5px 4px" : "4px 3px"} 0 ${SOL}">` +
+    T.lignes.map((l) => `<div>${tx(l)}</div>`).join("") + (T.ital ? `<span class="ital" id="${T.id}-ital">${T.ital}</span>` : "") + `</div>`).join("");
+  const TR = TITRES.find((T) => T.resultat);
+
+  // ── SMS, page d'avis (textes de la fiche) ──────────────────────────────────────────────────────────────────────────
+  $("#sms-texte").textContent = FI.sms_texte.replace(/ :$/, " : ");
+  $("#lien-texte").textContent = FI.lien;
+  $("#w-titre").textContent = FI.nom; $("#w-avatar").textContent = FI.prenom[0]; $("#w-nom").textContent = FI.nom_client;
+
+  // ── l'horloge deux encres (posée sur le plan) ─────────────────────────────────────────────────────────────────────
+  const HC = [540, 900], HR = 215;
+  {
+    let rep = "";
+    for (let i = 0; i < 12; i++) rep += `<path d="M0 -186V${i % 3 ? -168 : -154}" transform="rotate(${i * 30})"></path>`;
+    $("#horloge").innerHTML = `<defs>${trame("tc", NOIR, 15, 3.0)}</defs><g id="h-tout">` +
+      `<circle cx="${HC[0]}" cy="${HC[1]}" r="238" fill="${PAPIER}"></circle>` +
+      `<circle cx="${HC[0]}" cy="${HC[1]}" r="198" fill="url(#tc)"></circle>` +
+      `<g class="solaire"><circle cx="${HC[0] + 12}" cy="${HC[1] + 9}" r="${HR}" fill="none" stroke="${SOL}" stroke-width="6"></circle></g>` +
+      `<circle cx="${HC[0]}" cy="${HC[1]}" r="${HR}" fill="none" stroke="${NOIR}" stroke-width="32"></circle>` +
+      `<g transform="translate(${HC[0]} ${HC[1]})"><g stroke="${NOIR}" stroke-width="12">${rep}</g>` +
+      `<path id="h-petite" d="M0 22V-104" stroke="${NOIR}" stroke-width="30"></path>` +
+      `<g class="solaire"><path id="h-grande" d="M0 26V-150" stroke="${SOL}" stroke-width="18"></path></g>` +
+      `<circle cx="0" cy="0" r="22" fill="${NOIR}"></circle></g></g>`;
+  }
+  const reglerHorloge = (min) => {
+    const m = 42 + min, h = 10 + m / 60;
+    $("#h-petite").setAttribute("transform", `rotate(${f2((h % 12) * 30)})`);
+    $("#h-grande").setAttribute("transform", `rotate(${f2((m % 60) * 6)})`);
+  };
+  {
+    const E = "M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z";
+    $("#w-etoiles").innerHTML = [0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 100 100" style="left:calc(${68 * k} * var(--k) * 1px)"><path class="vide" d="${E}"/><path class="pleine" id="we${k}" d="${E}"/></svg>`).join("") +
+      `<i class="doigt" id="doigt-etoiles"></i>`;
+  }
+
+  // ── la caméra ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  const F = [540, 950];
+  const kS = PL.zone ? 1.2 : 1.45;
+  const cam = (p, k, ex, ey) => ({ x: p[0] + (F[0] - ex) / k, y: p[1] + (F[1] - ey) / k, k });
+  const dx = Math.abs(CONC[0] - CLIENT[0]), kL = Math.min(0.95, 520 / dx), gauche = Math.min(CLIENT[0], CONC[0]);
+  const SERRE = cam(CLIENT, kS, 540, 950);
+  const LARGE = { x: gauche + dx / 2, y: (CLIENT[1] + CONC[1]) / 2 + (F[1] - 920) / kL, k: kL };
+  const RAVIES = cam(CLIENT, 1.15, 560, 820);
+  const GESTE = cam(CLIENT, 1.3, 540, 1500);                                        // la boutique sous la carte de saisie
+  const HEURES = voiture ? cam(CLIENT, 0.95, 640, 1430) : cam(CLIENT, 1.0, 640, 1320);   // le nom de la rue reste dans le cadre, puis sous l'iPhone
+  const CAM = [[0, SERRE], [M.voisine.camera, LARGE], [M.ravies.camera, RAVIES], [M.geste.camera, GESTE], [M.heures.camera, HEURES]];
+  function camera(t) {
+    if (t >= M.mois.coupe) { const u = sio((t - M.mois.coupe) / 3.2); return { x: SERRE.x, y: SERRE.y, k: SERRE.k * (1 + 0.03 * u) }; }
+    const c = (cle) => suivre(t, CAM.map(([ti, v]) => [ti, v[cle]]));
+    const k = c("k") * (1 - 0.03 * sio(t / 1.6) * (1 - ressort(t - M.voisine.camera)));     // l'accroche respire
+    return { x: c("x"), y: c("y"), k };
+  }
+  const ecran = (cm, p) => [F[0] + (p[0] - cm.x) * cm.k, F[1] + (p[1] - cm.y) * cm.k];
+  const cheminEcran = (cm, P, ferme = true) => "M" + P.map((p) => { const q = ecran(cm, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (ferme ? "Z" : "");
+  const rondEcran = (cm, c, r) => { const q = ecran(cm, c), R = r * cm.k; return `M${f1(q[0] + R)} ${f1(q[1])}a${f1(R)} ${f1(R)} 0 1 0 ${f1(-2 * R)} 0a${f1(R)} ${f1(R)} 0 1 0 ${f1(2 * R)} 0Z`; };
+  const cercle = (el, c, r) => { el.setAttribute("cx", f1(c[0])); el.setAttribute("cy", f1(c[1])); el.setAttribute("r", f2(Math.max(0, r))); };
+
+  let POINT = null, LONG_RUE = 600;
+  Promise.all([document.fonts.load('140px "Instrument Serif"'), document.fonts.load('italic 84px "Instrument Serif"'),
+               document.fonts.load('38px "Geist"'), document.fonts.load('42px "Geist Mono"'), document.fonts.load('600 32px "Inter"')])
+    .then(() => document.fonts.ready).then(monter);
+
+  function monter() {
+    $("#fin").classList.remove("cache");
+    const r = $("#mot-pt").getBoundingClientRect(), rr = $("#root").getBoundingClientRect();
+    POINT = { x: r.left - rr.left + r.width / 2, y: r.top - rr.top + r.height / 2, r: r.width / 2 };
+    $("#fin").classList.add("cache");
+    LONG_RUE = $("#nom-rue").getComputedTextLength() + 4;
+    // position du lien dans l'écran de l'iPhone (pour l'approche du doigt), mesurée à la construction
+    $("#s-tel").style.display = "block";
+    const e = $("#ecran").getBoundingClientRect(), l = $("#lien").getBoundingClientRect();
+    const LIEN = { x: (l.left - e.left) + l.width * 0.58, y: (l.top - e.top) + l.height * 0.55 };
+    // zones de mesure pour le contrôle sur le MP4 (outils/controle.py), en pixels de l'image finale, iPhone posé
+    const boite = (el) => { const b = el.getBoundingClientRect(); return [b.left - rr.left, b.top - rr.top, b.width, b.height].map((v) => Math.round(v)); };
+    $("#web").style.opacity = 1;
+    window.__mesures = { lien: boite($("#lien")), bulle: boite($("#bulle")), etoile5: boite($("#w-etoiles svg:nth-child(5)")) };
+    $("#web").style.opacity = 0;
+
+    const tl = gsap.timeline({ paused: true, onUpdate: () => rendu(tl.time()) });
+    const P3o = "power3.out", g = M.geste, s = M.sms;
+    gsap.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" });
+
+    // la saisie : la carte s'ouvre d'un coup à chaque étape (numéro seul, puis prénom, puis bouton, puis confirmation)
+    const H = 858, n = FI.prenom.length, ETATS = [];
+    for (let i = 0; i <= 14; i++) ETATS.push(`saisie-${String(i).padStart(2, "0")}`);
+    for (let i = 1; i <= n; i++) ETATS.push(`prenom-${i}`);
+    ETATS.push("prenom-pleine", "prenom-presse", "prenom-note");
+    const montre = (e_, t) => tl.set("#planche", { y: -H * ETATS.indexOf(e_) }, t);
+    tl.set("#planche", { y: 0 }, 0);
+    tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: P3o }, g.carte);
+    for (let i = 1; i <= 14; i++) montre(`saisie-${String(i).padStart(2, "0")}`, g.numero + g.pas * (i - 1));
+    for (let i = 1; i <= n; i++) montre(`prenom-${i}`, g.prenom + g.pas_prenom * (i - 1));
+    montre("prenom-pleine", g.pleine); montre("prenom-presse", g.presse); montre("prenom-note", g.note);
+    tl.set("#form", { height: 316 }, 0); tl.set("#form", { height: 566 }, g.prenom); tl.set("#form", { height: 777 }, g.bouton); tl.set("#form", { height: 861 }, g.note);
+
+    // le téléphone : arrivée, bulle, le doigt approche dès 1,2 s et touche vers 2,35 s, Safari, un appui sur la 5e étoile
+    tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.6, ease: "power3.out" }, s.tel);
+    tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, s.bulle);
+    tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, s.bulle);
+    gsap.set("#approche", { left: LIEN.x, top: LIEN.y });
+    tl.fromTo("#approche", { x: 150, y: 330, opacity: 0, scale: 1.35 },
+              { x: 0, y: 0, opacity: 1, scale: 1, duration: s.toucher - s.approche, ease: "power2.inOut" }, s.approche);
+    tl.set("#approche", { opacity: 0 }, s.toucher);
+    const tt = s.toucher;
+    tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, tt);
+    tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0)" },
+              { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
+    tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, tt + 0.18);
+    const to = s.safari;
+    tl.set("#web", { opacity: 1 }, to);
+    tl.fromTo("#web", { scale: 0.86 }, { scale: 1, duration: 0.42, ease: "power3.out", transformOrigin: "50% 45%" }, to);
+    tl.to("#msg", { opacity: 0, duration: 0.2, ease: "power1.in" }, to + 0.12);
+    tl.to("#heure", { opacity: 0, duration: 0.12, ease: "power1.out" }, to);
+    tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
+    const te = s.etoiles, PAS_ETOILE = 68 * 1.9;
+    tl.set("#doigt-etoiles", { x: PAS_ETOILE * 4 }, 0);                          // un seul appui, sur la 5e étoile
+    tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, te - 0.02);
+    for (let k = 0; k < 5; k++) tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2.2)", immediateRender: false }, te + 0.04 * k);   // cascade 0,16 s + 0,12
+    tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, te + 0.2);
+    tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.2, ease: "power1.out" }, te + 0.2);
+    tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, s.sortie);
+    tl.fromTo("#mention", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, s.tel - 0.2);
+    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, M.mois.coupe);
+    $("#s-tel").style.display = "";
+
+    tl.to({}, { duration: 0.001 }, D - 0.001);
+    rendu(0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+  }
+
+  const montrer = (sel, oui) => { const e = typeof sel === "string" ? $(sel) : sel; e.style.display = oui ? (e.classList.contains("cache") ? "block" : "") : "none"; };
+  const passe = (t, t0, dx_ = 16, dy = 14) => { const u = 1 - p3o((t - t0) / 0.26); return [dx_ * u, dy * u]; };
+
+  function rendu(t) {
+    const mois = t >= M.mois.coupe, enPlan = t < M.fin.coupe;
+    montrer("#plan", enPlan);
+    montrer("#s-geste", t >= M.geste.coupe && t < M.heures.coupe);
+    montrer("#horloge", t >= M.heures.coupe && t < M.sms.tel + 0.6);
+    montrer("#fin", t >= M.fin.coupe);
+    montrer("#vol", t >= M.fin.coupe && t < M.fin.coupe + M.fin.vol);
+    TITRES.forEach((T) => { montrer("#" + T.id, t >= T.de && t < T.a); if (T.ital) montrer("#" + T.id + "-ital", t >= M.mois.compte[1]); });
+
+    if (enPlan) {
+      const cm = camera(t);
+      $("#p-ilots").setAttribute("d", ILOTS.concat(HANGARS).map((P) => cheminEcran(cm, P)).join(""));
+      $("#p-contours").setAttribute("d", ILOTS.concat(COURS, HANGARS).map((P) => cheminEcran(cm, P)).join(""));
+      $("#p-cours").setAttribute("d", COURS.map((P) => cheminEcran(cm, P)).join(""));
+      $("#p-lots").setAttribute("d", LOTS.map((P) => cheminEcran(cm, P)).join(""));
+      $("#p-park").setAttribute("d", PLACES_PARK.map((P) => cheminEcran(cm, P, false)).join(""));
+      if (PLACE) {
+        $("#p-place").setAttribute("d", cheminEcran(cm, PLACE));
+        $("#p-fontaine").setAttribute("d", rondEcran(cm, CP, 46) + rondEcran(cm, CP, 20));
+        $("#p-arbres").setAttribute("d", ARBRES.map(([x, y, r]) => rondEcran(cm, [x, y], r)).join(""));
+      }
+      if (ROND) { $("#p-rond").setAttribute("d", rondEcran(cm, ROND, 150)); $("#p-ilot-rond").setAttribute("d", rondEcran(cm, ROND, 72)); }
+      // nom de la rue : dans l'axe de la rue principale, finit à gauche de l'épingle du client (lisible entier dans les plans
+      // serrés) ; masqué pendant les plans larges, où il sortirait du cadre (coupé net au départ de la caméra, rendu une
+      // fois la caméra revenue)
+      const xr = CLIENT[0] - rayon(N1) - 30 / kS, nr = ecran(cm, [xr, yRue(xr)]);
+      const pente = Math.atan2(yRue(xr + 20) - yRue(xr - 20), 40) * 180 / Math.PI;
+      const rue = $("#nom-rue"); rue.setAttribute("x", f1(nr[0])); rue.setAttribute("y", f1(nr[1])); rue.setAttribute("transform", `rotate(${f2(pente)} ${f1(nr[0])} ${f1(nr[1])})`);
+      montrer(rue, (t < M.voisine.camera || t >= M.ravies.camera + 0.6) && nr[0] - LONG_RUE >= 8 && nr[0] <= 1072);   // jamais rogné par le cadre
+      const avis = avisA(t), pc = ecran(cm, CLIENT), po = ecran(cm, CONC), rc = rayon(avis) * cm.k, ro = rayon(FI.c_avis) * cm.k;
+      cercle($("#reserve-cl"), pc, rc + 4); cercle($("#disque-cl"), pc, rc); cercle($("#anneau-cl"), [pc[0] - 3, pc[1] - 2.5], rc);
+      const coVis = !mois && t >= M.voisine.stamp;
+      ["#reserve-co", "#disque-co", "#anneau-co"].forEach((s) => montrer(s, coVis));
+      if (coVis) { const [lx, ly] = passe(t, M.voisine.stamp, 18, 16);
+        cercle($("#reserve-co"), po, ro + 4); cercle($("#disque-co"), [po[0] + lx, po[1] + ly], ro); cercle($("#anneau-co"), [po[0] - 3, po[1] - 2.5], ro); }
+      montrer("#avant-cl", mois); cercle($("#avant-cl"), pc, rayon(N0) * cm.k);
+      if (mois) { const nn = Math.floor(avis + 1e-6); $("#compte").textContent = String(nn); $("#note").textContent = virgule(noteA(nn)); }
+      const ncl = $("#nom-cl"), nco = $("#nom-co");
+      ncl.setAttribute("x", f1(pc[0])); ncl.setAttribute("y", f1(FI.plan.client_cote > 0 ? pc[1] + rc + 44 : pc[1] - rc - 22));   // côté opposé à la rue
+      nco.setAttribute("x", f1(po[0])); nco.setAttribute("y", f1(FI.plan.conc_cote > 0 ? po[1] + ro + 44 : po[1] - ro - 22));
+      montrer(nco, coVis && t >= M.voisine.nom && t < M.ravies.camera);
+      PASSANTS.forEach((p) => { const r = etatPassant(p, t); montrer(p.el, !!r); if (r) placer(p.el, ecran(cm, r.p), r.dir); });
+      // le client de l'histoire sort quand on passe à « Deux heures plus tard » et s'en va (place, ou voiture qui part)
+      const [m0, m1] = M.heures.marche, total = surTrajet(TRAJET_CLIENT, 0).tot, depart = rayon(N0) + 14;
+      const vis = !mois && t >= M.heures.porte && !(voiture && t > m1);
+      montrer(CLIENTE, vis);
+      if (vis) {
+        const sd = depart + (total - depart) * sio((t - m0) / (m1 - m0)), r2 = surTrajet(TRAJET_CLIENT, sd);
+        placer(CLIENTE, ecran(cm, r2.p), r2.dir);
+        const pts = [surTrajet(TRAJET_CLIENT, depart).p].concat(r2.fait.filter((p) => Math.hypot(p[0] - CLIENT[0], p[1] - CLIENT[1]) > depart));
+        $("#trace").setAttribute("d", !voiture && sd > depart + 1 ? cheminEcran(cm, pts, false) : "");
+      } else $("#trace").setAttribute("d", "");
+    }
+    if (t >= M.heures.coupe && t < M.sms.tel + 0.6) { const [a0, a1] = M.heures.tourne; reglerHorloge(120 * p2io((t - a0) / (a1 - a0))); }
+    if (t >= M.fin.coupe && POINT) {
+      const cm = camera(M.fin.coupe - 1e-4), dep = ecran(cm, CLIENT);
+      dep[0] += 4; dep[1] += 3.5;
+      const r0 = rayon(N1) * cm.k, u = p3o((t - M.fin.coupe) / M.fin.vol);
+      cercle($("#vol-disque"), [lerp(dep[0], POINT.x, u), lerp(dep[1], POINT.y, u) - 90 * Math.sin(Math.PI * u)], lerp(r0, POINT.r, u));
+      montrer("#mot-pt", t >= M.fin.coupe + M.fin.vol);
+      ["#mot-a", "#mot-o"].forEach((s) => ($(s).style.opacity = t >= M.fin.mot ? 1 : 0));
+      $("#mot-i").style.color = t >= M.fin.mot ? NOIR : "transparent";
+      montrer("#sous", t >= M.fin.sous); montrer("#prix", t >= M.fin.prix); montrer("#site", t >= M.fin.prix);
+    }
+  }
+  window.__rendu = (t) => rendu(t);
+})();
+</script>
+</body>
+</html>

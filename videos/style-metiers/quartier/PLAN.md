@@ -116,3 +116,21 @@ passants qui allaient tous chez Lys entrent désormais aussi chez Ongles Garance
 - Plans larges : caméra calculée pour qu'Ongles Garance soit à x 275 et que « Nail Studio Lys » finisse avant x 940.
 - Plan ondulé (sinus lent sur les sommets) et ruelles : la 1re grille faisait damier.
 - Musique nivelée vers -17 dB efficaces (outils/son.py).
+
+## 4. Série par métier (12/12/2026, soir) : mode d'emploi
+
+Demande de Florian : revoir les timings (« des fois trop rapide, des fois trop lent »), puis un film par métier
+(`../BRIEF-METIERS.md`). La version onglerie de 30 s est gardée dans
+`/root/vokio-uploads/videos/style-metiers/quartier/archives/onglerie-v2/` ; `index.html` et `minutage.js` de ce dossier
+restent cette version (archive). La série se fabrique ainsi :
+
+| Fichier | Rôle |
+|---|---|
+| `metiers/<métier>.json` | la fiche : noms, chiffres, textes, SMS exact, prénom, plan (`quartier`, `centre`, `zone`), côté de la rue, marqueur (`rond` ou `voiture`), son de sortie (`porte` ou `moteur`) |
+| `modele.html` | la composition commune (trois plans fictifs, plan présent tout le film, saisie, horloge, iPhone, chute, fin) |
+| `outils/saisie.py <Prénom>` | la planche de saisie au prénom (banc étalonné sur les vraies captures, « Julie » jamais visible) |
+| `outils/decliner.py <métier>` | minutage CALCULÉ par la grille de rythme → `metiers/<métier>.minutage.json` + `metiers/minutage-<métier>.md`, dossier de rendu `/dev/shm/quartier-<métier>` |
+| `outils/produire.py <métier>` | tout le reste : événements, son (`outils/son.py`), rendu bridé, flashs, MP4 livré, mesures (`outils/controle.py`), planches |
+| `outils/constats.py`, `outils/rapport.py <métier>` | l'auto-audit `metiers/CONTROLE-<métier>.md` (mesures réelles + grille « ça fait IA ? ») |
+
+Un nouveau métier = une fiche JSON (+ `saisie.py` si nouveau prénom), puis `produire.py`. Environ 6 min de machine.

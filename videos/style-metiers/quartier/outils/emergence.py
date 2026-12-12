@@ -2,7 +2,7 @@
 """Émergence de chaque bruitage : crête du bruitage (son/bruitages.wav, 0 à +0,15 s) contre le niveau efficace de la
 musique (son/musique.wav, ± 0,15 s), en dB, pour chaque instant de son/journal-sons.json. > 0 : le bruitage dépasse.
 
-    python3 outils/emergence.py
+    python3 outils/emergence.py <métier>
 """
 import json
 import sys
@@ -14,7 +14,7 @@ import numpy as np
 sys.path.insert(0, "/opt/vokio-ads/videos/showcase/son")
 import labo  # noqa: E402
 
-ICI = Path(__file__).resolve().parent.parent / "son"
+ICI = Path(__file__).resolve().parent.parent / "son" / sys.argv[1]
 SR = labo.SR
 b = np.abs(labo.lire(ICI / "bruitages.wav")).max(axis=1)
 m = labo.lire(ICI / "musique.wav").mean(axis=1)

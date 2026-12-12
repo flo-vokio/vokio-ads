@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Saisie du prénom « Inès » dans le vrai formulaire de app.vokio.fr, pour l'ébauche « C · Le quartier » (12/12/2026).
+"""Saisie d'un prénom dans le vrai formulaire de app.vokio.fr, pour la série « C · Le quartier » (12/12/2026).
 
-    /root/.pwtest/bin/python /opt/vokio-ads/videos/style-metiers/quartier/outils/saisie_ines.py
+    /root/.pwtest/bin/python /opt/vokio-ads/videos/style-metiers/quartier/outils/saisie.py Inès
+    /root/.pwtest/bin/python /opt/vokio-ads/videos/style-metiers/quartier/outils/saisie.py Mélanie   (etc.)
 
 Pourquoi : les vraies captures (reputation/assets/captures, filmer.py du 21/10) tapent le prénom « Claire » ; le texte
 commun de l'ébauche envoie le SMS « Bonjour Inès, … ». Montrer « Claire » à l'encaissement puis « Inès » dans le SMS
@@ -15,7 +16,7 @@ Comment, SANS toucher à la production (même méthode que reputation/outils/not
   3. montage : pixels des vraies captures partout, seule la bande du champ prénom vient du banc (« I », « In »,
      « Inè », « Inès » actif ; « Inès » quitté, posé aussi sur l'état « bouton enfoncé ») ; dernier état = champs remplis + la vraie
      ligne de confirmation (montage, décision du 12/12 après audit).
-Sortie : ../assets/captures/saisie-planche-ines.png, une planche de 25 états de 858 px (intérieur des cartes, comme
+Sortie : ../assets/captures/saisie-planche-<prénom sans accent, minuscules>.png, une planche d'états de 858 px (intérieur des cartes, comme
 reputation/outils/preparer.py) : saisie-00 … saisie-14 (numéro), ines-1 … ines-4, ines-pleine, ines-presse,
 ines-note (rempli + « C’est noté ») ; plus ../assets/captures/banc/ (rendus du banc et mesures, pour l'audit).
 """
@@ -110,9 +111,12 @@ def psnr(a, b):
 
 
 def main():
+    prenom = sys.argv[1] if len(sys.argv) > 1 else "Inès"
+    import unicodedata
+    slug = unicodedata.normalize("NFKD", prenom).encode("ascii", "ignore").decode().lower()
     BANC.mkdir(parents=True, exist_ok=True)
-    etats = [("C", "C", True), ("Cla", "Cla", True), ("Claire", "Claire", False),
-             ("I", "I", True), ("In", "In", True), ("Inè", "Inè", True), ("Inès", "Inès", True), ("Inès-quitte", "Inès", False)]
+    etats = [("C", "C", True), ("Cla", "Cla", True), ("Claire", "Claire", False)]
+    etats += [(prenom[:k], prenom[:k], True) for k in range(1, len(prenom) + 1)] + [(prenom + "-quitte", prenom, False)]
     with tempfile.TemporaryDirectory() as t:
         subprocess.run(["docker", "cp", "vokio_client:/app/.next/static", t], check=True, capture_output=True)
         r = rendre(Path(t) / "static", etats)
@@ -120,14 +124,14 @@ def main():
     assert r["C"].shape == vrai["saisie-15"].shape, (r["C"].shape, vrai["saisie-15"].shape)
     # bande du champ prénom : lignes du TEXTE qui changent entre « C » et « Inès » (actif) et « Claire » et « Inès » (quitté)
     # (le texte seul : l'anneau d'activité et le bouton viennent de la vraie capture de base, du même état actif/quitté)
-    diff = np.maximum(np.abs(r["C"] - r["Inès"]).max(axis=(1, 2)), np.abs(r["Claire"] - r["Inès-quitte"]).max(axis=(1, 2)))
+    diff = np.maximum(np.abs(r["C"] - r[prenom]).max(axis=(1, 2)), np.abs(r["Claire"] - r[prenom + "-quitte"]).max(axis=(1, 2)))
     lignes = np.where(diff > 0)[0]
     y0, y1 = int(lignes.min()) - 10, int(lignes.max()) + 11
     # hors de la bande, l'état quitté du banc ne bouge pas entre « Claire » et « Inès » (la mise en page est la même)
     hors = np.ones(r["Claire"].shape[0], bool)
     hors[y0:y1] = False
-    assert np.array_equal(r["Claire"][hors], r["Inès-quitte"][hors]), "« Inès » change la carte hors du champ prénom"
-    assert np.array_equal(r["C"][hors], r["Inès"][hors]), "« Inès » actif change la carte hors du champ prénom"
+    assert np.array_equal(r["Claire"][hors], r[prenom + "-quitte"][hors]), "le prénom change la carte hors de son champ"
+    assert np.array_equal(r["C"][hors], r[prenom][hors]), "le prénom actif change la carte hors de son champ"
     # la vraie capture : entre « bouton enfoncé » et « pleine », la bande prénom est identique (on pourra la remplacer)
     assert np.array_equal(vrai["saisie-pleine"][y0:y1], vrai["saisie-presse"][y0:y1]), "la bande prénom bouge au clic"
     mesures = {"bande_y": [y0, y1]}
@@ -144,13 +148,13 @@ def main():
         return m.astype(np.uint8)
 
     planche_etats = [lire(REP / f"saisie-{n:02d}.png").astype(np.uint8) for n in range(15)]
-    planche_etats += [monter("saisie-15", k) for k in ("I", "In", "Inè", "Inès")]
-    planche_etats += [monter("saisie-pleine", "Inès-quitte"), monter("saisie-presse", "Inès-quitte")]
+    planche_etats += [monter("saisie-15", prenom[:k]) for k in range(1, len(prenom) + 1)]
+    planche_etats += [monter("saisie-pleine", prenom + "-quitte"), monter("saisie-presse", prenom + "-quitte")]
     # état « rempli + confirmation » (décision du 12/12 après audit : « Julie » ne doit jamais apparaître ; la vraie app
     # vide les champs après l'envoi) : haut = état « Inès » quitté (champs remplis, bouton), bas = la vraie ligne
     # « C’est noté : le SMS partira aujourd’hui à 12:42. » de saisie-note ; raccord fondu sur les lignes 724-748 (ombre du
     # bouton, seule zone où les deux captures diffèrent avant le texte de la confirmation, qui commence ligne 760)
-    haut = monter("saisie-pleine", "Inès-quitte").astype(np.float64)
+    haut = monter("saisie-pleine", prenom + "-quitte").astype(np.float64)
     bas = lire(REP / "saisie-note.png").astype(np.float64)
     compo = bas.copy()
     compo[:724] = haut[:724]
@@ -158,19 +162,19 @@ def main():
         a_ = (y - 724) / 24
         compo[y] = haut[y] * (1 - a_) + bas[y] * a_
     planche_etats += [compo.round().astype(np.uint8)]
-    noms = [f"saisie-{n:02d}" for n in range(15)] + ["ines-1", "ines-2", "ines-3", "ines-4", "ines-pleine", "ines-presse", "ines-note"]
+    noms = [f"saisie-{n:02d}" for n in range(15)] + [f"prenom-{k}" for k in range(1, len(prenom) + 1)] + ["prenom-pleine", "prenom-presse", "prenom-note"]
     larg = planche_etats[0].shape[1] - 2 * B
     planche = Image.new("RGB", (larg, H * len(planche_etats)), (244, 241, 232))
     for k, a in enumerate(planche_etats):
         im = Image.fromarray(a)
         net = im.crop((B, B, im.width - B, im.height - B))
         planche.paste(net, (0, H * k))
-        if noms[k].startswith("ines"):
-            net.save(BANC / f"{noms[k]}-net.png")
-    planche.save(SORTIE / "saisie-planche-ines.png")
+        if noms[k].startswith("prenom"):
+            net.save(BANC / f"{slug}-{noms[k]}-net.png")
+    planche.save(SORTIE / f"saisie-planche-{slug}.png")
     mesures["etats"] = noms
-    (BANC / "mesures.json").write_text(json.dumps(mesures, ensure_ascii=False, indent=1))
-    print("écrit :", SORTIE / "saisie-planche-ines.png", planche.size, len(noms), "états")
+    (BANC / f"mesures-{slug}.json").write_text(json.dumps(mesures, ensure_ascii=False, indent=1))
+    print("écrit :", SORTIE / f"saisie-planche-{slug}.png", planche.size, len(noms), "états")
 
 
 if __name__ == "__main__":
