@@ -36,7 +36,10 @@ Fin : signature Vokio la · sol · ré, le ré sur le contact du point avec le �
 Mention « Établissement fictif · captures réelles de app.vokio.fr », 36 px #6F695F, top 1840, de l'image 0 à la fin,
 effacée pendant l'iPhone.
 
-## Liste des plans (22,0 s, 660 images à 30 i/s) · instants DÉFINITIFS (minutage.js, journal : `node outils/journal.js`)
+## Liste des plans · VERSION AVANT AUDIT (22,0 s). La version livrée (29,67 s) suit les instants de minutage.js et
+## le tableau « Après audit » de CONTROLE.md ; ce tableau garde la logique des plans, plus les secondes exactes
+
+### Ancien tableau (22,0 s, 660 images à 30 i/s) (minutage.js, journal : `node outils/journal.js`)
 
 Première version de ce tableau écrite avant le code ; recalée après les images fixes et l'audit (chevauchements de
 textes entre plans, trajectoires qui traversaient des lettres, horloge trop lente à s'effacer). Les instants du point

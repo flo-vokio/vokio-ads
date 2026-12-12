@@ -22,7 +22,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#FBF9F2}
       font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-kerning:normal}
 .scene{position:absolute;inset:0}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
-.m{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .14em;margin:0 -.06em -.14em}
+.m{display:inline-block}   /* plus de masque qui coupe les lettres (audit 12/12) : les mots entrent entiers, en fondu */
 .w{display:inline-block}
 /* ancre de mesure : boîte vide en ligne, son bas = la ligne de base du texte */
 .ancre{display:inline-block;width:0;height:0}
@@ -43,7 +43,7 @@ svg.lc{position:absolute;overflow:visible}
 #fiche{position:absolute;left:100px;top:640px;width:840px;height:340px}
 #fiche svg{left:0;top:0}
 .rang{position:absolute;left:6px;right:6px;height:158px;background:#FBF9F2}
-.rangs{position:absolute;inset:6px;overflow:hidden;border-radius:28px}
+.rangs{position:absolute;inset:6px}   /* pas de cadre qui coupe : à l'échange, la ligne qui monte passe DEVANT l'autre */
 .rangs .rang{left:0;right:0}
 #r-g{top:0;z-index:1}
 #r-l{top:170px;z-index:2}
@@ -53,13 +53,17 @@ svg.lc{position:absolute;overflow:visible}
 .cpt{position:absolute;right:38px;top:30px;white-space:nowrap;text-align:right;line-height:1}
 .cpt .nb{font-family:"Instrument Serif",Georgia,serif;font-size:110px;letter-spacing:-.02em;display:inline-block;transform-origin:50% 100%}
 .cpt .av{font-size:40px;margin-left:12px}
-.ecrit{clip-path:inset(-30% 100% -30% -6%)}
+.ecrit{}
 
 /* ── C · le salon (monde de 2 000 px, la caméra glisse vers la porte) ── */
 #monde{position:absolute;left:0;top:0;width:2000px;height:1920px}
 #monde > svg{left:0;top:0}
-#battant{position:absolute;left:1216px;top:576px;width:288px;height:614px;transform-origin:0 50%}
-#battant svg{left:0;top:0}
+/* trait du battant : épaisseur constante quand il pivote (aplati en 2D, pas de perspective qui amincit le trait) */
+#battant .t{vector-effect:non-scaling-stroke}
+#v2{top:476px}   /* « Devinez qui on choisit. » en 3e ligne, sous la 1re phrase : jamais deux titres l'un sur l'autre */
+/* la ligne « C’est noté… » de la vraie capture, à une échelle lisible (≈ 38 px) */
+#note{left:152px;top:760px;width:775px;height:77px;border-radius:24px}
+#note img{width:775px;height:77px}
 
 /* ── D · la vraie saisie de app.vokio.fr : une planche de tous les états, qu'on fait défiler ── */
 .carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
@@ -88,7 +92,7 @@ svg.lc{position:absolute;overflow:visible}
 #cta{display:inline-block;padding:26px 46px;border-radius:999px;background:#262019;color:#FBF9F2;font-size:40px;white-space:nowrap}
 #site{top:1075px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em;color:#262019}
 
-/* mention « Établissement fictif » en continu (films Réputation 3 à 6), effacée pendant l'iPhone */
+/* mention « Établissements fictifs » en continu (films Réputation 3 à 6), effacée pendant l'iPhone */
 #mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
 
 /* le point solaire : un disque plein de 44 px, la seule couleur vive du film */
@@ -96,7 +100,8 @@ svg.lc{position:absolute;overflow:visible}
 
 /* aiguilles et clochette : rotation autour de leur axe (coordonnées du dessin) */
 #aig-m,#aig-h{transform-origin:540px 880px;transform-box:view-box}
-#cloche{transform-origin:1478px 560px;transform-box:view-box}
+#cloche{transform-origin:1578px 560px;transform-box:view-box}
+#tabouret{transform-box:view-box}
 /* ── le téléphone : le VRAI iPhone du film n° 3 « Le ticket » (règle Florian 25/11 : jamais de silhouette), mêmes
    réglages : proportions d'un iPhone 15/16 Pro en points iOS (écran 393 × 852 pt, verre noir 10 pt, cadre titane 6 pt,
    coins d'écran 55 pt, Dynamic Island 126 × 37 pt à 11 pt du haut) × K = 1,9 px/pt. Messages d'iOS en clair, texte
@@ -175,25 +180,24 @@ svg.lc{position:absolute;overflow:visible}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.6667" data-width="1080" data-height="1920">
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="22" data-track-index="8">
-    <p id="mention">Établissement fictif · captures réelles de app.vokio.fr</p>
+  <section id="s-mention" class="scene clip" data-start="0.0000" data-duration="29.6667" data-track-index="8">
+    <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
   </section>
 
   <!-- A · l'accroche, entière dès l'image 0 ; le point solaire EST le point final de « étoiles » -->
-  <section id="s-acc" class="scene clip" data-start="0" data-duration="2.5" data-track-index="0">
+  <section id="s-acc" class="scene clip" data-start="0.0000" data-duration="2.4000" data-track-index="0">
     <p id="acc" class="serif">5,0&nbsp;étoiles<i class="ancre" id="acc-pt"></i><br><i class="ancre" id="acc-b2"></i><span id="acc-13">13</span> avi<span id="acc-s">s</span>.</p>
   </section>
 
   <!-- B · la voisine : la fiche comparée, dessinée -->
-  <section id="s-vois" class="scene clip" data-start="2.1" data-duration="3.55" data-track-index="1">
+  <section id="s-vois" class="scene clip" data-start="2.3000" data-duration="3.6700" data-track-index="1">
     <p class="ph serif mots" id="v1">La voisine&#8239;: 4,8 <em>et 212 avis.</em></p>
     <p class="ph serif mots" id="v2"><em>Devinez qui on choisit.</em></p>
     <div id="fiche">
       <svg class="lc" width="840" height="340" viewBox="0 0 840 340">
         <rect class="t" x="2" y="2" width="836" height="336" rx="34" pathLength="1"/>
-        <path class="t" id="sep" d="M38 170H802" pathLength="1"/>
       </svg>
       <div class="rangs">
       <div class="rang" id="r-g">
@@ -210,55 +214,67 @@ svg.lc{position:absolute;overflow:visible}
     </div>
   </section>
 
-  <!-- C · le salon en ligne claire : table, lampe LED en arche, flacon ; la porte et sa clochette hors champ à droite -->
-  <section id="s-salon" class="scene clip" data-start="5.15" data-duration="3.5" data-track-index="2">
+  <!-- C · le salon en ligne claire : tabouret de la cliente, table de manucure, lampe de séchage (ouverture basse,
+       repose-main, minuteur), flacon ; à droite, hors champ, la porte vitrée et sa clochette. La cliente n'est jamais
+       dessinée : le tabouret qui recule (elle se lève), la porte qui s'ouvre et se referme avec la clochette. -->
+  <section id="s-salon" class="scene clip" data-start="5.9000" data-duration="4.6100" data-track-index="2">
     <p class="ph serif mots" id="c1">Vos clientes sont ravies. <em>Elles oublient de le dire.</em></p>
     <div id="monde">
       <svg class="lc" id="salon" width="2000" height="1920" viewBox="0 0 2000 1920">
         <path class="t sol" d="M-40 1190H2040" pathLength="1"/>
+        <!-- le coin manucure, décalé de 60 px pour que le tabouret soit dans la zone sûre -->
+        <g transform="translate(60 0)">
+        <!-- tabouret à roulettes de la cliente : assise, vérin, piètement, deux roulettes -->
+        <g id="tabouret">
+          <rect class="t tbo" x="60" y="1006" width="116" height="22" rx="11" pathLength="1"/>
+          <path class="t tbo" d="M112 1028V1128M124 1028V1128M118 1128L78 1167M118 1128L158 1167" pathLength="1"/>
+          <circle class="t tbo fond" cx="78" cy="1178" r="10" pathLength="1"/>
+          <circle class="t tbo fond" cx="158" cy="1178" r="10" pathLength="1"/>
+        </g>
         <!-- table de manucure : plateau et pieds -->
-        <path class="t tb" d="M-40 930H706Q720 930 720 943Q720 952 708 952H-40" pathLength="1"/>
-        <path class="t tb" d="M36 952V1190M56 952V1190M640 952V1190M660 952V1190" pathLength="1"/>
-        <!-- lampe UV/LED en arche : coque, ouverture pour la main, afficheur -->
-        <path class="t lp" d="M280 930C280 836 326 792 430 792C534 792 580 836 580 930" pathLength="1"/>
-        <path class="t lp" d="M328 930C328 879 364 853 430 853C496 853 532 879 532 930" pathLength="1"/>
-        <rect class="t lp" x="404" y="809" width="52" height="25" rx="7" pathLength="1"/>
+        <path class="t tb" d="M212 930H766Q780 930 780 943Q780 952 768 952H212Q200 952 200 941Q200 930 212 930Z" pathLength="1"/>
+        <path class="t tb" d="M240 952V1190M260 952V1190M700 952V1190M720 952V1190" pathLength="1"/>
+        <!-- lampe de séchage UV/LED : coque en dôme, ouverture basse pour la main, repose-main, minuteur « 60 » -->
+        <path class="t lp" d="M300 930C300 838 342 798 430 798C518 798 560 838 560 930" pathLength="1"/>
+        <path class="t lp" d="M336 930C336 893 370 874 430 874C490 874 524 893 524 930" pathLength="1"/>
+        <path class="t lp" d="M350 930C366 913 494 913 510 930" pathLength="1"/>
+        <rect class="t lp" x="398" y="812" width="64" height="36" rx="7" pathLength="1"/>
+        <path class="t lp seg" d="M425 820H411V840H425V830H411M435 820H449V840H435Z" pathLength="1"/>
         <!-- flacon de vernis : bouchon haut, col, flacon carré, niveau, reflet -->
-        <rect class="t fl" x="186" y="800" width="28" height="62" rx="5" pathLength="1"/>
-        <rect class="t fl" x="191" y="862" width="18" height="9" rx="2" pathLength="1"/>
-        <rect class="t fl" x="170" y="871" width="60" height="59" rx="12" pathLength="1"/>
-        <path class="t fl" d="M178 890Q200 894 222 890M180 900V918" pathLength="1"/>
+        <rect class="t fl" x="616" y="800" width="28" height="62" rx="5" pathLength="1"/>
+        <rect class="t fl" x="621" y="862" width="18" height="9" rx="2" pathLength="1"/>
+        <rect class="t fl" x="600" y="871" width="60" height="59" rx="12" pathLength="1"/>
+        <path class="t fl" d="M608 890Q630 894 652 890M610 900V918" pathLength="1"/>
+        </g>
         <!-- huisserie de la porte (deux traits) -->
-        <path class="t pt" d="M1200 1190V560H1520V1190" pathLength="1"/>
-        <path class="t pt" d="M1184 1190V544H1536V1190" pathLength="1"/>
-      </svg>
-      <div id="battant">
-        <svg class="lc" width="288" height="614" viewBox="0 0 288 614">
-          <rect class="t pt fond" x="2" y="2" width="284" height="608" rx="2" pathLength="1"/>
-          <rect class="t pt" x="38" y="56" width="212" height="390" rx="4" pathLength="1"/>
-          <rect class="t pt" x="262" y="262" width="11" height="150" rx="5.5" pathLength="1"/>
-        </svg>
-      </div>
-      <!-- clochette de porte, pendue à l'imposte, DEVANT le battant (elle ne bouge pas avec lui) -->
-      <svg class="lc" width="2000" height="1920" viewBox="0 0 2000 1920">
+        <path class="t pt" d="M1300 1190V560H1620V1190" pathLength="1"/>
+        <path class="t pt" d="M1284 1190V544H1636V1190" pathLength="1"/>
+        <!-- battant vitré (pivote sur ses gonds, à gauche) -->
+        <g id="battant">
+          <rect class="t pt fond" x="1318" y="578" width="284" height="608" rx="2" pathLength="1"/>
+          <rect class="t pt" x="1354" y="632" width="212" height="390" rx="4" pathLength="1"/>
+          <rect class="t pt" x="1578" y="838" width="11" height="150" rx="5.5" pathLength="1"/>
+        </g>
+        <!-- clochette de porte, pendue à l'imposte, devant le battant -->
         <g id="cloche">
-          <path class="t pt" d="M1478 560V582" pathLength="1"/>
-          <path class="t pt fond" d="M1464 613C1464 592 1470 583 1478 583C1486 583 1492 592 1492 613Z" pathLength="1"/>
-          <path class="t pt" d="M1459 614H1497" pathLength="1"/>
-          <circle class="t pt fond" cx="1478" cy="620" r="4" pathLength="1"/>
+          <path class="t pt" d="M1578 560V582" pathLength="1"/>
+          <path class="t pt fond" d="M1564 613C1564 592 1570 583 1578 583C1586 583 1592 592 1592 613Z" pathLength="1"/>
+          <path class="t pt" d="M1559 614H1597" pathLength="1"/>
+          <circle class="t pt fond" cx="1578" cy="620" r="4" pathLength="1"/>
         </g>
       </svg>
     </div>
   </section>
 
   <!-- D · le geste à l'encaissement : la vraie saisie de app.vokio.fr (prénom Inès, voir outils/ines.py) -->
-  <section id="s-geste" class="scene clip" data-start="8.45" data-duration="2.95" data-track-index="3">
+  <section id="s-geste" class="scene clip" data-start="10.4500" data-duration="4.2000" data-track-index="3">
     <p class="ph serif mots" id="d1">À l’encaissement, <em>son numéro<i class="ancre" id="d-pt"></i></em></p>
     <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche-ines.png" alt=""></div>
+    <div class="carte" id="note"><img src="assets/captures/note-ligne.png" alt=""></div>
   </section>
 
   <!-- E · deux heures plus tard : l'horloge murale, puis le SMS dans le vrai iPhone -->
-  <section id="s-deux" class="scene clip" data-start="10.9" data-duration="6.8" data-track-index="4">
+  <section id="s-deux" class="scene clip" data-start="14.6000" data-duration="8.5670" data-track-index="4">
     <p class="ph serif mots" id="e1">Deux heures plus tard, <em>vernis sec&#8239;:</em></p>
     <svg class="lc" id="horloge" width="1080" height="1920" viewBox="0 0 1080 1920">
       <circle class="t hz" cx="540" cy="880" r="250" pathLength="1"/>
@@ -271,7 +287,7 @@ svg.lc{position:absolute;overflow:visible}
   </section>
 
   <!-- F · le compteur -->
-  <section id="s-cpt" class="scene clip" data-start="17.35" data-duration="2.45" data-track-index="5">
+  <section id="s-cpt" class="scene clip" data-start="23.0170" data-duration="2.7500" data-track-index="5">
     <div id="fiche2">
       <svg class="lc" width="840" height="170" viewBox="0 0 840 170">
         <rect class="t" x="2" y="2" width="836" height="166" rx="34" pathLength="1"/>
@@ -286,7 +302,7 @@ svg.lc{position:absolute;overflow:visible}
   </section>
 
   <!-- G · la fin : le wordmark du site, à l'identique -->
-  <section id="s-fin" class="scene clip" data-start="19.3" data-duration="2.7" data-track-index="6">
+  <section id="s-fin" class="scene clip" data-start="25.6370" data-duration="4.0297" data-track-index="6">
     <div id="fin">
       <p id="mot"><span class="vk-word">Vok<span class="i">ı<span class="dot" id="mot-pt"></span></span>o</span></p>
       <p id="sous" class="serif mots"><em>Réputation</em></p>
@@ -296,7 +312,7 @@ svg.lc{position:absolute;overflow:visible}
   </section>
 
   <!-- le SMS dans le VRAI iPhone des films Réputation (outils/iphone_avis.py), le toucher, la page d'avis -->
-  <section id="s-tel" class="scene clip" data-start="12.9" data-duration="4.95" data-track-index="9">
+  <section id="s-tel" class="scene clip" data-start="15.8500" data-duration="7.4670" data-track-index="9">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -311,7 +327,7 @@ svg.lc{position:absolute;overflow:visible}
             <svg viewBox="0 0 100 100"><circle cx="50" cy="37.5" r="17.5" fill="#fff"/><path fill="#fff" d="M14 84.5A50 50 0 0 0 86 84.5C84 70.5 69 61 50 61S16 70.5 14 84.5Z"/></svg></div>
           <p id="nom">Vokio<span>›</span></p>
           <p id="horo">SMS<br><b>Aujourd’hui</b> 12:42</p>
-          <p id="bulle">Bonjour Inès, merci pour votre visite. Votre avis compte beaucoup pour Ongles&nbsp;Garance&nbsp;: <span id="lien">https://vokio.fr/a/k7Qm2<i class="doigt" id="doigt-lien"></i></span></p>
+          <p id="bulle">Bonjour Inès, merci pour votre visite. Votre avis compte beaucoup pour Ongles Garance&nbsp;: <span id="lien">https://vokio.fr/a/k7Qm2<i class="doigt" id="doigt-lien"></i></span></p>
         </div>
         <div id="web">
           <svg id="w-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#444746" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -370,13 +386,12 @@ svg.lc{position:absolute;overflow:visible}
 
   if (location.search.includes("mesure")) return;   // outils/mesurer.py : mise en page seule
 
-  const entre = (id, t) => {
-    tl.fromTo(`#${id} .s1`, { yPercent: 160 }, { yPercent: 0, duration: 0.6, ease: P3o, stagger: 0.06 }, t);
-    tl.fromTo(`#${id} .s2`, { yPercent: 160 }, { yPercent: 0, duration: 0.65, ease: P3o, stagger: 0.06 }, t + 0.28);
-  };
-  const entre2 = (id, t) => tl.fromTo(`#${id} .s2`, { yPercent: 160 }, { yPercent: 0, duration: 0.65, ease: P3o, stagger: 0.06 }, t);
-  const sort = (sel, t) => tl.to(sel, { y: -50, opacity: 0, duration: 0.35, ease: P3i, stagger: 0.04 }, t);
-  document.querySelectorAll(".mots:not(.fixe) .w").forEach(w => tl.set(w, { yPercent: 160 }, 0));
+  // entrées : mot par mot, en fondu et légère montée, mots TOUJOURS entiers (audit 12/12 : plus de masque) ;
+  // une phrase de n mots est entière après T.entree.pas × (n - 1) + T.entree.d
+  const EN = T.entree;
+  const entre = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: EN.d, ease: "power2.out", stagger: EN.pas }, t);
+  const sort = (sel, t) => tl.to(sel, { y: -40, opacity: 0, duration: 0.3, ease: P3i }, t);
+  document.querySelectorAll(".mots:not(.fixe) .w").forEach(w => tl.set(w, { opacity: 0 }, 0));
   const nb = sel => gsap.utils.toArray(sel).length;
   // le tracé passe par l'ATTRIBUT stroke-dashoffset (un tween CSS de cette propriété sautait d'un coup à la fin)
   document.querySelectorAll(".lc .t").forEach(e => e.setAttribute("stroke-dashoffset", "1"));
@@ -384,64 +399,60 @@ svg.lc{position:absolute;overflow:visible}
     tl.set(sel, { opacity: 1 }, t);
     tl.fromTo(sel, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power2.out", stagger: st }, t);
   };
-  const defait = (sel, t, d = 0.3, st = 0.03) => {
-    tl.fromTo(sel, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": 1 }, duration: d, ease: "power2.in", stagger: st, immediateRender: false }, t);
-    tl.set(sel, { opacity: 0 }, t + d + st * (nb(sel) - 1) + 0.01);
-  };
-  const ecrit = (sel, t, d = 0.45, st = 0.08) =>
-    tl.fromTo(sel, { clipPath: "inset(-30% 100% -30% -6%)" }, { clipPath: "inset(-30% -6% -30% -6%)", duration: d, ease: "power2.out", stagger: st }, t);
+  // sortie d'un dessin : tout le plan s'efface d'un bloc, en fondu (audit 12/12 : un trait qui se défait laissait
+  // des bouts orphelins à l'écran) ; seul le DESSIN d'entrée se fait au trait
+  const defait = (sel, t, d = 0.25) => tl.to(sel, { opacity: 0, duration: d, ease: "power1.in" }, t);
+  const montre_ligne = (sel, t) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, t);
 
   // A · l'accroche
   sort(["#acc"], T.acc.sortie);
 
-  // B · la voisine (les lignes ont un fond ivoire, pour l'échange : invisibles tant que l'accroche s'efface dessous)
+  // B · la voisine : la fiche se dessine, ses lignes apparaissent entières ; « Devinez qui on choisit. » en 3e ligne
   tl.set("#fiche .rangs", { opacity: 0 }, 0);
-  tl.set("#fiche .rangs", { opacity: 1 }, T.vois.lignes);
-  entre("v1", T.vois.p1);
-  dessine("#fiche .t", T.vois.fiche, 0.65, 0.12);
-  ecrit("#r-g .ecrit", T.vois.lignes, 0.45, 0.07);
-  ecrit("#r-l .ecrit", T.vois.lignes + 0.22, 0.45, 0.07);
-  sort("#v1", T.vois.p1_sortie);
-  entre2("v2", T.vois.p2);
-  tl.to("#sep", { opacity: 0, duration: 0.12 }, T.vois.echange);
-  tl.to("#sep", { opacity: 1, duration: 0.2 }, T.vois.echange + 0.32);
-  sort("#v2", T.vois.sortie);
-  tl.to("#r-g, #r-l", { opacity: 0, duration: 0.25, ease: "power1.in" }, T.vois.sortie + 0.05);
-  defait("#fiche .t", T.vois.sortie + 0.05, 0.3, 0.05);
+  entre("#v1 .w", T.vois.p1);
+  dessine("#fiche .t", T.vois.fiche, 0.5);
+  montre_ligne("#fiche .rangs", T.vois.lignes);
+  entre("#v2 .w", T.vois.p2);
+  sort(["#v1", "#v2"], T.vois.sortie);
+  tl.to("#fiche .rangs", { opacity: 0, duration: 0.2, ease: "power1.in" }, T.vois.sortie);
+  defait("#fiche .t", T.vois.sortie, 0.22);
 
-  // C · le salon
-  dessine("#salon .sol", T.salon.dessin, 0.7);
-  dessine("#salon .tb", T.salon.dessin + 0.08, 0.6, 0.1);
-  dessine("#salon .lp", T.salon.dessin + 0.22, 0.6, 0.1);
-  dessine("#salon .fl", T.salon.dessin + 0.34, 0.5, 0.06);
-  dessine("#monde .pt", 6.05, 0.5, 0.04);
-  tl.fromTo("#c1 .s1", { yPercent: 160 }, { yPercent: 0, duration: 0.6, ease: P3o, stagger: 0.06 }, T.salon.p1);
-  entre2("c1", T.salon.p2);
+  // C · le salon (la porte se dessine hors champ, avant que la caméra ne l'atteigne)
+  dessine("#salon .sol", T.salon.dessin, 0.6);
+  dessine("#salon .tb", T.salon.dessin + 0.06, 0.5, 0.1);
+  dessine("#salon .tbo", T.salon.dessin + 0.12, 0.45, 0.04);
+  dessine("#salon .lp", T.salon.dessin + 0.18, 0.5, 0.07);
+  dessine("#salon .fl", T.salon.dessin + 0.3, 0.4, 0.05);
+  dessine("#salon .pt", T.salon.porte_dessin, 0.4, 0.02);
+  entre("#c1 .s1", T.salon.p1);
+  entre("#c1 .s2", T.salon.p2);
   sort("#c1", T.salon.sortie);
-  defait("#monde .t", T.salon.sortie + 0.02, 0.28, 0.004);
+  defait("#salon .t", T.salon.sortie, 0.25);
 
-  // D · le geste : numéro, prénom, bouton (planche de 22 états de 858 px : 00-14, I, In, Inè, Inès, pleine, presse, note)
+  // D · le geste : numéro, prénom, bouton (planche de 22 états de 858 px : 00-14, I, In, Inè, Inès, pleine, presse, note) ;
+  //     après l'envoi, la carte s'efface et la ligne « C’est noté… » de la vraie capture vient à une taille lisible
   const H = 858;
   const montre = (k, t) => tl.set("#planche", { y: -H * k }, t);
   tl.set("#planche", { y: 0 }, 0);
-  entre("d1", T.geste.p);
-  tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: P3o }, T.geste.carte);
+  entre("#d1 .w", T.geste.p);
+  tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: P3o }, T.geste.carte);
   for (let n = 1; n <= 14; n++) montre(n, T.geste.numero + T.geste.pas * (n - 1));
   for (let n = 15; n <= 18; n++) montre(n, T.geste.prenom + T.geste.pas_prenom * (n - 15));
-  montre(19, T.geste.pleine); montre(20, T.geste.presse); montre(21, T.geste.note);
-  tl.to("#form", { height: 861, duration: 0.3, ease: P3o }, T.geste.note);
-  sort(["#d1", "#form"], T.geste.sortie);
+  montre(19, T.geste.pleine); montre(20, T.geste.presse);
+  tl.to("#form", { y: -30, opacity: 0, duration: 0.18, ease: P3i }, T.geste.note);
+  tl.fromTo("#note", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: P3o }, T.geste.note + 0.2);   // la carte est partie : rien ne se superpose
+  sort(["#d1", "#note"], T.geste.sortie);
 
   // E · l'horloge
-  entre("e1", T.deux.p);
-  dessine("#horloge .hz", T.deux.horloge, 0.45, 0.08);
-  dessine("#horloge .hg", T.deux.horloge + 0.1, 0.35);
-  dessine("#horloge .ha", T.deux.horloge + 0.1, 0.3, 0.05);
-  defait("#horloge .t", T.deux.defait, 0.18, 0.005);   // effacée avant que l'iPhone n'arrive à sa hauteur
+  entre("#e1 .w", T.deux.p);
+  dessine("#horloge .hz", T.deux.horloge, 0.35, 0.06);
+  dessine("#horloge .hg", T.deux.horloge + 0.08, 0.3);
+  dessine("#horloge .ha", T.deux.horloge + 0.12, 0.25, 0.04);
+  defait("#horloge .t", T.deux.defait, 0.18);   // effacée avant que l'iPhone n'arrive à sa hauteur
   sort("#e1", T.deux.sortie);
 
-  // ── le téléphone (gabarit outils/iphone_avis.py des films Réputation) ──
-  const TEL = { tel: T.tel.monte, bulle: EV.bulle, toucher: T.tel.toucher, etoiles: T.tel.etoiles, sortie: T.tel.sortie };
+  // ── le téléphone (gabarit outils/iphone_avis.py des films Réputation, page d'avis inchangée) ──
+  const TEL = { tel: T.tel.monte, bulle: EV.bulle, toucher: T.tel.toucher, etoile: T.tel.etoile, sortie: T.tel.sortie };
   tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: "power3.out" }, TEL.tel);
   tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, TEL.bulle);
   tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, TEL.bulle);
@@ -450,39 +461,39 @@ svg.lc{position:absolute;overflow:visible}
   tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0)" },
             { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
   tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, tt + 0.2);
-  const to = tt + 0.3;
+  const to = T.tel.safari;
   tl.set("#web", { opacity: 1 }, to);
   tl.fromTo("#web", { scale: 0.86 }, { scale: 1, duration: 0.42, ease: "power3.out", transformOrigin: "50% 45%" }, to);
   tl.to("#msg", { opacity: 0, duration: 0.2, ease: "power1.in" }, to + 0.12);
   tl.to("#heure", { opacity: 0, duration: 0.12, ease: "power1.out" }, to);
   tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
-  const te = TEL.etoiles, PAS_ETOILE = 68 * 1.9;
-  tl.set("#doigt-etoiles", { x: 0 }, 0);
+  // UN appui sur la 5e étoile, comme dans la réalité : le doigt se pose, les cinq se remplissent en cascade rapide
+  const te = TEL.etoile, PAS_ETOILE = 68 * 1.9;
+  tl.set("#doigt-etoiles", { x: PAS_ETOILE * 4 }, 0);
   tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
-  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);
-  for (let k = 0; k < 5; k++) {
-    if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
-    tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);
-  }
-  tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
-  tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.17 * 4 + 0.1);
+  tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.03);
+  for (let k = 0; k < 5; k++)
+    tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(2.2)", immediateRender: false }, te + 0.04 + 0.03 * k);
+  tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, te + 0.16);
+  tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.3);
   tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, TEL.sortie);
   tl.to("#mention", { opacity: 0, duration: 0.3, ease: "power1.out" }, TEL.tel);
   tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, TEL.sortie + 0.45);
 
   // F · le compteur
-  dessine("#fiche2 .t", T.cpt.fiche, 0.55);
-  ecrit("#fiche2 .ecrit", T.cpt.fiche + 0.12, 0.4, 0.06);
-  entre2("mois", T.cpt.mois);
-  sort("#mois", T.cpt.sortie - 0.12);
-  tl.to("#fiche2 .rang", { opacity: 0, duration: 0.22, ease: "power1.in" }, T.cpt.sortie);
-  defait("#fiche2 .t", T.cpt.sortie, 0.28);
+  tl.set("#fiche2 .rang", { opacity: 0 }, 0);
+  dessine("#fiche2 .t", T.cpt.fiche, 0.45);
+  montre_ligne("#fiche2 .rang", T.cpt.fiche + 0.2);
+  entre("#mois .w", T.cpt.mois);
+  sort("#mois", T.cpt.sortie);
+  tl.to("#fiche2 .rang", { opacity: 0, duration: 0.2, ease: "power1.in" }, T.cpt.sortie);
+  defait("#fiche2 .t", T.cpt.sortie, 0.22);
 
-  // G · la fin : le mot se révèle de gauche à droite (masque), le point vient se poser sur le ı
-  tl.fromTo("#mot .vk-word", { clipPath: "inset(-30% 104% -30% -14%)" }, { clipPath: "inset(-30% -14% -30% -14%)", duration: 0.55, ease: P3o }, T.fin.mot);
-  entre2("sous", T.fin.sous);
-  tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: P3o }, T.fin.cta);
-  tl.fromTo("#site", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, T.fin.site);
+  // G · la fin : le wordmark apparaît ENTIER, en fondu (plus de masque qui le découpe), le point vient sur le ı
+  tl.fromTo("#mot .vk-word", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, T.fin.mot);
+  entre("#sous .w", T.fin.sous);
+  tl.fromTo("#cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T.fin.cta);
+  tl.fromTo("#site", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, T.fin.site);
   tl.to({}, { duration: 0.01 }, T.duree - 0.01);
 
   // ── tout ce qui dépend du temps de façon continue : point, lignes de la fiche, caméra, porte, cloche,
@@ -498,15 +509,24 @@ svg.lc{position:absolute;overflow:visible}
     el.style.opacity = fini ? 0 : e.opacite;
     dot.style.opacity = fini ? 1 : 0;
     $("#r-g").style.transform = `translateY(${M.decalG(t).toFixed(2)}px)`;
+    // pendant que les lignes se croisent, celle de Garance est effacée (sinon l'autre la couperait : « 1Ↄ ») ; le point,
+    // lui, descend avec elle et elle réapparaît sous lui, à sa nouvelle place
+    const dx = t - T.vois.echange;
+    $("#r-g").style.opacity = dx < 0 ? 1 : dx < 0.05 ? (1 - dx / 0.05).toFixed(3) : dx < 0.3 ? 0 : dx < 0.42 ? ((dx - 0.3) / 0.12).toFixed(3) : 1;
     $("#r-l").style.transform = `translateY(${M.decalL(t).toFixed(2)}px)`;
     $("#l-nb").style.transform = `scaleY(${(1 - Math.max(0, amorti(t - EV.pese, 0.07, 11, 4.5))).toFixed(4)})`;
     $("#monde").style.transform = `translateX(${M.cam(t).toFixed(2)}px)`;
-    // la porte : s'ouvre vers l'extérieur (cliente qui sort), se referme au groom, petit rebond contre l'huisserie
-    let ang = 0;
-    if (t >= T.salon.ouvre && t < T.salon.ferme0) ang = 72 * p2o((t - T.salon.ouvre) / 0.34);
-    else if (t >= T.salon.ferme0 && t < T.salon.ferme1) ang = 72 * (1 - p2i((t - T.salon.ferme0) / (T.salon.ferme1 - T.salon.ferme0)));
-    else if (t >= T.salon.ferme1) ang = 6 * Math.exp(-(t - T.salon.ferme1) * 9) * Math.abs(Math.sin(Math.PI * 2.6 * (t - T.salon.ferme1)));
-    $("#battant").style.transform = `perspective(1800px) rotateY(${ang.toFixed(3)}deg)`;
+    // la porte : s'ouvre (la cliente sort), reste ouverte, se referme au groom, petit rebond ; le battant pivote sur
+    // ses gonds (gauche), rendu aplati en 2D à trait constant
+    let ouv = 0;
+    if (t >= T.salon.ouvre && t < T.salon.ferme0) ouv = 0.78 * p2o((t - T.salon.ouvre) / 0.3);
+    else if (t >= T.salon.ferme0 && t < T.salon.ferme1) ouv = 0.78 * (1 - p2i((t - T.salon.ferme0) / (T.salon.ferme1 - T.salon.ferme0)));
+    else if (t >= T.salon.ferme1) ouv = 0.06 * Math.exp(-(t - T.salon.ferme1) * 9) * Math.abs(Math.sin(Math.PI * 2.6 * (t - T.salon.ferme1)));
+    $("#battant").setAttribute("transform", `translate(1318 0) scale(${(1 - ouv).toFixed(4)} 1) translate(-1318 0)`);
+    // le tabouret recule de 70 px quand la cliente se lève (roulettes), avec un léger balancement amorti
+    const tr = Math.max(0, Math.min(1, (t - T.salon.tabouret) / 0.45)), rec = -70 * (1 - Math.pow(1 - tr, 3));
+    const bal = amorti(t - T.salon.tabouret, 2.2, 6, 1.6);
+    $("#tabouret").setAttribute("transform", `translate(${rec.toFixed(2)} 0) rotate(${bal.toFixed(3)} 118 1188)`);
     const cl = amorti(t - T.salon.ouvre, 16, 3.2, 3.1) + amorti(t - T.salon.ferme1, 11, 3.6, 3.1);
     $("#cloche").style.transform = `rotate(${cl.toFixed(3)}deg)`;
     $("#aig-m").style.transform = `rotate(${M.angleMin(t).toFixed(3)}deg)`;

@@ -14,18 +14,26 @@
   const G = 5600, R = 22;                     // px/s², rayon du point (diamètre 44 = point du ı d'un wordmark de 400 px)
   const K = 1.9;                              // échelle de l'iPhone (px par point iOS)
 
-  // ── instants fixes (s) : textes, objets ──
+  // ── instants fixes (s) : textes, objets. Après l'audit indépendant du 12/12 : chaque phrase reste lisible
+  //    0,35 s par mot + 0,5 s (de « entièrement visible » au début de sa sortie), SMS ≥ 4,5 s, « C’est noté » ≥ 1,5 s,
+  //    prix et adresse ≥ 3 s ; un plan est entièrement effacé avant que le suivant ne se dessine. Les instants qui
+  //    dépendent du point (bulle, étoile, compteur, fin) sont posés plus bas, une fois sa trajectoire calculée. ──
   const T = {
-    duree: 22.0,
-    acc: { sortie: 2.1 },
-    vois: { p1: 2.2, fiche: 2.45, lignes: 2.45, p1_sortie: 3.95, p2: 4.05, echange: 4.68, sortie: 5.12 },
-    salon: { p1: 5.3, dessin: 5.25, cam0: 6.3, cam1: 7.15, cam: -700, ouvre: 6.42, ferme0: 6.9, ferme1: 7.18, p2: 7.2, sortie: 8.2 },
-    geste: { p: 8.52, carte: 8.52, numero: 8.85, pas: 0.05, prenom: 9.65, pas_prenom: 0.08, pleine: 9.98, presse: 10.16, note: 10.3, sortie: 10.62 },
-    deux: { p: 11.0, horloge: 10.98, tour0: 11.66, tour1: 12.56, defait: 12.57, sortie: 16.85 },
-    tel: { monte: 12.66, bulle: null, toucher: 15.45, etoiles: 16.03, sortie: 16.95 },
-    cpt: { fiche: 17.0, roule0: null, roule1: null, mois: 18.0, sortie: 19.2 },
-    fin: { mot: 19.45, sous: 20.35, cta: 20.7, site: 21.0 },
+    duree: null,
+    entree: { pas: 0, d: 0.3 },        // une phrase entre d'un bloc, en fondu (jamais de mot ou d'accent seul)     // entrée d'une phrase : mot par mot, en fondu (jamais de masque qui coupe)
+    acc: { sortie: 2.0 },
+    vois: { p1: 2.35, fiche: 2.35, lignes: 2.62, p2: 3.3, echange: 4.15, sortie: 5.62 },
+    salon: { dessin: 5.95, p1: 5.95, porte_dessin: 6.6, tabouret: 7.0, cam0: 7.35, cam1: 8.15, cam: -920, ouvre: 7.85,
+             ferme0: 8.3, ferme1: 8.56, p2: 7.45, sortie: 10.16 },
+    geste: { p: 10.5, carte: 10.55, numero: 10.95, pas: 0.045, prenom: 11.65, pas_prenom: 0.07, pleine: 11.95, presse: 12.1,
+             note: 12.25, sortie: 14.3 },
+    deux: { p: 14.82, horloge: 14.65, tour0: 15.2, tour1: 15.8, defait: 15.85, sortie: null },
+    tel: { monte: 15.9, bulle: null, toucher: null, safari: null, etoile: null, sortie: null },
+    cpt: { fiche: null, roule0: null, roule1: null, mois: null, sortie: null },
+    fin: { mot: null, sous: null, cta: null, site: null },
   };
+  const visible = n => T.entree.pas * (n - 1) + T.entree.d;     // une phrase de n mots est entière après ce délai
+  const lecture = n => 0.35 * n + 0.5;
 
   // ── ancres : centre du point POSÉ (x, y) à l'instant t ──
   const posee = (a, base) => [a.x + a.w / 2, base - a.asc - R];
@@ -35,7 +43,7 @@
     return 1 - Math.exp(-zeta * w * s) * (Math.cos(wd * s) + (zeta * w / wd) * Math.sin(wd * s));
   };
   const RANG = 170;
-  const echange = t => ressort(t - T.vois.echange, 0.62, 15);           // lignes de la fiche
+  const echange = t => ressort(t - T.vois.echange, 0.86, 13);           // lignes de la fiche (dépassement ≈ 1 %)
   const decalG = t => RANG * echange(t), decalL = t => -RANG * echange(t);
   const lisse = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const p2io = u => u <= 0 ? 0 : u >= 1 ? 1 : (u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
@@ -54,7 +62,7 @@
     accSol: () => [A.acc_pt.x + 10 + R + 14, A.acc_b2.y - R],
     g13: t => { const p = posee(A.g_nb, A.g_b.y); return [p[0], p[1] + decalG(t)]; },
     l212: t => { const p = posee(A.l_nb, A.l_b.y); return [p[0], p[1] + decalL(t)]; },
-    table: t => [650 + cam(t), TABLE],
+    table: t => [775 + cam(t), TABLE],
     numPt: () => [A.d_pt.x + 8 + R, A.d_pt.y - R],
     bout: t => bout(t),
     bulle: () => [A.bulle.x + 34, A.bulle.y + A.bulle.h - 30],
@@ -86,34 +94,33 @@
   const rebond = (H, nom) => saut(cur, H, { passif: true, nom: nom || "rebond" });
   function fn(t1, f, nom) { S.push({ k: "fn", t0: t, t1, f, nom }); t = t1; }
 
-  // A · accroche : point final de « étoiles », saute sur le « 13 »
-  tenir(0.8);
-  // il se laisse tomber du bout de « étoiles » sur la ligne de « avis. » (il en devient le second point), rebondit,
-  // puis bondit par-dessus « avis » (entre les deux lignes, sans toucher une lettre) et se pose sur le « 13 »
+  // A · accroche : il se laisse tomber du bout de « étoiles » sur la ligne de « avis. », rebondit, puis bondit
+  //     entre les deux lignes (sans toucher une lettre) et se pose sur le « 13 »
+  tenir(0.55);
   ev("acc_saut", t); saut(ANC.accSol, 6, { nom: "pose" }); ev("acc_sol", t);
   rebond(26); rebond(7);
-  tenir(t + 0.12);
+  tenir(t + 0.1);
   ev("acc_saut2", t); saut(ANC.acc13, 16, { nom: "pose" }); ev("acc_pose", t);
   rebond(16); rebond(5);
-  tenir(T.acc.sortie + 0.32);          // son appui s'efface : il part quand le texte a disparu
+  tenir(T.acc.sortie + 0.3);          // son appui s'efface : il part quand le texte a disparu
   // B · la fiche : il tombe sur le 13 de Garance, pèse sur le 212, revient, descend avec sa ligne
-  ev("vois_saut", t); saut(ANC.g13, 160, { nom: "pose" }); ev("vois_pose", t);
-  rebond(14);
-  tenir(3.32);
-  ev("pese_saut", t); saut(ANC.l212, 90, { nom: "lourd" }); ev("pese", t);
-  rebond(26, "rebond");
-  tenir(t + 0.12);
-  ev("retour_saut", t); saut(ANC.g13, 60, { nom: "pose" }); ev("retour", t);
-  rebond(10);
-  tenir(T.vois.sortie + 0.08);
-  // C · le salon : tombe sur la table, attend, roule vers la porte, tombe, rebondit, cogne la porte
-  // petit saut vers le bas : il ne traverse pas la ligne du dessus
-  ev("salon_saut", t); saut(ANC.table, 10, { nom: "pose" }); ev("salon_pose", t);
-  rebond(30); rebond(9);
-  tenir(6.48);
+  ev("vois_saut", t); saut(ANC.g13, 150, { nom: "pose" }); ev("vois_pose", t);
+  rebond(12);
+  tenir(t + 0.08);
+  ev("pese_saut", t); saut(ANC.l212, 70, { nom: "lourd" }); ev("pese", t);
+  rebond(24, "rebond");
+  tenir(t + 0.06);
+  ev("retour_saut", t); saut(ANC.g13, 50, { nom: "pose" }); ev("retour", t);
+  rebond(8);
+  tenir(T.vois.sortie + 0.22);          // la fiche est effacée : il ne traverse aucun chiffre
+  // C · le salon : il saute sur la table (la fiche s'efface), attend ; la cliente se lève (le tabouret recule), il la
+  //     suit : roule au bord, tombe, rebondit, roule vers la porte qui s'ouvre puis se referme avant qu'il n'arrive ;
+  //     il s'arrête devant (il roule dans la pièce, la porte est dans le mur : pas de choc)
+  ev("salon_saut", t); saut(ANC.table, 140, { nom: "pose" }); ev("salon_pose", t);
+  rebond(26); rebond(8);
+  tenir(T.salon.cam0 + 0.08);
   {
-    // roulement (monde) de x 650 au bord de la table (x 720), accéléré ; puis balistique, sol, porte, recul
-    const x0 = 650, bord = 720, d = bord - x0, tr = 0.2, v0 = 2 * d / tr;   // vitesse au bord
+    const x0 = 775, bord = 840, d = bord - x0, tr = 0.18, v0 = 2 * d / tr;   // vitesse au bord
     const t0 = t;
     const pts = [];                  // morceaux : {t0, t1, f(τ) → [xm, ym]}
     pts.push({ t0, t1: t0 + tr, f: s => [x0 + d * (s / tr) ** 2, TABLE] });
@@ -129,13 +136,11 @@
       vy = -e * vl; vx *= 0.9;
       if (-vy < 260) break;
     }
-    // roule jusqu'au seuil, freinée, et s'arrête devant la porte refermée (elle roule dans la pièce, la porte est
-    // dans le mur : pas de choc) ; arrêt à x 1300 (devant le battant)
-    const xr = 1300, dist = xr - x, a = vx * vx / (2 * dist), tarr = vx / a;
+    const xr = 1440, dist = xr - x, a = vx * vx / (2 * dist), tarr = vx / a;
     { const X = x, VX = vx; pts.push({ t0: tc, t1: tc + tarr, f: s => [X + VX * s - a * s * s / 2, sol] }); }
-    ev("seuil", tc + tarr);
+    ev("roule_sol", tc); ev("seuil", tc + tarr);
     ev("salon_quitte_table", t0 + tr);
-    const fin = T.salon.sortie + 0.12;
+    const fin = T.salon.sortie + 0.05;
     pts.push({ t0: tc + tarr, t1: fin, f: () => [xr, sol] });
     fn(fin, tt => {
       for (const p of pts) if (tt <= p.t1 + 1e-9) { const q = p.f(Math.max(0, tt - p.t0)); return [q[0] + cam(tt), q[1]]; }
@@ -146,28 +151,42 @@
   // D · le geste : il bondit jusqu'à la fin de « son numéro » et devient son point final
   ev("geste_saut", t); saut(ANC.numPt, 60, { nom: "pose" }); ev("geste_pose", t);
   rebond(10);
-  tenir(T.geste.sortie + 0.33);
-  // E · l'horloge : il se laisse tomber (petit saut) au bout de la grande aiguille, deux tours, puis dans l'iPhone
+  tenir(T.geste.sortie + 0.25);         // l'horloge et ses aiguilles sont dessinées quand il arrive
+  // E · l'horloge : il se laisse tomber au bout de la grande aiguille, deux tours, puis dans l'iPhone
   ev("horloge_saut", t); saut(ANC.bout, 20, { nom: "pose" }); ev("horloge_pose", t);
   tenir(T.deux.tour0);
   fn(T.deux.tour1, tt => bout(tt), "tours");
   tenir(T.deux.tour1 + 0.12);
-  ev("tel_saut", t); const sTel = saut(ANC.bulle, 170, { nom: "entre", sansImpact: true }); ev("bulle", t);
+  ev("tel_saut", t); saut(ANC.bulle, 170, { nom: "entre", sansImpact: true }); ev("bulle", t);
   T.tel.bulle = t;
+  // SMS entier 0,38 s après la naissance de la bulle, lisible 4,5 s ; un toucher sur le lien, Safari ; UN appui
+  // sur la 5e étoile (comme dans la réalité), les cinq se remplissent en cascade
+  T.tel.toucher = t + 0.38 + 4.5;
+  T.tel.safari = T.tel.toucher + 0.3;
+  T.tel.etoile = T.tel.safari + 0.45;
+  T.tel.sortie = T.tel.etoile + 0.6;
+  T.deux.sortie = T.tel.sortie - 0.05;
   tenir(t + 0.1);
-  S.push({ k: "cache", t0: t, t1: T.tel.etoiles + 0.17 * 4 + 0.14, a: ANC.etoile5 });
-  t = T.tel.etoiles + 0.17 * 4 + 0.14; cur = ANC.etoile5; ev("eclot", t);
-  tenir(t + 0.18);
+  S.push({ k: "cache", t0: t, t1: T.tel.etoile + 0.32, a: ANC.etoile5 });
+  t = T.tel.etoile + 0.32; cur = ANC.etoile5; ev("eclot", t);
+  tenir(t + 0.16);
   // F · le compteur : il retombe sur le 13 (13 → 14), rebondit pendant que le compteur monte
+  T.cpt.fiche = T.tel.sortie + 0.3;              // l'iPhone est déjà sous la fiche
+  tenir(T.cpt.fiche + 0.15);
   ev("cpt_saut", t); saut(ANC.cpt, 110, { nom: "pose", f: 0.26 }); ev("cpt_pose", t);
   T.cpt.roule0 = t;
   rebond(46); rebond(17); rebond(6);
   T.cpt.roule1 = T.cpt.roule0 + 0.9;
-  tenir(T.cpt.sortie - 0.05);
-  // G · la fin : arc jusqu'au ı, contact (le ré de la signature), petit bond, repos
+  T.cpt.mois = T.cpt.fiche + 0.45;
+  T.cpt.sortie = T.cpt.mois + visible(3) + lecture(3);
+  tenir(T.cpt.sortie + 0.12);
+  // G · la fin : la fiche est effacée ; arc jusqu'au ı, contact (le ré de la signature), petit bond, repos
+  T.fin.mot = T.cpt.sortie + 0.32;
   ev("fin_saut", t); saut(ANC.motPt, 120, { nom: "i", f: 0.2 }); ev("fin_contact", t);
   rebond(34, "bond"); rebond(8, "bond");
   ev("fin_repos", t);
+  T.fin.sous = EV.fin_contact + 0.1; T.fin.cta = T.fin.sous + 0.12; T.fin.site = T.fin.cta + 0.1;
+  T.duree = Math.ceil((T.fin.site + 0.3 + 3.0) * 30) / 30;     // prix et adresse lisibles 3 s et plus
   tenir(T.duree);
 
   // ── état du point à l'instant t ──

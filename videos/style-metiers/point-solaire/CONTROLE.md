@@ -92,3 +92,65 @@ Toutes ces images ont été regardées une par une (Read), pas seulement génér
   dessinée dans notre DA.
 - Le son n'a pas été ÉCOUTÉ (je n'ai pas d'oreilles) : niveaux, synchro et coupures sont mesurés, le timbre des
   impacts synthétisés et de la clochette reste à juger par Florian au casque.
+
+## Après audit (audit indépendant du 12/12, `/root/vokio-uploads/videos/style-metiers/audit-point-solaire/RAPPORT.md`)
+
+Décisions de la coordination appliquées : film porté à **29,67 s (890 images)** ; chaque phrase lisible 0,35 s par mot
++ 0,5 s ; SMS ≥ 4,5 s ; « C’est noté » ≥ 1,5 s et lisible ; prix et adresse ≥ 3 s, son jusqu'au bout ; mention au
+pluriel ; UN appui sur la 5e étoile, cascade rapide ; aucun fragment aux transitions ; sortie de la cliente lisible ;
+lampe de séchage lisible ; page d'avis de l'iPhone inchangée (gabarit validé des films Réputation).
+
+| n° | Défaut de l'audit | État | Ce qui a été fait / preuve |
+|---|---|---|---|
+| 1 | « Elles oublient de le dire. » lisible 0,7 s | **corrigé** | entière à 7,75 s, tenue jusqu'à 10,16 s : 2,41 s (tableau ci-dessous) ; `salon-tabouret-porte.png` |
+| 2 | SMS lisible 2,35 s | **corrigé** | 4,50 s entre la bulle entière (16,92 s) et le toucher du lien (21,42 s) |
+| 3 | glyphe « ɔ » (bout du plateau) resté dans le champ | **corrigé** | coin manucure décalé, caméra -920 px : en fin de mouvement le plateau est à x -80 ; il ne passe au bord qu'en mouvement (7,9-8,0 s) |
+| 4 | « C’est noté » 0,65 s, 31 px | **corrigé** | la carte s'efface, puis la ligne de la VRAIE capture (recadrée au pixel, `assets/captures/note-ligne.png`) vient seule à ≈ 36 px, sans zoom (règle : une carte ne zoome pas) ; lisible 1,55 s ; les textes d'exemple de la carte vidée (n° 15) ne se voient plus ; `transition-07-note.png` |
+| 5 | prix 1,2 s, adresse 0,9 s | **corrigé** | 3,11 s et 3,01 s ; signature puis accord de la musique jusqu'à la dernière image (fondu des 0,8 dernières s) |
+| 6 | « Devinez… » 1,0 s, « La voisine… » 1,25 s | **corrigé** | 2,02 s et 2,97 s : « Devinez qui on choisit. » arrive en 3e ligne SOUS la 1re phrase (plus d'échange de titres) |
+| 7 | deux titres superposés à 4,17-4,27 s | **corrigé** | idem : les deux phrases ne partagent plus la même place ; `transition-03-echange.png` |
+| 8 | échange des lignes : « 1Ↄ », deux ★ empilés, séparateur qui clignote | **corrigé** | plus de séparateur ni de cadre qui coupe ; pendant le croisement la ligne Garance s'efface (0,05 s), le point descend, elle réapparaît sous lui à sa place ; aucune lettre coupée image par image (`transition-03-echange.png`) |
+| 9 | cinq appuis visibles sur les étoiles, sans son d'appui | **corrigé** | UN appui sur la 5e étoile (doigt posé là), les cinq se remplissent en 0,12 s de gauche à droite, toucher + une note claire calés sur l'appui (+4 ms) ; `transition-10-etoile.png` |
+| 10 | « Établissement fictif » au singulier | **corrigé** | « Établissements fictifs · captures réelles de app.vokio.fr » pendant tout le film |
+| 11 | sortie de la cliente illisible | **corrigé** | le tabouret à roulettes de la cliente recule (elle se lève, bruit de roulettes), le point la suit, la porte s'ouvre DANS LE CHAMP avec la clochette, se referme au groom avec la clochette avant qu'il n'arrive ; il s'arrête devant ; `salon-tabouret-porte.png` |
+| 12 | fragments aux apparitions (masques, traits) | **corrigé** | phrases : entrée d'un bloc, en fondu, mots toujours entiers (plus de masque) ; lignes des fiches : fondu ; wordmark : fondu entier (plus de « Vc ») ; sorties des dessins : fondu d'un bloc (plus de bouts de trait orphelins) ; chaque plan est effacé avant que le suivant ne se dessine ; 12 bandes `transition-*.png` regardées image par image |
+| 13 | trait du battant aminci en perspective, battant qui déborde | **corrigé** | battant pivoté en 2D à trait constant (`vector-effect: non-scaling-stroke`), jamais plus large que son cadre |
+| 14 | point devant « l’encaissement », sur « 12:42 » | **en partie** | devant « l’encaissement » : plus le cas (la phrase n'est pas encore là quand il arrive) ; il passe encore 2 images sur la barre d'état de l'iPhone qui monte, et 2 images devant le « 212 » pendant l'échange (il descend avec sa ligne pendant que l'autre monte) |
+| 15 | formulaire vidé (« 06 12 34 56 78 », « Julie ») | **corrigé** | voir n° 4 |
+| 16 | 14 sons de touches pour 10 chiffres | **corrigé** | une touche par chiffre (10), rien sur les espaces que l'app ajoute seule |
+| 17 | « beaucoup pour » seul sur sa ligne | **corrigé** | seule l'espace avant « : » est insécable : « beaucoup pour Ongles / Garance : » |
+| 18 | libellés de la capture en 28 px, deux capitales mono | **non corrigé** | ce sont les pixels de la vraie app, comme dans les films 4-6 |
+| 19 | page d'avis proche de l'interface Google | **non corrigé** | décision de la coordination (7) : gabarit des films Réputation validé par Florian, inchangé |
+| 20 | point qui roule sans son | **corrigé** | frottement très bas pendant tout le roulement au sol |
+| 21 | 41 avis loin des 212 | **non corrigé** | chiffre d'exemple du brief, assumé |
+| (6) | lampe peu lisible | **corrigé** | lampe de séchage redessinée : ouverture BASSE pour la main, repose-main bombé dedans, minuteur « 60 » sur le dessus |
+
+**Durées de lecture mesurées** (de « entièrement visible » au début de la sortie ; minimum = 0,35 s par mot + 0,5 s) :
+
+| Texte | mots | minimum (s) | à l'écran (s) |
+|---|---|---|---|
+| 5,0 étoiles. 13 avis. | 4 | 1,90 | 2,00 |
+| La voisine : 4,8 et 212 avis. | 6 | 2,60 | 2,97 |
+| Devinez qui on choisit. | 4 | 1,90 | 2,02 |
+| Vos clientes sont ravies. | 4 | 1,90 | 3,91 |
+| Elles oublient de le dire. | 5 | 2,25 | 2,41 |
+| À l’encaissement, son numéro. | 4 | 1,90 | 3,50 |
+| C’est noté : le SMS partira aujourd’hui à 12:42. | 9 | ≥ 1,5 (décision) | 1,55 |
+| Deux heures plus tard, vernis sec : | 6 | 2,60 | 7,60 |
+| SMS | 19 | ≥ 4,5 (décision) | 4,50 |
+| en 2 mois | 3 | 1,55 | 1,55 |
+| Dès 19,99 € par mois | 5 | ≥ 3 (décision) | 3,11 |
+| vokio.fr/avis | 1 | ≥ 3 (décision) | 3,01 |
+
+**Durée** : 29,67 s. La fourchette 27-29 s n'est pas atteignable avec ces minimums cumulés (textes + SMS 4,5 s +
+« C’est noté » 1,5 s + fin 3 s + entrées et sorties sans chevauchement) sans couper de texte : 0,67 s au-dessus.
+
+**Contrôles refaits sur le MP4 livré** : `flashs.py` aucun (890 images) ; sonie **-13,9 LUFS, crête vraie -1,5 dBTP**,
+LRA 9,3 ; micro-coupures : aucune ; son jusqu'au bout (dernière seconde avant le fondu à -27 dBFS) ; synchro
+(`synchro.txt`) -1 à +5 ms, ré au contact ±10 ms, roulettes +40 ms (attaque douce du bruit, voulue) ; zones
+`zones-1..3.png` (37 instants) ; 12 transitions + salon image par image ; planche livrée refaite (mêmes chemins).
+Musique : lit-1 d'un seul tenant (plus de saut), son grand accord sur 13 → 14.
+
+**Ce qui reste faible** : le tabouret est petit et au bord gauche, son recul se lit surtout en mouvement et au son ;
+la ligne « C’est noté » est lisible mais tient juste 1,55 s ; deux passages de 2 images du point devant un chiffre ou
+la barre d'état (n° 14). **Note après corrections : 8/10.**

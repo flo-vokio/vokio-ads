@@ -1,8 +1,11 @@
-point posé après « avis. »              image   1.127 s · attaque bruitage   1.126 s · écart    -1 ms · image n° 34
-point lourd sur le 212                   image   3.804 s · attaque bruitage   3.803 s · écart    -1 ms · image n° 114
-clochette (porte qui se referme)         image   7.180 s · attaque bruitage   7.180 s · écart    +0 ms · image n° 215
-clic « Demander un avis »                image  10.160 s · attaque bruitage  10.165 s · écart    +5 ms · image n° 305
-point dans la bulle / notification       image  13.327 s · attaque bruitage  13.326 s · écart    -1 ms · image n° 400
-toucher du lien                          image  15.450 s · attaque bruitage  15.454 s · écart    +4 ms · image n° 464
-point sur le compteur (13 → 14)          image  17.622 s · attaque bruitage  17.622 s · écart    -0 ms · image n° 529
-ré de la signature, contact sur le ı      image  19.698 s · plus fort saut d'énergie (+8,3 dB en 10 ms) à 19.688 s : attaque alignée à ±10 ms · image n° 591
+point posé après « avis. »                 image   0.877 s · attaque   0.876 s · écart    -1 ms
+point lourd sur le 212                     image   3.472 s · attaque   3.471 s · écart    -1 ms
+tabouret qui recule                        image   7.000 s · attaque   7.040 s · écart   +40 ms
+clochette, porte qui s'ouvre               image   7.870 s · attaque   7.869 s · écart    -1 ms
+clochette + battant, porte qui se referme  image   8.560 s · attaque   8.560 s · écart    -0 ms
+clic « Demander un avis »                  image  12.100 s · attaque  12.105 s · écart    +5 ms
+point dans la bulle / notification         image  16.567 s · attaque  16.566 s · écart    -1 ms
+toucher du lien                            image  21.417 s · attaque  21.421 s · écart    +4 ms
+appui unique sur la 5e étoile              image  22.167 s · attaque  22.171 s · écart    +4 ms
+point sur le compteur (13 → 14)            image  23.809 s · attaque  23.808 s · écart    -1 ms
+ré de la signature, contact sur le ı       image  26.035 s · plus fort saut d'énergie à 26.025 s (+8.3 dB en 10 ms)

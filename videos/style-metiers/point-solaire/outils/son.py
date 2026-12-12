@@ -5,9 +5,8 @@
     python3 outils/son.py                           → son/musique.wav, son/bruitages.wav, son/mix.wav + mesures
     python3 outils/son.py --livrer muet.mp4 sortie.mp4
 
-Musique : reputation/ticket/son/lit-1.wav (Rhodes, contrebasse, balais, 96 BPM, fa majeur), déjà payée. Prise à 2,113 s
-(intro sans batterie), saut de 2 mesures (5,0 s) à l'image 10,398 s (après le clic, niveaux égaux des deux côtés),
-sur une barre de mesure, fondu à puissance constante de 80 ms : le GRAND ACCORD de la piste (attaque mesurée à 24,735 s) tombe sur
+Musique : reputation/ticket/son/lit-1.wav (Rhodes, contrebasse, balais, 96 BPM, fa majeur), déjà payée, d'un seul
+tenant depuis 1,13 s (intro sans batterie) : le GRAND ACCORD de la piste (attaque mesurée à 24,735 s) tombe sur
 l'arrivée du point sur le compteur (13 → 14), puis l'accord se déroule jusqu'à la fin. Abaissée de 6 dB sous la
 signature, fondu final.
 Bruitages : synthèse numpy pour le point (impact feutré dont la hauteur et le niveau suivent l'appui et la vitesse
@@ -90,6 +89,27 @@ def clochette(graine=3):
     return out / np.abs(out).max()
 
 
+def roulettes():
+    """Les roulettes du tabouret qui recule : grondement bas et court, avec un petit cliquetis."""
+    d = 0.5
+    t = np.arange(int(d * SR)) / SR
+    r = np.random.default_rng(11).standard_normal(len(t))
+    r = np.convolve(r, np.ones(40) / 40, "same")
+    env = np.clip(t / 0.05, 0, 1) * np.exp(-np.clip(t - 0.25, 0, None) * 14)
+    s = r * env * (1 + 0.4 * np.sin(2 * np.pi * 23 * t))
+    return s / np.abs(s).max()
+
+
+def roulement(d):
+    """Le point qui roule au sol : frottement très bas, qui faiblit avec la vitesse."""
+    t = np.arange(int(max(0.2, d) * SR)) / SR
+    r = np.random.default_rng(13).standard_normal(len(t))
+    r = np.convolve(r, np.ones(60) / 60, "same")
+    s = r * (1 - t / t[-1]) ** 1.5
+    s[:480] *= np.linspace(0, 1, 480)
+    return s / np.abs(s).max()
+
+
 def clac():
     """Le battant vitré qui revient contre l'huisserie (groom) : choc sourd, court."""
     d = 0.35
@@ -105,23 +125,17 @@ def fabriquer():
     j = json.loads((ICI / "son" / "journal.json").read_text())
     T, EV = j["T"], j["EV"]
     duree = T["duree"]
-    # ── musique : deux morceaux de lit-1, saut de 2 mesures sur une barre ──
+    # ── musique : lit-1 d'un seul tenant (après audit, film de 29,6 s : plus besoin de saut), prise de façon que son
+    #    GRAND ACCORD tombe sur l'arrivée du point sur le compteur (13 → 14) ──
     x = labo.lire(MUSIQUE)
     pose_cpt = EV["cpt_pose"]
-    a0 = ACCORD - pose_cpt - 5.0
-    mesure = 4 * 60 / BPM
-    k = np.ceil((a0 + 10.0 - PHASE) / mesure)     # saut vers 10,4 s : niveaux égaux de part et d'autre (mesuré)
-    J = PHASE + k * mesure - a0                 # instant du film où l'on saute (sur une barre de la piste)
-    xf = int(0.08 * SR)
-    nA = int(J * SR)
-    iA = int(a0 * SR)
-    iB = int((a0 + J + 5.0) * SR)
+    a0 = ACCORD - pose_cpt
+    assert a0 >= 0, a0
+    J = None
     n = int(duree * SR)
-    mus = np.zeros((n, 2))
-    mus[:nA] = x[iA:iA + nA]
-    th = np.linspace(0, np.pi / 2, xf)[:, None]
-    mus[nA - xf:nA] = x[iA + nA - xf:iA + nA] * np.cos(th) + x[iB - xf:iB] * np.sin(th)
-    mus[nA:] = x[iB:iB + n - nA]
+    iA = int(a0 * SR)
+    mus = x[iA:iA + n].copy()
+    assert len(mus) == n, "la piste est trop courte"
     mus[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
     tt = np.arange(n) / SR
     ts = EV["fin_contact"] - RE_SIGNATURE
@@ -161,15 +175,18 @@ def fabriquer():
     glisse = cache_sfx("very soft short airy whoosh, subtle swipe, clean", 0.7)
     poser(glisse, T["vois"]["echange"] - 0.05, "echange", -3.0)
     # ── la porte : clochette à l'ouverture (hors champ) et à la fermeture, battant ──
-    poser(clochette(), T["salon"]["ouvre"] + 0.02, "clochette", -1.0, pan=0.45)
+    poser(roulettes(), T["salon"]["tabouret"], "tabouret", -6.0, pan=-0.5)        # la cliente se lève
+    poser(clochette(), T["salon"]["ouvre"] + 0.02, "clochette", -1.0, pan=0.25)
     poser(clochette() * 0.8, T["salon"]["ferme1"], "clochette", -4.0, pan=0.1)
     poser(clac(), T["salon"]["ferme1"], "battant", -4.0, pan=0.1)
     # ── la saisie ──
     touche = cache_sfx("single very soft tap on a smartphone touchscreen keyboard, dry, close, very short", 0.5)
     clic = cache_sfx("soft satisfying UI button click, clean, short, modern app", 0.5)
     g = T["geste"]
-    for k in range(14):
-        poser(touche * (0.85 + 0.15 * ((k * 7) % 3) / 2), g["numero"] + g["pas"] * k, "touche", -7.0, pan=0.12 if k % 2 else -0.12)
+    numero = "06 39 98 41 78"                       # l'app met les espaces seule : une touche par CHIFFRE (10)
+    for k, c in enumerate(numero):
+        if c != " ":
+            poser(touche * (0.85 + 0.15 * ((k * 7) % 3) / 2), g["numero"] + g["pas"] * k, "touche", -7.0, pan=0.12 if k % 2 else -0.12)
     for k in range(4):
         poser(touche, g["prenom"] + g["pas_prenom"] * k, "touche", -7.0, pan=0.12 if k % 2 else -0.12)
     poser(clic, g["presse"], "clic", 2.0)
@@ -179,14 +196,14 @@ def fabriquer():
     # ── l'iPhone ──
     tl = T["tel"]
     poser(glisse, tl["monte"] - 0.05, "tel", -3.0)
+    # le point qui roule au sol vers la porte : frottement très bas
+    poser(roulement(EV["seuil"] - EV["roule_sol"]), EV["roule_sol"], "roulement", -14.0, pan=0.1)
     poser(B.notification(), EV["bulle"] + 0.03, "notification", 2.0)
     poser(touche, tl["toucher"], "toucher", -1.0)
-    m = B.normal(B.montee())
-    t0 = tl["etoiles"] - 0.05
-    i0, i1 = int(t0 * SR), int((t0 + 1.6) * SR)
+    # UN appui sur la 5e étoile : le toucher, puis une seule note claire pendant que les cinq se remplissent
     rms = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9)
-    labo.placer(piste, m, t0, gain_db=rms(mono[i0:i1]) - 10.0 - rms(m[:int(1.6 * SR)].mean(axis=1)))
-    journal.append((round(t0, 3), "etoiles"))
+    poser(touche, tl["etoile"], "appui-etoile", 0.0)
+    poser(B.note_etoile(698.5), tl["etoile"] + 0.04, "etoiles", -3.0)
     eclot = fichier_cache("sfx-prise1-62a82fb*.wav")
     poser(coupe(eclot, 0.5, 0.2), EV["eclot"] - 0.02, "eclosion", -7.0, pan=0.3)
     poser(glisse, tl["sortie"], "tel-sortie", -15.0)
@@ -224,9 +241,9 @@ def fabriquer():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(brut), "-af",
                     f"volume={-14.0 - me['lufs']:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=disabled",
                     "-ar", str(SR), "-c:a", "pcm_s16le", str(sortie)], check=True)
-    (d / "journal-sons.json").write_text(json.dumps({"saut_musique_film": round(J, 3), "prise_musique": round(a0, 3),
+    (d / "journal-sons.json").write_text(json.dumps({"saut_musique_film": None, "prise_musique": round(a0, 3),
                                                      "sons": sorted(journal)}, ensure_ascii=False, indent=0))
-    return sortie, labo.mesurer(sortie), round(J, 3), round(a0, 3)
+    return sortie, labo.mesurer(sortie), round(a0, 3)
 
 
 def livrer(muet, sortie):

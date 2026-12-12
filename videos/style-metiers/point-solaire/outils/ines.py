@@ -13,7 +13,7 @@ Méthode de reputation/outils/note_demain.py, SANS toucher à la production :
   3. montage : pixels des vraies captures partout ; seul l'INTÉRIEUR du champ prénom (bordure et anneau de focus
      exclus) vient du banc. États : saisie-15 (« C », focus) → « I », 16 → « In », 17 → « Inè », 20 → « Inès »,
      pleine et presse → « Inès ».
-Sortie : ../assets/captures/saisie-planche-ines.png (même format que la planche de preparer.py : 22 états de 858 px :
+Sorties : ../assets/captures/note-ligne.png (ligne « C’est noté… » seule) et ../assets/captures/saisie-planche-ines.png (même format que la planche de preparer.py : 22 états de 858 px :
 00 à 14, I, In, Inè, Inès, pleine, presse, note) + banc/ (rendus, écarts).
 """
 import subprocess
@@ -138,6 +138,10 @@ def main():
             assert np.array_equal(net[masque], e[masque]), nom
             Image.fromarray(e).save(BANC / f"{nom}-{pr}.png")
     print("écrit :", SORTIE / "saisie-planche-ines.png", len(etats), "états")
+    # la ligne de confirmation seule (vraie capture saisie-note, au pixel), pour la montrer à l'échelle lisible
+    # (audit du 12/12 : 31 px dans la carte entière, illisible) : x 50-825, y 735-812 de l'état « note »
+    Image.open(REP / "saisie-note-net.png").convert("RGB").crop((50, 735, 825, 812)).save(SORTIE / "note-ligne.png")
+    print("écrit :", SORTIE / "note-ligne.png")
 
 
 if __name__ == "__main__":
