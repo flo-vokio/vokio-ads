@@ -43,13 +43,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 /* la vraie saisie de app.vokio.fr : une planche de tous les états qu'on fait défiler (jamais d'image à décoder) */
 /* la tablette de caisse sur son pied, posée sur le comptoir (le pied, le comptoir et le TPE sont peints par le canvas,
    au même décalage) ; son écran montre la vraie saisie de app.vokio.fr, opaque */
-#tablette{position:absolute;left:110px;top:520px;width:860px;padding:22px;border-radius:46px;background:#0E0E11;
-          box-shadow:inset 0 0 0 2px #2B2B30,0 34px 60px rgba(0,0,0,.55);transform-origin:430px 615px;transform:translate(0px,1500px)}
-#t-ecran{position:relative;width:816px;height:676px;border-radius:26px;background:#F1EEE6;overflow:hidden}
+#tablette{position:absolute;left:78px;top:500px;width:896px;padding:22px;border-radius:46px;background:#0E0E11;
+          box-shadow:inset 0 0 0 2px #2B2B30,0 34px 60px rgba(0,0,0,.55);transform-origin:448px 642px;transform:translate(0px,1500px)}
+#t-ecran{position:relative;width:852px;height:704px;border-radius:26px;background:#F1EEE6;overflow:hidden}
 .carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);background:#F4F1E8;transform-origin:0 0}
 .carte img{display:block;position:absolute;left:0;top:0}
-#form{left:16px;top:16px;width:1050px;height:777px;transform:scale(.7467)}
-.ch{letter-spacing:.02em}
+#form{left:16px;top:16px;width:1050px;height:777px;transform:scale(.781)}
+.ch{letter-spacing:-.008em}
+#acc .ch5{letter-spacing:-.03em}   /* « 5,0 » d'un bloc, comme la v1 */
 
 /* mention, de l'image 0 à la fin (effacée pendant l'iPhone) */
 #mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
@@ -144,7 +145,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <section id="s-textes" class="scene clip" data-start="0" data-duration="30" data-track-index="2">
-    <p class="txt serif" id="acc"><span class="l"><span class="m"><span class="w ch">5,0</span></span> <span class="m"><span class="w">étoiles.</span></span></span><span class="l"><span class="m"><span class="w ch">13</span></span> <span class="m"><span class="w">avis.</span></span></span></p>
+    <p class="txt serif" id="acc"><span class="l"><span class="m"><span class="w ch5">5,0</span></span> <span class="m"><span class="w">étoiles.</span></span></span><span class="l"><span class="m"><span class="w ch">13</span></span> <span class="m"><span class="w">avis.</span></span></span></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="devinez"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -755,13 +756,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
   // ---------- le comptoir : la tablette (DOM) et ce qui l'entoure (canvas) montent ensemble depuis le bas, opaques ;
   //            pour « C’est noté », la caméra s'approche de la ligne de confirmation (zoom autour de y 1135) ----------
-  const ORIG = [540, 1135];
+  const ORIG = [526, 1142];   // ligne « C’est noté » ; la carte (x 116-936) reste dans la zone sûre x 100-940
   function comptoirPos(t) {
     const c = MZ.comptoir;
     let y = 1500;
     if (t >= c.entre && t < c.sortie) y = 1500 * (1 - outQ(inv(c.entre, c.entre + 0.4, t)));
     else if (t >= c.sortie) y = 2700 * Math.pow(inv(c.sortie, c.sortie + 0.3, t), 1.6);   // zoomée, la tablette dépasse : elle descend plus loin
-    const k = 1 + 0.42 * cubic(inv(c.zoom, c.zoom + 0.5, t));
+    const k = 1 + 0.02 * cubic(inv(c.zoom, c.zoom + 0.5, t));   // à peine : au-delà de ×1,024 la carte sortirait de x 100-940
     return [t < c.entre ? 1500 : y, k];
   }
   const tab = document.getElementById("tablette");
@@ -781,13 +782,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`; ctx.fillRect(-400, yy, 1880, 1 + 2 * h(i, 23)); }
     // lumière de l'écran de la tablette, tombée sur le bois devant elle (source : l'écran)
     ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.20;
-    ctx.drawImage(diffus([236, 232, 220]), 540 - 470, 1300 - 70, 940, 220); ctx.restore();
+    ctx.drawImage(diffus([236, 232, 220]), 526 - 470, 1300 - 70, 940, 220); ctx.restore();
     // pied de la tablette : colonne et socle
-    const gp = ctx.createLinearGradient(518, 0, 562, 0);
+    const gp = ctx.createLinearGradient(504, 0, 548, 0);
     gp.addColorStop(0, "#151518"); gp.addColorStop(0.45, "#3A3A40"); gp.addColorStop(1, "#111114");
-    ctx.fillStyle = gp; ctx.fillRect(522, 1200, 36, 118);
-    ctx.fillStyle = "#0F0F12"; ctx.beginPath(); ctx.ellipse(540, 1320, 96, 15, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "rgba(220,220,230,0.10)"; ctx.beginPath(); ctx.ellipse(540, 1316, 92, 9, 0, Math.PI, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = gp; ctx.fillRect(508, 1200, 36, 118);
+    ctx.fillStyle = "#0F0F12"; ctx.beginPath(); ctx.ellipse(526, 1320, 96, 15, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(220,220,230,0.10)"; ctx.beginPath(); ctx.ellipse(526, 1316, 92, 9, 0, Math.PI, 2 * Math.PI); ctx.fill();
     // le TPE, à droite, devant le pied
     ctx.save(); ctx.translate(800, 1352); ctx.rotate(-0.06);
     ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.ellipse(6, 232, 84, 14, 0, 0, Math.PI * 2); ctx.fill();

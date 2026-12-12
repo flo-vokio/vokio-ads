@@ -47,7 +47,7 @@ FORM = """<form class="card-v p-5 sm:p-6 space-y-3" style="width:350px">
     </label>
     <label class="block sm:w-44 min-w-0">
       <span class="label-v">Prénom <span class="text-faint">(facultatif)</span></span>
-      <input id="pre" type="text" autocomplete="off" autocapitalize="words" value="__PRE__" maxlength="30" placeholder="Julie" class="input-v min-h-[44px] mt-1">
+      <input id="pre" type="text" autocomplete="off" autocapitalize="words" value="__PRE__" maxlength="30" placeholder="__PHP__" class="input-v min-h-[44px] mt-1">
     </label>
   </div>
   <button type="submit" __DIS__ class="btn-solaire w-full min-h-[48px]">Demander un avis</button>
@@ -79,7 +79,8 @@ def rendre(statique, etats):
         ctx.route("**/*", servir)
         for k, e in enumerate(etats):
             form = (FORM.replace("__TEL__", e.get("tel", "")).replace("__PRE__", e.get("pre", ""))
-                    .replace("__DIS__", "disabled" if e.get("dis") else "").replace("__INFO__", e.get("info", "")))
+                    .replace("__DIS__", "disabled" if e.get("dis") else "").replace("__INFO__", e.get("info", ""))
+                    .replace("__PHP__", e.get("php", "Julie")))
             if not e.get("info"):      # l'app ne rend la ligne d'état qu'après un envoi
                 form = form.replace('\n  <p class="text-xs text-vert-ink" role="status"></p>', "")
             html = (f'<!doctype html><html lang="fr" class="{vars_}"><head><meta charset="utf-8">'
@@ -149,6 +150,10 @@ def main():
     etats += [dict(tel=NUMERO, pre=x, focus="pre") for x in ines]
     etats += [dict(tel=NUMERO, pre="Claire"), dict(tel=NUMERO, pre="Inès")]
     etats += [dict(dis=True, info=VRAI_NOTE), dict(dis=True, info=NOTE)]
+    # v2 (retour du coordinateur) : le texte d'exemple « Julie » ne doit jamais se lire ; l'état envoyé garde le
+    # numéro et « Inès » au-dessus de « C’est noté »
+    # 9 réf. prénom vide AVEC exemple · 10 prénom vide SANS exemple · 11 état envoyé (numéro, Inès, confirmation)
+    etats += [dict(dis=True), dict(dis=True, php=""), dict(tel=NUMERO, pre="Inès", info=NOTE)]
     with tempfile.TemporaryDirectory() as t:
         subprocess.run(["docker", "cp", "vokio_client:/app/.next/static", t], check=True, capture_output=True)
         pngs = rendre(Path(t) / "static", etats)
@@ -166,9 +171,17 @@ def main():
     presse = monter(REP / "saisie-presse.png", pngs[5], pngs[6], c0, c1, "presse", journal)
     d0, d1 = bande(Image.open(pngs[7]).convert("RGB"), Image.open(pngs[8]).convert("RGB"))
     note = monter(REP / "saisie-note.png", pngs[7], pngs[8], d0, d1, "note-19h30", journal)
-    # planche : 00 vide, 01-14 le numéro (vraies captures), 15-18 Inès, pleine, presse, note
-    ims = [net(Image.open(REP / f"saisie-{n:02d}.png").convert("RGB")) for n in range(15)]
-    ims += [net(x) for x in nouveaux] + [net(pleine), net(presse), net(note)]
+    # champ prénom vide SANS texte d'exemple, monté sur les 15 vraies captures de la frappe du numéro
+    e0, e1 = bande(Image.open(pngs[9]).convert("RGB"), Image.open(pngs[10]).convert("RGB"))
+    sans = [monter(REP / f"saisie-{n:02d}.png", pngs[9], pngs[10], e0, e1, f"sans-exemple-{n:02d}", journal) for n in range(15)]
+    # état envoyé : rendu du banc entier (le banc redonne la vraie capture de cet état à 62,7 dB, voir étalonnage)
+    envoye = Image.open(pngs[11]).convert("RGB")
+    p_, mx_, _ = ecart(envoye.crop((0, 0, envoye.width, 700)), Image.open(REP / "saisie-presse.png").convert("RGB").crop((0, 0, envoye.width, 700)))
+    journal.append({"etat": "envoye (banc entier)", "haut_du_formulaire_contre_saisie-presse_psnr_db": round(p_, 1), "ecart_max": mx_})
+    envoye.save(BANC / "envoye.png")
+    # planche : 00-14 le numéro (vraies captures, prénom sans exemple), 15-18 Inès, pleine, presse, envoyé
+    ims = [net(x) for x in sans]
+    ims += [net(x) for x in nouveaux] + [net(pleine), net(presse), net(envoye)]
     planche = Image.new("RGB", (ims[0].width, H * len(ims)), (244, 241, 232))
     for k, im in enumerate(ims):
         planche.paste(im, (0, H * k))

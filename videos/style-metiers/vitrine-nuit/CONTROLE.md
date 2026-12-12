@@ -127,3 +127,17 @@ l'intérieur, chute de la piste à 25,0 s quand le compteur atteint 41, accord f
   choix assumé : c'est la vraie capture, posée sur un vrai support.
 - Le dessin reste vectoriel (aplats) ; la lumière est juste, la matière l'est moins.
 **Note v2 : 7/10** (exécution remontée ; le plafond tient au dessin en aplats).
+
+### v3 (retour du coordinateur sur la planche v2)
+Film : MD5 bc2e2d5ccc5faa8c0ab8b13e82e6af1c, 30,0 s, 900 images, -13,9 LUFS, crête -1,4 dBTP, flashs : aucun.
+1. **Texte d'exemple « Julie » : plus jamais lisible.** `outils/saisie_ines.py` monte sur les 15 vraies captures de la
+   frappe du numéro un champ prénom vide SANS exemple (bande rendue par le banc, étalonnage 99 dB sur l'état vide,
+   45 dB sur les états où le bouton est actif : seule l'ombre du bouton diffère, aucune couture visible). L'état
+   envoyé (banc entier) garde « 06 39 98 41 78 », « Inès » et « C’est noté : le SMS partira aujourd’hui à 19:30. ».
+   Le seul texte d'exemple restant est celui du numéro, à l'état initial (11,2-11,7 s), avant la frappe.
+2. **Plus rien hors de x 100-940 pendant « C’est noté »** : la carte de saisie est élargie (x 116-936, échelle 0,781,
+   texte ≈ 28 px) et le zoom ramené à ×1,02 (au-delà de ×1,024, la carte sortirait de la zone). Seul le cadre noir de
+   la tablette dépasse à droite (objet, pas contenu).
+3. **« 5,0 » d'un bloc** (approche -0,03 em comme la v1) ; « 13 » et « 41 » à -0,008 em : « 41 avis » se lit sans « l ».
+Preuves : `images/verif-v3.png` (15 instants, zone tracée, de 11,3 à 15,3 s + 0 s + 25,5 s), gros plans
+`images/gros-plan-0.png`, `gros-plan-14.5.png`, `gros-plan-26.0.png`.
