@@ -5,11 +5,9 @@
     python3 outils/son.py --livrer muet.mp4 sortie.mp4
 
 Musique : reputation/ticket/son/lit-1.wav (Rhodes, contrebasse, balais, 96 BPM, fa majeur ; déjà payée le 25/11),
-montée sur la grille (minutage.js, clé « musique ») : film 0 → 10,225 s = piste 1,036 → 11,261 s (intro, puis le
-groove entre au temps 10, pile sur « Vos clientes sont ravies. ») ; film 10,225 s → fin = piste 21,261 s → 33,036 s
-(temps 34 : la « tension », batterie coupée et contrebasse qui monte, sous l'horloge ; la « résolution » au temps 40,
-SMS reçu ; accord final). Saut entre deux instants au même temps de la mesure (19 ≡ 35 mod 4, vérifié), fondu
-enchaîné de 80 ms à puissance constante.
+lue d'un trait avec un décalage de 3,0 s (minutage.js, clé « musique ») : groove à 3,26 s (Lys), tension à 18,26 s
+(lecture du SMS), résolution à 22,0 s (étoiles), accord final jusqu'à la dernière image. Creux de 5 dB sous la saisie
+et le compteur.
 Bruitages : prises DÉJÀ en cache du labo (fichiers nommés, jamais l'API) et synthèse (reputation/outils/bruitages.py
 et ci-dessous : clochette de porte). Instants : minutage.js (la même source que l'image) et son/evenements.json
 (entrées des passants, calculées par la composition : outils/evenements.py).
@@ -43,9 +41,9 @@ PRISES = {
     "souffle": "sfx-7017ae2169bab3",           # souffle court
 }
 # écart visé (dB) entre la crête du bruitage et le niveau efficace de la musique autour de l'instant
-ECARTS = {"encre": 0.0, "coup": 2.0, "papier": -6.0, "plume": -12.0, "porte": -2.0, "tic": -7.0, "entree": -6.0,
-          "touche": -6.0, "clic": 3.0, "verre": -5.0, "notif": 3.0, "toucher": -1.0, "souffle": -4.0, "logo": -2.0,
-          "compte": -11.0}
+ECARTS = {"encre": 4.0, "coup": 3.0, "papier": 6.0, "plume": -3.0, "porte": 3.0, "tic": 4.0, "entree": 6.0,
+          "touche": 3.0, "clic": 5.0, "verre": 8.0, "notif": 4.0, "toucher": 3.0, "souffle": 4.0, "logo": 0.0,
+          "compte": 2.0}
 
 
 def prise(nom):
@@ -78,32 +76,28 @@ def lire_minutage():
 
 
 def musique(M):
+    """lit-1 lue d'un trait, décalée (film t = piste t + décalage) : le groove entre sur l'arrivée de Lys, la « tension »
+    (batterie coupée, contrebasse qui monte) tombe pendant la lecture du SMS, la « résolution » sur les étoiles, l'accord
+    final finit le film. Puis nivellement lent, creux sous les gestes (saisie, compteur), fondu final court."""
     mu = M["musique"]
     x = labo.lire(mu["piste"])
-    b, ph = 60 / mu["bpm"], mu["phase"]
-    ts, av, ap, D = mu["saut_film"], mu["avant"], mu["apres"], M["duree"]
-    tb = lambda t: (t - ph) / b                                           # temps musical d'un instant de la piste
-    assert abs(tb(ts + av) - round(tb(ts + av))) < 1e-3 and abs(tb(ts + ap) - round(tb(ts + ap))) < 1e-3, "saut hors temps"
-    assert (round(tb(ts + av)) - round(tb(ts + ap))) % 4 == 0, "le saut doit relier deux instants au même temps de la mesure"
-    n, xf = int(D * SR), int(0.08 * SR)
-    out = np.zeros((n, 2))
-    n1 = int(ts * SR)
-    a = x[int(av * SR):int(av * SR) + n1 + xf]
-    c = x[int((ts + ap) * SR) - xf:int((ts + ap) * SR) + (n - n1)]
-    assert len(c) == n - n1 + xf, "la piste est trop courte pour la fin"
-    th = np.linspace(0, np.pi / 2, xf)[:, None]
-    out[:n1] = a[:n1]
-    out[n1 - xf:n1] = a[n1 - xf:n1] * np.cos(th) + c[:xf] * np.sin(th)
-    out[n1:] = c[xf:]
-    # nivellement lent : la piste passe de -24 dB (Rhodes seul) à -12 dB (résolution) puis s'éteint ; on la ramène vers
-    # -17 dB efficaces (gain lissé sur ~1 s, borné à -6 / +8 dB) pour que l'accroche ne soit pas plus basse que le corps
+    D, o = M["duree"], mu["decalage"]
+    n = int(D * SR)
+    out = x[int(o * SR):int(o * SR) + n].copy()
+    assert len(out) == n, "la piste est trop courte pour la fin"
+    # nivellement lent : la piste passe de -24 dB (Rhodes seul) à -12 dB (résolution) ; on la ramène vers -17 dB efficaces
+    # (gain lissé sur ~1 s, borné à -6 / +8 dB) pour que l'accroche ne soit pas plus basse que le corps
     w = int(1.0 * SR)
     pw = np.convolve(out.mean(axis=1) ** 2, np.hanning(w) / np.hanning(w).sum(), "same")
     gdb = np.clip(-17.0 - 10 * np.log10(pw + 1e-12), -6, 8)
-    k = int(0.6 * SR)
+    # creux de 5 dB sous les gestes rapides (après audit : touches et tics étaient noyés), rampes de 0,15 s
+    t = np.arange(n) / SR
+    for a, b in mu["creux"]:
+        gdb -= 5.0 * np.clip(np.minimum((t - a) / 0.15, (b - t) / 0.15), 0, 1)
+    k = int(0.3 * SR)
     gdb = np.convolve(np.pad(gdb, k, mode="edge"), np.ones(k) / k, "same")[k:-k]
     out *= (10 ** (gdb / 20))[:, None]
-    f = int(1.0 * SR)
+    f = int(0.6 * SR)
     out[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
     out[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
     return out
@@ -128,7 +122,7 @@ def fabriquer():
         journal.append((round(t, 3), genre))
 
     P = {k: prise(k) for k in PRISES}
-    v, dv, r, g, h, s, mo, fi = (M[k] for k in ("voisine", "devinez", "ravies", "geste", "heures", "sms", "mois", "fin"))
+    v, r, g, h, s, mo, fi = (M[k] for k in ("voisine", "ravies", "geste", "heures", "sms", "mois", "fin"))
     # 1 · accroche : l'épingle d'Ongles Garance (encre)
     poser(P["encre"], 0.0, "encre")
     # 2 · la voisine : la caméra recule (papier), Lys s'imprime (coup mat + encre)
@@ -138,7 +132,7 @@ def fabriquer():
     # 3 et 8 · chaque passant qui entre dans une épingle (chez Lys, puis deux mois plus tard chez Ongles Garance)
     for e in ev:
         if e["entree"] is not None:
-            poser(P["feutre"][:int(0.25 * SR)], e["entree"], "entree", pan=0.25 if e["cible"] == "lys" else -0.2)
+            poser(P["feutre"][:int(0.3 * SR)], e["entree"], "entree", pan=0.25 if e["cible"] == "lys" else -0.15)
     # 4 · ravies : la caméra revient, la porte, la plume qui trace le chemin d'Inès
     poser(P["papier"], r["camera"] + 0.05, "papier", pan=-0.1)
     poser(porte(), r["porte"], "porte", pan=-0.15)
@@ -154,7 +148,7 @@ def fabriquer():
     for n in range(4):
         poser(P["touche"], g["prenom"] + g["pas_prenom"] * n, "touche", pan=0.12 if n % 2 else -0.12)
     poser(P["clic"], g["presse"], "clic")
-    # 6 · deux heures : l'horloge s'imprime, un tic à chaque quart d'heure parcouru, elle sort
+    # 6 · deux heures : l'horloge s'imprime, un tic à chaque quart d'heure parcouru
     poser(P["encre"], h["coupe"], "encre")
     a0, a1 = h["tourne"]
     for q in range(1, 9):                                      # 15, 30 … 120 minutes : inverse de power2.inOut
@@ -169,10 +163,10 @@ def fabriquer():
     t0 = s["etoiles"] - 0.05
     i, j = int(t0 * SR), int((t0 + 1.6) * SR)
     rms = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9)
-    labo.placer(piste, m, t0, gain_db=rms(mono[i:j]) - 6.0 - rms(m[:int(1.6 * SR)].mean(axis=1)))
+    labo.placer(piste, m, t0, gain_db=rms(mono[i:j]) - 3.0 - rms(m[:int(1.6 * SR)].mean(axis=1)))
     journal.append((round(t0, 3), "montee"))
     poser(P["souffle"], s["sortie"], "souffle")
-    # 8 · deux mois : coupe (papier), un tic par avis (inverse de power2.inOut) ; entrées : plus haut
+    # 8 · deux mois : coupe (papier), un tic par avis (inverse de power2.inOut)
     poser(P["papier"], mo["coupe"] - 0.04, "papier")
     c0, c1 = mo["compte"]
     for k in range(1, 29):

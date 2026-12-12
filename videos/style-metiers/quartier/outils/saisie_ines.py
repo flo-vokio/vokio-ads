@@ -13,10 +13,11 @@ Comment, SANS toucher à la production (même méthode que reputation/outils/not
   2. étalonnage : le banc rend « C » et « Cla » (champ actif) et « Claire » (champ quitté) ; la bande du champ prénom
      doit redonner celle des vraies captures saisie-15, saisie-17 et saisie-pleine (sinon arrêt, rien n'est écrit) ;
   3. montage : pixels des vraies captures partout, seule la bande du champ prénom vient du banc (« I », « In »,
-     « Inè », « Inès » actif ; « Inès » quitté, posé aussi sur l'état « bouton enfoncé »).
+     « Inè », « Inès » actif ; « Inès » quitté, posé aussi sur l'état « bouton enfoncé ») ; dernier état = champs remplis + la vraie
+     ligne de confirmation (montage, décision du 12/12 après audit).
 Sortie : ../assets/captures/saisie-planche-ines.png, une planche de 25 états de 858 px (intérieur des cartes, comme
 reputation/outils/preparer.py) : saisie-00 … saisie-14 (numéro), ines-1 … ines-4, ines-pleine, ines-presse,
-saisie-note ; plus ../assets/captures/banc/ (rendus du banc et mesures, pour l'audit).
+ines-note (rempli + « C’est noté ») ; plus ../assets/captures/banc/ (rendus du banc et mesures, pour l'audit).
 """
 import json
 import re
@@ -145,8 +146,19 @@ def main():
     planche_etats = [lire(REP / f"saisie-{n:02d}.png").astype(np.uint8) for n in range(15)]
     planche_etats += [monter("saisie-15", k) for k in ("I", "In", "Inè", "Inès")]
     planche_etats += [monter("saisie-pleine", "Inès-quitte"), monter("saisie-presse", "Inès-quitte")]
-    planche_etats += [lire(REP / "saisie-note.png").astype(np.uint8)]
-    noms = [f"saisie-{n:02d}" for n in range(15)] + ["ines-1", "ines-2", "ines-3", "ines-4", "ines-pleine", "ines-presse", "saisie-note"]
+    # état « rempli + confirmation » (décision du 12/12 après audit : « Julie » ne doit jamais apparaître ; la vraie app
+    # vide les champs après l'envoi) : haut = état « Inès » quitté (champs remplis, bouton), bas = la vraie ligne
+    # « C’est noté : le SMS partira aujourd’hui à 12:42. » de saisie-note ; raccord fondu sur les lignes 724-748 (ombre du
+    # bouton, seule zone où les deux captures diffèrent avant le texte de la confirmation, qui commence ligne 760)
+    haut = monter("saisie-pleine", "Inès-quitte").astype(np.float64)
+    bas = lire(REP / "saisie-note.png").astype(np.float64)
+    compo = bas.copy()
+    compo[:724] = haut[:724]
+    for y in range(724, 748):
+        a_ = (y - 724) / 24
+        compo[y] = haut[y] * (1 - a_) + bas[y] * a_
+    planche_etats += [compo.round().astype(np.uint8)]
+    noms = [f"saisie-{n:02d}" for n in range(15)] + ["ines-1", "ines-2", "ines-3", "ines-4", "ines-pleine", "ines-presse", "ines-note"]
     larg = planche_etats[0].shape[1] - 2 * B
     planche = Image.new("RGB", (larg, H * len(planche_etats)), (244, 241, 232))
     for k, a in enumerate(planche_etats):

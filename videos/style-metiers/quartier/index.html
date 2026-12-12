@@ -29,6 +29,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
 
 /* le plan : une bande pleine largeur, bord haut net (une planche imprimée), tout l'utile dans y 660-1240 */
 #plan{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#plan text.rue{font-family:"Geist Mono",monospace;font-size:36px;letter-spacing:.14em;stroke:none;fill:var(--noir)}
 #plan text{font-family:"Geist",system-ui,sans-serif;font-size:38px;fill:var(--noir);stroke:var(--papier);stroke-width:12px;
            stroke-linejoin:round;paint-order:stroke;letter-spacing:-.005em}
 .solaire{mix-blend-mode:multiply}
@@ -38,13 +39,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
        mix-blend-mode:multiply;text-shadow:5px 4px 0 var(--solaire)}
 .titre.grand{font-size:150px;line-height:.95;letter-spacing:-.03em}
 .titre.moyen{font-size:96px}
+.titre .dp{margin-left:.07em}
 .titre .ital{font-style:italic;font-size:96px;letter-spacing:-.015em;display:block;margin-top:14px;text-shadow:none}
 
 /* la vraie saisie de app.vokio.fr : une planche de tous les états, qu'on fait défiler (jamais d'image à décoder) */
 .carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
        background:#F4F1E8;box-shadow:0 3px 9px rgba(38,32,25,.06),0 18px 40px rgba(38,32,25,.06);transform-origin:0 0}
 .carte img{display:block;position:absolute;left:0;top:0}
-#form{left:118px;top:560px;width:1050px;height:777px;transform:scale(.78)}
+/* recadrée (après audit) : marges intérieures rognées de 36 px de chaque côté, échelle 0,865 (x 100-941) ; la carte
+   s'ouvre avec le geste (champ du numéro seul, puis le prénom, puis le bouton) : « Julie » n'apparaît jamais */
+#form{left:100px;top:500px;width:978px;height:316px;transform:scale(.865)}
+#form img{left:-33px}
 
 /* l'horloge deux encres et le disque qui vole vers le point du ı : SVG plein cadre */
 .plein{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
@@ -59,7 +64,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
 #prix{top:900px;font-size:52px;letter-spacing:-.01em}
 #site{top:1010px;font-family:"Geist Mono",monospace;font-size:42px;letter-spacing:.14em}
 
-/* mention « Établissement fictif » EN CONTINU (règle des films Réputation 3 à 6), effacée pendant l'iPhone */
+/* mention « Établissements fictifs » EN CONTINU (règle des films Réputation 3 à 6), effacée pendant l'iPhone */
 #mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#6F695F}
 
 /* grain de papier (Carte sur table), par-dessus tout sauf l'iPhone */
@@ -132,10 +137,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
 
   <!-- tout le film imprimé : plan, titres, saisie, horloge, fin (rendu(t) choisit ce qui est affiché, par display) -->
-  <section id="s-film" class="scene clip" data-start="0" data-duration="22" data-track-index="0">
+  <section id="s-film" class="scene clip" data-start="0" data-duration="30" data-track-index="0">
     <svg id="plan" viewBox="0 0 1080 1920"></svg>
     <div id="titres"></div>
     <div id="s-geste" class="scene cache">
@@ -149,12 +154,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
       <p id="site">vokio.fr/avis</p>
     </div>
     <svg id="vol" class="plein cache" viewBox="0 0 1080 1920"><circle id="vol-disque" cx="0" cy="0" r="10" fill="#EFA424"></circle></svg>
-    <p id="mention">Établissement fictif · captures réelles de app.vokio.fr</p>
+    <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
     <img id="grain" src="assets/grain.png" alt="">
   </section>
 
   <!-- le SMS dans le vrai iPhone, le toucher sur le lien, la page d'avis (gabarit de reputation/outils/iphone_avis.py) -->
-  <section id="s-tel" class="scene clip" data-start="11.4" data-duration="5.7" data-track-index="1">
+  <section id="s-tel" class="scene clip" data-start="15.6" data-duration="7.5" data-track-index="1">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -201,7 +206,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   const f1 = (v) => (+v).toFixed(1), f2 = (v) => (+v).toFixed(2);
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const p3o = (x) => 1 - Math.pow(1 - clamp(x), 3);
-  const p2i = (x) => Math.pow(clamp(x), 2);
   const sio = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));               // sine.inOut
   const p2io = (x) => { x = clamp(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
   // ressort amorti en forme close (cours Movez) ; une valeur à plusieurs cibles = somme d'un ressort par changement
@@ -212,154 +216,145 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     return 1 - Math.exp(-w * t) * (1 + w * t);
   }
   const suivre = (t, cles, k, d) => cles.slice(1).reduce((v, [ti, x], i) => v + (x - cles[i][1]) * ressort(t - ti, k, d), cles[0][1]);
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const entre = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
 
-  // ── le quartier : grille de rues déformée (graine fixe), avenue en biais, place, jardin ─────────────────────────────
-  let graine = 7;
-  const alea = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
-  const XS = [-760, -395, -110, 215, 540, 905, 1195, 1560, 1850, 2170];
-  const YS = [-980, -690, -330, -10, 320, 610, 960, 1250, 1610, 1930];
-  const V = XS.map((x, i) => YS.map((y, j) => [x + (alea() - 0.5) * 46 + (j - 4) * 9 + 55 * Math.sin(y / 520 + 0.7),
-                                                 y + (alea() - 0.5) * 46 + (i - 4) * 4 + 48 * Math.sin(x / 610 + 1.9)]));
-  const LX = XS.map((_, i) => (i === 3 ? 22 : 16));          // demi-largeur des rues nord-sud (la 3 est plus large)
-  const LY = YS.map((_, j) => (j === 4 ? 30 : 16));          // demi-largeur des rues est-ouest (la 4 : rue principale)
-  const AV = { a: [520, 1950], b: [2200, 300], l: 30 };       // avenue en biais (sud-est)
-  // découpe d'un polygone par un demi-plan n·p >= c (Sutherland-Hodgman)
-  function couper(poly, n, c) {
-    const out = [], s = (p) => n[0] * p[0] + n[1] * p[1] - c;
-    for (let i = 0; i < poly.length; i++) {
-      const p = poly[i], q = poly[(i + 1) % poly.length], sp = s(p), sq = s(q);
-      if (sp >= 0) out.push(p);
-      if ((sp >= 0) !== (sq >= 0)) { const u = sp / (sp - sq); out.push([p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])]); }
-    }
-    return out;
-  }
-  function aire(poly) { let a = 0; for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a / 2); }
-  function retrait(quad, larg) {      // quad dans le sens horaire (écran : y vers le bas) ; chaque côté rentre de sa demi-rue
-    let P = quad;
-    for (let e = 0; e < 4; e++) {
-      const a = quad[e], b = quad[(e + 1) % 4], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
-      const n = [-dy / L, dx / L];                       // normale intérieure (sens horaire, y vers le bas)
-      P = couper(P, n, n[0] * a[0] + n[1] * a[1] + larg[e]);
-    }
+  // ── le quartier (après audit : simplifié, hiérarchie lisible) ─────────────────────────────────────────────────────
+  // une rue principale large et nommée (« Rue Neuve », absente de la Base Adresse Nationale à Aubagne, vérifié le 12/12),
+  // deux rues parallèles plus étroites, des rues de traverse qui ne traversent pas toutes (carrefours en T), des îlots
+  // de tailles différentes, quelques cours intérieures, une place. Coordonnées du plan en unités ; y vers le bas.
+  const HS = [
+    { y: (x) => -430 + 28 * Math.sin(x / 720 + 0.4), l: 20 },
+    { y: (x) => 300 + 38 * Math.sin((x + 300) / 820), l: 36 },                 // Rue Neuve
+    { y: (x) => 1010 + 22 * Math.sin(x / 640 + 1.1), l: 20 },
+  ];
+  const HAUT = -1400, BAS = 2000;
+  const VS = [{ x0: -1520, s: 0.02, l: 18 }, { x0: -1020, s: 0.05, l: 18 }, { x0: -560, s: -0.03, l: 18 }, { x0: -80, s: 0.04, l: 22 },
+              { x0: 360, s: 0.02, l: 18 }, { x0: 820, s: -0.035, l: 18 }, { x0: 1300, s: 0.03, l: 18 }, { x0: 1800, s: 0.0, l: 18 },
+              { x0: 2300, s: 0.02, l: 18 }];
+  const vx = (v, y) => v.x0 + v.s * y;
+  const ABSENT = { 0: [4, 6], 1: [6], 2: [7], 3: [3, 5] };                  // rues de traverse coupées (carrefours en T)
+  const haut = (r) => (r === 0 ? () => HAUT : (x) => HS[r - 1].y(x) + HS[r - 1].l);
+  const bas = (r) => (r === 3 ? () => BAS : (x) => HS[r].y(x) - HS[r].l);
+  function ilot(r, a, b) {
+    const yt = haut(r), yb = bas(r), A = VS[a], B = VS[b], P = [], N = 10;
+    const xg = (fy) => { let x = vx(A, fy(vx(A, 0))); x = vx(A, fy(x)); return x + A.l; };
+    const xd = (fy) => { let x = vx(B, fy(vx(B, 0))); x = vx(B, fy(x)); return x - B.l; };
+    const x0 = xg(yt), x1 = xd(yt), x2 = xd(yb), x3 = xg(yb);
+    for (let i = 0; i <= N; i++) { const x = lerp(x0, x1, i / N); P.push([x, yt(x)]); }
+    for (let i = 0; i <= N; i++) { const x = lerp(x2, x3, i / N); P.push([x, yb(x)]); }
     return P;
   }
-  const PLACE = [2, 4], JARDIN = [5, 4];
-  const ILOTS = [], JARDINS = [];
-  let placePoly = null;
-  {
-    const ad = [AV.b[0] - AV.a[0], AV.b[1] - AV.a[1]], L = Math.hypot(ad[0], ad[1]), n = [-ad[1] / L, ad[0] / L];
-    const c0 = n[0] * AV.a[0] + n[1] * AV.a[1];
-    for (let i = 0; i < XS.length - 1; i++) for (let j = 0; j < YS.length - 1; j++) {
-      const q = [V[i][j], V[i + 1][j], V[i + 1][j + 1], V[i][j + 1]];
-      const r = retrait(q, [LY[j], LX[i + 1], LY[j + 1], LX[i]]);
-      if (i === PLACE[0] && j === PLACE[1]) { placePoly = r; continue; }
-      let morceaux = [couper(r, n, c0 + AV.l), couper(r, [-n[0], -n[1]], -c0 + AV.l)];
-      const tirage = alea(), frac = 0.35 + alea() * 0.3;
-      if (tirage < 0.42 && !(i === JARDIN[0] && j === JARDIN[1])) {      // ruelle de 18 unités, nord-sud ou est-ouest
-        const ns = tirage < 0.21, a = ns ? entre_(q[0], q[1], frac) : entre_(q[0], q[3], frac), b = ns ? entre_(q[3], q[2], frac) : entre_(q[1], q[2], frac);
-        const dx = b[0] - a[0], dy = b[1] - a[1], L2 = Math.hypot(dx, dy), m = [-dy / L2, dx / L2], c = m[0] * a[0] + m[1] * a[1];
-        morceaux = morceaux.flatMap((x) => [couper(x, m, c + 9), couper(x, [-m[0], -m[1]], -c + 9)]);
+  const ILOTS = [], COURS = [];
+  let PLACE = null;
+  for (let r = 0; r < 4; r++) {
+    const pres = VS.map((_, i) => i).filter((i) => !ABSENT[r].includes(i));
+    for (let k = 0; k < pres.length - 1; k++) {
+      const P = ilot(r, pres[k], pres[k + 1]);
+      if (r === 2 && pres[k] === 3) { PLACE = P; continue; }                    // la place, au sud de la Rue Neuve
+      ILOTS.push(P);
+      // une cour intérieure dans les grands îlots (un sur deux), décentrée
+      const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]), lx = Math.max(...xs) - Math.min(...xs), ly = Math.max(...ys) - Math.min(...ys);
+      if (lx > 430 && ly > 420 && (r + k) % 2 === 0) {
+        const cx = (Math.max(...xs) + Math.min(...xs)) / 2 + lx * 0.08, cy = (Math.max(...ys) + Math.min(...ys)) / 2 - ly * 0.06;
+        const w = lx * 0.26, h = ly * 0.22;
+        COURS.push([[cx - w, cy - h], [cx + w * 0.9, cy - h * 1.05], [cx + w, cy + h], [cx - w * 1.05, cy + h * 0.92]]);
       }
-      morceaux.forEach((m) => { if (m.length > 2 && aire(m) > 2500) (i === JARDIN[0] && j === JARDIN[1] ? JARDINS : ILOTS).push(m); });
     }
   }
-  function entre_(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
-  const chemin = (poly) => "M" + poly.map((p) => f1(p[0]) + " " + f1(p[1])).join("L") + "Z";
-  // un point sur l'axe d'une rue : sommet (i, j) de la grille, ou part u entre deux sommets
-  const S = (i, j) => V[i][j];
-  const entre = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
-  // façades : Ongles Garance au nord de la rue principale, Nail Studio Lys au nord de la rue 3
-  const facade = (i, j, u, recul) => { const p = entre(S(i, j), S(i + 1, j), u); return [p[0], p[1] - recul]; };
-  const GARANCE = facade(3, 4, 0.5, LY[4] + 8);
-  const LYS = facade(5, 3, 0.52, LY[3] + 8);
-  const rayon = (avis) => 30 * Math.sqrt(avis / 13);         // AIRE proportionnelle au nombre d'avis
+  const centre = (P) => { let x = 0, y = 0; P.forEach((p) => { x += p[0]; y += p[1]; }); return [x / P.length, y / P.length]; };
+  const CP = centre(PLACE);
+  const ARBRES = [];
+  { let g = 11; const al = () => { g = (g * 16807) % 2147483647; return (g - 1) / 2147483646; };
+    for (let k = 0; k < 9; k++) { const a = (k / 9) * 2 * Math.PI + 0.35 + (al() - 0.5) * 0.3, rr = 125 + (al() - 0.5) * 30;
+      ARBRES.push([CP[0] + Math.cos(a) * rr * 1.25, CP[1] + Math.sin(a) * rr, 17 + al() * 6]); } }
+  const yRue = HS[1].y;
+  const GARANCE = [150, yRue(150) - HS[1].l - 8];                                 // façade nord de la Rue Neuve
+  const LYS = [700, yRue(700) + HS[1].l + 8];                                     // façade sud, deux numéros plus loin
+  const rayon = (avis) => 30 * Math.sqrt(avis / 13);                              // AIRE proportionnelle au nombre d'avis
+  const NOM_RUE_X = 335;
 
-  // trajets (axes des rues) : passants vers Lys, Inès vers la place, passants vers Ongles Garance (deux mois plus tard)
-  const piedLys = entre(S(5, 3), S(6, 3), 0.52), piedGar = entre(S(3, 4), S(4, 4), 0.5);
-  const centrePlace = (() => { let x = 0, y = 0; placePoly.forEach((p) => { x += p[0]; y += p[1]; }); return [x / placePoly.length, y / placePoly.length]; })();
-  const TRAJETS_LYS = [
-    [S(7, 3), S(6, 3), piedLys, LYS],
-    [S(6, 1), S(6, 2), S(6, 3), piedLys, LYS],
-    [S(5, 5), S(5, 4), S(5, 3), piedLys, LYS],
-    [S(3, 2), S(4, 2), S(5, 2), S(5, 3), piedLys, LYS],
-  ];
-  const TRAJET_INES = [GARANCE, piedGar, S(3, 4), entre(S(3, 4), S(3, 5), 0.18), [centrePlace[0] + 40, centrePlace[1] + 30]];
-  const TRAJETS_GAR = [
-    [entre(S(2, 4), S(3, 4), 0.1), S(3, 4), piedGar, GARANCE],
-    [entre(S(4, 3), S(4, 4), 0.05), S(4, 4), piedGar, GARANCE],
-    [entre(S(3, 5), S(3, 4), 0.3), S(3, 4), piedGar, GARANCE],
-    [entre(S(5, 4), S(4, 4), 0.2), S(4, 4), piedGar, GARANCE],
-    [entre(S(3, 3), S(3, 4), 0.25), S(3, 4), piedGar, GARANCE],
-  ];
+  // trajets : sur le trottoir nord (-30) ou sud (+30) de la Rue Neuve (loin du nom de la rue), puis la porte
+  const trottoir = (x0, x1, cote) => { const P = []; for (let i = 0; i <= 12; i++) { const x = lerp(x0, x1, i / 12); P.push([x, yRue(x) + 30 * cote]); } return P; };
+  const PASSANTS = [];
+  const d = M.devinez, mo = M.mois;
+  // « Devinez qui on choisit. » : tous chez Lys ; ceux de l'ouest passent devant Ongles Garance sans entrer
+  [[-260, -1], [1350, 1], [-200, -1], [1300, 1], [-280, 1], [1400, 1]].forEach(([x0, c], k) => {
+    const T = x0 < 700 ? trottoir(x0, 560, -1).concat([[640, yRue(640) + 30], LYS]) : trottoir(x0, 760, 1).concat([LYS]);
+    PASSANTS.push({ T, t0: d.passants[k], d: d.marche * (0.94 + 0.04 * (k % 3)), cible: "lys" });
+  });
+  // deux mois plus tard (cadrage serré sur Ongles Garance) : la moitié entre chez elle, l'autre passe vers Lys
+  [[-220, -1, "gar"], [560, -1, "gar"], [-240, 1, "passe"], [-200, -1, "gar"], [-260, 1, "passe"], [620, 1, "passe-o"]].forEach(([x0, c, cible], k) => {
+    let T;
+    if (cible === "gar") T = trottoir(x0, x0 < 150 ? 120 : 180, -1).concat([GARANCE]);
+    else if (cible === "passe") T = trottoir(x0, 760, c);
+    else T = trottoir(x0, -300, c);
+    PASSANTS.push({ T, t0: mo.passants[k], d: mo.marche * (0.95 + 0.05 * (k % 3)), cible: cible === "gar" ? "gar" : "passe" });
+  });
+  const TRAJET_INES = [GARANCE, [GARANCE[0], yRue(GARANCE[0]) - 18], [110, yRue(110) - 10], [70, yRue(70) + 22], [CP[0] + 50, CP[1] - 260], [CP[0] + 95, CP[1] - 190]];      // un banc au nord de la fontaine (dans la zone sûre)
   const longueurs = (T) => { const l = [0]; for (let i = 1; i < T.length; i++) l.push(l[i - 1] + Math.hypot(T[i][0] - T[i - 1][0], T[i][1] - T[i - 1][1])); return l; };
-  function surTrajet(T, s) {          // point à la distance s du départ, et le morceau de trajet parcouru
+  function surTrajet(T, s) {
     const l = longueurs(T), tot = l[l.length - 1]; s = clamp(s, 0, tot);
     let i = 1; while (i < T.length - 1 && l[i] < s) i++;
     const u = (s - l[i - 1]) / Math.max(1e-6, l[i] - l[i - 1]);
     return { p: entre(T[i - 1], T[i], u), fait: T.slice(0, i).concat([entre(T[i - 1], T[i], u)]), tot };
   }
+  const avisA = (t) => (t >= M.mois.coupe ? 13 + 28 * p2io((t - M.mois.compte[0]) / (M.mois.compte[1] - M.mois.compte[0])) : 13);
+  function etatPassant(p, t) {           // position et visibilité d'un passant à l'instant t (même calcul pour le son)
+    const mois = t >= M.mois.coupe;
+    if ((p.cible === "lys") === mois || t < p.t0) return null;
+    const L = surTrajet(p.T, 0).tot, q = surTrajet(p.T, L * sio((t - p.t0) / p.d)).p;
+    if (p.cible === "lys" && Math.hypot(q[0] - LYS[0], q[1] - LYS[1]) < rayon(212) * 0.8) return null;     // entré chez Lys
+    if (p.cible === "gar" && Math.hypot(q[0] - GARANCE[0], q[1] - GARANCE[1]) < rayon(avisA(t)) * 0.8) return null;
+    if (t > p.t0 + p.d + 0.05) return null;
+    return q;
+  }
+  window.__evenements = () => PASSANTS.filter((p) => p.cible !== "passe").map((p) => {
+    for (let t = p.t0; t < p.t0 + p.d + 0.1; t += 0.001) if (!etatPassant(p, t) && t > p.t0 + 0.05) return { cible: p.cible, depart: p.t0, entree: +t.toFixed(3) };
+    return { cible: p.cible, depart: p.t0, entree: null };
+  });
 
-  // ── le plan en SVG : calque noir, calque solaire (multiply, décalé = défaut de repérage), noms en surimpression ───────
-  const plan = $("#plan");
+  // ── le plan en SVG, recalculé en coordonnées ÉCRAN à chaque image : la trame reste fixe sur le papier (comme une
+  //    impression), seuls les contours bougent ; calque solaire décalé de (4, 3,5) px = défaut de repérage fixe ──────
   const BANDE = [640, 1800];
   const trame = (id, couleur, pas, r) => `<pattern id="${id}" width="${pas}" height="${pas}" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">` +
     `<circle cx="${pas / 2}" cy="${pas / 2}" r="${r}" fill="${couleur}"></circle></pattern>`;
   let svg = `<defs><clipPath id="bande"><rect x="-10" y="${BANDE[0]}" width="1100" height="${BANDE[1] - BANDE[0]}"></rect></clipPath>` +
-    trame("tn", NOIR, 15, 3.3) + trame("ts", SOL, 15, 4.7) + `</defs>`;
-  svg += `<g id="cadre-plan" clip-path="url(#bande)"><g id="monde">`;
-  // noir : trames des îlots, contours doublés décalés, place (fontaine + arbres), passants
-  svg += `<g id="noir">`;
-  svg += `<path d="${ILOTS.map(chemin).join("")}" fill="url(#tn)"></path>`;
-  svg += `<path d="${ILOTS.map(chemin).join("")}" fill="none" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round" transform="translate(-3 -2.5)"></path>`;
-  svg += `<path d="${JARDINS.map(chemin).join("")}" fill="none" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round" transform="translate(-3 -2.5)"></path>`;
-  svg += `<path d="${chemin(placePoly)}" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"></path>`;
-  {
-    const [cx, cy] = centrePlace;
-    svg += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="44" fill="none" stroke="${NOIR}" stroke-width="5"></circle>` +
-      `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="20" fill="url(#tn)" stroke="${NOIR}" stroke-width="3"></circle>`;
-    // arbres : un cercle tramé par arbre, sur le pourtour de la place (positions tirées une fois, pas de symétrie)
-    for (let k = 0; k < 9; k++) {
-      const a = (k / 9) * 2 * Math.PI + 0.35 + (alea() - 0.5) * 0.3, rr = 118 + (alea() - 0.5) * 24;
-      svg += `<circle cx="${f1(cx + Math.cos(a) * rr * 1.05)}" cy="${f1(cy + Math.sin(a) * rr)}" r="${f1(17 + alea() * 6)}" fill="url(#tn)" stroke="${NOIR}" stroke-width="2.5"></circle>`;
-    }
-  }
-  svg += `<circle id="reserve-gar" cx="${f1(GARANCE[0])}" cy="${f1(GARANCE[1])}" r="${rayon(13) + 4}" fill="${PAPIER}"></circle>`;
-  svg += `<circle id="reserve-lys" cx="${f1(LYS[0])}" cy="${f1(LYS[1])}" r="${f2(rayon(212) + 4)}" fill="${PAPIER}"></circle>`;
-  svg += `<g id="passants"></g><circle id="ines" r="11" fill="${NOIR}"></circle>`;
-  svg += `<circle id="adr-gar" cx="${f1(GARANCE[0] - 3)}" cy="${f1(GARANCE[1] - 2.5)}" r="${rayon(13)}" fill="none" stroke="${NOIR}" stroke-width="3"></circle>`;
-  svg += `<circle id="adr-lys" cx="${f1(LYS[0] - 3)}" cy="${f1(LYS[1] - 2.5)}" r="${f2(rayon(212))}" fill="none" stroke="${NOIR}" stroke-width="3.5"></circle>`;
-  svg += `</g>`;
-  // solaire : jardin tramé, chemin d'Inès en pointillé, épingles (disques pleins)
-  svg += `<g id="sol" class="solaire" transform="translate(4 3.5)">`;
-  svg += `<path d="${JARDINS.map(chemin).join("")}" fill="url(#ts)"></path>`;
-  svg += `<path id="trace" d="" fill="none" stroke="${SOL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 19"></path>`;
-  svg += `<g id="ep-gar"><circle id="disque-gar" cx="${f1(GARANCE[0])}" cy="${f1(GARANCE[1])}" r="${rayon(13)}" fill="${SOL}"></circle></g>`;
-  svg += `<g id="ep-lys"><circle cx="${f1(LYS[0])}" cy="${f1(LYS[1])}" r="${f2(rayon(212))}" fill="${SOL}"></circle></g>`;
-  svg += `</g></g></g>`;
+    trame("tn", NOIR, 13, 3.0) + `</defs><g clip-path="url(#bande)">`;
+  svg += `<g id="noir"><path id="p-ilots" fill="url(#tn)"></path><path id="p-cours" fill="${PAPIER}"></path>` +
+    `<path id="p-contours" fill="none" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round" transform="translate(-3 -2.5)"></path>` +
+    `<path id="p-place" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 11" stroke-linecap="round"></path>` +
+    `<path id="p-fontaine" fill="none" stroke="${NOIR}" stroke-width="4"></path><path id="p-arbres" fill="url(#tn)" stroke="${NOIR}" stroke-width="2.5"></path>` +
+    `<circle id="reserve-gar" fill="${PAPIER}"></circle><circle id="reserve-lys" fill="${PAPIER}"></circle>` +
+    `<circle id="anneau-gar" fill="none" stroke="${NOIR}" stroke-width="3"></circle><circle id="anneau-lys" fill="none" stroke="${NOIR}" stroke-width="3.5"></circle></g>`;
+  svg += `<g id="sol" class="solaire" transform="translate(4 3.5)"><path id="trace" fill="none" stroke="${SOL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 19"></path>` +
+    `<circle id="disque-gar" fill="${SOL}"></circle><circle id="disque-lys" fill="${SOL}"></circle></g>`;
+  svg += `<circle id="avant-gar" fill="none" stroke="${NOIR}" stroke-width="3" stroke-dasharray="7 9"></circle>`;   // la taille d'il y a deux mois
+  svg += `<g id="gens"></g></g>`;
+  svg += `<text id="nom-rue" class="rue" text-anchor="middle" dominant-baseline="central">RUE NEUVE</text>`;
   svg += `<text id="nom-gar" text-anchor="middle">Ongles Garance</text><text id="nom-lys" text-anchor="middle">Nail Studio Lys</text>`;
-  plan.innerHTML = svg;
+  $("#plan").innerHTML = svg;
+  const gens = $("#gens");
+  const marqueur = () => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "17"); c.setAttribute("fill", NOIR);
+    c.setAttribute("stroke", PAPIER); c.setAttribute("stroke-width", "6"); c.setAttribute("paint-order", "stroke"); gens.appendChild(c); return c; };
+  PASSANTS.forEach((p) => (p.el = marqueur()));
+  const INES = marqueur();
 
-  // passants : un point noir par trajet
-  const passants = $("#passants");
-  const PASSANTS = [];
-  TRAJETS_LYS.forEach((T, k) => PASSANTS.push({ T, t0: M.devinez.passants[k], d: M.devinez.marche * (0.92 + 0.08 * k), cible: "lys" }));
-  TRAJETS_GAR.forEach((T, k) => PASSANTS.push({ T, t0: M.mois.passants[k], d: M.mois.marche * (0.95 + 0.07 * k), cible: "gar" }));
-  PASSANTS.forEach((p, k) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", "12"); c.setAttribute("fill", NOIR); passants.appendChild(c); p.el = c; });
-
-  // ── titres (bascules instantanées, ombre solaire posée par une passe) ─────────────────────────────────────────────
-  const FINE = " ";
+  // ── titres : bascule nette, ombre de repérage solaire FIXE (après audit : plus de glissement à l'entrée) ───────────
+  const NB = " ";
+  const DP = NB + "<span class='dp'>:</span>";
   const TITRES = [
     { id: "t-acc", de: 0, a: M.voisine.legende, cls: "grand", lignes: ["5,0 étoiles.", "13 avis."] },
-    { id: "t-voi", de: M.voisine.legende, a: M.devinez.legende, cls: "moyen", lignes: ["La voisine" + FINE + ":", "4,8 et 212 avis."] },
+    { id: "t-voi", de: M.voisine.legende, a: M.devinez.legende, cls: "moyen", lignes: ["La voisine" + DP, "4,8 et 212 avis."] },
     { id: "t-dev", de: M.devinez.legende, a: M.ravies.legende, cls: "moyen", lignes: ["Devinez qui", "on choisit."] },
     { id: "t-rav", de: M.ravies.legende, a: M.oublient.legende, cls: "moyen", lignes: ["Vos clientes", "sont ravies."] },
     { id: "t-oub", de: M.oublient.legende, a: M.geste.coupe, cls: "moyen", lignes: ["Elles oublient", "de le dire."] },
     { id: "t-enc", de: M.geste.coupe, a: M.heures.coupe, cls: "moyen", lignes: ["À l’encaissement,", "son numéro."] },
-    { id: "t-hrs", de: M.heures.coupe, a: M.mois.coupe, cls: "moyen", lignes: ["Deux heures plus tard,", "vernis sec" + FINE + ":"] },
+    { id: "t-hrs", de: M.heures.coupe, a: M.mois.coupe, cls: "moyen", lignes: ["Deux heures plus tard,", "vernis sec" + DP] },
     { id: "t-moi", de: M.mois.coupe, a: M.fin.coupe, cls: "grand", lignes: ["<span id='compte'>13</span> avis."], ital: "en 2 mois." },
   ];
-  $("#titres").innerHTML = TITRES.map((T) => `<div class="titre serif ${T.cls}" id="${T.id}">` + T.lignes.map((l) => `<div>${l}</div>`).join("") +
-    (T.ital ? `<span class="ital" id="${T.id}-ital">${T.ital}</span>` : "") + `</div>`).join("");
+  $("#titres").innerHTML = TITRES.map((T) => `<div class="titre serif ${T.cls}" id="${T.id}" style="text-shadow:${T.cls === "grand" ? "5px 4px" : "4px 3px"} 0 ${SOL}">` +
+    T.lignes.map((l) => `<div>${l}</div>`).join("") + (T.ital ? `<span class="ital" id="${T.id}-ital">${T.ital}</span>` : "") + `</div>`).join("");
 
   // ── l'horloge deux encres (géométrie de l'horloge de Carte sur table, rayon 215) ──────────────────────────────────
   const HC = [540, 860], HR = 215;
@@ -368,62 +363,41 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     for (let i = 0; i < 12; i++) rep += `<path d="M0 -186V${i % 3 ? -168 : -154}" transform="rotate(${i * 30})"></path>`;
     $("#horloge").innerHTML = `<defs>${trame("tc", NOIR, 15, 3.0)}</defs><g id="h-tout">` +
       `<circle cx="${HC[0]}" cy="${HC[1]}" r="198" fill="url(#tc)"></circle>` +
-      `<g id="h-sol" class="solaire"><circle cx="${HC[0] + 12}" cy="${HC[1] + 9}" r="${HR}" fill="none" stroke="${SOL}" stroke-width="6"></circle></g>` +
+      `<g class="solaire"><circle cx="${HC[0] + 12}" cy="${HC[1] + 9}" r="${HR}" fill="none" stroke="${SOL}" stroke-width="6"></circle></g>` +
       `<circle cx="${HC[0]}" cy="${HC[1]}" r="${HR}" fill="none" stroke="${NOIR}" stroke-width="32"></circle>` +
       `<g transform="translate(${HC[0]} ${HC[1]})"><g stroke="${NOIR}" stroke-width="12">${rep}</g>` +
       `<path id="h-petite" d="M0 22V-104" stroke="${NOIR}" stroke-width="30"></path>` +
-      `<g id="h-sol2" class="solaire"><path id="h-grande" d="M0 26V-150" stroke="${SOL}" stroke-width="18"></path></g>` +
+      `<g class="solaire"><path id="h-grande" d="M0 26V-150" stroke="${SOL}" stroke-width="18"></path></g>` +
       `<circle cx="0" cy="0" r="22" fill="${NOIR}"></circle></g></g>`;
   }
-  const reglerHorloge = (minutesDepuis10h) => {
-    const m = 42 + minutesDepuis10h, h = 10 + m / 60;
+  const reglerHorloge = (min) => {
+    const m = 42 + min, h = 10 + m / 60;
     $("#h-petite").setAttribute("transform", `rotate(${f2((h % 12) * 30)})`);
     $("#h-grande").setAttribute("transform", `rotate(${f2((m % 60) * 6)})`);
   };
-
-  // étoiles de la page d'avis (gabarit iphone_avis.py)
   {
     const E = "M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z";
     $("#w-etoiles").innerHTML = [0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 100 100" style="left:calc(${68 * k} * var(--k) * 1px)"><path class="vide" d="${E}"/><path class="pleine" id="we${k}" d="${E}"/></svg>`).join("") +
       `<i class="doigt" id="doigt-etoiles"></i>`;
   }
 
-  window.__evenements = () => PASSANTS.map((p) => {
-    const C = p.cible === "lys" ? LYS : GARANCE, L = surTrajet(p.T, 0).tot;
-    for (let t = p.t0; t < p.t0 + p.d + 0.5; t += 0.001) {
-      const avis = p.cible === "lys" ? 212 : 13 + 28 * p2io((t - M.mois.compte[0]) / (M.mois.compte[1] - M.mois.compte[0]));
-      const q = surTrajet(p.T, L * sio((t - p.t0) / p.d)).p;
-      if (Math.hypot(q[0] - C[0], q[1] - C[1]) <= rayon(avis) + 10) return { cible: p.cible, depart: p.t0, entree: +t.toFixed(3) };
-    }
-    return { cible: p.cible, depart: p.t0, entree: null };
-  });
-
-  // ── la caméra : centre (unités du plan) et échelle ; le centre se place au point F de l'écran ─────────────────────
+  // ── la caméra : le point (x, y) du plan se place en F à l'écran, à l'échelle k ─────────────────────────────────────
   const F = [540, 950];
-  // plans larges : Ongles Garance à x 275 de l'écran ; le nom de Lys (≈ 280 px de large, centré sous son disque) finit
-  // ainsi avant x 940 (zone sûre), tant que l'échelle reste sous 0,8
-  const large = (k, dy) => ({ x: GARANCE[0] + (F[0] - 275) / k, y: (GARANCE[1] + LYS[1]) / 2 + dy, k });
-  const milieu = [large(0.74, 20).x, large(0.74, 20).y];
-  const CAM = [
-    [0, { x: GARANCE[0], y: GARANCE[1] + 20, k: 1.45 }],
-    [M.voisine.camera, { x: milieu[0], y: milieu[1], k: 0.74 }],
-    [M.ravies.camera, { x: (GARANCE[0] + centrePlace[0]) / 2 + 20, y: (GARANCE[1] + centrePlace[1]) / 2 + 10, k: 1.08 }],
-  ];
+  const SERRE = { x: GARANCE[0], y: GARANCE[1], k: 1.45 };                                  // accroche et deux mois plus tard
+  const LARGE = { x: GARANCE[0] + (F[0] - 275) / 0.8, y: GARANCE[1] + (F[1] - 900) / 0.8, k: 0.8 };   // Garance à (275, 900)
+  const RAVIES = { x: (GARANCE[0] + CP[0]) / 2 + 30, y: GARANCE[1] + 200, k: 0.95 };          // Garance à y 760 : son nom reste dans le plan
+  const CAM = [[0, SERRE], [M.voisine.camera, LARGE], [M.ravies.camera, RAVIES]];
   function camera(t) {
-    if (t >= M.mois.coupe) {        // deux mois plus tard : plan large, la caméra glisse à peine vers Ongles Garance
-      const u = sio((t - M.mois.coupe - 0.1) / 1.7), b = large(0.78, 45);
-      return { x: milieu[0] + (b.x - milieu[0]) * u, y: milieu[1] + (b.y - milieu[1]) * u, k: 0.74 + 0.04 * u };
-    }
+    if (t >= M.mois.coupe) { const u = sio((t - M.mois.coupe) / 3.2); return { x: SERRE.x, y: SERRE.y, k: SERRE.k * (1 + 0.03 * u) }; }
     const c = (cle) => suivre(t, CAM.map(([ti, v]) => [ti, v[cle]]), 38, 12.5);
-    const derive = 1 - 0.045 * sio(t / 1.9);             // l'accroche respire : léger recul
-    return { x: c("x"), y: c("y"), k: c("k") * (t < M.voisine.camera + 0.3 ? derive : 1 - 0.045 * Math.max(0, 1 - ressort(t - M.voisine.camera, 38, 12.5))) };
+    const k = c("k") * (1 - 0.04 * sio(t / 2.1) * (1 - ressort(t - M.voisine.camera, 38, 12.5)));   // l'accroche respire
+    return { x: c("x"), y: c("y"), k };
   }
   const ecran = (cam, p) => [F[0] + (p[0] - cam.x) * cam.k, F[1] + (p[1] - cam.y) * cam.k];
+  const cheminEcran = (cam, P, ferme = true) => "M" + P.map((p) => { const q = ecran(cam, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (ferme ? "Z" : "");
+  const cercle = (el, c, r) => { el.setAttribute("cx", f1(c[0])); el.setAttribute("cy", f1(c[1])); el.setAttribute("r", f2(Math.max(0, r))); };
 
-  // ── fin : position du point du ı (mesurée une fois les polices chargées) ────────────────────────────────────────
   let POINT = null;
-
-  // ── construction de la timeline (après le chargement des polices) ─────────────────────────────────────────────────
   Promise.all([document.fonts.load('150px "Instrument Serif"'), document.fonts.load('italic 96px "Instrument Serif"'),
                document.fonts.load('38px "Geist"'), document.fonts.load('42px "Geist Mono"'), document.fonts.load('600 32px "Inter"')])
     .then(() => document.fonts.ready).then(monter);
@@ -437,21 +411,26 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     const tl = gsap.timeline({ paused: true, onUpdate: () => rendu(tl.time()) });
     const P3o = "power3.out";
     const g = M.geste, s = M.sms;
+    gsap.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" });
 
-    // la saisie : numéro à la double croche, prénom, champ quitté, bouton, « C’est noté »
-    const H = 858;
-    const ETATS = [];
+    // la saisie : la carte s'ouvre avec le geste ; numéro, prénom, bouton, « C’est noté » (champs restés remplis)
+    const H = 858, ETATS = [];
     for (let n = 0; n <= 14; n++) ETATS.push(`saisie-${String(n).padStart(2, "0")}`);
-    ETATS.push("ines-1", "ines-2", "ines-3", "ines-4", "ines-pleine", "ines-presse", "saisie-note");
+    ETATS.push("ines-1", "ines-2", "ines-3", "ines-4", "ines-pleine", "ines-presse", "ines-note");
     const montre = (e, t) => tl.set("#planche", { y: -H * ETATS.indexOf(e) }, t);
     tl.set("#planche", { y: 0 }, 0);
-    tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: P3o }, g.carte);
+    tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: P3o }, g.carte);
     for (let n = 1; n <= 14; n++) montre(`saisie-${String(n).padStart(2, "0")}`, g.numero + g.pas * (n - 1));
     for (let n = 1; n <= 4; n++) montre(`ines-${n}`, g.prenom + g.pas_prenom * (n - 1));
     montre("ines-pleine", g.pleine);
     montre("ines-presse", g.presse);
-    montre("saisie-note", g.note);
-    tl.fromTo("#form", { height: 777 }, { height: 861, duration: 0.3, ease: P3o, immediateRender: false }, g.note);
+    montre("ines-note", g.note);
+    // la carte s'ouvre d'un coup à chaque étape (après contrôle image par image : une ouverture animée coupait un libellé,
+    // un champ ou la ligne de confirmation en deux pendant 0,3 s)
+    tl.set("#form", { height: 316 }, 0);
+    tl.set("#form", { height: 566 }, g.prenom);
+    tl.set("#form", { height: 777 }, g.bouton);
+    tl.set("#form", { height: 861 }, g.note);
 
     // le téléphone (gabarit iphone_avis.py : mêmes gestes, mêmes durées)
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: "power3.out" }, s.tel);
@@ -470,7 +449,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     tl.fromTo("#fil", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, to + 0.15);
     const te = s.etoiles, PAS_ETOILE = 68 * 1.9;
     tl.set("#doigt-etoiles", { x: 0 }, 0);
-    gsap.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" });
     tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, te - 0.02);
     for (let k = 0; k < 5; k++) {
       if (k) tl.to("#doigt-etoiles", { x: PAS_ETOILE * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
@@ -479,7 +457,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
     tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out" }, te + 0.17 * 4 + 0.1);
     tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, s.sortie);
-    tl.fromTo("#mention", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.out", immediateRender: false }, s.tel);
+    // la mention s'efface AVANT l'entrée du téléphone (après audit : elle dépassait de part et d'autre pendant sa montée)
+    tl.fromTo("#mention", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, s.tel - 0.2);
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, M.mois.coupe);
 
     tl.to({}, { duration: 0.001 }, D - 0.001);
@@ -488,107 +467,88 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     window.__timelines["main"] = tl;
   }
 
-  // ── rendu(t) : fonction pure du temps (plan, caméra, passants, compteur, horloge, fin) ────────────────────────────
   const montrer = (sel, oui) => { const e = typeof sel === "string" ? $(sel) : sel; e.style.display = oui ? (e.classList.contains("cache") ? "block" : "") : "none"; };
-  // passe d'impression : l'encre arrive d'un coup, décalée, puis glisse à sa place en 0,26 s
   const passe = (t, t0, dx = 16, dy = 14) => { const u = 1 - p3o((t - t0) / 0.26); return [dx * u, dy * u]; };
 
-  window.__rendu = (t) => rendu(t);
+  // ── rendu(t) : fonction pure du temps ──────────────────────────────────────────────────────────────────────────
   function rendu(t) {
-    const enCarte = t < M.geste.coupe || (t >= M.mois.coupe && t < M.fin.coupe);
-    montrer("#plan", enCarte);
+    const mois = t >= M.mois.coupe;
+    const enPlan = t < M.geste.coupe || (mois && t < M.fin.coupe);
+    montrer("#plan", enPlan);
     montrer("#s-geste", t >= M.geste.coupe && t < M.heures.coupe);
-    montrer("#horloge", t >= M.heures.coupe && t < M.heures.sortie);     // l'iPhone monte PAR-DESSUS l'horloge, qui disparaît une fois couverte
+    montrer("#horloge", t >= M.heures.coupe && t < M.sms.tel + 0.75);        // l'iPhone monte PAR-DESSUS, puis elle disparaît
     montrer("#fin", t >= M.fin.coupe);
     montrer("#vol", t >= M.fin.coupe && t < M.fin.coupe + M.fin.vol);
 
-    // titres
     TITRES.forEach((T) => {
-      const el = $("#" + T.id), vis = t >= T.de && t < T.a;
-      montrer(el, vis);
-      if (!vis) return;
-      const [dx, dy] = T.de === 0 ? [0, 0] : passe(t, T.de + 0.08, 6, 5), [ox, oy] = T.cls === "grand" ? [5, 4] : [4, 3];
-      el.style.textShadow = `${f1(ox + dx)}px ${f1(oy + dy)}px 0 ${SOL}`;
+      montrer("#" + T.id, t >= T.de && t < T.a);
       if (T.ital) montrer("#" + T.id + "-ital", t >= M.mois.sous);
     });
 
-    if (enCarte) {
-      const cam = camera(t), m = $("#monde");
-      m.setAttribute("transform", `matrix(${cam.k.toFixed(5)} 0 0 ${cam.k.toFixed(5)} ${f2(F[0] - cam.x * cam.k)} ${f2(F[1] - cam.y * cam.k)})`);
-      const mois = t >= M.mois.coupe;
-      // épingles : Ongles Garance dès l'image 0, Nail Studio Lys à son instant ; passes d'impression
-      // Ongles Garance est là, au repos, dès l'image 0 (l'accroche se lit entière) et à la coupe des deux mois
-      const lysVis = mois || t >= M.voisine.lys;
-      montrer("#ep-lys", lysVis); montrer("#adr-lys", lysVis); montrer("#reserve-lys", lysVis);
-      const [lx, ly] = mois ? [0, 0] : passe(t, M.voisine.lys, 22, 19);
-      $("#ep-lys").setAttribute("transform", `translate(${f2(lx / cam.k)} ${f2(ly / cam.k)})`);
-      // compteur et aire de l'épingle d'Ongles Garance
-      let avis = 13;
-      if (mois) avis = 13 + 28 * p2io((t - M.mois.compte[0]) / (M.mois.compte[1] - M.mois.compte[0]));
-      $("#disque-gar").setAttribute("r", f2(rayon(avis)));
-      $("#adr-gar").setAttribute("r", f2(rayon(avis)));
-      $("#reserve-gar").setAttribute("r", f2(rayon(avis) + 4));
+    if (enPlan) {
+      const cam = camera(t);
+      $("#p-ilots").setAttribute("d", ILOTS.map((P) => cheminEcran(cam, P)).join(""));
+      $("#p-contours").setAttribute("d", ILOTS.concat(COURS).map((P) => cheminEcran(cam, P)).join(""));
+      $("#p-cours").setAttribute("d", COURS.map((P) => cheminEcran(cam, P)).join(""));
+      $("#p-place").setAttribute("d", cheminEcran(cam, PLACE));
+      const cp = ecran(cam, CP), rf = 46 * cam.k, rb = 20 * cam.k;
+      $("#p-fontaine").setAttribute("d", `M${f1(cp[0] + rf)} ${f1(cp[1])}a${f1(rf)} ${f1(rf)} 0 1 0 ${f1(-2 * rf)} 0a${f1(rf)} ${f1(rf)} 0 1 0 ${f1(2 * rf)} 0Z` +
+        `M${f1(cp[0] + rb)} ${f1(cp[1])}a${f1(rb)} ${f1(rb)} 0 1 0 ${f1(-2 * rb)} 0a${f1(rb)} ${f1(rb)} 0 1 0 ${f1(2 * rb)} 0Z`);
+      $("#p-arbres").setAttribute("d", ARBRES.map(([x, y, r]) => { const q = ecran(cam, [x, y]), R = r * cam.k;
+        return `M${f1(q[0] + R)} ${f1(q[1])}a${f1(R)} ${f1(R)} 0 1 0 ${f1(-2 * R)} 0a${f1(R)} ${f1(R)} 0 1 0 ${f1(2 * R)} 0Z`; }).join(""));
+      // nom de la rue, posé dans l'axe de la Rue Neuve
+      const nr = ecran(cam, [NOM_RUE_X, yRue(NOM_RUE_X)]), pente = Math.atan2(yRue(NOM_RUE_X + 20) - yRue(NOM_RUE_X - 20), 40) * 180 / Math.PI;
+      const rue = $("#nom-rue"); rue.setAttribute("x", f1(nr[0])); rue.setAttribute("y", f1(nr[1])); rue.setAttribute("transform", `rotate(${f2(pente)} ${f1(nr[0])} ${f1(nr[1])})`);
+      // épingles : réserve papier dans le noir, disque solaire (décalé par le calque), anneau noir décalé
+      const avis = avisA(t), pg = ecran(cam, GARANCE), pl = ecran(cam, LYS), rg = rayon(avis) * cam.k, rl = rayon(212) * cam.k;
+      cercle($("#reserve-gar"), pg, rg + 4); cercle($("#disque-gar"), pg, rg); cercle($("#anneau-gar"), [pg[0] - 3, pg[1] - 2.5], rg);
+      const lysVis = !mois && t >= M.voisine.lys;
+      ["#reserve-lys", "#disque-lys", "#anneau-lys"].forEach((s) => montrer(s, lysVis));
+      if (lysVis) {
+        const [lx, ly] = passe(t, M.voisine.lys, 18, 16);
+        cercle($("#reserve-lys"), pl, rl + 4); cercle($("#disque-lys"), [pl[0] + lx, pl[1] + ly], rl); cercle($("#anneau-lys"), [pl[0] - 3, pl[1] - 2.5], rl);
+      }
+      // deux mois plus tard : le cercle pointillé garde la taille d'avant (13 avis) ; le compteur monte, l'épingle avec
+      montrer("#avant-gar", mois && t >= M.mois.compte[0]);
+      cercle($("#avant-gar"), pg, rayon(13) * cam.k);
       if (mois) $("#compte").textContent = String(Math.floor(avis + 1e-6));
-      // noms (repère de l'écran, halo papier) sous les épingles
-      const pg = ecran(cam, GARANCE), pl = ecran(cam, LYS);
       const ng = $("#nom-gar"), nl = $("#nom-lys");
-      ng.setAttribute("x", f1(pg[0])); ng.setAttribute("y", f1(pg[1] - rayon(avis) * cam.k - 22));     // au-dessus : le chemin d'Inès part dessous
-      nl.setAttribute("x", f1(pl[0])); nl.setAttribute("y", f1(pl[1] + rayon(212) * cam.k + 44));
-      montrer(nl, mois || t >= M.voisine.nom_lys);
+      ng.setAttribute("x", f1(pg[0])); ng.setAttribute("y", f1(pg[1] - rg - 22));
+      nl.setAttribute("x", f1(pl[0])); nl.setAttribute("y", f1(pl[1] + rl + 44));
+      montrer(nl, lysVis && t >= M.voisine.nom_lys && t < M.ravies.camera);      // coupé dès que la caméra repart (il était rogné)
       // passants
-      PASSANTS.forEach((p) => {
-        const actif = p.cible === "lys" ? !mois && t >= p.t0 : mois && t >= p.t0;
-        let vis = false;
-        if (actif) {
-          const L = surTrajet(p.T, 0).tot, s = L * sio((t - p.t0) / p.d), q = surTrajet(p.T, s).p;
-          const C = p.cible === "lys" ? LYS : GARANCE, R = p.cible === "lys" ? rayon(212) : rayon(avis);
-          vis = Math.hypot(q[0] - C[0], q[1] - C[1]) > R + 10;   // entré : il disparaît sous l'épingle
-          p.el.setAttribute("cx", f1(q[0])); p.el.setAttribute("cy", f1(q[1]));
-        }
-        montrer(p.el, vis);
-      });
-      // Inès sort d'Ongles Garance et descend vers la place ; son chemin se dessine derrière elle
-      const [m0, m1] = M.ravies.marche, total = surTrajet(TRAJET_INES, 0).tot, depart = rayon(13) + 12;
+      PASSANTS.forEach((p) => { const q = etatPassant(p, t); montrer(p.el, !!q); if (q) { const e = ecran(cam, q); p.el.setAttribute("cx", f1(e[0])); p.el.setAttribute("cy", f1(e[1])); } });
+      // Inès sort d'Ongles Garance, traverse la Rue Neuve et va s'asseoir sur la place ; son chemin se dessine derrière elle
+      const [m0, m1] = M.ravies.marche, total = surTrajet(TRAJET_INES, 0).tot, depart = rayon(13) + 14;
       const inesVis = !mois && t >= M.ravies.porte;
-      montrer("#ines", inesVis);
+      montrer(INES, inesVis);
       if (inesVis) {
-        const s = depart + (total - depart) * sio((t - m0) / (m1 - m0));
-        const r = surTrajet(TRAJET_INES, s);
-        $("#ines").setAttribute("cx", f1(r.p[0])); $("#ines").setAttribute("cy", f1(r.p[1]));
-        const debut = surTrajet(TRAJET_INES, depart).p;
-        const fait = surTrajet(TRAJET_INES, s).fait.filter((p, i) => i > 0 || true);
-        // le pointillé part du bord de l'épingle (pas de solaire sur solaire)
-        const pts = [debut].concat(fait.filter((p) => Math.hypot(p[0] - GARANCE[0], p[1] - GARANCE[1]) > depart));
-        $("#trace").setAttribute("d", s > depart + 1 ? "M" + pts.map((p) => f1(p[0]) + " " + f1(p[1])).join("L") : "");
+        const sd = depart + (total - depart) * sio((t - m0) / (m1 - m0)), r2 = surTrajet(TRAJET_INES, sd);
+        const e = ecran(cam, r2.p); INES.setAttribute("cx", f1(e[0])); INES.setAttribute("cy", f1(e[1]));
+        const pts = [surTrajet(TRAJET_INES, depart).p].concat(r2.fait.filter((p) => Math.hypot(p[0] - GARANCE[0], p[1] - GARANCE[1]) > depart));
+        $("#trace").setAttribute("d", sd > depart + 1 ? cheminEcran(cam, pts, false) : "");
       } else $("#trace").setAttribute("d", "");
     }
 
-    // l'horloge : 10:42, deux tours de grande aiguille, 12:42 ; sortie par le bas
-    if (t >= M.heures.coupe && t < M.heures.sortie) {
+    if (t >= M.heures.coupe && t < M.sms.tel + 0.75) {
       const [a0, a1] = M.heures.tourne;
       reglerHorloge(120 * p2io((t - a0) / (a1 - a0)));
-      montrer("#h-sol", t >= M.heures.solaire); montrer("#h-sol2", t >= M.heures.solaire);
-      const [sx, sy] = passe(t, M.heures.solaire);
-      $("#h-sol").setAttribute("transform", `translate(${f1(sx)} ${f1(sy)})`);
-      $("#h-sol2").setAttribute("transform", `translate(${f1(sx)} ${f1(sy)})`);
     }
 
-    // la fin : l'épingle d'Ongles Garance vole jusqu'au point du ı, puis le wordmark s'imprime autour
+    // la fin : l'épingle d'Ongles Garance vole jusqu'au point du ı ; le mot s'imprime pendant qu'elle arrive
     if (t >= M.fin.coupe && POINT) {
       const cam = camera(M.fin.coupe - 1e-4), dep = ecran(cam, GARANCE);
-      dep[0] += 4 * cam.k; dep[1] += 3.5 * cam.k;                         // le disque est sur le calque solaire, décalé
-      const r0 = rayon(41) * cam.k, u = ressort(t - M.fin.coupe, 120, 22);
-      const x = dep[0] + (POINT.x - dep[0]) * u, y = dep[1] + (POINT.y - dep[1]) * u - 160 * Math.sin(Math.PI * clamp((t - M.fin.coupe) / M.fin.vol)) * 0.5;
-      const d = $("#vol-disque");
-      d.setAttribute("cx", f1(x)); d.setAttribute("cy", f1(y)); d.setAttribute("r", f2(r0 + (POINT.r - r0) * u));
-      const arrive = t >= M.fin.coupe + M.fin.vol;
-      montrer("#mot-pt", arrive);
-      ["#mot-a", "#mot-i", "#mot-o"].forEach((s) => ($(s).style.opacity = t >= M.fin.mot ? 1 : 0));
-      $("#mot-i").style.opacity = 1;                                         // le ı garde son point ; sa lettre suit
+      dep[0] += 4; dep[1] += 3.5;
+      const r0 = rayon(41) * cam.k, u = p3o((t - M.fin.coupe) / M.fin.vol);
+      const x = lerp(dep[0], POINT.x, u), y = lerp(dep[1], POINT.y, u) - 90 * Math.sin(Math.PI * u);
+      cercle($("#vol-disque"), [x, y], lerp(r0, POINT.r, u));
+      montrer("#mot-pt", t >= M.fin.coupe + M.fin.vol);
+      ["#mot-a", "#mot-o"].forEach((s) => ($(s).style.opacity = t >= M.fin.mot ? 1 : 0));
       $("#mot-i").style.color = t >= M.fin.mot ? NOIR : "transparent";
-      montrer("#sous", t >= M.fin.sous); montrer("#prix", t >= M.fin.prix); montrer("#site", t >= M.fin.site);
+      montrer("#sous", t >= M.fin.sous); montrer("#prix", t >= M.fin.prix); montrer("#site", t >= M.fin.prix);
     }
   }
+  window.__rendu = (t) => rendu(t);
 })();
 </script>
 </body>

@@ -1,5 +1,9 @@
 # C · Le quartier · style et plans (ébauche onglerie, 12/12/2026)
 
+> Après l'audit indépendant, le film passe à 30,0 s : les instants à jour sont dans `minutage.js` (source unique de
+> l'image et du son), les corrections dans la section « Après audit » de CONTROLE.md. Les tableaux ci-dessous décrivent
+> la première version de 22,0 s.
+
 L'héritier de « Carte sur table » (risographie « Deux encres ») ramené à Vokio : un plan de quartier FICTIF vu de dessus,
 imprimé en deux encres, sur lequel le poids des avis se voit. Même histoire et même texte que les trois autres ébauches
 (`../BRIEF.md`).
