@@ -1,0 +1,38 @@
+{
+ "nom": "Capucine Coiffure",
+ "note": 4.8,
+ "avis": 44,
+ "accroche": [
+  "4,8 étoiles.",
+  "44 avis."
+ ],
+ "concurrent": {
+  "nom": "Salon Opaline",
+  "note": 4.6,
+  "etiquette": "Le salon d’en face :",
+  "ligne": "4,6 et 318 avis."
+ },
+ "clients": [
+  "Vos clientes sont ravies.",
+  "Elles oublient de le dire."
+ ],
+ "caisse": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "sms_legende": [
+  "Deux heures plus tard,",
+  "toujours impeccable :"
+ ],
+ "prenom": "Sarah",
+ "merci": "visite",
+ "lien": "p2Hx6",
+ "fin_avis": 79,
+ "ticket": [
+  "Capucine Coiffure",
+  "10:42   48,00 €"
+ ],
+ "comptoir": "perle",
+ "poste": "coiffure",
+ "metier": "coiffure"
+}
