@@ -1,0 +1,89 @@
+{
+ "metier": "coiffure",
+ "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure.mp4",
+ "images": 855,
+ "duree_s": 28.5,
+ "textes": [
+  {
+   "texte": "accroche",
+   "de": 0.0,
+   "a": 1.77,
+   "lisible_s": 1.77,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "voisine (2 lignes)",
+   "de": 2.53,
+   "a": 6.5,
+   "lisible_s": 3.97,
+   "regle_s": null,
+   "ok": true
+  },
+  {
+   "texte": "Devinez qui on choisit.",
+   "de": 4.67,
+   "a": 6.53,
+   "lisible_s": 1.87,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "phrase 3 (2 lignes)",
+   "de": 7.87,
+   "a": 10.53,
+   "lisible_s": 2.67,
+   "regle_s": 2.4,
+   "ok": true
+  },
+  {
+   "texte": "phrase 4 (2 lignes)",
+   "de": 11.3,
+   "a": 13.2,
+   "lisible_s": 1.9,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "C’est noté (ligne verte)",
+   "de": 13.0,
+   "a": 14.23,
+   "lisible_s": 1.23,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "phrase 5 (2 lignes)",
+   "de": 15.23,
+   "a": 17.67,
+   "lisible_s": 2.43,
+   "regle_s": null,
+   "ok": true
+  },
+  {
+   "texte": "résultat : chiffre final + en 2 mois.",
+   "de": 22.9,
+   "a": 24.8,
+   "lisible_s": 1.9,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "fin : wordmark, Réputation, prix, adresse",
+   "de": 25.73,
+   "a": 28.5,
+   "lisible_s": 2.77,
+   "regle_s": 2.5,
+   "ok": true
+  }
+ ],
+ "sms": {
+  "bulle_apparait_s": 16.03,
+  "bulle_lisible_s": 16.4,
+  "toucher_s": 18.43,
+  "ecart_s": 2.4,
+  "lisible_avant_toucher_s": 2.03,
+  "regle": "toucher 2,2 à 2,5 s après l'arrivée de la bulle",
+  "ok": true
+ }
+}

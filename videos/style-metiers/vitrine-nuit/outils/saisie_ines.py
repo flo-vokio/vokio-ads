@@ -141,41 +141,46 @@ def net(im):
     return im.crop((B, B, im.width - B, im.height - B))
 
 
-def main():
+def main(prenom="Inès", heure="19:30", nom_sortie="saisie-planche-ines.png"):
+    """Planche de la saisie pour un prénom et une heure d'envoi (série par métier, 12/12 soir)."""
+    global BANC
+    BANC = SORTIE / "banc" / nom_sortie.replace(".png", "")
     BANC.mkdir(parents=True, exist_ok=True)
+    NOTE_ = f"C’est noté : le SMS partira aujourd’hui à {heure}."
     # 0 réf. Claire active · 1-4 Inès active lettre à lettre · 5 réf. Claire inactive · 6 Inès inactive
     # 7 réf. note 12:42 · 8 note 19:30
-    ines = ["I", "In", "Inè", "Inès"]
+    ines = [prenom[:k] for k in range(1, len(prenom) + 1)]
     etats = [dict(tel=NUMERO, pre="Claire", focus="pre")]
     etats += [dict(tel=NUMERO, pre=x, focus="pre") for x in ines]
-    etats += [dict(tel=NUMERO, pre="Claire"), dict(tel=NUMERO, pre="Inès")]
-    etats += [dict(dis=True, info=VRAI_NOTE), dict(dis=True, info=NOTE)]
+    etats += [dict(tel=NUMERO, pre="Claire"), dict(tel=NUMERO, pre=prenom)]
+    etats += [dict(dis=True, info=VRAI_NOTE), dict(dis=True, info=NOTE_)]
     # v2 (retour du coordinateur) : le texte d'exemple « Julie » ne doit jamais se lire ; l'état envoyé garde le
     # numéro et « Inès » au-dessus de « C’est noté »
     # 9 réf. prénom vide AVEC exemple · 10 prénom vide SANS exemple · 11 état envoyé (numéro, Inès, confirmation)
-    etats += [dict(dis=True), dict(dis=True, php=""), dict(tel=NUMERO, pre="Inès", info=NOTE)]
+    etats += [dict(dis=True), dict(dis=True, php=""), dict(tel=NUMERO, pre=prenom, info=NOTE_)]
     with tempfile.TemporaryDirectory() as t:
         subprocess.run(["docker", "cp", "vokio_client:/app/.next/static", t], check=True, capture_output=True)
         pngs = rendre(Path(t) / "static", etats)
     journal = []
     # étalonnage global (pour mémoire) : le banc entier contre la vraie capture
-    for k, vraie in ((0, "saisie-20.png"), (5, "saisie-pleine.png"), (7, "saisie-note.png")):
+    for k, vraie in ((0, "saisie-20.png"), (len(ines) + 1, "saisie-pleine.png"), (len(ines) + 3, "saisie-note.png")):
         p, mx, part = ecart(Image.open(pngs[k]).convert("RGB"), Image.open(REP / vraie).convert("RGB"))
         journal.append({"etalonnage_formulaire_entier": vraie, "psnr_db": round(p, 1), "ecart_max": mx, "part_pixels_plus_16": round(part, 5)})
     # bande du champ prénom : union des différences Claire / chacune des formes d'Inès (champ actif)
-    bs = [bande(Image.open(pngs[0]).convert("RGB"), Image.open(pngs[k]).convert("RGB")) for k in range(1, 5)]
+    L = len(ines)
+    bs = [bande(Image.open(pngs[0]).convert("RGB"), Image.open(pngs[k]).convert("RGB")) for k in range(1, L + 1)]
     b0, b1 = min(b[0] for b in bs), max(b[1] for b in bs)
-    nouveaux = [monter(REP / "saisie-20.png", pngs[0], pngs[1 + i], b0, b1, f"ines-{x}", journal) for i, x in enumerate(ines)]
-    c0, c1 = bande(Image.open(pngs[5]).convert("RGB"), Image.open(pngs[6]).convert("RGB"))
-    pleine = monter(REP / "saisie-pleine.png", pngs[5], pngs[6], c0, c1, "pleine", journal)
-    presse = monter(REP / "saisie-presse.png", pngs[5], pngs[6], c0, c1, "presse", journal)
-    d0, d1 = bande(Image.open(pngs[7]).convert("RGB"), Image.open(pngs[8]).convert("RGB"))
-    note = monter(REP / "saisie-note.png", pngs[7], pngs[8], d0, d1, "note-19h30", journal)
+    nouveaux = [monter(REP / "saisie-20.png", pngs[0], pngs[1 + i], b0, b1, f"prenom-{x}", journal) for i, x in enumerate(ines)]
+    c0, c1 = bande(Image.open(pngs[L + 1]).convert("RGB"), Image.open(pngs[L + 2]).convert("RGB"))
+    pleine = monter(REP / "saisie-pleine.png", pngs[L + 1], pngs[L + 2], c0, c1, "pleine", journal)
+    presse = monter(REP / "saisie-presse.png", pngs[L + 1], pngs[L + 2], c0, c1, "presse", journal)
+    d0, d1 = bande(Image.open(pngs[L + 3]).convert("RGB"), Image.open(pngs[L + 4]).convert("RGB"))
+    note = monter(REP / "saisie-note.png", pngs[L + 3], pngs[L + 4], d0, d1, "note-19h30", journal)
     # champ prénom vide SANS texte d'exemple, monté sur les 15 vraies captures de la frappe du numéro
-    e0, e1 = bande(Image.open(pngs[9]).convert("RGB"), Image.open(pngs[10]).convert("RGB"))
-    sans = [monter(REP / f"saisie-{n:02d}.png", pngs[9], pngs[10], e0, e1, f"sans-exemple-{n:02d}", journal) for n in range(15)]
+    e0, e1 = bande(Image.open(pngs[L + 5]).convert("RGB"), Image.open(pngs[L + 6]).convert("RGB"))
+    sans = [monter(REP / f"saisie-{n:02d}.png", pngs[L + 5], pngs[L + 6], e0, e1, f"sans-exemple-{n:02d}", journal) for n in range(15)]
     # état envoyé : rendu du banc entier (le banc redonne la vraie capture de cet état à 62,7 dB, voir étalonnage)
-    envoye = Image.open(pngs[11]).convert("RGB")
+    envoye = Image.open(pngs[L + 7]).convert("RGB")
     p_, mx_, _ = ecart(envoye.crop((0, 0, envoye.width, 700)), Image.open(REP / "saisie-presse.png").convert("RGB").crop((0, 0, envoye.width, 700)))
     journal.append({"etat": "envoye (banc entier)", "haut_du_formulaire_contre_saisie-presse_psnr_db": round(p_, 1), "ecart_max": mx_})
     envoye.save(BANC / "envoye.png")
@@ -185,13 +190,17 @@ def main():
     planche = Image.new("RGB", (ims[0].width, H * len(ims)), (244, 241, 232))
     for k, im in enumerate(ims):
         planche.paste(im, (0, H * k))
-    planche.save(SORTIE / "saisie-planche-ines.png")
-    for nom, im in (("ines-18", nouveaux[-1]), ("pleine", pleine), ("presse", presse), ("note", note)):
+    planche.save(SORTIE / nom_sortie)
+    for nom, im in (("prenom-complet", nouveaux[-1]), ("pleine", pleine), ("presse", presse), ("note", note)):
         im.save(BANC / f"monte-{nom}.png")
     (BANC / "journal.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1))
     print(json.dumps(journal, ensure_ascii=False, indent=1))
-    print("écrit :", SORTIE / "saisie-planche-ines.png", planche.size, len(ims), "états")
+    print("écrit :", SORTIE / nom_sortie, planche.size, len(ims), "états")
 
 
 if __name__ == "__main__":
-    main()
+    # saisie_ines.py [prénom heure nom_de_sortie]   (sans argument : Inès, 19:30, la planche de l'onglerie)
+    if len(sys.argv) == 4:
+        main(sys.argv[1], sys.argv[2], sys.argv[3])
+    else:
+        main()

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Bande son de « Vitrine de nuit » (12/12/2026) : AUCUN appel payant.
 
-    python3 /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/son.py                 → son/mix.wav + mesures + journal
-    python3 /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/son.py --livrer muet.mp4 sortie.mp4
+    python3 /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/son.py <metier>                → films/<metier>/son/mix.wav
+    python3 /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/son.py <metier> --livrer muet.mp4 sortie.mp4
+(série par métier, 12/12 soir : instants lus dans films/<metier>/minutage.js, événements propres au métier synthétisés)
 
 Musique : « lit-1 » déjà produite pour « Le ticket » (Rhodes, contrebasse, balais, 96 BPM, fa majeur) : l'ambiance d'un
 soir de semaine. Les 6,25 premières secondes sont sans batterie (la rue), les balais entrent à 6,25 s (l'intérieur).
@@ -32,11 +33,17 @@ MUS = Path("/opt/vokio-ads/videos/reputation/ticket/son/lit-1.wav")
 BPM = 96
 BANQUE_TSE = Path("/opt/studio-video/projets/tout-s-explique/son")
 # écart (dB) entre la crête du bruitage et le niveau efficace de la musique autour de l'instant
-ECARTS = dict(B.ECARTS, souffle=-6.0, bip=-4.0, clochette=-1.0, loquet=-4.0, inter=-5.0, compte=-9.0, vitre=-8.0, lueur=-3.0, tel=-6.0)
+ECARTS = dict(B.ECARTS, souffle=-6.0, bip=-4.0, clochette=-1.0, loquet=-4.0, inter=-5.0, compte=-9.0, vitre=-8.0, lueur=-3.0, tel=-6.0,
+              metier=-3.0, vie=-6.0, moteur=-2.0, rideau=-4.0)
+METIER = None
+
+
+def fiche():
+    return json.loads((ICI / "metiers" / f"{METIER}.json").read_text())
 
 
 def minutage():
-    s = (ICI / "minutage.js").read_text()
+    s = (ICI / "films" / METIER / "minutage.js").read_text()
     return json.loads(s[s.index("/*JSON*/") + 8:s.index("/*FIN*/")])
 
 
@@ -123,6 +130,82 @@ def rumeur(duree, m):
     return np.stack([r, np.roll(r, int(0.013 * SR))], 1)
 
 
+def env_ar(n, a, r):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(a, 1e-3)) * np.minimum(1, (n / SR - t) / max(r, 1e-3))
+
+
+def bol():
+    """Bol chantant (institut) : partiels inharmoniques qui battent lentement, longue extinction."""
+    n = int(3.2 * SR); t = np.arange(n) / SR
+    s = sum(a * np.sin(2 * np.pi * f * t) * (1 + 0.25 * np.sin(2 * np.pi * b * t)) * np.exp(-t / d)
+            for f, a, b, d in ((392.0, 1.0, 0.9, 1.6), (1062.0, 0.5, 1.7, 1.1), (2010.0, 0.22, 2.3, 0.7)))
+    s *= np.minimum(1, t / 0.006)
+    return labo.reverbe(np.stack([s, s], 1), secondes=1.8, mix=0.3)
+
+
+def moteur_continu(duree, f0, harm, arret):
+    """Moteur électrique (séchoir, tondeuse) qui tourne puis s'arrête : à `arret` s, la vitesse chute en 0,5 s."""
+    n = int(duree * SR); t = np.arange(n) / SR
+    v = np.where(t < arret, 1.0, np.exp(-(t - arret) / 0.18))
+    ph = 2 * np.pi * np.cumsum(f0 * (0.4 + 0.6 * v)) / SR
+    s = sum(a * np.sin(k * ph) for k, a in harm)
+    bruit = np.random.default_rng(9).standard_normal(n)
+    return (s + 0.35 * passe_bas(bruit[::4], 400).repeat(4)[:n]) * v * np.minimum(1, t / 0.05)
+
+
+def cle_chocs():
+    """Clé à chocs pneumatique (garage) : deux rafales courtes."""
+    n = int(1.1 * SR); t = np.arange(n) / SR
+    s = np.zeros(n); rng = np.random.default_rng(4)
+    for d0, d1 in ((0.0, 0.32), (0.55, 0.95)):
+        m = (t >= d0) & (t < d1)
+        s[m] = rng.standard_normal(m.sum()) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 38 * t[m])))
+    return passe_bas(s, 2500)
+
+
+def hydraulique():
+    """Pont élévateur qui redescend : sifflement de valve, 1,2 s."""
+    n = int(1.3 * SR); t = np.arange(n) / SR
+    b = np.random.default_rng(6).standard_normal(n) * env_ar(n, 0.08, 0.25)
+    return passe_bas(b[::2], 1500).repeat(2)[:n] * 0.8 + 0.2 * np.sin(2 * np.pi * 140 * t) * env_ar(n, 0.1, 0.3)
+
+
+def grincement():
+    """Fauteuil à pompe qui pivote : léger frottement montant."""
+    n = int(0.7 * SR); t = np.arange(n) / SR
+    f = 380 + 120 * t
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ar(n, 0.15, 0.3) * (0.6 + 0.4 * np.random.default_rng(2).random(n))
+
+
+def souffle_bougie():
+    n = int(0.35 * SR)
+    b = np.random.default_rng(12).standard_normal(n) * env_ar(n, 0.04, 0.2)
+    return passe_bas(b, 900)
+
+
+def moteur_voiture():
+    """Une voiture démarre devant le garage et s'éloigne (4 s) : démarreur, ralenti, accélération, lointain."""
+    n = int(4.2 * SR); t = np.arange(n) / SR
+    rpm = np.where(t < 0.5, 18 + 10 * t, np.where(t < 1.6, 26 + 4 * np.sin(t * 3), 26 + 30 * np.clip((t - 1.6) / 1.2, 0, 1)))
+    ph = 2 * np.pi * np.cumsum(rpm) / SR
+    s = np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph) + 0.2 * np.sin(4.5 * ph)
+    dem = (t < 0.5) * np.sign(np.sin(2 * np.pi * 14 * t)) * 0.4
+    loin = np.clip(1 - (t - 2.0) / 2.2, 0.0, 1.0) ** 1.6
+    s = (s + dem) * np.where(t < 2.0, 1.0, loin) * np.minimum(1, t / 0.05)
+    return passe_bas(s, 900)
+
+
+def rideau():
+    """Rideau métallique qui descend (garage) : cliquetis des lames, 0,7 s."""
+    n = int(0.8 * SR); t = np.arange(n) / SR
+    s = np.zeros(n); rng = np.random.default_rng(8)
+    for k in range(18):
+        i = int((0.03 + k * 0.038) * SR); m = min(n - i, int(0.02 * SR))
+        s[i:i + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / (0.004 * SR))
+    return s + 0.25 * passe_bas(rng.standard_normal(n), 300) * env_ar(n, 0.05, 0.2)
+
+
 def instants_compteur(R):
     """Instants où le compteur change de valeur (power2.inOut de GSAP, arrondi)."""
     d0, d1, a, b = R["compte"], R["compte_fin"], R["de"], R["a"]
@@ -155,26 +238,49 @@ def fabriquer():
     glisse = cache("very soft short airy whoosh, subtle swipe, clean", 0.7)
     v, r, c, s, T, R, F = m["voisine"], m["retour"], m["comptoir"], m["sortie"], m["tel"], m["resultat"], m["fin"]
 
+    f = fiche()
+    MET = f["metier"]
     # la rue : panoramiques
     poser(glisse, v["pan"] - 0.05, "souffle", pan=0.25)
     poser(glisse, r["pan"] - 0.05, "souffle", pan=-0.25)
-    # la lampe LED : 3 bips de fin de minuteur, puis elle s'éteint ; on passe la vitre
-    for k, tb in enumerate(r["bips"]):
-        poser(bip(), tb, "bip", pan=-0.1)
-    poser(inter() * 0.5, r["lampe_off"], "inter", pan=-0.1, plus=-4)
+    # l'événement du métier, devant la vitrine (retour.evt)
+    e = r["evt"]
+    if MET == "onglerie":
+        for k in range(3):
+            poser(bip(), e + 0.15 * k, "bip", pan=-0.1)                 # le minuteur de la lampe LED
+        poser(inter() * 0.5, e + 0.35, "inter", pan=-0.1, plus=-4)
+    elif MET == "institut":
+        poser(bol(), e, "metier", pan=-0.1)                              # le bol chantant marque la fin du soin
+    elif MET == "coiffure":
+        poser(passe_bas(moteur_continu(e + 0.8, 160, ((1, 0.3), (2, 0.2), (5, 0.15)), e), 2500), 0.0, "metier", plus=-8)   # le séchoir se tait
+    elif MET == "barbier":
+        poser(moteur_continu(e + 0.8, 118, ((1, 0.6), (2, 0.4), (3, 0.3), (4, 0.15)), e), 0.0, "metier", plus=-8)       # la tondeuse s'arrête
+    elif MET == "garage":
+        poser(cle_chocs(), e - 0.3, "metier", plus=-4)                   # clé à chocs dans l'atelier
     poser(glisse, r["vitre"], "vitre")
     poser(glisse, s["vitre"], "vitre", plus=-2)                        # la traversée de sortie a aussi son souffle
+    # le détail de sortie, à l'intérieur (interieur.vie)
+    vi = m["interieur"]["vie"]
+    {"onglerie": lambda: poser(B.tic(), vi, "vie", plus=-2),            # l'afficheur de la lampe s'éteint
+     "institut": lambda: poser(souffle_bougie(), vi, "vie", plus=2),     # la bougie est soufflée
+     "coiffure": lambda: poser(grincement(), vi - 0.2, "vie"),            # le fauteuil vide pivote
+     "barbier": lambda: poser(B.tic(), vi, "vie", plus=-2),               # le voyant de la tondeuse s'éteint
+     "garage": lambda: poser(hydraulique(), vi, "vie", plus=2)}[MET]()    # le pont redescend
     # le comptoir : la vraie saisie (touches), le bouton
     poser(glisse, c["entre"], "souffle", pan=0.2, plus=-3)        # la tablette entre
     for n in range(14):
         poser(touche * (0.85 + 0.15 * ((n * 7) % 3) / 2), c["numero"] + c["pas"] * n, "touche", pan=0.12 if n % 2 else -0.12)
-    for n in range(4):
+    for n in range(c["n_prenom"]):
         poser(touche, c["prenom"] + c["pas_prenom"] * n, "touche", pan=0.12 if n % 2 else -0.12)
     poser(clic, c["presse"], "clic")
     # la sortie : la clochette (elle sonne quand la porte bouge), le pêne, la boutique ferme
-    poser(clochette(), s["clochette"], "clochette", pan=0.35)
+    if MET != "garage":
+        poser(clochette(), s["clochette"], "clochette", pan=0.35)
+        poser(clochette()[: int(0.6 * SR)] * 0.5, s["loquet"] + 0.01, "clochette", pan=0.35, plus=-7)
     poser(loquet(), s["loquet"], "loquet", pan=0.35)
-    poser(clochette()[: int(0.6 * SR)] * 0.5, s["loquet"] + 0.01, "clochette", pan=0.35, plus=-7)
+    if MET == "garage":
+        poser(moteur_voiture(), s["recul"] + 0.25, "moteur", pan=0.3)   # la voiture du client démarre et s'éloigne
+        poser(rideau(), s["plafonnier"], "rideau")                       # le rideau métallique descend
     poser(inter(), s["plafonnier"], "inter", pan=-0.15)
     poser(inter(), s["enseigne"], "inter", pan=0.15)
     # l'iPhone
@@ -194,7 +300,8 @@ def fabriquer():
     for k, tc in enumerate(instants_compteur(R)):
         poser(B.tic(), tc, "compte", pan=0.08 if k % 2 else -0.08)
     poser(inter(), R["lampe2"], "inter", pan=0.1)
-    poser(bip(), R["lampe2"] + 0.15, "bip", pan=0.1, plus=-3)
+    if MET == "onglerie":
+        poser(bip(), R["lampe2"] + 0.15, "bip", pan=0.1, plus=-3)
     # la fin : la lumière monte, le point se pose
     lueur = labo.lire(BANQUE_TSE / "lueur-montee.wav")
     poser(lueur, F["pousse"] + 0.25, "lueur")
@@ -203,7 +310,7 @@ def fabriquer():
     amb = rumeur(duree, m)
     rue = amb * 10 ** ((niveau(1.0) - 16 - 20 * np.log10(np.sqrt((amb[:SR * 2] ** 2).mean()) + 1e-9)) / 20)
 
-    d = ICI / "son"
+    d = ICI / "films" / METIER / "son"
     d.mkdir(exist_ok=True)
     labo.ecrire(d / "musique.wav", mus)
     labo.ecrire(d / "bruitages.wav", piste + rue)
@@ -220,14 +327,15 @@ def fabriquer():
 
 
 def livrer(muet, sortie):
-    mix = ICI / "son" / "mix.wav"
+    mix = ICI / "films" / METIER / "son" / "mix.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", str(mix), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", sortie], check=True)
     print("livré :", sortie)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--livrer":
-        livrer(sys.argv[2], sys.argv[3])
+    METIER = sys.argv[1]
+    if len(sys.argv) > 2 and sys.argv[2] == "--livrer":
+        livrer(sys.argv[3], sys.argv[4])
     else:
         print(fabriquer())

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Planches des transitions de « Vitrine de nuit », image par image (±2 images autour de CHAQUE instant de minutage.js).
 
-    python3 /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/transitions.py film.mp4 sortie.png
+    python3 /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/transitions.py film.mp4 sortie.png [metier]
 
 Lecture par ffmpeg en flux (select + scale + tile) : jamais la vidéo entière en mémoire. Une rangée par transition,
 5 images (-2, -1, 0, +1, +2), vignettes de 216 × 384.
@@ -16,10 +16,10 @@ from PIL import Image, ImageDraw
 ICI = Path(__file__).resolve().parent.parent
 
 
-def instants():
+def instants(metier=None):
     """Tous les instants du minutage (v2 : lus dans minutage.js, pour qu'aucune transition n'échappe à la planche)."""
     import json
-    t = (ICI / "minutage.js").read_text()
+    t = (ICI / ("films/" + metier + "/minutage.js" if metier else "minutage.js")).read_text()
     m = json.loads(t[t.index("/*JSON*/") + 8:t.index("/*FIN*/")])
     out = []
     for plan, d in m.items():
@@ -37,7 +37,7 @@ def instants():
     return res
 
 
-INSTANTS = instants()
+INSTANTS = instants(sys.argv[3] if len(sys.argv) > 3 else None)
 
 
 def main():

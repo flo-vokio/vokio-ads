@@ -1,2 +1,5 @@
 # sons reconstruits par outils/son.py (4 Mo chacun)
 son/*.wav
+films/*/son/*.wav
+# copies regenerees par outils/fabriquer.py (polices, GSAP, planche du metier)
+films/*/assets/
