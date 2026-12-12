@@ -143,6 +143,8 @@ def fabriquer():
     poser(papier[:int(0.5 * SR)], P["ferme"] + 0.2, "part", -0.1, plus=2)
     poser(tape, P["ferme"] + 0.2 + 0.6 - 0.01, "pose", -0.1, plus=-4)
     # 5 · la carte de l'app posée, le numéro, le prénom, le ticket qui part, le bouton, la carte reprise
+    poser(ticket, C["ticket_pose"] + 0.02, "ticket", 0.35)          # le ticket posé par la droite
+    poser(tape, C["ticket_pose"] + M["pose"] - 0.01, "pose", 0.35, plus=-3)
     posee(C["carte"], K["carte_app"], pan=-0.1)
     for n in range(14):
         poser(touche * (0.85 + 0.15 * ((n * 7) % 3) / 2), C["numero"] + C["pas"] * n, "touche", pan=0.12 if n % 2 else -0.12, duck=False)

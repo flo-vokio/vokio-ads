@@ -26,18 +26,19 @@
   "duree": 0.7
  },
  "caisse": {
-  "legende": 11.75,
-  "carte": 11.8,
-  "numero": 12.3,
+  "legende": 11.55,
+  "ticket_pose": 11.5333,
+  "carte": 11.9333,
+  "numero": 12.45,
   "pas": 0.06,
-  "prenom": 13.2,
+  "prenom": 13.35,
   "pas_prenom": 0.08,
-  "ticket": 13.4667,
-  "pleine": 13.65,
-  "presse": 13.85,
-  "note": 14.0,
-  "carte_reprise": 15.5333,
-  "sortie": 15.45
+  "ticket": 13.6667,
+  "pleine": 13.75,
+  "presse": 13.92,
+  "note": 14.05,
+  "carte_reprise": 15.6,
+  "sortie": 15.5
  },
  "sms": {
   "legende": 15.85,
@@ -65,7 +66,7 @@
  "contacts": {
   "flacon": 7.9333,
   "fiche_b": 1.6,
-  "carte_app": 12.2,
+  "carte_app": 12.3333,
   "fiche_retour": 23.4667
  },
  "tics": [

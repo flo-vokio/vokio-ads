@@ -29,6 +29,12 @@ de l'iPhone et retour de la fiche, passage à la fin.
 | D8 GSAP depuis le réseau | corrigé | copie locale `assets/gsap.min.js` (3.14.2) |
 | Mention | corrigé | « Établissements fictifs » (pluriel : Ongles Garance et Nail Studio Lys) |
 
+Retouche du coordinateur (12/12, fin) :
+- Le texte d'exemple « Julie » ne se lit plus jamais. Pendant la frappe du numéro, le champ prénom est vide et sans exemple (rendu par le banc, étalonné à 62 dB sur saisie-00). Ensuite on tape « Inès ». L'état envoyé garde le numéro et « Inès » avec « C’est noté… », par montage des bandes du banc sur la vraie capture.
+- Le ticket est posé par la droite à 11,53 s, quand le panoramique s'achève, et il repart vers la droite. Il ne croise plus la mention du bas.
+- La légende de la caisse entre à 11,55 s : aucune image n'a la zone du message vide.
+- Vérifié image par image de 11,2 à 16,2 s.
+
 Contrôles finaux :
 - `flashs.py` : aucun.
 - Sonie du livrable : -14,1 LUFS, crête -1,3 dBTP.

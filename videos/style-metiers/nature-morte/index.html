@@ -348,7 +348,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
 </div>
 <script>
 (function(){
-  const M = {"duree": 29.0, "pose": 0.4, "leve": 0.1333, "part": 0.5333, "fiches": {"b": 1.2, "devinez": 3.95, "b_reprise": 5.0, "devinez_sortie": 6.0}, "pan1": {"debut": 6.0667, "duree": 0.7}, "poste": {"ravies": 6.75, "choisie": 7.0667, "flacon": 7.5333, "oublient": 8.7, "ferme": 9.4667, "sortie": 10.95}, "pan2": {"debut": 11.0667, "duree": 0.7}, "caisse": {"legende": 11.75, "carte": 11.8, "numero": 12.3, "pas": 0.06, "prenom": 13.2, "pas_prenom": 0.08, "ticket": 13.4667, "pleine": 13.65, "presse": 13.85, "note": 14.0, "carte_reprise": 15.5333, "sortie": 15.45}, "sms": {"legende": 15.85, "tel": 16.0, "bulle": 16.65, "toucher": 21.15, "etoiles": 21.9, "sortie": 22.75}, "resultat": {"legende": 23.2, "fiche": 23.0667, "compte": 23.75, "fin_compte": 24.95, "sortie": 25.05, "reprise": 25.0667}, "fin": {"halo": 25.4, "mot": 25.55, "sous": 25.8, "cta": 25.95, "site": 26.2}, "contacts": {"flacon": 7.9333, "fiche_b": 1.6, "carte_app": 12.2, "fiche_retour": 23.4667}, "tics": [23.9, 23.9667, 24.0, 24.0333, 24.0667, 24.1333, 24.1667, 24.2, 24.2333, 24.2667, 24.3, 24.3333, 24.3667, 24.4, 24.4333, 24.4667, 24.5, 24.5333, 24.5667, 24.6, 24.6333, 24.6667, 24.7, 24.7333, 24.7667, 24.8, 24.8333, 24.9333]};
+  const M = {"duree": 29.0, "pose": 0.4, "leve": 0.1333, "part": 0.5333, "fiches": {"b": 1.2, "devinez": 3.95, "b_reprise": 5.0, "devinez_sortie": 6.0}, "pan1": {"debut": 6.0667, "duree": 0.7}, "poste": {"ravies": 6.75, "choisie": 7.0667, "flacon": 7.5333, "oublient": 8.7, "ferme": 9.4667, "sortie": 10.95}, "pan2": {"debut": 11.0667, "duree": 0.7}, "caisse": {"legende": 11.55, "ticket_pose": 11.5333, "carte": 11.9333, "numero": 12.45, "pas": 0.06, "prenom": 13.35, "pas_prenom": 0.08, "ticket": 13.6667, "pleine": 13.75, "presse": 13.92, "note": 14.05, "carte_reprise": 15.6, "sortie": 15.5}, "sms": {"legende": 15.85, "tel": 16.0, "bulle": 16.65, "toucher": 21.15, "etoiles": 21.9, "sortie": 22.75}, "resultat": {"legende": 23.2, "fiche": 23.0667, "compte": 23.75, "fin_compte": 24.95, "sortie": 25.05, "reprise": 25.0667}, "fin": {"halo": 25.4, "mot": 25.55, "sous": 25.8, "cta": 25.95, "site": 26.2}, "contacts": {"flacon": 7.9333, "fiche_b": 1.6, "carte_app": 12.3333, "fiche_retour": 23.4667}, "tics": [23.9, 23.9667, 24.0, 24.0333, 24.0667, 24.1333, 24.1667, 24.2, 24.2333, 24.2667, 24.3, 24.3333, 24.3667, 24.4, 24.4333, 24.4667, 24.5, 24.5333, 24.5667, 24.6, 24.6333, 24.6667, 24.7, 24.7333, 24.7667, 24.8, 24.8333, 24.9333]};
   const tl = gsap.timeline({ paused: true });
   const P3o = "power3.out", P3i = "power3.in";
   // ── cadence « à pas » des objets de papier : la valeur n'avance que toutes les 1/15 s (image tenue deux fois) ──
@@ -421,7 +421,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   pan(M.pan2.debut, M.pan2.duree, -1600, -3200);
 
   // 5 · la caisse : le ticket est là, la carte de l'app est posée dessus ; numéro, prénom, bouton
-  gsap.set("#ticket", { y: 1110, rotation: -3 });
+  // le ticket est POSÉ une fois la caméra arrêtée, par la droite (12/12 : posé d'avance sur la table, il traversait
+  // la mention du bas pendant le panoramique)
+  {
+    const t = M.caisse.ticket_pose, D = M.pose;
+    tl.set("#ticket", { autoAlpha: 0, y: 1110 }, 0);
+    tl.set("#ticket", { autoAlpha: 1 }, t);
+    tl.fromTo("#ticket", { x: 560, rotation: 6, scale: 1.05, ...TENU }, { x: 0, rotation: -3, scale: 1, ...POSE, duration: D, ease: apas("back.out(1.1)", D), immediateRender: false }, t);
+  }
   gsap.set("#form", { y: 520, scale: 0.78 });
   entre("situ-caisse", M.caisse.legende);
   {
@@ -444,7 +451,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E8}
   // ne s'allonge pour « C’est noté… » : sinon le bord de la carte coupait la 1re ligne du ticket)
   {
     const t = M.caisse.ticket, A = 0.4;
-    tl.fromTo("#ticket", { x: 0, y: 1110, rotation: -3 }, { x: 420, y: 1600, rotation: 8, duration: A, ease: apas("power3.in", A), immediateRender: false }, t);
+    tl.fromTo("#ticket", { x: 0, y: 1110, rotation: -3 }, { x: 700, y: 1150, rotation: 6, duration: A, ease: apas("power2.in", A), immediateRender: false }, t);   // vers la droite, jamais sur la mention
     tl.set("#ticket", { autoAlpha: 0 }, t + A);
   }
   {

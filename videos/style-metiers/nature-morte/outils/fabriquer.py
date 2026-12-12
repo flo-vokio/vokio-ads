@@ -41,8 +41,8 @@ M = dict(
     pan1=dict(debut=g(6.07), duree=0.7),
     poste=dict(ravies=6.75, choisie=g(7.07), flacon=g(7.53), oublient=8.7, ferme=g(9.47), sortie=10.95),
     pan2=dict(debut=g(11.07), duree=0.7),
-    caisse=dict(legende=11.75, carte=g(11.8), numero=12.3, pas=0.06, prenom=13.2, pas_prenom=0.08, ticket=g(13.47),
-                pleine=13.65, presse=13.85, note=14.0, carte_reprise=g(15.53), sortie=15.45),
+    caisse=dict(legende=11.55, ticket_pose=g(11.53), carte=g(11.93), numero=12.45, pas=0.06, prenom=13.35, pas_prenom=0.08,
+                ticket=g(13.67), pleine=13.75, presse=13.92, note=14.05, carte_reprise=g(15.6), sortie=15.5),
     sms=dict(legende=15.85, tel=16.0, bulle=16.65, toucher=21.15, etoiles=21.9, sortie=22.75),
     resultat=dict(legende=23.2, fiche=g(23.07), compte=23.75, fin_compte=24.95, sortie=25.05, reprise=g(25.07)),
     fin=dict(halo=25.4, mot=25.55, sous=25.8, cta=25.95, site=26.2),
@@ -480,7 +480,14 @@ def page():
   pan(M.pan2.debut, M.pan2.duree, -1600, -3200);
 
   // 5 · la caisse : le ticket est là, la carte de l'app est posée dessus ; numéro, prénom, bouton
-  gsap.set("#ticket", {{ y: 1110, rotation: -3 }});
+  // le ticket est POSÉ une fois la caméra arrêtée, par la droite (12/12 : posé d'avance sur la table, il traversait
+  // la mention du bas pendant le panoramique)
+  {{
+    const t = M.caisse.ticket_pose, D = M.pose;
+    tl.set("#ticket", {{ autoAlpha: 0, y: 1110 }}, 0);
+    tl.set("#ticket", {{ autoAlpha: 1 }}, t);
+    tl.fromTo("#ticket", {{ x: 560, rotation: 6, scale: 1.05, ...TENU }}, {{ x: 0, rotation: -3, scale: 1, ...POSE, duration: D, ease: apas("back.out(1.1)", D), immediateRender: false }}, t);
+  }}
   gsap.set("#form", {{ y: 520, scale: 0.78 }});
   entre("situ-caisse", M.caisse.legende);
   {{
@@ -503,7 +510,7 @@ def page():
   // ne s'allonge pour « C’est noté… » : sinon le bord de la carte coupait la 1re ligne du ticket)
   {{
     const t = M.caisse.ticket, A = 0.4;
-    tl.fromTo("#ticket", {{ x: 0, y: 1110, rotation: -3 }}, {{ x: 420, y: 1600, rotation: 8, duration: A, ease: apas("power3.in", A), immediateRender: false }}, t);
+    tl.fromTo("#ticket", {{ x: 0, y: 1110, rotation: -3 }}, {{ x: 700, y: 1150, rotation: 6, duration: A, ease: apas("power2.in", A), immediateRender: false }}, t);   // vers la droite, jamais sur la mention
     tl.set("#ticket", {{ autoAlpha: 0 }}, t + A);
   }}
   {{

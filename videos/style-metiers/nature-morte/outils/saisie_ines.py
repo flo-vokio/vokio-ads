@@ -98,6 +98,20 @@ def banc(statique):
             form.screenshot(path=str(f))
             out[(cle, "pleine")] = f
             pg.close()
+        # formulaire vide, d'abord tel quel (étalonnage sur saisie-00), puis SANS le texte d'exemple « Julie »
+        for cle, sans in (("vide", False), ("vide-sans-exemple", True)):
+            pg = ctx.new_page()
+            pg.set_content(html, wait_until="networkidle")
+            pg.evaluate("document.fonts.ready")
+            pg.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}")
+            pg.evaluate("document.querySelector('button[type=submit]').disabled = true")   # numéro vide : bouton inactif
+            if sans:
+                pg.evaluate("document.querySelector('#pre').setAttribute('placeholder', '')")
+            pg.wait_for_timeout(300)
+            f = BANC / f"{cle}.png"
+            pg.locator("form").screenshot(path=str(f))
+            out[(cle, 0)] = f
+            pg.close()
         nav.close()
     return out
 
@@ -110,7 +124,7 @@ def main():
     ouvre = lambda p: Image.open(p).convert("RGB")
     # 1 · étalonnage
     for banc_, vrai in (((("claire", 6)), "saisie-20.png"), ((("claire", "pleine")), "saisie-pleine.png"),
-                        ((("claire", 1)), "saisie-15.png")):
+                        ((("claire", 1)), "saisie-15.png"), ((("vide", 0)), "saisie-00.png")):
         a, v = ouvre(r[banc_]), ouvre(REEL / vrai)
         assert a.size == v.size, (banc_, a.size, v.size)
         q = psnr(a, v)
@@ -141,10 +155,24 @@ def main():
         m[b0:b1] = np.asarray(ouvre(r[banc_]))[b0:b1]
         im = Image.fromarray(m)
         return im.crop((B, B, im.width - B, im.height - B))
-    etats = [Image.open(REEL / f"saisie-{n:02d}-net.png").convert("RGB") for n in range(15)]
+    # 12/12 (consigne du coordinateur) : le texte d'exemple « Julie » ne se lit jamais. Pendant la frappe du numéro,
+    # champ prénom vide SANS exemple ; après l'envoi, l'état « C’est noté » garde le numéro et « Inès ».
+    etats = [monte(f"saisie-{n:02d}.png", ("vide-sans-exemple", 0)) for n in range(15)]
     etats += [monte("saisie-20.png", ("ines", k)) for k in (1, 2, 3, 4)]
-    etats += [monte("saisie-pleine.png", ("ines", "pleine")), monte("saisie-presse.png", ("ines", "pleine")),
-              Image.open(REEL / "saisie-note-net.png").convert("RGB")]
+    etats += [monte("saisie-pleine.png", ("ines", "pleine")), monte("saisie-presse.png", ("ines", "pleine"))]
+    # bande du champ numéro : lignes où saisie-00 (vide) et saisie-14 (numéro tapé, champ actif) diffèrent, au-dessus
+    # du prénom ; dans l'état envoyé, numéro et prénom viennent du banc « Inès, rempli, aucun champ actif »
+    z = np.asarray(ouvre(REEL / "saisie-00.png"), np.int16)
+    d14 = np.where(np.abs(z - np.asarray(ouvre(REEL / "saisie-14.png"), np.int16)).max(axis=(1, 2)) > 8)[0]
+    d14 = d14[d14 < b0 - 4]
+    n0, n1 = int(d14.min()) - 4, int(d14.max()) + 5
+    note = np.asarray(ouvre(REEL / "saisie-note.png")).copy()
+    pl = np.asarray(ouvre(r[("ines", "pleine")]))
+    note[n0:n1] = pl[n0:n1]
+    note[b0:b1] = pl[b0:b1]
+    im = Image.fromarray(note)
+    etats.append(im.crop((B, B, im.width - B, im.height - B)))
+    print(f"bande du numéro : y {n0}-{n1}")
     for k, im in enumerate(etats[15:20]):
         im.save(BANC / f"monte-{k}.png")
     pl = Image.new("RGB", (etats[0].width, H * len(etats)), (244, 241, 232))
