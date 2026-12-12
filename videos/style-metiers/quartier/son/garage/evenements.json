@@ -1,0 +1,38 @@
+[
+ {
+  "cible": "conc",
+  "entree": 4.45
+ },
+ {
+  "cible": "conc",
+  "entree": 4.562
+ },
+ {
+  "cible": "conc",
+  "entree": 4.923
+ },
+ {
+  "cible": "conc",
+  "entree": 4.964
+ },
+ {
+  "cible": "conc",
+  "entree": 5.3
+ },
+ {
+  "cible": "conc",
+  "entree": 5.447
+ },
+ {
+  "cible": "client",
+  "entree": 19.842
+ },
+ {
+  "cible": "client",
+  "entree": 20.325
+ },
+ {
+  "cible": "client",
+  "entree": 20.833
+ }
+]

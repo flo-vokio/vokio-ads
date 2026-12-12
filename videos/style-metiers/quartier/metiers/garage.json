@@ -1,0 +1,46 @@
+{
+ "metier": "garage",
+ "nom": "Garage Ferrand",
+ "concurrent": "Garage de la Garrigue",
+ "note": 4.8,
+ "avis": 30,
+ "c_note": 4.5,
+ "c_avis": 264,
+ "final_avis": 52,
+ "concurrent_phrase": [
+  "Le garage d’à côté :",
+  "4,5 et 264 avis."
+ ],
+ "ravies": [
+  [
+   "Vos clients",
+   "sont ravis."
+  ],
+  [
+   "Ils oublient",
+   "de le dire."
+  ]
+ ],
+ "geste": [
+  "À la remise des clés,",
+  "son numéro."
+ ],
+ "heures": [
+  "Deux heures plus tard,",
+  "de retour chez lui :"
+ ],
+ "prenom": "Karim",
+ "nom_client": "Karim Haddad",
+ "sms_texte": "Bonjour Karim, merci pour votre confiance. Votre avis compte beaucoup pour Garage Ferrand :",
+ "lien": "https://vokio.fr/a/t5Wd7",
+ "plan": {
+  "modele": "zone",
+  "rue": "AV. DES ARTISANS",
+  "client_x": 480,
+  "client_cote": -1,
+  "conc_x": 1300,
+  "conc_cote": -1
+ },
+ "marqueur": "voiture",
+ "sortie": "moteur"
+}
