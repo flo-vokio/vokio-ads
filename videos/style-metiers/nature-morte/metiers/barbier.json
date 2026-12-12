@@ -1,0 +1,38 @@
+{
+ "nom": "Barbier Hélix",
+ "note": 4.8,
+ "avis": 27,
+ "accroche": [
+  "4,8 étoiles.",
+  "27 avis."
+ ],
+ "concurrent": {
+  "nom": "Le Comptoir du Barbier",
+  "note": 4.7,
+  "etiquette": "Le voisin :",
+  "ligne": "4,7 et 241 avis."
+ },
+ "clients": [
+  "Vos clients sont ravis.",
+  "Ils oublient de le dire."
+ ],
+ "caisse": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "sms_legende": [
+  "Deux heures plus tard,",
+  "la barbe encore nette :"
+ ],
+ "prenom": "Yanis",
+ "merci": "visite",
+ "lien": "m9Kc3",
+ "fin_avis": 58,
+ "ticket": [
+  "Barbier Hélix",
+  "10:42   28,00 €"
+ ],
+ "comptoir": "bois",
+ "poste": "barbier",
+ "metier": "barbier"
+}
