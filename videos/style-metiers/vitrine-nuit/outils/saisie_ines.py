@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Planche de saisie de app.vokio.fr pour « Vitrine de nuit » (12/12/2026) : prénom « Inès » et envoi « aujourd’hui à 19:30 ».
+
+    /root/.pwtest/bin/python /opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils/saisie_ines.py
+
+Pourquoi : les vraies captures (reputation/outils/filmer.py) tapent « Claire » et confirment « aujourd’hui à 12:42 ».
+Le brief impose la cliente Inès, et la vitrine est filmée le soir : encaissement à 17:30, délai Essentiel de 2 h
+(lib/avis.ts : DELAI_ESSENTIEL_MIN 120), envoi à 19:30, donc avant ENVOI_JUSQU_A_H = 20 : le SMS part le jour même
+et AvisSaisie.tsx écrit « aujourd’hui à 19:30 ».
+
+Méthode (celle de reputation/outils/note_demain.py, sans la production : aucune requête vers app.vokio.fr, aucune
+écriture) : banc = CSS et polices COMPILÉES de l'app copiées du conteneur `vokio_client` (`docker cp`, lecture seule)
++ balisage du formulaire de AvisSaisie.tsx ; mêmes réglages de navigateur que filmer.py.
+  1. étalonnage : le banc rend « Claire » (champ prénom actif) et « aujourd’hui à 12:42 » ; chacun doit redonner la
+     vraie capture (saisie-20, saisie-note) dans la bande qu'on remplacera, sinon arrêt ;
+  2. montage : pixels de la vraie capture partout, SEULE la bande du texte du champ prénom (ou de la ligne du message)
+     vient du banc ; hors de la bande, on vérifie que le banc ne change rien.
+Sortie : ../assets/captures/saisie-planche-ines.png (états de 858 px, intérieur des cartes comme preparer.py) et
+../assets/captures/banc/ (rendus du banc, pour l'audit). Les captures de reputation/ ne sont PAS modifiées.
+"""
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+REP = Path("/opt/vokio-ads/videos/reputation/assets/captures")
+ICI = Path(__file__).resolve().parent.parent
+SORTIE = ICI / "assets" / "captures"
+BANC = SORTIE / "banc"
+B = 3            # bordure .card-v retirée (preparer.py)
+H = 858          # hauteur d'un état de la planche
+NUMERO = "06 39 98 41 78"
+VRAI_NOTE = "C’est noté : le SMS partira aujourd’hui à 12:42."
+NOTE = "C’est noté : le SMS partira aujourd’hui à 19:30."
+
+FORM = """<form class="card-v p-5 sm:p-6 space-y-3" style="width:350px">
+  <div class="flex flex-col sm:flex-row gap-3">
+    <label class="block flex-1 min-w-0">
+      <span class="label-v">Numéro de téléphone du client</span>
+      <input id="tel" type="tel" inputmode="tel" autocomplete="off" value="__TEL__" placeholder="06 12 34 56 78" class="input-v min-h-[44px] mt-1">
+    </label>
+    <label class="block sm:w-44 min-w-0">
+      <span class="label-v">Prénom <span class="text-faint">(facultatif)</span></span>
+      <input id="pre" type="text" autocomplete="off" autocapitalize="words" value="__PRE__" maxlength="30" placeholder="Julie" class="input-v min-h-[44px] mt-1">
+    </label>
+  </div>
+  <button type="submit" __DIS__ class="btn-solaire w-full min-h-[48px]">Demander un avis</button>
+  <p class="text-xs text-vert-ink" role="status">__INFO__</p>
+</form>"""
+
+
+def rendre(statique, etats):
+    """etats : liste de dict(tel, pre, focus, info, dis) → PNG du formulaire (avec sa bordure, comme filmer.py)."""
+    css = sorted(p.name for p in (statique / "css").glob("*.css"))
+    tout = "".join((statique / "css" / c).read_text() for c in css)
+    vars_ = " ".join(sorted(set(re.findall(r"\.(__variable_[a-z0-9]+)\{--font-", tout))))
+    assert vars_.count("__variable_") == 3, vars_
+    liens = "".join(f'<link rel="stylesheet" href="http://banc.test/_next/static/css/{c}">' for c in css)
+    sorties = []
+    with sync_playwright() as p:
+        nav = p.chromium.launch(args=["--disable-gpu", "--font-render-hinting=none"])
+        ctx = nav.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3, locale="fr-FR",
+                              timezone_id="Europe/Paris", color_scheme="light", has_touch=True, is_mobile=True)
+
+        def servir(route):
+            u = route.request.url
+            if "/_next/static/" in u:
+                f = statique / u.split("/_next/static/", 1)[1].split("?")[0]
+                ct = "text/css" if f.suffix == ".css" else "font/woff2"
+                route.fulfill(status=200, body=f.read_bytes(), content_type=ct)
+            else:
+                route.abort()          # rien d'autre ne sort du navigateur
+        ctx.route("**/*", servir)
+        for k, e in enumerate(etats):
+            form = (FORM.replace("__TEL__", e.get("tel", "")).replace("__PRE__", e.get("pre", ""))
+                    .replace("__DIS__", "disabled" if e.get("dis") else "").replace("__INFO__", e.get("info", "")))
+            if not e.get("info"):      # l'app ne rend la ligne d'état qu'après un envoi
+                form = form.replace('\n  <p class="text-xs text-vert-ink" role="status"></p>', "")
+            html = (f'<!doctype html><html lang="fr" class="{vars_}"><head><meta charset="utf-8">'
+                    f'<meta name="viewport" content="width=device-width, initial-scale=1">{liens}</head>'
+                    f'<body><main class="p-5">{form}</main></body></html>')
+            pg = ctx.new_page()
+            pg.set_content(html, wait_until="networkidle")
+            pg.evaluate("document.fonts.ready")
+            pg.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}")
+            pg.wait_for_timeout(300)
+            pg.evaluate("document.activeElement && document.activeElement.blur()")
+            if e.get("focus"):
+                pg.focus("#" + e["focus"])
+                # le curseur se place en fin de texte comme après une frappe
+                pg.evaluate(f"(() => {{ const i = document.getElementById('{e['focus']}'); i.setSelectionRange(i.value.length, i.value.length); }})()")
+            pg.wait_for_timeout(100)
+            png = BANC / f"banc-{k:02d}.png"
+            pg.locator("form").screenshot(path=str(png))
+            sorties.append(png)
+            pg.close()
+        nav.close()
+    return sorties
+
+
+def ecart(a, b):
+    d = np.abs(np.asarray(a, np.int16) - np.asarray(b, np.int16))
+    mse = float((d.astype(np.float64) ** 2).mean())
+    return (99.0 if mse == 0 else 10 * np.log10(255 ** 2 / mse)), int(d.max()), float((d.max(axis=-1) > 16).mean())
+
+
+def bande(a, b, marge=8):
+    """Lignes où deux rendus du banc diffèrent, élargies d'une marge."""
+    va, vb = np.asarray(a, np.int16), np.asarray(b, np.int16)
+    lignes = np.where(np.abs(va - vb).max(axis=(1, 2)) > 0)[0]
+    assert len(lignes), "aucune différence entre les deux rendus"
+    return max(0, int(lignes.min()) - marge), min(va.shape[0], int(lignes.max()) + 1 + marge)
+
+
+def monter(vraie, banc_ref, banc_new, b0, b1, nom, journal):
+    """vraie capture + bande [b0, b1[ de banc_new ; contrôle : hors bande, banc_ref == banc_new ; dans la bande,
+    banc_ref ≈ vraie capture (étalonnage)."""
+    v, r, n = (np.asarray(Image.open(x).convert("RGB"), np.int16) for x in (vraie, banc_ref, banc_new))
+    assert v.shape == r.shape == n.shape, (nom, v.shape, r.shape, n.shape)
+    hors = np.ones(v.shape[0], bool)
+    hors[b0:b1] = False
+    assert np.array_equal(r[hors], n[hors]), f"{nom} : le banc change des pixels hors de la bande"
+    p, mx, part = ecart(r[b0:b1], v[b0:b1])
+    journal.append({"etat": nom, "bande": [b0, b1], "etalonnage_psnr_db": round(p, 1), "ecart_max": mx,
+                    "part_pixels_plus_16": round(part, 5)})
+    if p < 45:
+        sys.exit(f"ÉTALONNAGE RATÉ sur {nom} : PSNR {p:.1f} dB, rien n'est écrit")
+    m = v.copy()
+    m[b0:b1] = n[b0:b1]
+    return Image.fromarray(m.astype(np.uint8))
+
+
+def net(im):
+    return im.crop((B, B, im.width - B, im.height - B))
+
+
+def main():
+    BANC.mkdir(parents=True, exist_ok=True)
+    # 0 réf. Claire active · 1-4 Inès active lettre à lettre · 5 réf. Claire inactive · 6 Inès inactive
+    # 7 réf. note 12:42 · 8 note 19:30
+    ines = ["I", "In", "Inè", "Inès"]
+    etats = [dict(tel=NUMERO, pre="Claire", focus="pre")]
+    etats += [dict(tel=NUMERO, pre=x, focus="pre") for x in ines]
+    etats += [dict(tel=NUMERO, pre="Claire"), dict(tel=NUMERO, pre="Inès")]
+    etats += [dict(dis=True, info=VRAI_NOTE), dict(dis=True, info=NOTE)]
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run(["docker", "cp", "vokio_client:/app/.next/static", t], check=True, capture_output=True)
+        pngs = rendre(Path(t) / "static", etats)
+    journal = []
+    # étalonnage global (pour mémoire) : le banc entier contre la vraie capture
+    for k, vraie in ((0, "saisie-20.png"), (5, "saisie-pleine.png"), (7, "saisie-note.png")):
+        p, mx, part = ecart(Image.open(pngs[k]).convert("RGB"), Image.open(REP / vraie).convert("RGB"))
+        journal.append({"etalonnage_formulaire_entier": vraie, "psnr_db": round(p, 1), "ecart_max": mx, "part_pixels_plus_16": round(part, 5)})
+    # bande du champ prénom : union des différences Claire / chacune des formes d'Inès (champ actif)
+    bs = [bande(Image.open(pngs[0]).convert("RGB"), Image.open(pngs[k]).convert("RGB")) for k in range(1, 5)]
+    b0, b1 = min(b[0] for b in bs), max(b[1] for b in bs)
+    nouveaux = [monter(REP / "saisie-20.png", pngs[0], pngs[1 + i], b0, b1, f"ines-{x}", journal) for i, x in enumerate(ines)]
+    c0, c1 = bande(Image.open(pngs[5]).convert("RGB"), Image.open(pngs[6]).convert("RGB"))
+    pleine = monter(REP / "saisie-pleine.png", pngs[5], pngs[6], c0, c1, "pleine", journal)
+    presse = monter(REP / "saisie-presse.png", pngs[5], pngs[6], c0, c1, "presse", journal)
+    d0, d1 = bande(Image.open(pngs[7]).convert("RGB"), Image.open(pngs[8]).convert("RGB"))
+    note = monter(REP / "saisie-note.png", pngs[7], pngs[8], d0, d1, "note-19h30", journal)
+    # planche : 00 vide, 01-14 le numéro (vraies captures), 15-18 Inès, pleine, presse, note
+    ims = [net(Image.open(REP / f"saisie-{n:02d}.png").convert("RGB")) for n in range(15)]
+    ims += [net(x) for x in nouveaux] + [net(pleine), net(presse), net(note)]
+    planche = Image.new("RGB", (ims[0].width, H * len(ims)), (244, 241, 232))
+    for k, im in enumerate(ims):
+        planche.paste(im, (0, H * k))
+    planche.save(SORTIE / "saisie-planche-ines.png")
+    for nom, im in (("ines-18", nouveaux[-1]), ("pleine", pleine), ("presse", presse), ("note", note)):
+        im.save(BANC / f"monte-{nom}.png")
+    (BANC / "journal.json").write_text(json.dumps(journal, ensure_ascii=False, indent=1))
+    print(json.dumps(journal, ensure_ascii=False, indent=1))
+    print("écrit :", SORTIE / "saisie-planche-ines.png", planche.size, len(ims), "états")
+
+
+if __name__ == "__main__":
+    main()
