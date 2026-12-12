@@ -3,3 +3,5 @@ assets/fonts/
 assets/captures/banc/
 son/*.wav
 outils/__pycache__/
+films/*/assets/
+films/*/son/*.wav

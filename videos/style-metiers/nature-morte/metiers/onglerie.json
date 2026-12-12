@@ -1,0 +1,38 @@
+{
+ "nom": "Ongles Garance",
+ "note": 5.0,
+ "avis": 13,
+ "accroche": [
+  "5,0 étoiles.",
+  "13 avis."
+ ],
+ "concurrent": {
+  "nom": "Nail Studio Lys",
+  "note": 4.8,
+  "etiquette": "La voisine :",
+  "ligne": "4,8 et 212 avis."
+ },
+ "clients": [
+  "Vos clientes sont ravies.",
+  "Elles oublient de le dire."
+ ],
+ "caisse": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "sms_legende": [
+  "Deux heures plus tard,",
+  "vernis sec :"
+ ],
+ "prenom": "Inès",
+ "merci": "visite",
+ "lien": "k7Qm2",
+ "fin_avis": 41,
+ "ticket": [
+  "Ongles Garance",
+  "10:42   35,00 €"
+ ],
+ "comptoir": "ivoire",
+ "poste": "onglerie",
+ "metier": "onglerie"
+}

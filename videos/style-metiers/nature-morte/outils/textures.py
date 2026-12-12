@@ -54,9 +54,31 @@ def comptoir():
     Image.fromarray(np.stack([img] * 3, -1)).save(T / "comptoir.png")
 
 
+def comptoirs():
+    """Une matière de comptoir par métier (série du 12/12), tuiles raccordables presque blanches, posées en
+    multiplication sur la couleur de fond du métier : lin (institut), perle (coiffure), bois (barbier), béton (garage)."""
+    def ecrire(nom, v, lo):
+        img = (np.clip(v, lo, 1.0) * 255).astype(np.uint8)
+        Image.fromarray(np.stack([img] * 3, -1)).save(T / f"comptoir-{nom}.png")
+    g = np.random.default_rng(31)                       # lin : trame fine, fils horizontaux et verticaux irréguliers
+    y = np.arange(N)
+    fh = 0.5 + 0.5 * np.sin(2 * np.pi * y / 4)[:, None] * (0.6 + 0.4 * bruit(g, 3, aniso=(0, 12.0)))
+    fv = 0.5 + 0.5 * np.sin(2 * np.pi * y / 4)[None, :] * (0.6 + 0.4 * bruit(g, 3, aniso=(np.pi / 2, 12.0)))
+    ecrire("lin", 1 - 0.018 * fh - 0.018 * fv - 0.006 * bruit(g, 0.7), 0.9)
+    g = np.random.default_rng(37)                       # perle : grain doux et quelques paillettes plus claires
+    ecrire("perle", 1 - 0.012 * bruit(g, 0.8) - 0.006 * bruit(g, 8), 0.93)
+    g = np.random.default_rng(41)                       # bois : veines longues dans le sens x, pores fins
+    veines = bruit(g, 2.5, aniso=(np.pi / 2, 18.0))
+    ecrire("bois", 1 - 0.035 * (0.5 + 0.5 * np.sin(veines * 3.2)) - 0.012 * bruit(g, 0.6), 0.88)
+    g = np.random.default_rng(43)                       # béton : grain, pores sombres épars, légère nappe
+    pores = np.clip(bruit(g, 0.9) - 2.6, 0, None)
+    ecrire("beton", 1 - 0.016 * bruit(g, 0.7) - 0.10 * pores - 0.010 * bruit(g, 12), 0.84)
+
+
 if __name__ == "__main__":
     papier()
     comptoir()
-    for f in ("papier.png", "comptoir.png"):
+    comptoirs()
+    for f in ("papier.png", "comptoir.png", "comptoir-lin.png", "comptoir-perle.png", "comptoir-bois.png", "comptoir-beton.png"):
         a = np.asarray(Image.open(T / f).convert("L"), np.float32)
         print(f, a.shape, "moyenne", round(float(a.mean()), 1), "min", int(a.min()))
