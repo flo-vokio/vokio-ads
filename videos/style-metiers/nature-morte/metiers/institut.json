@@ -1,0 +1,38 @@
+{
+ "nom": "Institut Soline",
+ "note": 5.0,
+ "avis": 20,
+ "accroche": [
+  "5,0 étoiles.",
+  "20 avis."
+ ],
+ "concurrent": {
+  "nom": "Spa Azurine",
+  "note": 4.7,
+  "etiquette": "La voisine :",
+  "ligne": "4,7 et 186 avis."
+ },
+ "clients": [
+  "Vos clientes sont ravies.",
+  "Elles oublient de le dire."
+ ],
+ "caisse": [
+  "À l’encaissement,",
+  "son numéro."
+ ],
+ "sms_legende": [
+  "Deux heures plus tard,",
+  "encore toute détendue :"
+ ],
+ "prenom": "Mélanie",
+ "merci": "visite",
+ "lien": "r4Vt8",
+ "fin_avis": 48,
+ "ticket": [
+  "Institut Soline",
+  "10:42   65,00 €"
+ ],
+ "comptoir": "lin",
+ "poste": "institut",
+ "metier": "institut"
+}

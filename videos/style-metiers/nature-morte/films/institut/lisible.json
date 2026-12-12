@@ -1,0 +1,92 @@
+[
+ {
+  "quoi": "Accroche (fiche A) lisible dès l'image 0, seule jusqu'à l'arrivée de la fiche voisine",
+  "mesure": 1.667,
+  "regle": "≥ 1,6 s",
+  "ok": true
+ },
+ {
+  "quoi": "Fiche du concurrent immobile",
+  "mesure": 2.53,
+  "regle": "≥ 0,25 × mots + 0,6",
+  "ok": true
+ },
+ {
+  "quoi": "Légende devinez immobile (à partir de 4.10 s)",
+  "mesure": 1.83,
+  "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
+  "ok": true
+ },
+ {
+  "quoi": "Légende ravies (1re ligne) immobile (à partir de 6.87 s)",
+  "mesure": 3.5,
+  "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
+  "ok": true
+ },
+ {
+  "quoi": "Légende oublient (2e ligne) immobile (à partir de 8.40 s)",
+  "mesure": 1.97,
+  "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
+  "ok": true
+ },
+ {
+  "quoi": "Légende caisse immobile (à partir de 11.17 s)",
+  "mesure": 3.3,
+  "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
+  "ok": true
+ },
+ {
+  "quoi": "Légende légende du SMS immobile (à partir de 15.30 s)",
+  "mesure": 4.0,
+  "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
+  "ok": true
+ },
+ {
+  "quoi": "Légende « En 2 mois : » immobile (à partir de 19.90 s)",
+  "mesure": 3.5,
+  "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
+  "ok": true
+ },
+ {
+  "quoi": "« C’est noté » lisible (apparition → la carte est soulevée)",
+  "mesure": 1.43,
+  "regle": "1,2 s",
+  "ok": true
+ },
+ {
+  "quoi": "SMS : bulle à 15.267 s ; le doigt part à 16.433 s (+1.17 s)",
+  "mesure": 1.17,
+  "regle": "le doigt part dès +1,2 s",
+  "ok": true
+ },
+ {
+  "quoi": "SMS : le doigt touche le lien à 17.533 s",
+  "mesure": 2.27,
+  "regle": "toucher entre +2,2 et +2,5 s",
+  "ok": true
+ },
+ {
+  "quoi": "Scène iPhone entière (arrivée → sortie du cadre)",
+  "mesure": 5.14,
+  "regle": "5 à 6 s",
+  "ok": true
+ },
+ {
+  "quoi": "Chiffre final + « En 2 mois : » tenus",
+  "mesure": 1.67,
+  "regle": "1,6 s",
+  "ok": true
+ },
+ {
+  "quoi": "Montée du compteur",
+  "mesure": 1.6,
+  "regle": "1,5 à 2 s",
+  "ok": true
+ },
+ {
+  "quoi": "Fin (wordmark, prix, adresse) immobile jusqu'à la dernière image (à partir de 24.20 s)",
+  "mesure": 2.8,
+  "regle": "2,5 s",
+  "ok": true
+ }
+]
