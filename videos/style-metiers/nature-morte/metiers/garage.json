@@ -1,0 +1,35 @@
+{
+ "nom": "Garage Ferrand",
+ "note": 4.8,
+ "avis": 30,
+ "accroche": [
+  "4,8 étoiles.",
+  "30 avis."
+ ],
+ "concurrent": {
+  "nom": "Garage de la Garrigue",
+  "note": 4.5,
+  "etiquette": "Le garage d’à côté :",
+  "ligne": "4,5 et 264 avis."
+ },
+ "clients": [
+  "Vos clients sont ravis.",
+  "Ils oublient de le dire."
+ ],
+ "caisse": [
+  "À la remise des clés,",
+  "son numéro."
+ ],
+ "sms_legende": [
+  "Deux heures plus tard,",
+  "de retour chez lui :"
+ ],
+ "prenom": "Karim",
+ "merci": "confiance",
+ "lien": "t5Wd7",
+ "fin_avis": 52,
+ "ticket": null,
+ "comptoir": "beton",
+ "poste": "garage",
+ "metier": "garage"
+}
