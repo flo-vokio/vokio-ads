@@ -243,12 +243,13 @@ def fabriquer():
     # la rue : panoramiques
     poser(glisse, v["pan"] - 0.05, "souffle", pan=0.25)
     poser(glisse, r["pan"] - 0.05, "souffle", pan=-0.25)
+    # la vitrine du voisin vit : un tube du caisson clignote une fois
+    poser(inter() * 0.4, v["vie"], "inter", pan=0.3, plus=-6)
     # l'événement du métier, devant la vitrine (retour.evt)
     e = r["evt"]
     if MET == "onglerie":
         for k in range(3):
-            poser(bip(), e + 0.15 * k, "bip", pan=-0.1)                 # le minuteur de la lampe LED
-        poser(inter() * 0.5, e + 0.35, "inter", pan=-0.1, plus=-4)
+            poser(bip(), e + 0.15 * k, "bip", pan=-0.1)                 # le minuteur de la lampe LED (elle s'éteint dedans)
     elif MET == "institut":
         poser(bol(), e, "metier", pan=-0.1)                              # le bol chantant marque la fin du soin
     elif MET == "coiffure":
@@ -261,10 +262,10 @@ def fabriquer():
     poser(glisse, s["vitre"], "vitre", plus=-2)                        # la traversée de sortie a aussi son souffle
     # le détail de sortie, à l'intérieur (interieur.vie)
     vi = m["interieur"]["vie"]
-    {"onglerie": lambda: poser(B.tic(), vi, "vie", plus=-2),            # l'afficheur de la lampe s'éteint
+    {"onglerie": lambda: poser(inter(), vi, "inter", plus=-1),           # la lampe LED s'éteint (la cliente a retiré ses mains)
      "institut": lambda: poser(souffle_bougie(), vi, "vie", plus=2),     # la bougie est soufflée
-     "coiffure": lambda: poser(grincement(), vi - 0.2, "vie"),            # le fauteuil vide pivote
-     "barbier": lambda: poser(B.tic(), vi, "vie", plus=-2),               # le voyant de la tondeuse s'éteint
+     "coiffure": lambda: poser(grincement(), vi, "vie", plus=2),          # le fauteuil vide finit de pivoter
+     "barbier": lambda: poser(glisse[: int(0.45 * SR)], vi, "vie", plus=2),   # la serviette glisse du dossier
      "garage": lambda: poser(hydraulique(), vi, "vie", plus=2)}[MET]()    # le pont redescend
     # le comptoir : la vraie saisie (touches), le bouton
     poser(glisse, c["entre"], "souffle", pan=0.2, plus=-3)        # la tablette entre
@@ -280,7 +281,7 @@ def fabriquer():
     poser(loquet(), s["loquet"], "loquet", pan=0.35)
     if MET == "garage":
         poser(moteur_voiture(), s["recul"] + 0.25, "moteur", pan=0.3)   # la voiture du client démarre et s'éloigne
-        poser(rideau(), s["plafonnier"], "rideau")                       # le rideau métallique descend
+        poser(rideau(), s["rideau"], "rideau")                           # le rideau métallique descend (visible, avant l'iPhone)
     poser(inter(), s["plafonnier"], "inter", pan=-0.15)
     poser(inter(), s["enseigne"], "inter", pan=0.15)
     # l'iPhone
