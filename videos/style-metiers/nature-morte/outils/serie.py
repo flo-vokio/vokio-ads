@@ -97,19 +97,19 @@ def minutage(F):
     # 5 · la caisse
     c1, c2 = F["caisse"]
     nc = mots_de(c1, c2)
-    T["caisse_legende"] = round(C - PAN + 0.05, 2)   # entre dès le début du panoramique : aucune image sans message
+    T["caisse_legende"] = round(C + 0.02, 2)   # contre-audit N1 : la légende entre quand la caméra est arrêtée
     T["ticket_pose"] = round(C - 0.35, 2)
     T["carte"] = round(C - 0.1, 2)
     T["numero"] = round(T["carte"] + POSE + 0.03, 2)
     T["pas"] = 0.045
     T["prenom"] = round(T["numero"] + 14 * T["pas"] + 0.1, 2)
-    T["pas_prenom"] = 0.07
+    T["pas_prenom"] = 0.06
     fin_prenom = T["prenom"] + len(F["prenom"]) * T["pas_prenom"]
     T["ticket"] = round(fin_prenom, 2)
     T["pleine"] = round(fin_prenom + 0.12, 2)
     T["presse"] = round(T["pleine"] + 0.2, 2)
     T["note"] = round(T["presse"] + 0.15, 2)
-    T["carte_reprise"] = round(T["note"] + 0.3 + 1.2, 2)        # la ligne agrandie se pose en 0,35 s, lisible 1,25 s
+    T["carte_reprise"] = round(T["note"] + 0.2 + 1.2, 2)        # la ligne agrandie se pose en 0,3 s, lisible 1,2 s
     T["caisse_sortie"] = round(T["carte_reprise"] - 0.05, 2)
     r(T["caisse_legende"] + revele(mots_de(c1)), "« " + c1 + " " + c2 + " »", round(T["caisse_sortie"] - T["caisse_legende"] - 0.9, 2), f"≥ 0,25 × {nc} + 0,6 = {lisible(nc)}")
     r(T["note"] + 0.3, "« C’est noté : le SMS partira aujourd’hui à 12:42. » (ligne de la vraie capture à ≈ 36 px)", 1.2, "1,2 s")
@@ -122,26 +122,26 @@ def minutage(F):
     # 13/12 (coordinateur, toute la série) : le doigt entre en mouvement dès + 0,8 s, appuie à + 1,7 s
     T["doigt"] = round(T["bulle"] + 0.8, 2)
     T["toucher"] = round(T["bulle"] + 1.7, 2)
-    T["etoiles"] = round(T["toucher"] + 0.85, 2)
-    T["sms_sortie"] = round(T["etoiles"] + 0.25 + 0.75, 2)
+    T["etoiles"] = round(T["toucher"] + 0.8, 2)
+    T["sms_sortie"] = round(T["etoiles"] + 0.25 + 0.7, 2)
     r(T["sms_legende"] + revele(mots_de(s1)) + 0.3, "« " + s1 + " " + s2 + " »", round(T["sms_sortie"] - T["sms_legende"] - 1.0, 2), f"≥ 0,25 × {ns} + 0,6 = {lisible(ns)}")
     r(T["bulle"], "SMS reçu ; le doigt entre en mouvement à + 0,8 s (lente poussée vers la bulle), appuie à + 1,7 s, la page s'ouvre 0,1 s après", 1.7, "appui + 1,6 à 1,8 s, page < 0,15 s")
     r(T["etoiles"], "appui sur la 5e étoile, cascade, « Publier »", 0.85, "cascade 0,2 s + tenue 0,6 s")
     r(T["tel"], "scène iPhone entière", round(T["sms_sortie"] + 0.54 - T["tel"], 2), "5 à 6 s")
     # 7 · le compteur
     T["resultat_legende"] = round(T["sms_sortie"] + SORT, 2)
-    T["fiche"] = round(T["sms_sortie"] + 0.15, 2)
+    T["fiche"] = round(T["sms_sortie"] + 0.3, 2)   # contre-audit D4 : elle entre par la gauche, le téléphone parti
     T["compte"] = round(T["fiche"] + POSE + 0.05, 2)
     T["fin_compte"] = round(T["compte"] + 1.8, 2)
-    T["resultat_sortie"] = round(T["fin_compte"] + 1.6, 2)
+    T["resultat_sortie"] = round(T["fin_compte"] + 1.5, 2)
     T["reprise"] = round(T["resultat_sortie"], 2)
     r(T["compte"], f"compteur {F['avis']} → {F['fin_avis']}", 1.8, "1,5 à 2 s, accélère puis ralentit")
     r(T["fin_compte"], f"« {F['fin_avis']} avis. » + « En 2 mois : » (les étoiles saluent le dernier avis)", 1.6, "1,6 s")
     # 8 · la fin : le wordmark arrive quand la fiche a quitté l'écran (elle ne le traverse plus)
-    W = round(T["reprise"] + LEVE + PART - 0.2, 2)   # la fiche est déjà sous le wordmark, elle finit de sortir par le bas
-    T.update(halo=W - 0.1, mot=W, sous=W + 0.15, cta=W + 0.25, site=W + 0.35)
-    T["duree"] = round(W + 0.35 + 0.35 + 2.5, 1)
-    r(W + 0.7, "fin : wordmark, Réputation, prix, adresse (le halo respire : jamais figé)", round(T["duree"] - W - 0.7, 2), "2,5 s lisibles")
+    W = round(T["reprise"] + LEVE + PART + 0.03, 2)   # contre-audit N5 : le wordmark s'allume quand la fiche a quitté l'écran
+    T.update(halo=W - 0.1, mot=W, sous=W + 0.1, cta=W + 0.18, site=W + 0.25)
+    T["duree"] = math.floor((W + 0.25 + 0.3 + 2.45) * 10) / 10   # contre-audit N3 : fin raccourcie, ≤ 27,0 s
+    r(W + 0.55, "fin : wordmark, Réputation, prix, adresse (le halo respire : jamais figé)", round(T["duree"] - W - 0.55, 2), "2,5 s lisibles")
     T["P"], T["C"] = round(P, 2), round(C, 2)
     T["contacts"] = dict(fiche_b=contact_b, carte_app=round(T["carte"] + POSE, 3), fiche_retour=round(T["fiche"] + POSE, 3),
                          ticket=round(T["ticket_pose"] + POSE, 3))
@@ -236,13 +236,18 @@ def iphone(F, T):
   tl.fromTo("#tel", { x: 150, y: 1150, rotation: 7, scale: 1.05 }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.55, ease: "back.out(1.15)" }, TEL.tel);
   tl.fromTo("#tel", { "--ox": 14, "--oy": 34, "--ob": 40, "--oa": 0.14 }, { "--ox": 3, "--oy": 6, "--ob": 10, "--oa": 0.26, duration: 0.55, ease: "power2.in" }, TEL.tel);
   tl.fromTo("#tel", { scale: 0.992 }, { scale: 1, duration: 0.14, ease: "power1.out", immediateRender: false }, TEL.tel + 0.55);""")
-    js = js.replace(sortie, """tl.fromTo("#tel", { scale: 1, "--ox": 3, "--oy": 6, "--ob": 10, "--oa": 0.26 }, { scale: 1.035, "--ox": 12, "--oy": 30, "--ob": 36, "--oa": 0.15, duration: 0.14, ease: "power2.out", immediateRender: false }, TEL.sortie);
+    js = js.replace(sortie, """tl.fromTo("#tel", { scale: 1.025, "--ox": 3, "--oy": 6, "--ob": 10, "--oa": 0.26 }, { scale: 1.035, "--ox": 12, "--oy": 30, "--ob": 36, "--oa": 0.15, duration: 0.14, ease: "power2.out", immediateRender: false }, TEL.sortie);
   tl.fromTo("#tel", { x: 0, y: 0, rotation: 0 }, { x: 90, y: 1450, rotation: 5, duration: 0.42, ease: "power3.in", immediateRender: false }, TEL.sortie + 0.12);""")
     # toucher du lien (13/12 : le doigt part dès la bulle + 0,8 s et appuie à + 1,7 s) : l'ombre du doigt arrive
     # d'en bas à droite, large et pâle, se resserre et se pose sur le lien ; le texte reste lisible pendant l'approche
     a = 'tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, tt - 0.03);'
     assert js.count(a) == 1
-    js = js.replace(a, 'tl.fromTo("#doigt-lien", { opacity: 0.45, scale: 1.9, x: 150, y: 210 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.85, ease: "power1.inOut" }, tt - 0.9);\n'
+    js = js.replace(a, 'tl.set("#doigt-lien", { opacity: 0 }, 0);\n'
+                    '  tl.fromTo("#doigt-lien", { opacity: 0 }, { opacity: 0.7, duration: 0.12, immediateRender: false }, tt - 0.9);\n'
+                    '  tl.fromTo("#doigt-lien", { scale: 1.9, x: 150, y: 210 }, { scale: 1, x: 0, y: 0, duration: 0.85, ease: "power1.inOut", immediateRender: false }, tt - 0.9);\n'
+                    '  tl.fromTo("#doigt-lien", { opacity: 0.7 }, { opacity: 1, duration: 0.3, immediateRender: false }, tt - 0.35);\n'
+                    '  // contre-audit N4 : de la bulle à l\'appui, l\'iPhone s\'approche lentement (jamais d\'écran figé)\n'
+                    '  tl.fromTo("#tel", { scale: 1 }, { scale: 1.025, duration: tt - TEL.bulle + 0.1, ease: "sine.inOut", immediateRender: false }, TEL.bulle);\n'
                     '  tl.fromTo("#doigt-lien", { scale: 1 }, { scale: 0.84, duration: 0.08, ease: "power2.out", immediateRender: false }, tt);   // l\'appui : le doigt s\'enfonce')
     # la page d'avis s'ouvre 0,1 s après l'appui (audit : le doigt restait posé 0,9 s sans effet)
     assert js.count("const to = tt + 0.3;") == 1
@@ -262,7 +267,7 @@ def iphone(F, T):
 
 def decor(F, n, y):
     objs = O.POSTES[F["poste"]]["decor"](n)
-    return "".join(o.replace("{Y0}", str(y)).replace("{Y1}", str(y - 120)).replace("{Y2}", str(y - 40)) for o in objs)
+    return "".join(o.replace("{Y0}", str(y)).replace("{Y1}", str(y - 50)).replace("{Y2}", str(y + 20)) for o in objs)
 
 
 def page(F, T):
@@ -306,11 +311,10 @@ def page(F, T):
   </section>
   <section id="s-table" class="scene clip" data-start="0" data-duration="{d}" data-track-index="0">
     <div id="table">
-      {decor(F, 1, 1400)}
+      {decor(F, 1, 1320)}
       {fiche("fiche-a", F["nom"], F["note"], F["accroche"][0], F["accroche"][1])}
       {fiche("fiche-b", c["nom"], c["note"], c["etiquette"], c["ligne"], i1=True)}
       {P["html"]}
-      {decor(F, 3, 4700)}
       {ticket(F)}
       <div class="obj" id="form"><img id="planche" src="assets/captures/saisie-planche-{F['metier']}.png" alt=""></div>
       <div class="obj" id="note"><img src="assets/captures/note-ligne.png" alt=""></div>
@@ -372,7 +376,10 @@ def page(F, T):
 
   // 1 · accroche, 2 · concurrent, 3 · « Devinez qui on choisit. » (sa fiche est emportée vers la droite)
   tl.set("#fiche-a", {{ rotation: -1.2 }}, 0);
-  pose("#fiche-b", M.b, 160, 760, 1.4, 5);
+  // contre-audit N7 : la fiche du concurrent part de sous le cadre (hors champ) et monte sans saut (power2.inOut)
+  tl.set("#fiche-b", {{ autoAlpha: 0 }}, 0);
+  tl.set("#fiche-b", {{ autoAlpha: 1 }}, M.b);
+  tl.fromTo("#fiche-b", {{ x: 40, y: 1150, rotation: 6, scale: 1.05, ...TENU }}, {{ x: 0, y: 0, rotation: 1.4, scale: 1, ...POSE, duration: M.pose, ease: "power2.inOut", immediateRender: false }}, M.b);
   entre("situ-devinez", M.devinez);
   // c'est la fiche du concurrent qu'on choisit : elle est soulevée et vient se poser par-dessus la nôtre
   tl.fromTo("#fiche-b", {{ scale: 1, ...POSE }}, {{ scale: 1.04, ...TENU, duration: M.leve, ease: apas("power2.out", M.leve), immediateRender: false }}, M.b_reprise);
@@ -433,7 +440,7 @@ def page(F, T):
   sort("#situ-sms", M.sms_sortie);
   // 7 · le compteur ; la note de la fiche bascule quand l'arrondi change (les nouveaux avis sont des 5 étoiles)
   entre("situ-resultat", M.resultat_legende);
-  pose("#fiche-a2", M.fiche, -120, 820, -1.2, -6);
+  pose("#fiche-a2", M.fiche, -1000, 60, -1.2, -6);   // par la gauche : rien ne dépasse derrière l'iPhone qui sort
   tl.set(".cpt-bande", {{ y: 0 }}, 0);
   tl.set(".cpt-notes", {{ y: 0 }}, 0);
   const vues = [...new Set(M.notes)];

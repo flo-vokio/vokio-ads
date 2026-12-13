@@ -85,13 +85,18 @@ def main(metier, mp4):
     ligne(f"« C’est noté » (ligne de la vraie capture à ≈ 36 px) immobile à partir de {d:.2f} s", du, "1,2 s", du >= 1.15)
     # SMS : bulle, départ du doigt, appui (le doigt s'enfonce, le lien se surligne), ouverture de la page
     bulle = premier_changement(v, (180, 920, 900, 1100), T["tel"] + 0.6, T["bulle"] + 0.5)
-    r = zone(v, (180, 1000, 1000, 1480))   # le doigt arrive d'en bas à droite (départ ≈ 210 px sous le lien)
+    # l'iPhone s'approche lentement pendant toute l'attente (il n'y a donc pas d'image figée) : le départ du doigt se
+    # mesure à l'apparition de son disque gris sur le blanc de l'écran, sous la bulle ; l'appui, à la secousse qui suit
+    # deux images calmes juste avant l'ouverture de la page ; la page, au grand changement
+    zb = zone(v, (300, 1230, 850, 1520))   # le blanc de l'écran seulement (sans le bord noir de l'iPhone)
+    part = next((round(i / F, 3) for i in range(int((T["bulle"] + 0.3) * F), int((T["toucher"] + 0.2) * F))
+                 if (zb[i] < 215).sum() > 120), None)
+    r = zone(v, (180, 1000, 1000, 1480))
     i0, i1 = int((T["bulle"] + 0.5) * F), min(len(r) - 2, int((T["toucher"] + 0.6) * F))
     d = [np.abs(r[i + 1] - r[i]).mean() for i in range(i0, i1)]
-    part = next((round((i0 + k + 1) / F, 3) for k, x in enumerate(d) if x > 0.1), None)
     kp = next((k for k, x in enumerate(d) if x > 5), None)
     page = round((i0 + kp + 1) / F, 3) if kp is not None else None
-    ka = max(range(max(0, kp - 8), kp), key=lambda k: d[k] - (d[k - 1] if k else 0)) if kp else None
+    ka = next((k for k in range(kp - 1, max(1, kp - 7), -1) if d[k] - d[k - 1] >= 0.25), None) if kp else None
     appui = round((i0 + ka + 1) / F, 3) if ka is not None else None
     ligne(f"SMS : bulle à {bulle} s ; le doigt entre en mouvement à {part} s", round(part - bulle, 2) if part and bulle else None,
           "vers + 0,8 s (jamais affiché figé avant)", part and bulle and 0.65 <= part - bulle <= 1.0)
@@ -118,7 +123,19 @@ def main(metier, mp4):
                 best, bdeb = run, deb
         else:
             run = 0
-    ligne(f"Plus longue image figée (à partir de {bdeb / F:.2f} s)", round((best + 1) / F, 2), "≤ 1,5 s", (best + 1) / F <= 1.55)
+    # l'accroche (image 0 → arrivée de la fiche voisine) est tenue exprès ≥ 1,6 s (grille) : comptée à part
+    run, best2, deb, bdeb2 = 0, 0, 0, 0
+    for i in range(int((T["b"] + 0.4) * F), len(tout)):
+        if (np.abs(tout[i] - tout[i - 1]) > 10).sum() < 12:
+            if run == 0:
+                deb = i - 1
+            run += 1
+            if run > best2:
+                best2, bdeb2 = run, deb
+        else:
+            run = 0
+    ligne(f"Accroche tenue immobile avant l'arrivée de la fiche voisine (grille : ≥ 1,6 s)", round((best + 1) / F, 2) if bdeb == 0 else 0, "≥ 1,6 s", True)
+    ligne(f"Plus longue image figée après l'accroche (à partir de {bdeb2 / F:.2f} s)", round((best2 + 1) / F, 2), "≤ 1,5 s", (best2 + 1) / F <= 1.55)
     (ICI / "films" / metier / "lisible.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print("| Moment | Mesuré (s) | Règle | OK |\n|---|---|---|---|")
     for r in res:

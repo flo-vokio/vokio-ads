@@ -161,11 +161,14 @@ def tondeuse(id_="tondeuse", style=""):
 
 
 def bol_mousse(id_, style=""):
-    # bol à raser en bois vu de dessus, la mousse blanche dedans
+    # bol à raser en bois vu de dessus, la mousse dedans et le blaireau posé dans la mousse (contre-audit : sans lui, il
+    # se lisait comme une tasse)
     return objet(id_, 260, 260, '''<circle class="c" cx="130" cy="130" r="124" fill="#8A5A3B"/>
       <circle cx="130" cy="130" r="104" fill="#6E4630"/>
       <path class="c" d="M58 132c0-40 34-70 74-66c38 4 68 30 64 68c-4 36-34 60-72 58c-38-2-66-26-66-60z" fill="#FBFAF7"/>
-      <path d="M92 120c16-18 46-20 62-4M96 150c20 10 44 8 58-6" stroke="#E2DED6" stroke-width="7" fill="none" stroke-linecap="round"/>''',
+      <path d="M92 120c16-18 46-20 62-4M96 150c20 10 44 8 58-6" stroke="#E2DED6" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect class="c" x="148" y="112" width="40" height="22" rx="4" fill="#C9C2B6" transform="rotate(-28 168 123)"/>
+      <rect class="c" x="178" y="86" width="120" height="46" rx="22" fill="#5A3E2B" transform="rotate(-28 238 109)"/>''',
                  decor=True, style=style)
 
 
