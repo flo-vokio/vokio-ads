@@ -136,18 +136,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="27.32" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="26.89" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.32" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="26.89" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.32" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="26.89" data-track-index="1">
     <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.32" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="26.89" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -157,7 +157,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div class="carte" id="form"><img id="planche" src="" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.32" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="26.89" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r">Réputation</span></span></p>
@@ -167,7 +167,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone de la cliente, deux heures plus tard -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.32" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="26.89" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -286,7 +286,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // haut, entière ; le meneau (x 295-305) reste loin des traversées de vitre
     C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin) - 1180 * seg(t, r.pan, r.pan_fin)
         + (500 - 540) * seg(t, f.pousse + 0.45, f.pousse_fin);                    // vers l'ampoule, une fois dedans
-    C.y = 960 + 330 * seg(t, r.pousse, r.monte_fin) - 330 * seg(t, so.recul, so.recul_fin)
+    C.y = 960 + 40 * seg(t, r.pousse, r.vitre) + 290 * seg(t, r.vitre, r.vitre + 0.4, sine) - 330 * seg(t, so.recul, so.recul_fin)
         // fin : la caméra monte d'abord (l'enseigne sort du cadre par le haut avant d'être plus large que lui), puis
         // redescend sur l'ampoule
         + 190 * seg(t, f.pousse, f.pousse + 0.3) - 150 * seg(t, f.pousse + 0.3, f.pousse_fin)
@@ -328,7 +328,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (MET === "institut") l1 = ouvert * (0.4 + 0.6 * marche(t, evt + 0.3, 0.5));
     // garage : les réglettes de l'atelier
     if (GAR) l1 = ouvert;
-    return {
+    // coiffure (contre-audit) : fin de journée, les deux réglettes du miroir s'éteignent l'une après l'autre à mi-phrase
+    let r1 = 1, r2 = 1;
+    if (MET === "coiffure") { r1 = cl(1 - marche(t, m.interieur.vie, 0.08) + marche(t, a, 0.4)); r2 = cl(1 - marche(t, m.interieur.vie + 0.4, 0.08) + marche(t, a, 0.4)); }
+    return { r1, r2,
       p1: ouvert * (MET === "institut" ? 0.7 : 1), p2: marche(t, m.resultat.lampe2, 0.1), l1, l2, ouvert,
       ens: cl(1 - marche(t, m.sortie.enseigne, 0.1) + marche(t, a, 0.4)),
       vie: marche(t, m.interieur.vie, 0.5),
@@ -433,10 +436,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       // le poste de coiffage : grand miroir encadré de deux réglettes LED (vraies sources), tablette dessous
       ctx.fillStyle = css(eclaire("#8A6E4E", k)); rr(372, 992, 336, 296, 6); ctx.fill();
       const g = ctx.createLinearGradient(380, 1000, 700, 1280);
-      g.addColorStop(0, css(eclaire("#3A3D44", 0.5 + 0.3 * Lm.p1))); g.addColorStop(0.55, css(eclaire("#1A1C21", 0.6))); g.addColorStop(1, css(eclaire("#2A2C31", 0.5)));
+      const rg = Lm.p1 * (0.4 + 0.3 * Lm.r1 + 0.3 * Lm.r2);   // le verre du miroir renvoie les réglettes
+      g.addColorStop(0, css(eclaire("#3A3D44", 0.4 + 0.4 * rg))); g.addColorStop(0.55, css(eclaire("#1A1C21", 0.6))); g.addColorStop(1, css(eclaire("#2A2C31", 0.5)));
       ctx.fillStyle = g; ctx.fillRect(380, 1000, 320, 280);
       ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.beginPath(); ctx.moveTo(420, 1000); ctx.lineTo(470, 1000); ctx.lineTo(400, 1280); ctx.lineTo(380, 1280); ctx.closePath(); ctx.fill();
-      [354, 712].forEach(x => { ctx.fillStyle = css(eclaire("#FFF6E8", 0.2 + 0.8 * Lm.p1)); rr(x, 1000, 14, 280, 7); ctx.fill(); halo(x + 7, 1140, 160, LED_MIROIR, 0.35 * Lm.p1, 0.6, 1.6); });
+      [[354, Lm.r1], [712, Lm.r2]].forEach(([x, on]) => { const e = Lm.p1 * on;
+        ctx.fillStyle = css(eclaire("#FFF6E8", 0.12 + 0.88 * e)); rr(x, 1000, 14, 280, 7); ctx.fill(); halo(x + 7, 1140, 160, LED_MIROIR, 0.35 * e, 0.6, 1.6); });
       ctx.fillStyle = css(eclaire("#6A5A48", k)); ctx.fillRect(370, 1292, 340, 10);
       ctx.fillStyle = css(eclaire("#141416", 1)); rr(400, 1272, 90, 20, 3); ctx.fill();   // la cape pliée
     },
@@ -572,9 +577,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = gm; ctx.beginPath(); ctx.ellipse(0, 0, 25, 17, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#141416"; rr(28, -4, 40, 8, 4); ctx.fill(); ctx.restore();
       // le sèche-cheveux posé sur le flanc : corps, embout, poignée, cordon
-      ctx.fillStyle = css(eclaire("#2E2E34", 0.35 + 0.5 * Lm.p1)); rr(462, 1236, 52, 22, 11); ctx.fill();
-      ctx.fillStyle = css(eclaire("#1A1A1E", 0.6)); rr(508, 1240, 12, 14, 3); ctx.fill();
-      ctx.fillStyle = css(eclaire("#2E2E34", 0.35 + 0.5 * Lm.p1)); rr(476, 1254, 14, 18, 4); ctx.fill();
+      ctx.fillStyle = css(eclaire("#DCD5CA", 0.35 + 0.5 * Lm.p1)); rr(462, 1236, 52, 22, 11); ctx.fill();   // blanc cassé : lisible sur le miroir sombre
+      ctx.fillStyle = css(eclaire("#3A3A40", 0.6)); rr(508, 1240, 12, 14, 3); ctx.fill();
+      ctx.fillStyle = css(eclaire("#C8C1B5", 0.35 + 0.5 * Lm.p1)); rr(476, 1254, 14, 18, 4); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.18)"; rr(462, 1250, 52, 8, 4); ctx.fill();
       ctx.strokeStyle = "#101012"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(483, 1272); ctx.bezierCurveTo(480, 1300, 500, 1310, 505, 1340); ctx.stroke();
       ctx.fillStyle = "rgba(255,240,220,0.18)"; rr(466, 1238, 40, 4, 2); ctx.fill();
     });
@@ -591,7 +597,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = chrome; ctx.fillRect(470, 1446, 140, 6);
       ctx.fillStyle = css(eclaire("#4A1818", k)); rr(445, 1360, 190, 56, 12); ctx.fill();
       // accoudoirs : montant chromé + manchette rembourrée du même cuir
-      [[432, 1], [648, -1]].forEach(([x]) => { ctx.fillStyle = chrome; ctx.fillRect(x - 3, 1316, 7, 70);
+      [[432, 1], [648, -1]].forEach(([x, d]) => {
+        // tige chromée coudée : elle descend de la manchette et rentre dans le flanc de l'assise (platine vissée)
+        ctx.strokeStyle = chrome; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x, 1316); ctx.lineTo(x, 1352);
+        ctx.quadraticCurveTo(x, 1374, x + d * 22, 1376); ctx.stroke();
+        ctx.fillStyle = chrome; ctx.fillRect(d > 0 ? x + 14 : x - 26, 1368, 12, 16);
         ctx.fillStyle = css(eclaire("#5A1E1E", k)); rr(x - 18, 1296, 36, 24, 10); ctx.fill();
         ctx.fillStyle = `rgba(255,236,210,${0.08 + 0.12 * Lm.p1})`; rr(x - 14, 1298, 28, 4, 2); ctx.fill(); });
       ctx.fillStyle = css(eclaire("#5A1E1E", k)); rr(462, 1150, 156, 216, 22); ctx.fill();
@@ -615,14 +625,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     plan(1470, () => {
       ctx.fillStyle = css(eclaire("#3A2C20", k)); ctx.fillRect(380, 1272, 150, 12); ctx.fillStyle = css(eclaire("#22180F", k)); ctx.fillRect(392, 1284, 10, 256); ctx.fillRect(508, 1284, 10, 256);
       ctx.fillStyle = css(eclaire("#EEE9E0", k * 0.9)); rr(392, 1262, 128, 10, 3); ctx.fill();
-      // tondeuse debout : corps noir, sabot, voyant
-      ctx.fillStyle = css(eclaire("#1C1C20", 0.5 + 0.3 * Lm.p1)); rr(404, 1200, 28, 62, 10); ctx.fill();
-      ctx.fillStyle = css(eclaire("#8A8E96", 0.3 + 0.4 * Lm.p1)); ctx.fillRect(404, 1196, 28, 8);
+      // tondeuse couchée sur la serviette : tête de coupe en acier à dents (à gauche), corps argent et noir, cordon, voyant
+      ctx.fillStyle = css(eclaire("#2A2B30", 0.5 + 0.3 * Lm.p1)); rr(404, 1238, 58, 24, 11); ctx.fill();
+      ctx.fillStyle = css(eclaire("#B8BCC4", 0.35 + 0.5 * Lm.p1)); rr(404, 1238, 34, 24, 10); ctx.fill();
+      ctx.fillStyle = css(eclaire("#D6D9DE", 0.4 + 0.5 * Lm.p1)); ctx.fillRect(396, 1236, 9, 28);
+      ctx.fillStyle = css(eclaire("#D6D9DE", 0.4 + 0.5 * Lm.p1)); for (let i = 0; i < 6; i++) ctx.fillRect(390, 1237 + i * 4.6, 7, 2.2);
+      ctx.fillStyle = "rgba(255,255,255,0.22)"; rr(408, 1240, 26, 3, 1.5); ctx.fill();
+      ctx.strokeStyle = "#101012"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(462, 1252); ctx.bezierCurveTo(476, 1256, 470, 1290, 486, 1330); ctx.stroke();
       const led = Lm.ouvert * (1 - Lm.vie);
-      ctx.fillStyle = led > 0.05 ? `rgba(90,255,140,${0.5 + 0.5 * led})` : css(eclaire("#1E3A26", 0.6)); ctx.beginPath(); ctx.arc(418, 1240, 3.2, 0, Math.PI * 2); ctx.fill();
-      if (led > 0.05) halo(418, 1240, 16, [90, 255, 140], 0.6 * led, 0.4);
+      ctx.fillStyle = led > 0.05 ? `rgba(90,255,140,${0.5 + 0.5 * led})` : css(eclaire("#1E3A26", 0.6)); ctx.beginPath(); ctx.arc(450, 1250, 3.2, 0, Math.PI * 2); ctx.fill();
+      if (led > 0.05) halo(450, 1250, 16, [90, 255, 140], 0.6 * led, 0.4);
       // rasoir pliant ouvert : lame d'acier + manche en bois
-      ctx.save(); ctx.translate(470, 1254); ctx.rotate(-0.06);
+      ctx.save(); ctx.translate(474, 1254); ctx.rotate(-0.06);
       ctx.fillStyle = css(eclaire("#C8CCD2", 0.3 + 0.6 * Lm.p1)); rr(-6, -6, 40, 9, 2); ctx.fill();
       ctx.fillStyle = css(eclaire("#5A3A22", 0.4 + 0.4 * Lm.p1)); rr(32, -5, 34, 8, 4); ctx.fill(); ctx.restore();
     });
@@ -899,7 +913,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const SRC = {
       onglerie: [[LAMPE1[0], 1320, LAMPE1[2] - 40, VIOLET, 170, 1.0 * Lm.l1, "lampe"], [LAMPE2[0], 1320, LAMPE2[2] - 40, VIOLET, 150, 0.85 * Lm.l2, "lampe"]],
       institut: [[300, 1180, 1520, [255, 186, 120], 300, 0.55 * Lm.l1], [672, 1268, 1600, BOUGIE, 120, 0.45 * Lm.ouvert * (1 - Lm.vie)]],
-      coiffure: [[361, 1140, 1850, LED_MIROIR, 260, 0.4 * Lm.p1], [719, 1140, 1850, LED_MIROIR, 260, 0.4 * Lm.p1]],
+      coiffure: [[361, 1140, 1850, LED_MIROIR, 260, 0.4 * Lm.p1 * Lm.r1], [719, 1140, 1850, LED_MIROIR, 260, 0.4 * Lm.p1 * Lm.r2]],
       barbier: [],
       garage: [],
     }[MET];
@@ -1090,16 +1104,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (t >= c.entre && t < c.sortie) y = 1500 * (1 - outQ(inv(c.entre, c.entre + 0.4, t)));
     else if (t >= c.sortie) y = 2700 * Math.pow(inv(c.sortie, c.sortie + 0.3, t), 1.6);   // zoomée, la tablette dépasse : elle descend plus loin
     const k = 1 + 0.32 * cubic(inv(c.zoom, c.zoom + 0.3, t));   // ≈ 34 px ; le reste de la carte sort du cadre, la ligne reste dans la zone
-    return [t < c.entre ? 1500 : y, k];
+    return [t < c.entre ? 1500 : y, k, -40 * cubic(inv(c.zoom, c.zoom + 0.3, t))];
   }
   const tab = document.getElementById("tablette");
   const c_entre = () => MZ.comptoir.entre;
   function comptoir(t) {
-    const [y, k] = comptoirPos(t);
-    tab.style.transform = `translate(0px, ${y.toFixed(2)}px) scale(${k.toFixed(4)})`;
+    const [y, k, dx] = comptoirPos(t);
+    tab.style.transform = `translate(${dx.toFixed(2)}px, ${y.toFixed(2)}px) scale(${k.toFixed(4)})`;
     if (t < c_entre() || y >= 2690) { tab.style.visibility = "hidden"; return; }
     tab.style.visibility = "visible";
-    ctx.save(); ctx.translate(ORIG[0], ORIG[1] + y); ctx.scale(k, k); ctx.translate(-ORIG[0], -ORIG[1]);
+    ctx.save(); ctx.translate(ORIG[0] + dx, ORIG[1] + y); ctx.scale(k, k); ctx.translate(-ORIG[0], -ORIG[1]);
     // plateau du comptoir (noyer sombre), bord arrière éclairé par la suspension, veinage à graine fixe
     const g = ctx.createLinearGradient(0, 1296, 0, 1980);
     g.addColorStop(0, "#3E2B1F"); g.addColorStop(0.25, "#2C1E16"); g.addColorStop(1, "#140E0A");
@@ -1189,7 +1203,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // révélation courte (0,45 s, mots décalés de 0,04 s) : l'état « mot à moitié sorti » ne dure que 2 à 3 images
     const entre = (sel, t, stag = 0.04) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: stag, immediateRender: false }, t);
     const entreL = (id, t) => { entre(`#${id} .l:first-child`, t); if (document.querySelector(`#${id} .l.it`)) entre(`#${id} .l.it`, t + 0.12); };
-    const sort = (sel, t) => tl.to(sel, { y: -50, opacity: 0, duration: 0.35, ease: P3i }, t);
+    const sort = (sel, t, d = 0.35) => tl.to(sel, { y: -50, opacity: 0, duration: d, ease: P3i }, t);
     ["voisine", "ravies", "encaisse", "deuxh"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
     tl.set("#res .w", { yPercent: 160 }, 0);
 
@@ -1200,7 +1214,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // P3 · les deux phrases ensemble, une fois la vitre passée
     entreL("ravies", m.interieur.legende); sort("#ravies", m.interieur.sortie);
     // P4 · l'encaissement : la vraie saisie (planche, un état par position)
-    entreL("encaisse", m.comptoir.legende); sort("#encaisse", m.comptoir.legende_sortie);
+    entreL("encaisse", m.comptoir.legende); sort("#encaisse", m.comptoir.legende_sortie, 0.25);
     const HP = 858, c = m.comptoir;
     const etat = (k, t) => tl.set("#planche", { y: -HP * k }, t);
     tl.set("#planche", { y: 0 }, 0);
@@ -1257,7 +1271,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     entre("#res .l:nth-child(-n+2)", R.legende); entre("#res .l.it", R.mois);
     const cpt = document.getElementById("compte"), obj = { n: R.de };
     tl.set(obj, { n: R.de }, 0);
-    tl.fromTo(obj, { n: R.de }, { n: R.a, duration: R.compte_fin - R.compte, ease: "power2.inOut", immediateRender: false,
+    tl.fromTo(obj, { n: R.de }, { n: R.a, duration: R.compte_fin - R.compte, ease: (u) => 0.5 * u + 0.25 * (1 - Math.cos(Math.PI * u)), immediateRender: false,
       onUpdate: () => { cpt.textContent = String(Math.round(obj.n)); } }, R.compte);
     tl.call(() => { cpt.textContent = String(R.de); }, null, 0);
     // la note passe à la décimale suivante quand le compteur arrive (les nouveaux avis sont des 5 étoiles)
