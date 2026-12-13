@@ -1,8 +1,8 @@
 {
  "metier": "onglerie",
  "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie.mp4",
- "images": 843,
- "duree_s": 28.1,
+ "images": 813,
+ "duree_s": 27.1,
  "textes": [
   {
    "texte": "accroche",
@@ -15,75 +15,79 @@
   {
    "texte": "voisine (2 lignes)",
    "de": 2.53,
-   "a": 6.2,
-   "lisible_s": 3.67,
+   "a": 5.33,
+   "lisible_s": 2.8,
    "regle_s": null,
    "ok": true
   },
   {
    "texte": "Devinez qui on choisit.",
-   "de": 4.37,
-   "a": 6.23,
-   "lisible_s": 1.87,
+   "de": 3.77,
+   "a": 5.37,
+   "lisible_s": 1.6,
    "regle_s": 1.6,
    "ok": true
   },
   {
    "texte": "phrase 3 (2 lignes)",
-   "de": 7.57,
-   "a": 10.23,
-   "lisible_s": 2.67,
-   "regle_s": 2.4,
+   "de": 7.37,
+   "a": 9.73,
+   "lisible_s": 2.37,
+   "regle_s": "≤ 2,4",
    "ok": true
   },
   {
    "texte": "phrase 4 (2 lignes)",
-   "de": 11.0,
-   "a": 12.9,
-   "lisible_s": 1.9,
+   "de": 10.53,
+   "a": 12.23,
+   "lisible_s": 1.7,
    "regle_s": 1.6,
    "ok": true
   },
   {
    "texte": "C’est noté (ligne verte)",
-   "de": 12.63,
-   "a": 13.87,
-   "lisible_s": 1.23,
+   "de": 12.43,
+   "a": 13.7,
+   "lisible_s": 1.27,
    "regle_s": 1.2,
    "ok": true
   },
   {
    "texte": "phrase 5 (2 lignes)",
-   "de": 14.87,
-   "a": 17.27,
-   "lisible_s": 2.4,
+   "de": 14.67,
+   "a": 16.83,
+   "lisible_s": 2.17,
    "regle_s": null,
    "ok": true
   },
   {
    "texte": "résultat : chiffre final + en 2 mois.",
-   "de": 22.47,
-   "a": 24.43,
-   "lisible_s": 1.97,
+   "de": 21.23,
+   "a": 23.23,
+   "lisible_s": 2.0,
    "regle_s": 1.6,
    "ok": true
   },
   {
    "texte": "fin : wordmark, Réputation, prix, adresse",
-   "de": 25.33,
-   "a": 28.1,
-   "lisible_s": 2.77,
+   "de": 24.53,
+   "a": 27.1,
+   "lisible_s": 2.57,
    "regle_s": 2.5,
    "ok": true
   }
  ],
  "sms": {
-  "bulle_apparait_s": 15.67,
-  "bulle_lisible_s": 16.07,
-  "toucher_s": 18.07,
-  "ecart_s": 2.4,
-  "lisible_avant_toucher_s": 2.0,
-  "regle": "toucher 2,2 à 2,5 s après l'arrivée de la bulle",
-  "ok": true
- }
+  "bulle_apparait_s": 15.4,
+  "bulle_lisible_s": 15.73,
+  "toucher_s": 17.1,
+  "ecart_s": 1.7,
+  "lisible_avant_toucher_s": 1.37,
+  "regle": "toucher 1,6 à 1,8 s après l'arrivée de la bulle",
+  "ok": true,
+  "ecran_fige_avant_toucher_s": 0.0
+ },
+ "plus_long_fige_s": 1.33,
+ "plus_long_fige_a_s": 8.4,
+ "cest_note_hauteur_px": 33
 }
