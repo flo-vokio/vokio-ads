@@ -1,0 +1,31 @@
+{
+ "code": "coiffure",
+ "v2": "Devinez qui on choisit.",
+ "etab": "Capucine Coiffure",
+ "note": "4,8",
+ "avis": 44,
+ "conc_intro": "Le salon d’en face",
+ "conc_nom": "Salon Opaline",
+ "conc_note": "4,6",
+ "conc_avis": 318,
+ "p3": [
+  "Vos clientes sont ravies.",
+  "Elles oublient de le dire."
+ ],
+ "p4": [
+  "À l’encaissement,",
+  "son numéro"
+ ],
+ "p5": [
+  "Deux heures plus tard,",
+  "toujours impeccable :"
+ ],
+ "prenom": "Sarah",
+ "client": "Sarah Lemoine",
+ "sms": "Bonjour Sarah, merci pour votre visite. Votre avis compte beaucoup pour Capucine Coiffure",
+ "lien": "https://vokio.fr/a/p2Hx6",
+ "avis_fin": 79,
+ "note_fin": "4,9",
+ "decor": "coiffure",
+ "cloche": true
+}
