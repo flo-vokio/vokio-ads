@@ -24,46 +24,46 @@
  12.385  touche        crête  +9.8 dB  efficace -10.4 dB  ok
  12.430  touche        crête  +2.2 dB  efficace -18.7 dB  ok
  12.475  touche        crête  -1.2 dB  efficace -23.8 dB  ok
- 12.620  touche        crête  +3.1 dB  efficace -16.7 dB  ok
- 12.690  touche        crête  +4.1 dB  efficace -16.2 dB  ok
- 12.760  touche        crête  +2.5 dB  efficace -17.5 dB  ok
- 12.830  touche        crête  +1.7 dB  efficace -18.1 dB  ok
- 12.900  touche        crête  +5.6 dB  efficace  -6.1 dB  ok
- 12.990  cles          crête  +9.1 dB  efficace  +0.4 dB  ok
- 13.290  clic          crête  +9.2 dB  efficace  -0.6 dB  ok
- 13.420  moteur        crête  +8.2 dB  efficace  -5.3 dB  ok
- 15.043  part          crête  +9.4 dB  efficace  +0.4 dB  ok
- 15.240  tel           crête +16.3 dB  efficace  +3.6 dB  ok
- 15.730  pose          crête +16.5 dB  efficace  +6.4 dB  ok
- 15.870  notif         crête  +5.3 dB  efficace  -2.9 dB  ok
- 17.540  toucher       crête  +4.3 dB  efficace -18.5 dB  ok
- 18.340  montee        crête  +7.4 dB  efficace -14.3 dB  ok
- 18.370  toucher       crête  +6.9 dB  efficace -13.9 dB  ok
- 19.490  part          crête +14.9 dB  efficace  +4.8 dB  ok
- 19.590  papier        crête +14.3 dB  efficace  +3.3 dB  ok
- 20.080  pose          crête  +8.5 dB  efficace  -9.9 dB  ok
- 20.400  tic           crête  +3.9 dB  efficace -19.2 dB  ok
- 20.500  tic           crête  +4.3 dB  efficace -17.6 dB  ok
- 20.567  tic           crête  +3.8 dB  efficace -18.2 dB  ok
- 20.633  tic           crête  +4.4 dB  efficace -17.7 dB  ok
- 20.700  tic           crête  +4.2 dB  efficace -18.1 dB  ok
- 20.767  tic           crête  +4.1 dB  efficace -18.3 dB  ok
- 20.833  tic           crête  +7.1 dB  efficace -16.7 dB  ok
- 20.867  tic           crête  +8.2 dB  efficace -15.4 dB  ok
+ 12.620  touche        crête  +3.1 dB  efficace -15.3 dB  ok
+ 12.680  touche        crête  +4.1 dB  efficace -14.9 dB  ok
+ 12.740  touche        crête  +3.3 dB  efficace -15.7 dB  ok
+ 12.800  touche        crête  +2.2 dB  efficace -12.4 dB  ok
+ 12.860  touche        crête  +5.7 dB  efficace  -5.2 dB  ok
+ 12.940  cles          crête  +9.2 dB  efficace  +0.4 dB  ok
+ 13.240  clic          crête  +9.3 dB  efficace  -0.5 dB  ok
+ 13.370  moteur        crête  +9.7 dB  efficace  -3.7 dB  ok
+ 14.893  part          crête  +9.9 dB  efficace  -0.6 dB  ok
+ 15.090  tel           crête +11.8 dB  efficace  +0.6 dB  ok
+ 15.580  pose          crête +18.2 dB  efficace  +7.5 dB  ok
+ 15.720  notif         crête  +7.3 dB  efficace  -0.7 dB  ok
+ 17.390  toucher       crête  +7.9 dB  efficace -14.8 dB  ok
+ 18.140  montee        crête  +6.9 dB  efficace -14.9 dB  ok
+ 18.170  toucher       crête  +7.2 dB  efficace -13.8 dB  ok
+ 19.240  part          crête +12.2 dB  efficace  +3.3 dB  ok
+ 19.490  papier        crête +18.6 dB  efficace  +7.1 dB  ok
+ 19.980  pose          crête  +8.4 dB  efficace -11.0 dB  ok
+ 20.300  tic           crête  +4.3 dB  efficace -19.5 dB  ok
+ 20.400  tic           crête  +4.3 dB  efficace -18.0 dB  ok
+ 20.467  tic           crête  +4.3 dB  efficace -18.0 dB  ok
+ 20.533  tic           crête  +4.3 dB  efficace -18.1 dB  ok
+ 20.600  tic           crête  +4.3 dB  efficace -17.8 dB  ok
+ 20.667  tic           crête  +4.3 dB  efficace -18.1 dB  ok
+ 20.733  tic           crête  +4.2 dB  efficace -18.0 dB  ok
+ 20.767  tic           crête  +5.4 dB  efficace -17.7 dB  ok
+ 20.833  tic           crête  +7.0 dB  efficace -16.3 dB  ok
+ 20.900  tic           crête  +5.4 dB  efficace -16.2 dB  ok
  20.933  tic           crête  +3.2 dB  efficace -19.2 dB  ok
- 21.000  tic           crête  +2.0 dB  efficace -18.9 dB  ok
- 21.033  tic           crête  +2.4 dB  efficace -19.7 dB  ok
- 21.100  tic           crête  +7.4 dB  efficace -15.5 dB  ok
- 21.133  tic           crête  +9.0 dB  efficace -13.6 dB  ok
+ 21.000  tic           crête  +2.0 dB  efficace -20.2 dB  ok
+ 21.033  tic           crête  +3.0 dB  efficace -19.5 dB  ok
+ 21.100  tic           crête  +7.4 dB  efficace -15.3 dB  ok
+ 21.167  tic           crête  +6.6 dB  efficace -16.1 dB  ok
  21.200  tic           crête  +4.0 dB  efficace -18.2 dB  ok
  21.267  tic           crête  +1.8 dB  efficace -20.6 dB  ok
- 21.300  tic           crête  +1.7 dB  efficace -20.5 dB  ok
- 21.367  tic           crête  +5.5 dB  efficace -17.2 dB  ok
- 21.433  tic           crête +10.5 dB  efficace -13.8 dB  ok
+ 21.333  tic           crête  +3.2 dB  efficace -20.8 dB  ok
+ 21.400  tic           crête  +8.3 dB  efficace -16.0 dB  ok
  21.500  tic           crête  +5.5 dB  efficace -19.0 dB  ok
- 21.600  tic           crête  +2.1 dB  efficace -21.9 dB  ok
- 21.700  tic           crête  +6.5 dB  efficace -20.4 dB  ok
- 21.933  tic_fin       crête  +8.4 dB  efficace -18.4 dB  ok
- 23.643  part          crête  +6.7 dB  efficace  -7.4 dB  ok
- 24.190  logo          crête  +8.0 dB  efficace  -4.0 dB  ok
+ 21.600  tic           crête  +1.8 dB  efficace -25.1 dB  ok
+ 21.833  tic_fin       crête  +9.6 dB  efficace -17.3 dB  ok
+ 23.443  part          crête  +6.5 dB  efficace  -7.5 dB  ok
+ 24.220  logo          crête  +4.6 dB  efficace  -4.2 dB  ok
 68 gestes, 0 sous le seuil
