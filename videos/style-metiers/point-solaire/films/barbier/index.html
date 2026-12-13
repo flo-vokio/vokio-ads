@@ -10,7 +10,7 @@
      GÉNÉRÉ par outils/construire.py depuis gabarit.html et metiers/barbier.json : NE PAS ÉDITER (changer le gabarit, la
      fiche ou outils/decors.py et relancer). Établissements fictifs. Zone sûre x 100-940, y 270-1248. -->
 <script src="assets/gsap.min.js"></script>
-<script>window.METIER = {"code": "barbier", "v2": "Devinez qui on choisit.", "etab": "Barbier Hélix", "note": "4,8", "avis": 27, "conc_intro": "Le voisin", "conc_nom": "Le Comptoir du Barbier", "conc_note": "4,7", "conc_avis": 241, "p3": ["Vos clients sont ravis.", "Ils oublient de le dire."], "p4": ["À l’encaissement,", "son numéro"], "p5": ["Deux heures plus tard,", "la barbe encore nette :"], "prenom": "Yanis", "client": "Yanis Ferhat", "sms": "Bonjour Yanis, merci pour votre visite. Votre avis compte beaucoup pour Barbier Hélix", "lien": "https://vokio.fr/a/m9Kc3", "avis_fin": 58, "note_fin": "4,9", "decor": "barbier", "cloche": true, "v1": "Le voisin : 4,7 et 241 avis.", "anims": [{"sel": "#siege", "type": "pivote", "cx": 117, "d": 0.6}], "sons": ["tondeuse", "pivot"], "rayures": true};</script>
+<script>window.METIER = {"code": "barbier", "v2": "Devinez qui on choisit.", "etab": "Barbier Hélix", "note": "4,8", "avis": 27, "conc_intro": "Le voisin", "conc_nom": "Le Comptoir du Barbier", "conc_note": "4,7", "conc_avis": 241, "p3": ["Vos clients sont ravis.", "Ils oublient de le dire."], "p4": ["À l’encaissement,", "son numéro"], "p5": ["Deux heures plus tard,", "la barbe encore nette :"], "prenom": "Yanis", "client": "Yanis Ferhat", "sms": "Bonjour Yanis, merci pour votre visite. Votre avis compte beaucoup pour Barbier Hélix", "lien": "https://vokio.fr/a/m9Kc3", "avis_fin": 58, "note_fin": "4,9", "decor": "barbier", "cloche": true, "v1": "Le voisin : 4,7 et 241 avis.", "anims": [{"sel": "#tondeuse", "type": "vibre", "d": 0.1}, {"sel": "#siege", "type": "pivote", "cx": 117, "d": 0.6}], "sons": ["tondeuse", "pivot"], "rayures": true};</script>
 <script src="ancres.js"></script>
 <script src="minutage.js"></script>
 <style>
@@ -64,8 +64,8 @@ svg.lc{position:absolute;overflow:visible}
 #battant .t{vector-effect:non-scaling-stroke}
 #v2{top:476px}   /* « Devinez qui on choisit. » en 3e ligne, sous la 1re phrase : jamais deux titres l'un sur l'autre */
 /* la ligne « C’est noté… » de la vraie capture, à une échelle lisible (≈ 38 px) */
-#note{left:152px;top:760px;width:775px;height:77px;border-radius:24px}
-#note img{width:775px;height:77px}
+#note{left:103px;top:760px;width:837px;height:83px;border-radius:26px}   /* × 1,08 : corps ≈ 37 px (audit série) */
+#note img{width:837px;height:83px}
 
 /* ── D · la vraie saisie de app.vokio.fr : une planche de tous les états, qu'on fait défiler ── */
 .carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
@@ -185,16 +185,16 @@ svg.lc{position:absolute;overflow:visible}
 <div id="root" data-composition-id="main" data-start="0" data-duration="26.7" data-width="1080" data-height="1920">
 
   <section id="s-mention" class="scene clip" data-start="0.0000" data-duration="26.7000" data-track-index="8">
-    <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
+    <p id="mention">Établissements fictifs · captures réelles d’app.vokio.fr</p>
   </section>
 
   <!-- A · l'accroche, entière dès l'image 0 ; le point solaire EST le point final de « étoiles » -->
-  <section id="s-acc" class="scene clip" data-start="0.0000" data-duration="2.1341" data-track-index="0">
+  <section id="s-acc" class="scene clip" data-start="0.0000" data-duration="1.9341" data-track-index="0">
     <p id="acc" class="serif">4,8&nbsp;étoiles<i class="ancre" id="acc-pt"></i><br><i class="ancre" id="acc-b2"></i><span id="acc-13">27</span> avi<span id="acc-s">s</span>.</p>
   </section>
 
   <!-- B · la voisine : la fiche comparée, dessinée -->
-  <section id="s-vois" class="scene clip" data-start="2.1041" data-duration="3.4000" data-track-index="1">
+  <section id="s-vois" class="scene clip" data-start="1.9041" data-duration="4.2000" data-track-index="1">
     <p class="ph serif mots" id="v1">Le voisin&#8239;: 4,7 <em>et 241 avis.</em></p>
     <p class="ph serif mots" id="v2"><em>Devinez qui on choisit.</em></p>
     <div id="fiche">
@@ -219,7 +219,7 @@ svg.lc{position:absolute;overflow:visible}
   <!-- C · le salon en ligne claire (décor du métier : outils/decors.py). La cliente n'est jamais dessinée : son
        départ se lit au signe du métier (tabouret qui recule, bougie soufflée, fauteuil qui pivote vide, clés qu'on
        prend), puis à la porte qui s'ouvre et se referme. -->
-  <section id="s-salon" class="scene clip" data-start="5.4241" data-duration="3.8490" data-track-index="2">
+  <section id="s-salon" class="scene clip" data-start="6.0241" data-duration="3.6090" data-track-index="2">
     <p class="ph serif mots" id="c1">Vos clients sont ravis. <em>Ils oublient de le dire.</em></p>
     <div id="monde">
       <svg class="lc" id="salon" width="2000" height="1920" viewBox="0 0 2000 1920">
@@ -232,7 +232,7 @@ svg.lc{position:absolute;overflow:visible}
           <path class="t d1" pathLength="1" d="M50 902V918"/>
           <rect class="t d1 fond" pathLength="1" x="28" y="918" width="46" height="148" rx="14"/>
           <rect class="t d1 fond" pathLength="1" x="28" y="1060" width="178" height="44" rx="14"/>
-          <rect class="t d1 fond" pathLength="1" x="70" y="1024" width="130" height="18" rx="9"/>
+          <rect class="t d1 fond" pathLength="1" x="74" y="1024" width="126" height="18" rx="9"/>
           <path class="t d1" pathLength="1" d="M190 1042V1060M204 1100L238 1150"/>
           <rect class="t d1 fond" pathLength="1" x="222" y="1150" width="56" height="12" rx="4"/>
           <path class="t d1" pathLength="1" d="M108 1104V1168M126 1104V1168"/>
@@ -241,12 +241,17 @@ svg.lc{position:absolute;overflow:visible}
         <!-- console : tablette et consoles d'appui -->
         <path class="t d2" pathLength="1" d="M212 930H766Q780 930 780 943Q780 952 768 952H212Q200 952 200 941Q200 930 212 930Z"/>
         <path class="t d2" pathLength="1" d="M300 952V1004L352 952M710 952V1004L658 952"/>
-        <!-- serviette pliée ; rasoir pliant fermé (manche, axe, talon de la lame) -->
+        <!-- serviette pliée -->
         <rect class="t d3 fond" pathLength="1" x="340" y="906" width="130" height="24" rx="8"/>
         <rect class="t d3 fond" pathLength="1" x="350" y="884" width="110" height="22" rx="8"/>
-        <path class="t d4 fond" pathLength="1" d="M520 918C540 906 620 906 650 914C660 917 660 924 650 926C620 930 540 930 520 926Z"/>
-        <circle class="t d4" pathLength="1" cx="530" cy="921" r="3"/>
-        <path class="t d4" pathLength="1" d="M650 914C664 912 672 916 670 922"/>
+        <!-- tondeuse posée : corps arrondi, bouton, tête à peigne (dents), fil -->
+        <g id="tondeuse">
+          <rect class="t d4 fond" pathLength="1" x="530" y="898" width="120" height="32" rx="15"/>
+          <circle class="t d4" pathLength="1" cx="590" cy="914" r="5"/>
+          <rect class="t d4 fond" pathLength="1" x="510" y="900" width="22" height="28" rx="3"/>
+          <path class="t d4" pathLength="1" d="M510 906H500M510 913H500M510 920H500M510 927H502"/>
+          <path class="t d4" pathLength="1" d="M650 914C666 914 672 926 680 930"/>
+        </g>
         </g>
         <!-- poteau d'enseigne de barbier, au mur avant la porte : chapeaux, tube, rayures qui montent -->
         <clipPath id="tube"><rect x="1022" y="588" width="36" height="256"/></clipPath>
@@ -276,14 +281,14 @@ svg.lc{position:absolute;overflow:visible}
   </section>
 
   <!-- D · le geste : la vraie saisie de app.vokio.fr (prénom monté par outils/prenom.py, étalonné sur la vraie capture) -->
-  <section id="s-geste" class="scene clip" data-start="9.1931" data-duration="3.8850" data-track-index="3">
+  <section id="s-geste" class="scene clip" data-start="9.5531" data-duration="3.5800" data-track-index="3">
     <p class="ph serif mots" id="d1">À l’encaissement, <em>son numéro<i class="ancre" id="d-pt"></i></em></p>
     <div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche-yanis.png" alt=""></div>
     <div class="carte" id="note"><img src="assets/captures/note-ligne.png" alt=""></div>
   </section>
 
   <!-- E · deux heures plus tard : l'horloge murale, puis le SMS dans le vrai iPhone -->
-  <section id="s-deux" class="scene clip" data-start="12.9781" data-duration="6.1796" data-track-index="4">
+  <section id="s-deux" class="scene clip" data-start="13.0331" data-duration="6.1093" data-track-index="4">
     <p class="ph serif mots" id="e1">Deux heures plus tard, <em>la barbe encore nette&#8239;:</em></p>
     <svg class="lc" id="horloge" width="1080" height="1920" viewBox="0 0 1080 1920">
       <circle class="t hz" cx="540" cy="880" r="250" pathLength="1"/>
@@ -296,7 +301,7 @@ svg.lc{position:absolute;overflow:visible}
   </section>
 
   <!-- F · le compteur -->
-  <section id="s-cpt" class="scene clip" data-start="19.0078" data-duration="4.2923" data-track-index="5">
+  <section id="s-cpt" class="scene clip" data-start="18.9924" data-duration="4.2917" data-track-index="5">
     <div id="fiche2">
       <svg class="lc" width="840" height="170" viewBox="0 0 840 170">
         <rect class="t" x="2" y="2" width="836" height="166" rx="34" pathLength="1"/>
@@ -311,7 +316,7 @@ svg.lc{position:absolute;overflow:visible}
   </section>
 
   <!-- G · la fin : le wordmark du site, à l'identique -->
-  <section id="s-fin" class="scene clip" data-start="23.1700" data-duration="3.5300" data-track-index="6">
+  <section id="s-fin" class="scene clip" data-start="23.1541" data-duration="3.5459" data-track-index="6">
     <div id="fin">
       <p id="mot"><span class="vk-word">Vok<span class="i">ı<span class="dot" id="mot-pt"></span></span>o</span></p>
       <p id="sous" class="serif mots"><em>Réputation</em></p>
@@ -321,7 +326,7 @@ svg.lc{position:absolute;overflow:visible}
   </section>
 
   <!-- le SMS dans le VRAI iPhone des films Réputation (outils/iphone_avis.py), le toucher, la page d'avis -->
-  <section id="s-tel" class="scene clip" data-start="14.2111" data-duration="5.0967" data-track-index="9">
+  <section id="s-tel" class="scene clip" data-start="14.1331" data-duration="5.1593" data-track-index="9">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -506,6 +511,7 @@ svg.lc{position:absolute;overflow:visible}
   // ── tout ce qui dépend du temps de façon continue : point, lignes de la fiche, caméra, porte, cloche,
   //    aiguilles, compteur ; une seule fonction du temps (seek dans n'importe quel ordre) ──
   const el = $("#point"), dot = $("#mot-pt");
+  { const o = M.zoomO(); $("#tel").style.transformOrigin = `${(o[0] - 128).toFixed(1)}px ${(o[1] - 530).toFixed(1)}px`; }
   const amorti = (d, a, k, f) => d < 0 ? 0 : a * Math.exp(-d * k) * Math.sin(2 * Math.PI * f * d);
   const p2o = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - (1 - u) * (1 - u);
   const p2i = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u;
@@ -516,10 +522,13 @@ svg.lc{position:absolute;overflow:visible}
     el.style.opacity = fini ? 0 : e.opacite;
     dot.style.opacity = fini ? 1 : 0;
     $("#r-g").style.transform = `translateY(${M.decalG(t).toFixed(2)}px)`;
-    // pendant que les lignes se croisent, celle de Garance est effacée (sinon l'autre la couperait : « 1Ↄ ») ; le point,
-    // lui, descend avec elle et elle réapparaît sous lui, à sa nouvelle place
-    const dx = t - T.vois.echange;
-    $("#r-g").style.opacity = dx < 0 ? 1 : dx < 0.05 ? (1 - dx / 0.05).toFixed(3) : dx < 0.3 ? 0 : dx < 0.42 ? ((dx - 0.3) / 0.12).toFixed(3) : 1;
+    // échange (audit série) : la ligne de l'établissement, OPAQUE et jamais effacée, passe DEVANT l'autre comme une
+    // carte qu'on glisse (bord dessiné, ombre légère) ; le point est posé dessus et descend avec elle
+    const dx = t - T.vois.echange, carte = dx < 0 ? 0 : dx < 0.08 ? dx / 0.08 : dx < 0.55 ? 1 : dx < 0.7 ? 1 - (dx - 0.55) / 0.15 : 0;
+    $("#r-g").style.opacity = 1;
+    $("#r-g").style.zIndex = 3;
+    $("#r-g").style.borderRadius = "26px";
+    $("#r-g").style.boxShadow = carte > 0 ? `0 0 0 3px rgba(38,32,25,${carte.toFixed(3)}), 0 12px 26px rgba(38,32,25,${(0.14 * carte).toFixed(3)})` : "none";
     $("#r-l").style.transform = `translateY(${M.decalL(t).toFixed(2)}px)`;
     $("#l-nb").style.transform = `scaleY(${(1 - Math.max(0, amorti(t - EV.pese, 0.07, 11, 4.5))).toFixed(4)})`;
     $("#monde").style.transform = `translateX(${M.cam(t).toFixed(2)}px)`;
@@ -529,7 +538,7 @@ svg.lc{position:absolute;overflow:visible}
     if (t >= T.salon.ouvre && t < T.salon.ferme0) ouv = 0.78 * p2o((t - T.salon.ouvre) / 0.3);
     else if (t >= T.salon.ferme0 && t < T.salon.ferme1) ouv = 0.78 * (1 - p2i((t - T.salon.ferme0) / (T.salon.ferme1 - T.salon.ferme0)));
     else if (t >= T.salon.ferme1) ouv = 0.06 * Math.exp(-(t - T.salon.ferme1) * 9) * Math.abs(Math.sin(Math.PI * 2.6 * (t - T.salon.ferme1)));
-    $("#battant").setAttribute("transform", `translate(1318 0) scale(${(1 - ouv).toFixed(4)} 1) translate(-1318 0)`);
+    if ($("#battant")) $("#battant").setAttribute("transform", `translate(1318 0) scale(${(1 - ouv).toFixed(4)} 1) translate(-1318 0)`);
     // le signe du départ de la cliente, propre au métier (fiche du décor) ; le poteau du barbier tourne sans fin
     for (const an of M.decor.anims) {
       const e2 = $(an.sel); if (!e2) continue;
@@ -549,12 +558,21 @@ svg.lc{position:absolute;overflow:visible}
         e2.setAttribute("stroke-dashoffset", (1 - v).toFixed(3));
         e2.style.opacity = d0 < 0.08 ? 0 : Math.max(0, 1 - Math.max(0, d0 - 0.5) / (an.d - 0.5)).toFixed(3);
         e2.setAttribute("transform", `translate(0 ${(-14 * Math.max(0, d0 - 0.4)).toFixed(2)})`);
+      } else if (an.type === "vibre") {          // l'appareil tourne (petite vibration), puis s'arrête au départ
+        const on = d0 < 0 && t >= T.salon.dessin + 0.5;
+        const vx = on ? 0.9 * Math.sin(t * 157) : 0, vy = on ? 0.6 * Math.sin(t * 211 + 1) : 0;
+        e2.setAttribute("transform", `translate(${vx.toFixed(2)} ${vy.toFixed(2)})`);
+      } else if (an.type === "tire") {           // on prend les clés hors champ : tirées vers la gauche, elles sortent du cadre
+        const w = u * u * (3 - 2 * u * 0.6);
+        e2.setAttribute("transform", `translate(${(an.dx * w).toFixed(2)} ${(-6 * Math.sin(Math.PI * u)).toFixed(2)}) rotate(${(-8 * Math.sin(Math.PI * u)).toFixed(2)} ${an.cx} ${an.cy})`);
       } else if (an.type === "monte") {           // on prend les clés : elles quittent le comptoir vers le haut
         const w = u * u;
         e2.setAttribute("transform", `translate(0 ${(an.dy * w).toFixed(2)})`);
         e2.style.opacity = (1 - Math.max(0, (u - 0.5) / 0.5)).toFixed(3);
       }
     }
+    // rapprochement léger de la caméra sur l'iPhone (bulle → toucher du lien), autour du centre de la bulle
+    $("#tel").style.scale = M.zoomTel(t).toFixed(4);
     const ray = $("#rayures");
     if (ray) ray.setAttribute("transform", `translate(0 ${(-((t * 70) % 40)).toFixed(2)})`);
     const cl = amorti(t - T.salon.ouvre, 16, 3.2, 3.1) + amorti(t - T.salon.ferme1, 11, 3.6, 3.1);
