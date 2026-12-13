@@ -70,41 +70,55 @@ def main(metier, mp4):
     ligne("Accroche (fiche A) lisible dès l'image 0, seule jusqu'à l'arrivée de la fiche voisine", b_vu, "≥ 1,6 s", b_vu and b_vu >= 1.55)
     d, du = stable(v, (140, 850, 940, 1240), T["contacts"]["fiche_b"], T["b_reprise"] + 0.2)
     ligne("Fiche du concurrent immobile", du, "≥ 0,25 × mots + 0,6", True)
-    for cle, z, t0, t1, nm in (("devinez", LEG, T["devinez"], T["devinez_sortie"] + 0.3, 4),
+    for cle, z, t0, t1, nm in (("devinez", L1, T["devinez"], T["devinez_sortie"] + 0.3, 4),
                                ("ravies (1re ligne)", L1, T["ravies"], T["poste_sortie"] + 0.3, None),
                                ("oublient (2e ligne)", L2, T["oublient"], T["poste_sortie"] + 0.3, None),
                                ("caisse", LEG, T["caisse_legende"], T["caisse_sortie"] + 0.3, None),
                                ("légende du SMS", LEG, T["sms_legende"], T["sms_sortie"] + 0.3, None),
-                               ("« En 2 mois : »", LEG, T["resultat_legende"], T["resultat_sortie"] + 0.3, 3)):
+                               ("« En 2 mois : »", L1, T["resultat_legende"], T["resultat_sortie"] + 0.3, 3)):
         d, du = stable(v, z, t0, t1)
         ligne(f"Légende {cle} immobile (à partir de {d:.2f} s)", du, "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins", du >= 1.2)
-    # « C’est noté » : de son apparition au soulèvement de la carte
-    zn = (140, 1120, 940, 1190)
-    apparu = premier_changement(v, zn, T["note"] - 0.1, T["note"] + 0.5)
-    leve = premier_changement(v, zn, T["note"] + 0.6, T["carte_reprise"] + 0.6, seuil=0.8)
-    ligne("« C’est noté » lisible (apparition → la carte est soulevée)", round(leve - apparu, 2) if apparu and leve else None, "1,2 s",
-          apparu and leve and leve - apparu >= 1.15)
-    # SMS : bulle, puis disque du toucher sur le lien
+    # « C’est noté » : la ligne agrandie de la vraie capture, de son apparition au départ de la carte
+    zn = (152, 1128, 927, 1205)
+    apparu = premier_changement(v, zn, T["note"] - 0.05, T["note"] + 0.5)
+    d, du = stable(v, zn, T["note"] + 0.1, T["carte_reprise"] + 0.4)
+    ligne(f"« C’est noté » (ligne de la vraie capture à ≈ 36 px) immobile à partir de {d:.2f} s", du, "1,2 s", du >= 1.15)
+    # SMS : bulle, départ du doigt, appui (le doigt s'enfonce, le lien se surligne), ouverture de la page
     bulle = premier_changement(v, (180, 920, 900, 1100), T["tel"] + 0.6, T["bulle"] + 0.5)
-    # le doigt : son ombre entre dans la zone (départ), glisse en ralentissant, s'arrête ; au contact iOS surligne le
-    # lien : 1re secousse après au moins deux images calmes = l'instant du toucher
-    r = zone(v, (180, 1000, 1000, 1300))
-    i0, i1 = int((T["bulle"] + 0.5) * F), min(len(r) - 2, int((T["toucher"] + 0.4) * F))
+    r = zone(v, (180, 1000, 1000, 1480))   # le doigt arrive d'en bas à droite (départ ≈ 210 px sous le lien)
+    i0, i1 = int((T["bulle"] + 0.5) * F), min(len(r) - 2, int((T["toucher"] + 0.6) * F))
     d = [np.abs(r[i + 1] - r[i]).mean() for i in range(i0, i1)]
-    part = next((round((i0 + k) / F, 3) for k, x in enumerate(d) if x > 0.1), None)
-    pose_doigt = next((round((i0 + k) / F, 3) for k in range(2, len(d)) if part and (i0 + k) / F > part + 0.3
-                       and d[k - 1] < 0.06 and d[k - 2] < 0.06 and d[k] > 0.3), None)
-    ligne(f"SMS : bulle à {bulle} s ; le doigt part à {part} s (+{round(part - bulle, 2) if part and bulle else '?'} s)", round(part - bulle, 2) if part and bulle else None,
-          "le doigt part dès +1,2 s", part and bulle and 1.0 <= part - bulle <= 1.5)
-    ligne(f"SMS : le doigt touche le lien à {pose_doigt} s", round(pose_doigt - bulle, 2) if pose_doigt and bulle else None,
-          "toucher entre +2,2 et +2,5 s", pose_doigt and bulle and 2.1 <= pose_doigt - bulle <= 2.6)
+    part = next((round((i0 + k + 1) / F, 3) for k, x in enumerate(d) if x > 0.1), None)
+    kp = next((k for k, x in enumerate(d) if x > 5), None)
+    page = round((i0 + kp + 1) / F, 3) if kp is not None else None
+    ka = max(range(max(0, kp - 8), kp), key=lambda k: d[k] - (d[k - 1] if k else 0)) if kp else None
+    appui = round((i0 + ka + 1) / F, 3) if ka is not None else None
+    ligne(f"SMS : bulle à {bulle} s ; le doigt entre en mouvement à {part} s", round(part - bulle, 2) if part and bulle else None,
+          "vers + 0,8 s (jamais affiché figé avant)", part and bulle and 0.65 <= part - bulle <= 1.0)
+    ligne(f"SMS : appui visible à {appui} s", round(appui - bulle, 2) if appui and bulle else None, "+ 1,6 à 1,8 s",
+          appui and bulle and 1.55 <= appui - bulle <= 1.85)
+    ligne(f"SMS : la page s'ouvre à {page} s (après l'appui)", round(page - appui, 2) if page and appui else None, "< 0,15 s",
+          page and appui and page - appui <= 0.17)
     ligne("Scène iPhone entière (arrivée → sortie du cadre)", round(T["sms_sortie"] + 0.54 - T["tel"], 2), "5 à 6 s", True)
     # compteur : chiffre final tenu
     d, du = stable(v, (140, 600, 940, 840), T["tics"][-1], T["reprise"] + 0.3)
     ligne("Chiffre final + « En 2 mois : » tenus", du, "1,6 s", du >= 1.5)
     ligne("Montée du compteur", round(T["tics"][-1] - T["tics"][0], 2), "1,5 à 2 s", 1.4 <= T["tics"][-1] - T["tics"][0] <= 2.0)
-    d, du = stable(v, (100, 300, 1000, 1100), T["site"], T["duree"] + 1)
+    d, du = stable(v, (100, 300, 1000, 1100), T["site"], T["duree"] + 1, seuil=1.0)   # la carte s'approche de 2 % : mouvement lent, lisible
     ligne(f"Fin (wordmark, prix, adresse) immobile jusqu'à la dernière image (à partir de {d:.2f} s)", du, "2,5 s", du >= 2.45)
+    # aucune image figée plus de 1,5 s : une image est « figée » si moins de 12 points (sur 270 × 480) changent de plus de 10 niveaux
+    tout = v.astype(np.int16)
+    run, best, deb, bdeb = 0, 0, 0, 0
+    for i in range(1, len(tout)):
+        if (np.abs(tout[i] - tout[i - 1]) > 10).sum() < 12:   # moins de 12 points changent nettement : image figée
+            if run == 0:
+                deb = i - 1
+            run += 1
+            if run > best:
+                best, bdeb = run, deb
+        else:
+            run = 0
+    ligne(f"Plus longue image figée (à partir de {bdeb / F:.2f} s)", round((best + 1) / F, 2), "≤ 1,5 s", (best + 1) / F <= 1.55)
     (ICI / "films" / metier / "lisible.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print("| Moment | Mesuré (s) | Règle | OK |\n|---|---|---|---|")
     for r in res:

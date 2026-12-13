@@ -83,16 +83,20 @@ def bougie(id_="bougie", style="", echelle=1.0):
       <rect x="137" y="128" width="6" height="22" rx="3" fill="#262019" transform="rotate(18 140 140)"/>
       <g id="{id_}-flamme"><circle cx="140" cy="140" r="58" fill="#FFE7A3" opacity=".42"/>
         <circle cx="140" cy="140" r="24" fill="#FFCF5C"/><circle cx="140" cy="140" r="11" fill="#FFF6D8"/></g>
-      <path id="{id_}-fumee" d="M146 132c16-22 -8-36 10-58s-4-34 6-52" stroke="#A9A298" stroke-width="5" fill="none" stroke-linecap="round" opacity="0"/>''',
+      <g id="{id_}-fumee" opacity="0"><path d="M146 132c22-24-12-40 12-66s-8-40 8-62" stroke="#8F877C" stroke-width="13" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M136 120c-18-20 10-34-8-56" stroke="#A39B90" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/></g>''',
                  sil=f"sil-{id_}", style=style, echelle=echelle)
 
 
-def serviette(id_, couleur="#FFFFFF", raie="#D9DFD2", style=""):
-    # serviette roulée, posée sur le flanc : un cylindre vu de dessus (rectangle aux bouts arrondis, deux liserés)
-    return objet(id_, 440, 150, f'''<defs><rect id="sil-{id_}" x="0" y="0" width="440" height="150" rx="40"/></defs>
-      <use href="#sil-{id_}" fill="{couleur}"/>
-      <rect x="40" y="0" width="14" height="150" fill="{raie}"/><rect x="386" y="0" width="14" height="150" fill="{raie}"/>
-      <path d="M0 58h440M0 96h440" stroke="#000" stroke-opacity=".05" stroke-width="10"/>''', sil=f"sil-{id_}", decor=True, style=style)
+def serviette(id_, couleur="#B7C3AE", dessous="#A3B09A", liseré="#EEF0E8", style=""):
+    # serviette PLIÉE en quatre vue de dessus (13/12, audit : la roulée faisait « masque ») : deux épaisseurs décalées,
+    # le coin du dessus replié (on voit l'envers, plus sombre), un seul liseré tissé près d'un bord
+    return objet(id_, 420, 280, f'''<defs><path id="sil-{id_}" d="M8 14h400v258H8z"/></defs>
+      <rect class="c" x="16" y="22" width="396" height="254" rx="8" fill="{dessous}"/>
+      <path class="c" d="M8 8h396v196l-70 70H8z" fill="{couleur}"/>
+      <path class="c" d="M404 204l-70 70v-70z" fill="{dessous}"/>
+      <rect x="8" y="30" width="396" height="16" fill="{liseré}" opacity=".85"/>
+      <path d="M8 120h396" stroke="#000" stroke-opacity=".06" stroke-width="4"/>''', sil=f"sil-{id_}", decor=True, style=style)
 
 
 def eucalyptus(id_, style=""):
@@ -102,12 +106,18 @@ def eucalyptus(id_, style=""):
 
 
 # ── coiffure ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-def miroir(id_="miroir", style=""):
-    return objet(id_, 300, 640, f'''<defs><path id="sil-{id_}" d="M10 200a140 190 0 1 0 280 0a140 190 0 1 0-280 0z M128 372h44v246a22 22 0 0 1-44 0z"/></defs>
-      <rect class="c" x="128" y="372" width="44" height="262" rx="22" fill="#262019"/>
-      <ellipse class="c" cx="150" cy="200" rx="140" ry="190" fill="#262019"/>
-      <ellipse cx="150" cy="200" rx="122" ry="172" fill="#D9E1E4"/>
-      <path d="M70 120Q140 40 210 70L120 330Q60 260 70 120Z" fill="#F3F6F7" opacity=".75"/>''', sil=f"sil-{id_}", style=style)
+def seche_cheveux(id_="seche", style=""):
+    # sèche-cheveux posé sur le flanc, vu de dessus : corps, grille arrière, concentrateur, poignée, câble
+    return objet(id_, 520, 470, f'''<defs><path id="sil-{id_}" d="M40 40h300l120 30v80l-120 30H40a70 70 0 0 1 0-140z"/></defs>
+      <path class="c" d="M170 170h90v250a24 24 0 0 1-24 24h-42a24 24 0 0 1-24-24z" fill="#2B2621"/>
+      <path d="M215 444c0 20 60 6 110 20" stroke="#2B2621" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path class="c" d="M40 40h300v140H40a70 70 0 0 1 0-140z" fill="#2F2A25"/>
+      <path class="c" d="M338 52l130 28v60l-130 28z" fill="#5C5853"/>
+      <rect x="456" y="78" width="12" height="64" rx="4" fill="#3E3A35"/>
+      <ellipse cx="44" cy="110" rx="26" ry="58" fill="#46403A"/>
+      <path d="M32 70v80M44 62v96M56 70v80" stroke="#2B2621" stroke-width="5"/>
+      <rect x="196" y="230" width="38" height="70" rx="12" fill="#C9C2B6"/>
+      <path d="M90 62h220" stroke="#4A433C" stroke-width="8" stroke-linecap="round"/>''', sil=f"sil-{id_}", style=style)
 
 
 def ciseaux(id_="ciseaux", style=""):
@@ -125,9 +135,11 @@ def peigne(id_, style=""):
     return objet(id_, 560, 92, f'<rect class="c" x="0" y="0" width="560" height="34" rx="10" fill="#262019"/>{dents}', decor=True, style=style)
 
 
-def pince(id_, style=""):
-    return objet(id_, 300, 60, '''<path class="c" d="M0 30Q20 6 120 10L300 24L300 36L120 50Q20 54 0 30Z" fill="#2E2A26"/>
-      <rect x="110" y="14" width="40" height="32" rx="6" fill="#9A9EA2"/>''', decor=True, style=style)
+def brosse_ronde(id_, style=""):
+    poils = "".join(f'<circle cx="{40 + 16 * (k % 15)}" cy="{24 + 18 * (k // 15)}" r="4" fill="#3A332C"/>' for k in range(45))
+    return objet(id_, 560, 100, f'''<rect class="c" x="20" y="10" width="270" height="80" rx="30" fill="#7A6450"/>{poils}
+      <rect class="c" x="286" y="34" width="260" height="32" rx="16" fill="#2B2621"/>
+      <circle cx="528" cy="50" r="7" fill="#7A6450"/>''', decor=True, style=style)
 
 
 # ── barbier ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -146,6 +158,15 @@ def tondeuse(id_="tondeuse", style=""):
       <rect class="c" x="16" y="24" width="178" height="104" rx="18" fill="#8A8F94"/>{dents}
       <rect class="c" x="88" y="230" width="34" height="70" rx="17" fill="#C9A24A"/>
       <path d="M56 160V500" stroke="#46403A" stroke-width="10" stroke-linecap="round"/>''', sil=f"sil-{id_}", style=style)
+
+
+def bol_mousse(id_, style=""):
+    # bol à raser en bois vu de dessus, la mousse blanche dedans
+    return objet(id_, 260, 260, '''<circle class="c" cx="130" cy="130" r="124" fill="#8A5A3B"/>
+      <circle cx="130" cy="130" r="104" fill="#6E4630"/>
+      <path class="c" d="M58 132c0-40 34-70 74-66c38 4 68 30 64 68c-4 36-34 60-72 58c-38-2-66-26-66-60z" fill="#FBFAF7"/>
+      <path d="M92 120c16-18 46-20 62-4M96 150c20 10 44 8 58-6" stroke="#E2DED6" stroke-width="7" fill="none" stroke-linecap="round"/>''',
+                 decor=True, style=style)
 
 
 def blaireau(id_, style=""):
@@ -192,6 +213,12 @@ def ecrou(id_, style=""):
       <circle cx="60" cy="60" r="18" fill="none" stroke="#8E9398" stroke-width="5"/>''', decor=True, style=style)
 
 
+def boulon(id_, style=""):
+    filets = "".join(f'<path d="M{96 + 14 * k} 34v32" stroke="#8E9398" stroke-width="4"/>' for k in range(12))
+    return objet(id_, 280, 100, f'''<path class="c" d="M8 26h70l12 24-12 24H8L0 50z" fill="#A9AEB3"/>
+      <rect class="c" x="86" y="34" width="180" height="32" rx="6" fill="#BFC3C7"/>{filets}''', decor=True, style=style)
+
+
 def cle_allen(id_, style=""):
     return objet(id_, 300, 120, '<path class="c" d="M14 20h240a32 32 0 0 1 32 32v54h-26V56a10 10 0 0 0-10-10H14z" fill="#3A3F44"/>', decor=True, style=style)
 
@@ -200,6 +227,8 @@ def cle_allen(id_, style=""):
 # Les positions sont en coordonnées d'écran du poste (le poste est à y + 1600 sur la table). JS : chaîne qui reçoit
 # A, B (instants) et utilise tl, apas, pose(), PAS. Sons : (décalage, nom, genre) relatifs à A ou B.
 POSTES = {
+    # 13/12 (audit) : les gestes A et B tombent quand la légende est posée (jamais de papier à pas à côté d'un texte
+    # qui s'anime) ; grands déplacements à 30 i/s, petits gestes à pas (≤ 60 px par image tenue)
     "onglerie": dict(
         html=nuancier(style="left:90px;top:2140px") + flacon(style="left:770px;top:2330px"),
         js='''  const ANG = %s, PIV = "320 470";
@@ -207,67 +236,69 @@ POSTES = {
   tl.set("#cap4-in", { y: 0 }, 0);
   tl.fromTo("#cap4-in", { y: 0 }, { y: -46, duration: 0.4, ease: apas("back.out(1.4)", 0.4), immediateRender: false }, A);
   pose("#flacon", A + 0.47, 420, 160, 10, 12);
+  // au B l'éventail se resserre à moitié (refermé tout à fait, il faisait « sucette »), à 30 i/s
   tl.fromTo("#cap4-in", { y: -46 }, { y: 0, duration: 0.27, ease: apas("power2.in", 0.27), immediateRender: false }, B);
-  ANG.forEach((a, k) => tl.fromTo("#cap" + k, { rotation: a }, { rotation: a * 0.06, svgOrigin: PIV, duration: 0.6, ease: apas("back.out(1.2)", 0.6), immediateRender: false }, B + 0.2));''' % ANGLES,
-        sons=[("A", 0.0, "objet", "capsule"), ("A", 0.52, "objet", "papier"), ("A", 0.86, "tape", "verre"),
-              ("B", 0.2, "papier", "part"), ("B", 0.79, "tape", "pose")],
+  ANG.forEach((a, k) => tl.fromTo("#cap" + k, { rotation: a }, { rotation: a * 0.45, svgOrigin: PIV, duration: 0.6, ease: "power2.inOut", immediateRender: false }, B + 0.2));''' % ANGLES,
+        sons=[("A", 0.0, "objet", "capsule"), ("A", 0.52, "objet", "papier"), ("A", 1.01, "tape", "verre"),
+              ("B", 0.2, "papier", "part")],
         decor=lambda n: [lime(f"lime-{n}a", "left:150px;top:{Y0}px;transform:rotate(-9deg)"),
                          coton(f"coton-{n}a", "left:700px;top:{Y1}px"), coton(f"coton-{n}b", "left:820px;top:{Y2}px")],
         apercu=[nuancier("ap-nuancier"), flacon("ap-flacon"), lime("ap-lime"), coton("ap-coton")],
     ),
     "institut": dict(
         html=bougie(style="left:560px;top:2180px", echelle=1.3) + galets(style="left:110px;top:2520px", echelle=1.4),
-        js='''  // la flamme vit (à pas : un halo qui respire), les galets chauds sont posés ; au B, on souffle la bougie
-  for (let k = 0; P0 + k * PAS < B; k++) tl.set("#bougie-flamme", { scale: 1 + 0.05 * Math.sin(k * 1.9) + 0.03 * Math.sin(k * 4.3), svgOrigin: "140 140" }, P0 + k * PAS);
+        js='''  // la flamme vit (halo qui respire, 30 i/s) ; les pierres chaudes sont posées ; au B on souffle la bougie : la fumée
+  // monte en deux filets et se dissipe (à pas : petit mouvement)
+  for (let k = 0; P0 + k / 30 < B; k++) tl.set("#bougie-flamme", { scale: 1 + 0.05 * Math.sin(k * 0.95) + 0.03 * Math.sin(k * 2.2), svgOrigin: "140 140" }, P0 + k / 30);
   pose("#galets", A, -380, 120, -6, -10);
   tl.set("#bougie-flamme", { autoAlpha: 1 }, 0);
   tl.set("#bougie-flamme", { autoAlpha: 0 }, B + 0.13);
-  tl.fromTo("#bougie-fumee", { opacity: 0, y: 0 }, { opacity: 0.8, y: -6, duration: 0.2, ease: apas("power1.out", 0.2), immediateRender: false }, B + 0.13);
-  tl.fromTo("#bougie-fumee", { opacity: 0.8, y: -6 }, { opacity: 0, y: -40, duration: 1.0, ease: apas("power1.in", 1.0), immediateRender: false }, B + 0.4);''',
-        sons=[("A", 0.0, "papier", "papier"), ("A", 0.39, "tape", "pose"), ("B", 0.0, "souffle", "souffle_geste")],
-        decor=lambda n: [serviette(f"serv-{n}", style="left:120px;top:{Y0}px;transform:rotate(-6deg)"),
+  tl.fromTo("#bougie-fumee", { opacity: 0, y: 0 }, { opacity: 1, y: -10, duration: 0.2, ease: apas("power1.out", 0.2), immediateRender: false }, B + 0.13);
+  tl.fromTo("#bougie-fumee", { opacity: 1, y: -10 }, { opacity: 0, y: -46, duration: 0.8, ease: apas("power1.in", 0.8), immediateRender: false }, B + 0.4);''',
+        sons=[("A", 0.05, "papier", "papier"), ("A", 0.54, "tape", "pose"), ("B", 0.0, "souffle", "souffle_geste")],
+        decor=lambda n: [serviette(f"serv-{n}", style="left:110px;top:{Y0}px;transform:rotate(-6deg) scale(.85)"),
                          eucalyptus(f"euca-{n}", style="left:560px;top:{Y1}px;transform:rotate(14deg)")],
         apercu=[bougie("ap-bougie"), galets("ap-galets"), serviette("ap-serv"), eucalyptus("ap-euca")],
     ),
     "coiffure": dict(
-        html=miroir(style="left:170px;top:2120px") + ciseaux(style="left:640px;top:2150px"),
+        html=seche_cheveux(style="left:110px;top:2180px") + ciseaux(style="left:690px;top:2150px"),
         js='''  tl.set("#ciseaux", { rotation: 14 }, 0);
   tl.set("#ciseaux-a", { rotation: 12, svgOrigin: "110 330" }, 0);
   tl.set("#ciseaux-b", { rotation: -12, svgOrigin: "110 330" }, 0);
-  pose("#miroir", A, -420, 220, -18, -12);
-  tl.fromTo("#ciseaux-a", { rotation: 12 }, { rotation: 1, svgOrigin: "110 330", duration: 0.2, ease: apas("power2.in", 0.2), immediateRender: false }, B);
-  tl.fromTo("#ciseaux-b", { rotation: -12 }, { rotation: -1, svgOrigin: "110 330", duration: 0.2, ease: apas("power2.in", 0.2), immediateRender: false }, B);''',
-        sons=[("A", 0.0, "papier", "papier"), ("A", 0.39, "tape", "pose"), ("B", 0.13, "ciseaux", "ciseaux")],
-        decor=lambda n: [peigne(f"peigne-{n}", style="left:140px;top:{Y0}px;transform:rotate(-7deg)"),
-                         pince(f"pince-{n}a", style="left:640px;top:{Y1}px;transform:rotate(18deg)"),
-                         pince(f"pince-{n}b", style="left:680px;top:{Y2}px;transform:rotate(4deg)")],
-        apercu=[miroir("ap-miroir"), ciseaux("ap-ciseaux"), peigne("ap-peigne"), pince("ap-pince")],
+  // A : le sèche-cheveux se tait et il est posé ; B : les ciseaux se ferment (30 i/s, coupe)
+  pose("#seche", A, -460, 200, -8, -14);
+  tl.fromTo("#ciseaux-a", { rotation: 12 }, { rotation: 1, svgOrigin: "110 330", duration: 0.18, ease: "power2.in", immediateRender: false }, B);
+  tl.fromTo("#ciseaux-b", { rotation: -12 }, { rotation: -1, svgOrigin: "110 330", duration: 0.18, ease: "power2.in", immediateRender: false }, B);''',
+        sons=[("A", 0.0, "seche", "seche"), ("A", 0.54, "tape", "pose"), ("B", 0.13, "ciseaux", "ciseaux")],
+        decor=lambda n: [peigne(f"peigne-{n}", style="left:40px;top:{Y0}px;transform:rotate(-7deg) scale(.85)"),
+                         brosse_ronde(f"brosse-{n}", style="left:640px;top:{Y1}px;transform:rotate(78deg) scale(.7)")],
+        apercu=[seche_cheveux("ap-seche"), ciseaux("ap-ciseaux"), peigne("ap-peigne"), brosse_ronde("ap-brosse")],
     ),
     "barbier": dict(
         html=tondeuse(style="left:170px;top:2130px") + rasoir(style="left:330px;top:2700px;transform:scale(.8)"),
         js='''  tl.set("#tondeuse", { rotation: -10 }, 0);
   tl.set("#rasoir", { rotation: -24, scale: 0.8 }, 0);
-  // la tondeuse tourne (elle vibre, à pas) puis s'arrête ; au B, le rasoir se replie dans son manche
+  // A : la tondeuse tourne (elle vibre, petits pas) puis s'arrête ; B : le rasoir se replie dans son manche (30 i/s)
   for (let k = 0; k * PAS < 0.9; k++) tl.set("#tondeuse", { x: (k % 2 ? 2.5 : -2.5), y: (k % 3 - 1) * 1.5 }, A + k * PAS);
   tl.set("#tondeuse", { x: 0, y: 0 }, A + 0.93);
   tl.set("#rasoir-lame", { rotation: 0, svgOrigin: "318 70" }, 0);
-  tl.fromTo("#rasoir-lame", { rotation: 0 }, { rotation: 178, svgOrigin: "318 70", duration: 0.53, ease: apas("power2.inOut", 0.53), immediateRender: false }, B);''',
-        sons=[("A", 0.0, "tondeuse", "tondeuse"), ("B", 0.0, "papier", "part"), ("B", 0.5, "clic", "clic")],
-        decor=lambda n: [peigne(f"peigne-b{n}", style="left:110px;top:{Y0}px;transform:rotate(-10deg) scale(.85)"),
-                         serviette(f"serv-{n}", couleur="#F7F5F0", raie="#C9BBA4", style="left:520px;top:{Y1}px;transform:rotate(10deg)")],
-        apercu=[tondeuse("ap-tondeuse"), rasoir("ap-rasoir"), blaireau("ap-blai"), serviette("ap-serv2", couleur="#F7F5F0", raie="#C9BBA4")],
+  tl.fromTo("#rasoir-lame", { rotation: 0 }, { rotation: 178, svgOrigin: "318 70", duration: 0.5, ease: "power2.inOut", immediateRender: false }, B);''',
+        sons=[("A", 0.0, "tondeuse", "tondeuse"), ("B", 0.0, "papier", "part"), ("B", 0.47, "clic", "clic")],
+        decor=lambda n: [bol_mousse(f"bol-{n}", style="left:140px;top:{Y0}px"),
+                         serviette(f"serv-{n}", couleur="#B9AEA2", dessous="#A39788", liseré="#EDE6DC", style="left:470px;top:{Y1}px;transform:rotate(9deg) scale(.85)")],
+        apercu=[tondeuse("ap-tondeuse"), rasoir("ap-rasoir"), bol_mousse("ap-bol"), serviette("ap-serv2", couleur="#B9AEA2", dessous="#A39788", liseré="#EDE6DC")],
     ),
     "garage": dict(
         html=planchette(style="left:130px;top:2120px") + cle_plate(style="left:400px;top:2560px"),
         js='''  tl.set("#planchette", { rotation: -4 }, 0);
   pose("#cle", A, 420, 160, -58, -14);
-  // au B : la réparation est cochée sur le bon (le trait se dessine à pas)
+  // au B : la réparation est cochée sur le bon (le trait se dessine à pas : petit geste)
   tl.set("#planchette-coche", { strokeDashoffset: 190 }, 0);
   tl.fromTo("#planchette-coche", { strokeDashoffset: 190 }, { strokeDashoffset: 0, duration: 0.4, ease: apas("power1.inOut", 0.4), immediateRender: false }, B);''',
-        sons=[("A", 0.0, "papier", "papier"), ("A", 0.39, "metal", "verre"), ("B", 0.0, "stylo", "stylo")],
+        sons=[("A", 0.05, "papier", "papier"), ("A", 0.54, "metal", "verre"), ("B", 0.0, "stylo", "stylo")],
         decor=lambda n: [ecrou(f"ecrou-{n}a", style="left:180px;top:{Y0}px;transform:rotate(12deg)"),
                          ecrou(f"ecrou-{n}b", style="left:330px;top:{Y1}px;transform:rotate(-20deg)"),
-                         cle_allen(f"allen-{n}", style="left:600px;top:{Y2}px;transform:rotate(-14deg)")],
-        apercu=[planchette("ap-planchette"), cle_plate("ap-cle"), cles("ap-cles"), ecrou("ap-ecrou"), cle_allen("ap-allen")],
+                         boulon(f"boulon-{n}", style="left:580px;top:{Y2}px;transform:rotate(-14deg)")],
+        apercu=[planchette("ap-planchette"), cle_plate("ap-cle"), cles("ap-cles"), ecrou("ap-ecrou"), boulon("ap-boulon")],
     ),
 }

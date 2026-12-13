@@ -113,6 +113,7 @@ def banc(statique):
             pg.evaluate("document.querySelector('button[type=submit]').disabled = true")   # numéro vide : bouton inactif
             if sans:
                 pg.evaluate("document.querySelector('#pre').setAttribute('placeholder', '')")
+                pg.evaluate("document.querySelector('#tel').setAttribute('placeholder', '')")   # 06 12 34 56 78 : hors tranche fictive
             pg.wait_for_timeout(300)
             f = BANC / f"{cle}.png"
             pg.locator("form").screenshot(path=str(f))
@@ -164,15 +165,22 @@ def main():
         return im.crop((B, B, im.width - B, im.height - B))
     # 12/12 (consigne du coordinateur) : le texte d'exemple « Julie » ne se lit jamais. Pendant la frappe du numéro,
     # champ prénom vide SANS exemple ; après l'envoi, l'état « C’est noté » garde le numéro et « Inès ».
-    etats = [monte(f"saisie-{n:02d}.png", ("vide-sans-exemple", 0)) for n in range(15)]
-    etats += [monte("saisie-20.png", ("ines", k)) for k in range(1, len(PRENOM) + 1)]
-    etats += [monte("saisie-pleine.png", ("ines", "pleine")), monte("saisie-presse.png", ("ines", "pleine"))]
-    # bande du champ numéro : lignes où saisie-00 (vide) et saisie-14 (numéro tapé, champ actif) diffèrent, au-dessus
-    # du prénom ; dans l'état envoyé, numéro et prénom viennent du banc « Inès, rempli, aucun champ actif »
     z = np.asarray(ouvre(REEL / "saisie-00.png"), np.int16)
     d14 = np.where(np.abs(z - np.asarray(ouvre(REEL / "saisie-14.png"), np.int16)).max(axis=(1, 2)) > 8)[0]
     d14 = d14[d14 < b0 - 4]
     n0, n1 = int(d14.min()) - 4, int(d14.max()) + 5
+    etats = [monte(f"saisie-{n:02d}.png", ("vide-sans-exemple", 0)) for n in range(15)]
+    # état 0 (carte vide) : le champ numéro aussi sans texte d'exemple
+    e0 = np.asarray(ouvre(REEL / "saisie-00.png")).copy()
+    vs = np.asarray(ouvre(r[("vide-sans-exemple", 0)]))
+    e0[n0:n1] = vs[n0:n1]
+    e0[b0:b1] = vs[b0:b1]
+    im0 = Image.fromarray(e0)
+    etats[0] = im0.crop((B, B, im0.width - B, im0.height - B))
+    etats += [monte("saisie-20.png", ("ines", k)) for k in range(1, len(PRENOM) + 1)]
+    etats += [monte("saisie-pleine.png", ("ines", "pleine")), monte("saisie-presse.png", ("ines", "pleine"))]
+    # bande du champ numéro : lignes où saisie-00 (vide) et saisie-14 (numéro tapé, champ actif) diffèrent, au-dessus
+    # du prénom ; dans l'état envoyé, numéro et prénom viennent du banc « Inès, rempli, aucun champ actif »
     note = np.asarray(ouvre(REEL / "saisie-note.png")).copy()
     pl = np.asarray(ouvre(r[("ines", "pleine")]))
     note[n0:n1] = pl[n0:n1]

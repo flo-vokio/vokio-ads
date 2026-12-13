@@ -30,9 +30,9 @@ SR = labo.SR
 CACHE = Path("/opt/vokio-ads/videos/showcase/son/cache")
 MUSIQUE = Path("/opt/vokio-ads/videos/reputation/ticket/son/lit-1.wav")
 BPM, PHASE, DEBUT, SAUT_DE, ACCORD = 96, 0.011, 12, 36, 41
-ECARTS = dict(touche=0.0, toucher=2.0, clic=4.0, notif=3.0, logo=0.0, tic=-1.0, tic_fin=3.0, verre=5.0, papier=8.5,
+ECARTS = dict(touche=1.5, toucher=2.0, clic=4.0, notif=3.0, logo=0.0, tic=-1.0, tic_fin=3.0, verre=5.0, papier=8.5,
               pose=4.0, part=7.5, souffle=-1.0, capsule=7.5, ticket=5.0, tel=3.0, souffle_geste=6.0, ciseaux=4.0,
-              tondeuse=2.0, stylo=6.0, cles=4.0)
+              tondeuse=2.0, stylo=6.0, cles=4.0, seche=3.0, moteur=10.0)
 DUCK_DB = 5.0
 
 
@@ -58,6 +58,34 @@ def tondeuse(duree=0.9):
     env = np.minimum(1, t / 0.04) * np.where(t > duree - 0.15, np.clip((duree - t) / 0.15, 0, 1), 1)
     s = np.convolve(s * env, np.ones(6) / 6, "same")
     return B.normal(np.stack([s, s], 1))
+
+
+def moteur():
+    """Voiture qui démarre et s'éloigne (synthèse, 13/12) : démarreur (trois tours, bruit filtré modulé à 11 Hz),
+    le moteur prend (allumage ~26 Hz et harmoniques, bruit de combustion), un coup d'accélérateur, puis il s'éloigne
+    (niveau qui baisse, aigus qui tombent) ; 2,4 s."""
+    sr = SR
+    t = np.arange(int(2.4 * sr)) / sr
+    g = np.random.default_rng(17)
+    bruit = g.standard_normal(len(t))
+    # démarreur 0-0,5 s : grondement mécanique pulsé
+    dem = np.convolve(bruit, np.ones(30) / 30, "same") * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 11 * t)))
+    dem *= np.where(t < 0.5, np.minimum(1, t / 0.03), 0) * 1.6
+    # moteur : fréquence d'allumage qui monte (coup d'accélérateur) puis se pose au ralenti
+    f = np.where(t < 0.5, 0, 26 + 22 * np.exp(-((t - 0.95) / 0.22) ** 2))
+    ph = 2 * np.pi * np.cumsum(f) / sr
+    mot = sum(a * np.sin(k * ph) for k, a in ((1, 1.0), (2, 0.6), (3, 0.45), (4, 0.3), (6, 0.15)))
+    mot += 0.35 * np.convolve(bruit, np.ones(12) / 12, "same") * (0.6 + 0.4 * np.sin(ph))
+    env = np.where(t < 0.5, 0, np.minimum(1, (t - 0.5) / 0.06)) * np.where(t > 1.3, np.exp(-(t - 1.3) / 0.45), 1)
+    s = dem + mot * env
+    # éloignement : passe-bas qui se referme (moyenne glissante plus longue en fin)
+    out = s.copy()
+    for k, (a, b) in enumerate(((1.3, 1.7), (1.7, 2.4))):
+        i, j = int(a * sr), int(b * sr)
+        out[i:j] = np.convolve(s, np.ones(6 + 10 * k) / (6 + 10 * k), "same")[i:j]
+    n = int(0.05 * sr)
+    out[-n:] *= np.linspace(1, 0, n)
+    return B.normal(np.stack([out, out * 0.96], 1))
 
 
 def cles_son():
@@ -123,7 +151,12 @@ def fabriquer(metier):
              souffle=prise("sfx-7017ae2169bab3.wav"), ticket=prise("sfx-52d255ea48e357.wav"),
              touche=prise("sfx-6ccc6f5de6ac5b.wav"), clic=prise("sfx-bc74c7df3e870c.wav"),
              ciseaux=prise("sfx-eb1875baa36317.wav"), stylo=prise("sfx-prise1-e01d4a0b99b50d.wav")[:int(0.45 * SR)],
-             tondeuse=tondeuse(), cles=cles_son())
+             tondeuse=tondeuse(), cles=cles_son(), moteur=moteur())
+    # sèche-cheveux qui se tait : la fin de la prise du cache (souffle établi), coupée en 0,35 s
+    sc = prise("sfx-ea93e1c3279510.wav")
+    sc = sc[int(2.6 * SR):int(3.3 * SR)].copy()
+    sc[-int(0.35 * SR):] *= np.linspace(1, 0, int(0.35 * SR))[:, None] ** 2
+    S["seche"] = B.normal(sc)
     # une clé plate posée sur l'établi : le contact sourd + un tintement d'acier court
     ting = np.stack([labo.cloche(2400, 0.3, brillance=0.5, decroissance=16)] * 2, 1)
     metal = np.zeros((max(len(S["tape"]), len(ting)), 2))
@@ -160,6 +193,8 @@ def fabriquer(metier):
         poser(S["touche"], T["prenom"] + T["pas_prenom"] * n, "touche", 0.12 if n % 2 else -0.12, duck=False)
     poser(S["cles"] if F["ticket"] is None else S["ticket"], T["ticket"] + 0.02, "cles" if F["ticket"] is None else "ticket", 0.3)
     poser(S["clic"], T["presse"], "clic")
+    if F["ticket"] is None:                    # garage : le client repart, la voiture démarre et s'éloigne
+        poser(S["moteur"], T["ticket"] + 0.45, "moteur", -0.2)
     reprise(T["carte_reprise"], -0.3)
     # le SMS
     poser(S["tel"][:int(0.6 * SR)], T["tel"] + 0.05, "tel")
