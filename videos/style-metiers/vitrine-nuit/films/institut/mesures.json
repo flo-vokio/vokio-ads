@@ -1,8 +1,8 @@
 {
  "metier": "institut",
  "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit/institut.mp4",
- "images": 819,
- "duree_s": 27.3,
+ "images": 805,
+ "duree_s": 26.83,
  "textes": [
   {
    "texte": "accroche",
@@ -38,9 +38,9 @@
   },
   {
    "texte": "phrase 4 (2 lignes)",
-   "de": 10.53,
-   "a": 12.43,
-   "lisible_s": 1.9,
+   "de": 10.43,
+   "a": 12.17,
+   "lisible_s": 1.73,
    "regle_s": 1.6,
    "ok": true
   },
@@ -62,16 +62,16 @@
   },
   {
    "texte": "résultat : chiffre final + en 2 mois.",
-   "de": 21.43,
-   "a": 23.43,
-   "lisible_s": 2.0,
+   "de": 21.2,
+   "a": 22.97,
+   "lisible_s": 1.77,
    "regle_s": 1.6,
    "ok": true
   },
   {
    "texte": "fin : wordmark, Réputation, prix, adresse",
-   "de": 24.73,
-   "a": 27.3,
+   "de": 24.27,
+   "a": 26.83,
    "lisible_s": 2.57,
    "regle_s": 2.5,
    "ok": true

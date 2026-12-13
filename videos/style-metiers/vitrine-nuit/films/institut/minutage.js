@@ -27,7 +27,7 @@ window.MINUTAGE = /*JSON*/{
  },
  "comptoir": {
   "entre": 9.97,
-  "legende": 10.07,
+  "legende": 9.97,
   "numero": 10.42,
   "pas": 0.06,
   "prenom": 11.32,
@@ -37,7 +37,7 @@ window.MINUTAGE = /*JSON*/{
   "presse": 12.01,
   "grandit": 12.13,
   "note": 12.35,
-  "legende_sortie": 12.3,
+  "legende_sortie": 12.08,
   "zoom": 12.35,
   "sortie": 13.9
  },
@@ -71,24 +71,24 @@ window.MINUTAGE = /*JSON*/{
   "allume": 18.9,
   "legende": 19.2,
   "compte": 19.45,
-  "compte_fin": 21.15,
+  "compte_fin": 21.25,
   "de": 20,
   "a": 48,
-  "mois": 21.17,
+  "mois": 20.9,
   "lampe2": 19.85,
-  "sortie": 23.27,
+  "sortie": 22.8,
   "bascule": null,
   "n_bascule": null
  },
  "fin": {
-  "pousse": 23.63,
-  "pousse_fin": 24.33,
-  "eclat": 23.88,
-  "mot": 24.23,
-  "ivoire": 24.53,
-  "sous": 24.33,
-  "prix": 24.43,
-  "site": 24.53
+  "pousse": 23.16,
+  "pousse_fin": 23.86,
+  "eclat": 23.41,
+  "mot": 23.76,
+  "ivoire": 24.06,
+  "sous": 23.86,
+  "prix": 23.96,
+  "site": 24.06
  },
- "duree": 27.31
+ "duree": 26.84
 }/*FIN*/;
