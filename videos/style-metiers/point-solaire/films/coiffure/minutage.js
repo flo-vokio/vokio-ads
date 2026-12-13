@@ -21,7 +21,7 @@
   const lecture = n => Math.min(2.4, Math.max(1.2, 0.25 * n + 0.6));
   const T = {
     duree: null, entree: { pas: 0, d: 0.3 },   // une phrase entre d'un bloc, en fondu (0,3 s), jamais de mot seul
-    acc: {}, vois: {}, salon: { cam: -920 }, geste: { pas: 0.045, pas_prenom: 0.07 }, deux: {}, tel: {}, cpt: {}, fin: {},
+    acc: {}, vois: {}, salon: { cam: -920 }, geste: { pas: 0.04, pas_prenom: 0.06 }, deux: {}, tel: {}, cpt: {}, fin: {},
   };
   const LU = {};                               // durées lisibles prévues (journal, contrôles)
   const VIS = T.entree.d;
@@ -47,6 +47,13 @@
   const angleHeure = t => 321 + 60 * tours(t);
   const bout = t => { const a = angleMin(t) * Math.PI / 180; return [H0.cx + H0.rp * Math.sin(a), H0.cy - H0.rp * Math.cos(a)]; };
 
+  // léger rapprochement de la caméra sur l'iPhone entre l'arrivée de la bulle et le toucher du lien (1 → 1,04, autour
+  // du centre de la bulle) ; gardé ensuite. Les positions du point dans l'écran suivent le même rapprochement.
+  const ZOOM = 0.04;
+  const zoomTel = t => (T.tel.bulle == null || T.tel.toucher == null) ? 1 :
+    1 + ZOOM * lisse((t - T.tel.bulle) / (T.tel.toucher - T.tel.bulle));
+  const zoomO = () => [A.bulle.x + A.bulle.w / 2, A.bulle.y + A.bulle.h / 2];
+  const zoomP = (p, t) => { const z = zoomTel(t), o = zoomO(); return [o[0] + (p[0] - o[0]) * z, o[1] + (p[1] - o[1]) * z]; };
   const ANC = {
     accPt: () => [A.acc_pt.x + 10 + R, A.acc_pt.y - R],
     acc13: () => posee(A.acc_13, A.acc_b2.y),
@@ -57,8 +64,10 @@
     numPt: () => [A.d_pt.x + 8 + R, A.d_pt.y - R],
     bout: t => bout(t),
     bulle: () => [A.bulle.x - 4, A.bulle.y + A.bulle.h + 6],     // sous la queue de la bulle : il ne cache aucune lettre
-    lien: () => [A.lien.x + A.lien.w * 0.55, A.lien.y + A.lien.h * 0.5],
-    etoile5: () => [A.etoile5.x, A.etoile5.y],
+    note: () => [870, 760 - R],                                   // bord haut, à droite, de la ligne « C’est noté » (hors texte)
+    lien: t => zoomP([A.lien.x + A.lien.w * 0.55, A.lien.y + A.lien.h * 0.5], t),
+    etoile5: t => zoomP([A.etoile5.x, A.etoile5.y], t),
+    attente: t => zoomP([A.etoile5.x - 40, A.etoile5.y - 74], t),   // au-dessus des étoiles, hors de tout texte
     cpt: () => posee(A.c_nb, A.c_b.y),
     motPt: () => [A.mot_pt.x + A.mot_pt.w / 2, A.mot_pt.y + A.mot_pt.h / 2],
   };
@@ -94,13 +103,13 @@
 
   // ── A · accroche : il se laisse tomber du bout de « étoiles » sur la ligne de « avis. », rebondit, puis bondit
   //    entre les deux lignes (sans toucher une lettre) et se pose sur le nombre d'avis ──
-  tenir(0.45);
+  tenir(0.3);
   ev("acc_saut", t); saut(ANC.accSol, 6, { nom: "pose" }); ev("acc_sol", t);
   rebond(26); rebond(7);
   tenir(t + 0.08);
   ev("acc_saut2", t); saut(ANC.acc13, 16, { nom: "pose" }); ev("acc_pose", t);
   rebond(16); rebond(5);
-  T.acc.sortie = Math.max(1.6, t + 0.15);
+  T.acc.sortie = Math.max(1.6, t + 0.1);
   LU.accroche = T.acc.sortie;
 
   // ── B · la voisine : fiche ; il pèse sur le chiffre du concurrent, revient ; « Devinez… » en 3e ligne ; échange ──
@@ -115,7 +124,7 @@
   tenir(t + 0.05);
   ev("retour_saut", t); saut(ANC.g13, 50, { nom: "pose" }); ev("retour", t);
   rebond(8);
-  T.vois.p2 = T.vois.p1 + 1.1;
+  T.vois.p2 = T.vois.p1 + VIS + 1.6;    // audit série : « La voisine… » seule et lisible 1,6 s avant « Devinez »
   T.vois.echange = Math.max(T.vois.p2 + VIS + 0.3, t + 0.08);
   T.vois.sortie = Math.max(T.vois.p1 + VIS + lecture(mots(ME.v1)), T.vois.p2 + VIS + lecture(mots(ME.v2)), T.vois.echange + 0.6);
   LU.v1 = T.vois.sortie - T.vois.p1 - VIS; LU.v2 = T.vois.sortie - T.vois.p2 - VIS;
@@ -127,12 +136,12 @@
   ev("salon_saut", t); saut(ANC.table, 140, { nom: "pose" }); ev("salon_pose", t);
   rebond(26); rebond(8);
   T.salon.depart = Math.max(T.salon.dessin + 0.8, t + 0.2);
-  T.salon.cam0 = T.salon.depart + 0.35; T.salon.cam1 = T.salon.cam0 + 0.7;
+  T.salon.cam0 = T.salon.depart + 0.75; T.salon.cam1 = T.salon.cam0 + 0.7;   // le signe du départ vu 0,75 s avant la caméra
   T.salon.ouvre = T.salon.cam0 + 0.45; T.salon.ferme0 = T.salon.ouvre + 0.4; T.salon.ferme1 = T.salon.ferme0 + 0.26;
-  T.salon.p2 = T.salon.cam0 + 0.05;
+  T.salon.p2 = T.salon.depart + 0.1;    // « Elles oublient de le dire. » arrive avec le départ de la cliente
   tenir(T.salon.cam0 + 0.08);
   {
-    const x0 = 775, bord = 840, d = bord - x0, tr = 0.18, v0 = 2 * d / tr;   // vitesse au bord
+    const x0 = 775, bord = 840, d = bord - x0, tr = 0.14, v0 = 2 * d / tr;   // vitesse au bord
     const t0 = t;
     const pts = [];                  // morceaux : {t0, t1, f(τ) → [xm, ym]}
     pts.push({ t0, t1: t0 + tr, f: s => [x0 + d * (s / tr) ** 2, TABLE] });
@@ -153,7 +162,7 @@
     ev("roule_sol", tc); ev("seuil", tc + tarr);
     ev("salon_quitte_table", t0 + tr);
     T.salon.sortie = Math.max(T.salon.p1 + VIS + lecture(mots(ME.p3[0])), T.salon.p2 + VIS + lecture(mots(ME.p3[1])),
-                              T.salon.ferme1 + 0.6, tc + tarr + 0.3);
+                              T.salon.ferme1 + 0.45, tc + tarr + 0.25);
     LU.c1 = T.salon.sortie - T.salon.p1 - VIS; LU.c2 = T.salon.sortie - T.salon.p2 - VIS;
     const fin = T.salon.sortie + 0.05;
     pts.push({ t0: tc + tarr, t1: fin, f: () => [xr, sol] });
@@ -166,14 +175,18 @@
 
   // ── D · le geste : il bondit jusqu'à la fin de « son numéro » et devient son point final ; saisie ; « C’est noté » ──
   const g = T.geste, L = [...ME.prenom].length;
-  g.p = T.salon.sortie + 0.32; g.carte = g.p + 0.05; g.numero = g.p + 0.4;
-  g.prenom = g.numero + g.pas * 13 + 0.1; g.pleine = g.prenom + g.pas_prenom * (L - 1) + 0.12;
-  g.presse = g.pleine + 0.15; g.note = g.presse + 0.15; g.n_prenom = L;
+  g.p = T.salon.sortie + 0.32; g.carte = g.p + 0.05; g.numero = g.p + 0.3;
+  g.prenom = g.numero + g.pas * 13 + 0.08; g.pleine = g.prenom + g.pas_prenom * (L - 1) + 0.1;
+  g.presse = g.pleine + 0.12; g.note = g.presse + 0.12; g.n_prenom = L;
   g.sortie = Math.max(g.note + 0.2 + VIS + 1.2, g.p + VIS + lecture(mots(ME.p4[0] + " " + ME.p4[1])));
   LU.d1 = g.sortie - g.p - VIS; LU.note = g.sortie - (g.note + 0.2 + VIS);
   ev("geste_saut", t); saut(ANC.numPt, 60, { nom: "pose" }); ev("geste_pose", t);
   rebond(10);
-  tenir(g.sortie + 0.22);
+  // pendant « C’est noté », l'image ne s'arrête pas : le point quitte la phrase et se pose sur le bord de la carte
+  tenir(g.note + 0.2 + VIS + 0.35);
+  ev("note_saut", t); saut(ANC.note, 50, { nom: "pose" }); ev("note_pose", t);
+  rebond(9);
+  tenir(g.sortie + 0.04);
 
   // ── E · l'horloge (deux heures), puis le vrai iPhone : le point tombe dans la bulle, se met en route vers le lien,
   //    le touche, puis touche la 5e étoile ──
@@ -181,7 +194,7 @@
   dx.horloge = g.sortie + 0.3;
   ev("horloge_saut", t); saut(ANC.bout, 20, { nom: "pose" }); ev("horloge_pose", t);
   dx.p = dx.horloge + 0.25;
-  dx.tour0 = Math.max(t + 0.1, dx.horloge + 0.5); dx.tour1 = dx.tour0 + 0.6; dx.defait = dx.tour1 + 0.05;
+  dx.tour0 = Math.max(t + 0.1, dx.horloge + 0.4); dx.tour1 = dx.tour0 + 0.6; dx.defait = dx.tour1 + 0.05;
   T.tel.monte = dx.tour1 + 0.1;
   tenir(dx.tour0);
   fn(dx.tour1, tt => bout(tt), "tours");
@@ -192,11 +205,16 @@
   // immobile : un petit bond d'élan à 0,7 s, puis le saut
   tenir(B + 0.7);
   ev("prepare", t); rebond(16, "prepare");
+  T.tel.toucher = B + 1.7;               // visé ; recalé à l'atterrissage réel ci-dessous
   { const dl = dureeSaut(cur, ANC.lien, 46, t); tenir(Math.max(t + 0.05, B + 1.7 - dl)); }
   ev("lien_saut", t); saut(ANC.lien, 46, { nom: "touche", f: 0.18 }); ev("lien", t);
-  T.tel.toucher = t; T.tel.safari = t + 0.3;
-  LU.sms_toucher = T.tel.toucher - B;
-  tenir(T.tel.safari + 0.7);           // la page d'avis s'ouvre : on lit le nom et les étoiles vides (scène iPhone ≥ 5 s)
+  T.tel.toucher = t;
+  LU.sms_toucher = t - B;
+  T.tel.safari = t + 0.3;
+  // il quitte le lien AVANT que la page d'avis s'ouvre et attend au-dessus des étoiles (il ne cache aucun mot)
+  tenir(t + 0.1);
+  ev("attente_saut", t); saut(ANC.attente, 40, { nom: "prepare" }); ev("attente", t);
+  tenir(T.tel.safari + 0.78);          // la page d'avis s'ouvre : on lit le nom et les étoiles vides (scène iPhone ≥ 5 s)
   ev("etoile_saut", t); saut(ANC.etoile5, 60, { nom: "touche", f: 0.18 }); ev("etoile", t);
   T.tel.etoile = t;
   T.tel.sortie = t + 0.2 + 0.6;
@@ -273,5 +291,5 @@
     return { x: x + ox, y: y + oy, sx: sx * echelle, sy: sy * echelle, rot, opacite, v };
   }
 
-  W.M = { T, LU, G, R, K, RANG, S, IMP, ANT, EV, etat, metier: ME, decor: { anims: ME.anims || [] }, lecture, mots, cam, decalG, decalL, angleMin, angleHeure, H0, ressort, lisse, p2io };
+  W.M = { T, LU, G, R, K, zoomTel, zoomO, RANG, S, IMP, ANT, EV, etat, metier: ME, decor: { anims: ME.anims || [] }, lecture, mots, cam, decalG, decalL, angleMin, angleHeure, H0, ressort, lisse, p2io };
 })(typeof window !== "undefined" ? window : globalThis);
