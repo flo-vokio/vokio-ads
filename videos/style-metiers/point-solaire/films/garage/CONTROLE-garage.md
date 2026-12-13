@@ -1,7 +1,7 @@
 # Auto-audit · « Le point solaire » · garage (Garage Ferrand)
 
 Film : `/root/vokio-uploads/videos/style-metiers/point-solaire/garage.mp4` · planche `garage-planche.png`.
-**Durée : 26.77 s** (803 images ; visée 24-27 s : oui).
+**Durée : 26.70 s** (801 images ; visée 24-27 s : oui).
 Minutage prévu (avant rendu) : `minutage-garage.md`. Preuves : `controles/` (zones-1/2 : une image toutes les 0,5 s avec
 la zone sûre en rouge ; lisible.json ; mesures.json ; bandes de transitions `transition-*.png`).
 
@@ -12,37 +12,37 @@ plus longue suite d'images IMMOBILES (écart < 0,8 niveau d'une image à l'autre
 
 | texte | lisible mesuré sur le MP4 (s) | minimum (s) | règle | respectée |
 |---|---|---|---|---|
-| Accroche « 4,8 étoiles. 30 avis. » | 1.97 | 1.60 | ≥ 1,6 s, lisible image 0 | oui |
-| « Le garage d’à côté : 4,5 et 264 avis. » | 2.90 | 2.40 | 0,25 s/mot + 0,6 | oui |
+| Accroche « 4,8 étoiles. 30 avis. » | 1.77 | 1.60 | ≥ 1,6 s, lisible image 0 | oui |
+| « Le garage d’à côté : 4,5 et 264 avis. » | 3.70 | 2.40 | 0,25 s/mot + 0,6 | oui |
 | « Devinez qui on choisit. » | 1.77 | 1.60 | 0,25 s/mot + 0,6 | oui |
-| « Vos clients sont ravis. » | 3.33 | 1.60 | 0,25 s/mot + 0,6 | oui |
-| « Ils oublient de le dire. » | 2.03 | 1.85 | 0,25 s/mot + 0,6 | oui |
-| « À la remise des clés, son numéro. » | 3.37 | 2.35 | 0,25 s/mot + 0,6 | oui |
+| « Vos clients sont ravis. » | 3.10 | 1.60 | 0,25 s/mot + 0,6 | oui |
+| « Ils oublient de le dire. » | 2.10 | 1.85 | 0,25 s/mot + 0,6 | oui |
+| « À la remise des clés, son numéro. » | 3.07 | 2.35 | 0,25 s/mot + 0,6 | oui |
 | « C’est noté : le SMS partira aujourd’hui à 12:42. » | 1.30 | 1.20 | 1,2 s | oui |
-| « Deux heures plus tard, de retour chez lui : » | 5.43 | 2.40 | 0,25 s/mot + 0,6 | oui |
-| SMS : bulle entière → le point touche le lien | 1.33 | 1.20 | toucher 1,6-1,8 s après l'ARRIVÉE (bulle entière 0,38 s après) | oui |
+| « Deux heures plus tard, de retour chez lui : » | 5.30 | 2.40 | 0,25 s/mot + 0,6 | oui |
+| SMS : arrivée de la bulle → le point touche le lien | 1.67 | 1.60 | 1,6-1,8 s | oui |
 | Chiffre final 52 | 1.73 | 1.60 | 1,6 s | oui |
 | « en 2 mois. » | 1.80 | 1.55 | 1,6 s (entrée en fondu comprise : 1,55 lisible) | oui |
 | Prix + adresse (fin) | 2.60 | 2.50 | 2,5 s, son jusqu'au bout | oui |
 
-Phrases au-delà du maximum de 2,4 s : « Vos clients sont ravis. » (3.33 s, la 2e ligne la rejoint et le salon bouge :
-la cliente part, la caméra glisse), « À la remise des clés, … » (3.37 s, pendant la vraie saisie puis « C’est noté »),
-« Deux heures plus tard, … » (5.43 s, au-dessus de l'horloge puis de l'iPhone), « Le garage d’à côté : 4,5 et 264 avis. » (2.90 s,
+Phrases au-delà du maximum de 2,4 s : « Vos clients sont ravis. » (3.10 s, la 2e ligne la rejoint et le salon bouge :
+la cliente part, la caméra glisse), « À la remise des clés, … » (3.07 s, pendant la vraie saisie puis « C’est noté »),
+« Deux heures plus tard, … » (5.30 s, au-dessus de l'horloge puis de l'iPhone), « Le garage d’à côté : 4,5 et 264 avis. » (3.70 s,
 la 3e ligne et l'échange des fiches arrivent) : la phrase y sert de légende à une image qui change, jamais d'attente.
 
 
-Scène iPhone entière (arrivée → sortie) : 5.00 s (5-6 s : oui). Le point
+Scène iPhone entière (arrivée → sortie) : 5.03 s (5-6 s : oui). Le point
 prend son élan 0,7 s après l'arrivée de la bulle (un petit bond : l'écran n'est jamais figé) et touche le lien
 1.70 s après l'arrivée (règle 1,6-1,8 s : oui).
 
-Plus longue suite d'images immobiles du film (mesurée sur tout le MP4) : **1.40 s**, finie à
-12.80 s (règle ≤ 1,5 s : oui). La fin vit : le point
+Plus longue suite d'images immobiles du film (mesurée sur tout le MP4) : **1.20 s**, finie à
+25.27 s (règle ≤ 1,5 s : oui). La fin vit : le point
 fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son (signature, musique) jusqu'à la dernière image. Une seule étoile touchée (la 5e), cascade 0,18 s, tenue 0,6 s, sortie.
 
 ## Contrôles
 
 - Images vides ou flash (`flashs.py`) : aucun.
-- Sonie : **-13.8 LUFS**, crête vraie **-1.5 dBTP** (visé -14 / ≤ -1).
+- Sonie : **-13.9 LUFS**, crête vraie **-1.5 dBTP** (visé -14 / ≤ -1).
 - Zone sûre x 100-940, y 270-1248 : `controles/zones-1.png`, `zones-2.png` (une image toutes les 0,5 s).
 - Mention « Établissements fictifs · captures réelles de app.vokio.fr » pendant tout le film, effacée sous l'iPhone.
 - Prénom saisi « Karim » (jamais « Julie » : le texte d'exemple du champ vide est effacé par outils/prenom.py,
@@ -52,7 +52,7 @@ fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son
 
 ## Grille « ça fait IA ? »
 
-1. **Objets faux ?** Comptoir d'accueil, planchette à pince (bon de réparation), trousseau avec étiquette cartonnée, pile de pneus. Pas de pont élévateur ni de voiture dessinés (pas crédibles à cette échelle) : la voiture qui démarre et s'éloigne s'entend. L'iPhone, Messages et la page d'avis sont le gabarit des films Réputation, inchangé.
+1. **Objets faux ?** Atelier : établi avec étau, servante à outils, planche à clés, planchette et clé plate au mur, pneus à bande de roulement, pont élévateur vide, porte sectionnelle relevée. La voiture n'est pas dessinée : elle démarre et s'éloigne au son. L'iPhone, Messages et la page d'avis sont le gabarit des films Réputation, inchangé.
    Aucun personnage, aucune main : le point fait le doigt (lien, 5e étoile).
 2. **Symétrie, dégradés, lueurs, particules ?** Aucun. Une seule couleur vive, le solaire, pour le point.
 3. **Plus de trois éléments ? redites ?** Phrase + dessin + point dans chaque plan ; « Devinez qui on choisit. » arrive
@@ -65,13 +65,32 @@ fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son
    masque qui coupe une lettre (entrées en fondu d'un bloc), dessins effacés en fondu d'un bloc avant le plan suivant,
    aucune image flash (`flashs.py`). On prend les clés : elles quittent le comptoir vers le haut et disparaissent.
 7. **Cohérence.** 4,8 / 30 avis ; garage d’à côté 4,5 / 264 ; « À la remise des clés, son numéro. » ; saisie 10:42 → SMS 12:42 ; SMS exact, « merci pour votre confiance » (métier d'intervention) ; 30 → 52, note 4,8 → 4,9.
-8. **Son.** Un son par geste : impacts du point (hauteur et niveau selon l'appui), plume du trait, trousseau qu'on prend, porte sans clochette (accueil de garage), battant, moteur qui démarre et s'éloigne, touches (une
+8. **Son.** Un son par geste : impacts du point (hauteur et niveau selon l'appui), plume du trait, trousseau qu'on prend, moteur qui démarre et s'éloigne pendant que le point court vers la porte, touches (une
    par chiffre, une par lettre du prénom), clic, tics d'horloge, notification, toucher du lien, toucher de l'étoile + une
    note, tics du compteur, signature la · sol · ré au contact du ı ; musique lit-1 d'un seul tenant, grand accord sur
    l'arrivée du point au compteur ; son jusqu'à la dernière image. Sonie et crête mesurées ci-dessus.
 
+## Après audit (audit indépendant de la série, 13/12)
+
+| défaut (tous les films) | état | ce qui a été fait |
+|---|---|---|
+| échange des lignes : ligne qui s'efface en descendant, point qui flotte sur le chiffre du concurrent, bande qui rogne « ★ » | **corrigé** | la ligne de l'établissement reste opaque et passe DEVANT l'autre comme une carte (bord dessiné, ombre légère, 0,5 s) ; le point est posé dessus et descend avec elle ; plus aucun fondu ni bande (`controles/transition-01-echange.png`) |
+| temps mort après « C’est noté » (1,37 s figée), phrase « À l’encaissement » tenue 3,4-3,6 s | **corrigé** | saisie resserrée (≈ 0,35 s gagnées) ; pendant « C’est noté », le point quitte la phrase et se pose sur le bord de la carte : plus longue image immobile du film ≤ 1,2 s (mesurée) |
+| « La voisine… » seule 1,0 s avant « Devinez » | **corrigé** | seule et lisible 1,6 s avant l'entrée de « Devinez qui on choisit. » |
+| signe du départ vu 0,35 s avant la caméra | **corrigé** | la caméra part 0,75 s après le signe ; « Elles oublient de le dire. » arrive avec le signe |
+| fin du plan salon molle | **corrigé** | le point roule plus vite vers la porte ; sortie du plan 0,25 s après son arrêt |
+| le point cache « détails » sur la page d'avis | **corrigé** | après le toucher du lien, il saute AVANT l'ouverture de la page et attend au-dessus des étoiles, puis touche la 5e |
+| l'iPhone ne bouge pas entre la bulle et le toucher | **corrigé** | léger rapprochement de caméra 1 → 1,04 autour de la bulle (le point suit le même rapprochement) ; toucher mesuré 1,67 s après l'arrivée de la bulle |
+| « C’est noté » ≈ 34 px | **corrigé** | ligne de la vraie capture à l'échelle 1,08 (≈ 37 px), dans la zone sûre |
+| mention « de app.vokio.fr » | **corrigé** | « Établissements fictifs · captures réelles d’app.vokio.fr » |
+| scène iPhone 4,9 s | **corrigé** | 5,0 s (page d'avis lue 0,78 s avant l'étoile) |
+| pastille du prix « comme un bouton », page d'avis Google reconstruite, libellés de la capture < 36 px | **non corrigé** | DA du site et gabarit des films Réputation validés par Florian (décision de la coordination) ; pixels de la vraie app |
+| pivot du fauteuil par aplatissement | **non corrigé** | gardé (2 images sur téléphone) ; un pivot en trois dessins demanderait trois fauteuils justes de plus |
+
+Propre à ce film : **Bloquant corrigé : on est dans l'atelier.** Établi avec étau, servante à outils à tiroirs, planche à clés au mur, planchette ACCROCHÉE à un clou et clé plate suspendue, pneus empilés à bande de roulement rainurée (plus des « serviettes »), pont élévateur deux colonnes vide (poutre, boîtier de commande, bras baissés), porte sectionnelle relevée à la place de la porte vitrée. **Clés** : le trousseau est tiré hors champ par la gauche (accélère, se balance) au lieu de s'envoler. Le moteur démarre pendant que le point court vers la porte : plus d'image figée pendant le démarrage.
+
 ## Ce qui reste faible
 
-L'atelier lui-même n'est pas montré (on est à l'accueil) : le métier se lit aux clés, au bon et aux pneus, moins fortement que les autres décors.
+Beaucoup d'objets petits (clés, clé plate) ; le pont élévateur vide se lit grâce à son boîtier et à ses bras, mieux de près que sur téléphone. La porte sectionnelle ouverte n'a pas de geste (pas de porte qui se ferme).
 
 **Note : 7/10.**
