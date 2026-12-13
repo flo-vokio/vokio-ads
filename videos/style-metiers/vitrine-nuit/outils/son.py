@@ -207,11 +207,11 @@ def rideau():
 
 
 def instants_compteur(R):
-    """Instants où le compteur change de valeur (power2.inOut de GSAP, arrondi)."""
+    """Instants où le compteur change de valeur (même courbe que la composition : moitié linéaire, moitié sinus)."""
     d0, d1, a, b = R["compte"], R["compte_fin"], R["de"], R["a"]
     ts = np.linspace(d0, d1, 4000)
     p = (ts - d0) / (d1 - d0)
-    e = np.where(p < 0.5, 2 * p * p, 1 - (-2 * p + 2) ** 2 / 2)
+    e = 0.5 * p + 0.25 * (1 - np.cos(np.pi * p))
     n = np.round(a + (b - a) * e)
     return [float(ts[i]) for i in range(1, len(ts)) if n[i] != n[i - 1]]
 
@@ -264,7 +264,8 @@ def fabriquer():
     vi = m["interieur"]["vie"]
     {"onglerie": lambda: poser(inter(), vi, "inter", plus=-1),           # la lampe LED s'éteint (la cliente a retiré ses mains)
      "institut": lambda: poser(souffle_bougie(), vi, "vie", plus=2),     # la bougie est soufflée
-     "coiffure": lambda: poser(grincement(), vi, "vie", plus=2),          # le fauteuil vide finit de pivoter
+     "coiffure": lambda: (poser(inter(), vi, "inter", pan=-0.2, plus=-1), poser(inter(), vi + 0.4, "inter", pan=0.2, plus=-1),
+                          poser(grincement(), vi + 0.1, "vie", plus=-2)),   # les deux réglettes du miroir s'éteignent, le fauteuil grince
      "barbier": lambda: poser(glisse[: int(0.45 * SR)], vi, "vie", plus=2),   # la serviette glisse du dossier
      "garage": lambda: poser(hydraulique(), vi, "vie", plus=2)}[MET]()    # le pont redescend
     # le comptoir : la vraie saisie (touches), le bouton

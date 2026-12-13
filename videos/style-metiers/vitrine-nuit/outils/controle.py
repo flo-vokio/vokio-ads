@@ -17,8 +17,8 @@ OBJETS = {
                 "soufflée pendant le plan) et flacon pompe, étagère de flacons et serviettes roulées, rideau de cabine ; "
                 "dehors, la lampe tamisée remonte quand le bol chantant marque la fin du soin.",
     "coiffure": "poste de coiffage : miroir encadré de deux réglettes LED (vraies sources), console au premier plan avec le "
-                "miroir à main (grand, verre qui renvoie la suspension) et le sèche-cheveux posé ; fauteuil à pompe vide, décalé à droite, qui "
-                "pivote encore quand on entre (52°, la cliente vient de se lever), repart dans l'autre sens à mi-phrase (ressort amorti, grincement) puis s'arrête, pendant une lente poussée de la caméra ; dehors, le sèche-cheveux se tait (son).",
+                "miroir à main (grand, verre qui renvoie la suspension) et le sèche-cheveux blanc cassé posé ; fauteuil à pompe vide, décalé à droite, qui "
+                "pivote encore quand on entre (52°, la cliente vient de se lever), repart dans l'autre sens à mi-phrase (ressort amorti, grincement) puis s'arrête, pendant une lente poussée de la caméra ; à mi-phrase, les deux réglettes du miroir s'éteignent l'une après l'autre (deux clics d'interrupteur) ; dehors, le sèche-cheveux se tait (son).",
     "barbier": "fauteuil de barbier de dos (têtière, dossier capitonné, accoudoirs rembourrés sur montants chromés, "
                "repose-pieds), serviette posée sur le dossier qui glisse et tombe sur l'assise à mi-phrase, console avec la "
                "tondeuse (voyant qui s'éteint) et le rasoir pliant ouvert, carrelage métro ; dehors, le poteau tournant "
@@ -30,7 +30,7 @@ OBJETS = {
 FAIBLE = {
     "onglerie": ["la traversée du dépoli garde 2 à 3 images de verre sombre (plus d'éclair ivoire)", "dessin en aplats (pas de textures)"],
     "institut": ["le drap de la table reste un aplat clair un peu raide", "rideau de cabine schématique (rayures)"],
-    "coiffure": ["la console est un meuble simple (deux pieds, plateau)", "le sèche-cheveux ne s'entend que devant la vitrine"],
+    "coiffure": ["la console est un meuble simple (deux pieds, plateau)", "le pivot du fauteuil reste discret : la vie visible, ce sont les réglettes qui s'éteignent"],
     "barbier": ["socle chromé en aplats", "le carrelage métro reste un motif répété"],
     "garage": ["atelier vide : moins chaleureux que les salons", "la voiture n'est pas montrée (son seul, faute d'une voiture crédible dans ce style)"],
 }
@@ -41,7 +41,8 @@ SPECIFIQUE = {
     "coiffure": ["barre noire collée au dossier : supprimée (le flanc du dossier est en cuir éclairé, du côté où il tourne)",
                  "poste trop pauvre : console au premier plan avec miroir à main en grand et sèche-cheveux posé ; fauteuil décalé à droite"],
     "barbier": ["poteau collé au bord gauche : déplacé entre la vitrine (raccourcie) et la porte, x ≈ 715, plus grand",
-                "accoudoirs en T : remplacés par des manchettes rembourrées sur montants", "tondeuse et rasoir : sur une console au premier plan, lisibles"],
+                "accoudoirs en T : remplacés par des manchettes rembourrées sur montants", "tondeuse et rasoir : sur une console au premier plan, lisibles",
+                "contre-audit : tiges d'accoudoir coudées qui rentrent dans le flanc de l'assise (platine) ; tondeuse couchée, tête de coupe à dents en acier, corps argent et noir, cordon"],
     "garage": ["garage voisin en boutique : remplacé par une porte sectionnelle relevée sur un atelier avec pont et réglettes",
                "colonnes du pont coupées : resserrées (x ≈ 150 et 930 à l'écran)", "rideau visible 0,2 s : il se ferme dès le retour dans la rue, avant l'iPhone, avec son bruit",
                "clés au comptoir agrandies (×1,7)"],
@@ -50,6 +51,11 @@ SPECIFIQUE = {
 
 def main(metier, flashs, sonie, md5):
     me = json.loads((ICI / "films" / metier / "mesures.json").read_text())
+    import math
+    R_ = json.loads((ICI / "films" / metier / "minutage.js").read_text().split("/*JSON*/")[1].split("/*FIN*/")[0])["resultat"]
+    _e = lambda u: 0.5 * u + 0.25 * (1 - math.cos(math.pi * min(1, max(0, u))))
+    _d = [round(R_["de"] + (R_["a"] - R_["de"]) * _e((k / 30 - R_["compte"]) / (R_["compte_fin"] - R_["compte"]))) for k in range(int(R_["compte"] * 30), int(R_["compte_fin"] * 30) + 3)]
+    montee = (next(i for i, v in enumerate(_d) if v == R_["a"]) - next(i for i, v in enumerate(_d) if v != R_["de"])) / 30
     t_ = (ICI / "films" / metier / "minutage.js").read_text()
     M = json.loads(t_[t_.index("/*JSON*/") + 8:t_.index("/*FIN*/")])
     f = json.loads((ICI / "metiers" / f"{metier}.json").read_text())
@@ -100,7 +106,7 @@ def main(metier, flashs, sonie, md5):
           f"| C2 intérieur figé 2,6 s | phrase tenue ≤ 2,4 s ; la vie du métier, visible, à mi-phrase | phrase 3 : {next(t['lisible_s'] for t in me['textes'] if t['texte'].startswith('phrase 3')):.2f} s ; plus longue image figée : {me['plus_long_fige_s']:.2f} s |",
           f"| C3 durée 28,1-28,5 s | temps morts retirés (voisin, poussée, iPhone, compteur, fin) | {me['duree_s']:.2f} s |",
           "| C4 voisin : attente puis texte déjà lu | « Devinez » 0,75 s après la voisine ; le caisson du voisin clignote une fois pendant la lecture ; le bloc sort AVANT le retour vers notre boutique | `images/transitions-*.png` |",
-          f"| C5 compteur : attente puis course | la montée part dès que la ligne apparaît, 1,7 s, accélère puis ralentit | montée 1,7 s (minutage) |",
+          f"| C5 compteur : attente puis course | la montée part dès que la ligne apparaît ; contre-audit : 1,8 s, courbe moitié linéaire moitié sinus (moins plate aux bouts), < 1 avis par image | chiffres qui changent pendant {montee:.2f} s, aucune valeur sautée |",
           f"| C6 note après le compte | {'bascule nette à ' + str(M['resultat']['n_bascule']) + ' avis, pendant la montée' if M['resultat']['n_bascule'] else 'note inchangée (' + f['note'] + ')'} ; « en 2 mois. » arrive avec le chiffre final | planche de la bascule |",
           "| C7 résultat sur l'enseigne | le résultat sort 0,36 s AVANT la poussée finale | `images/transitions-*.png` (fin) |",
           f"| C8 « C’est noté » minuscule | recadrage ×1,32 sur la ligne, tenue 1,25 s | {me['cest_note_hauteur_px']} px ; lisible {next(t['lisible_s'] for t in me['textes'] if t['texte'].startswith('C’est'))} s |",
@@ -109,9 +115,18 @@ def main(metier, flashs, sonie, md5):
           "| D2 éclair ivoire à la traversée | le verre sablé s'assombrit à l'approche | transitions |",
           "| D3 écharde au bord droit | plateau du comptoir décalé | gros plan |",
           "| D6 fin immobile | le point solaire respire (×1,18, aller-retour) | |",
-          "| D4 mention | inchangée, à valider par Florian (pluriel justifié, « captures réelles » ne vaut que pour la saisie) | |",
+          "| D4 mention | inchangée (décision : déjà utilisée dans les films Réputation) | |",
           "| D5 ponctuation du compteur | « 41 avis » / « en 2 mois. » : une seule phrase sur deux lignes, le point la ferme | |"] + [
           f"| Propre au film | {x} | |" for x in SPECIFIQUE[metier]] + ["",
+          "## Contre-audit (13/12)", "",
+          "| Point | Correction | Vérifié |", "|---|---|---|",
+          f"| N1/N4 phrase 4 recouverte par la tablette (fantôme au-dessus) | elle entre avec la tablette et sort en 0,25 s, finie AVANT le recadrage ({M['comptoir']['legende_sortie'] + 0.25:.2f} s < {M['comptoir']['note']:.2f} s) ; la frappe démarre au besoin un peu plus tard pour qu'elle reste lisible | phrase 4 : {next(t['lisible_s'] for t in me['textes'] if t['texte'].startswith('phrase 4')):.2f} s ; images autour du recadrage |",
+          f"| N2 montée visible 1,1-1,2 s | voir C5 | {montee:.2f} s" + (f" ; {M['resultat']['n_bascule']} affiché sur l'image de la bascule" if M['resultat']['n_bascule'] else "") + " |",
+          ] + (["| N3 coiffure : l'intérieur ne vit pas | les deux réglettes du miroir s'éteignent l'une après l'autre à mi-phrase (0,4 s d'écart, deux clics) ; le fauteuil pivote toujours ; sèche-cheveux blanc cassé | images image par image de 7,9 à 8,9 s |"] if metier == "coiffure" else []) + [
+          f"| Durée ≤ 27,0 s | « en 2 mois. » se révèle pendant que le compteur ralentit, tenue 1,7 s | {me['duree_s']:.2f} s ; résultat lisible {next(t['lisible_s'] for t in me['textes'] if t['texte'].startswith('résultat')):.2f} s |",
+          ("| D1 objet avalé par le dépoli | sans objet au garage (pas de dépoli : on entre sous le rideau relevé) ; même trajectoire de caméra que les autres | images de la traversée |" if metier == "garage" else
+          "| D1 objet avalé par le dépoli | on entre par la partie CLAIRE de la vitre (caméra au-dessus du haut du dépoli), puis on descend une fois dedans : le dépoli glisse vers le bas au lieu de couvrir le nuancier ou le miroir | images de la traversée |"),
+          "| N5 tablette coupée par le bord droit | recadrage décalé de 40 px vers la gauche : la carte (×1,32 = 1 183 px de large) déborde des deux côtés, la ligne reste dans x 100-940 | `images/zones.png` |", "",
           f"## Note : {NOTE[metier]}", "", "Ce qui reste faible :"] + [f"- {x}" for x in FAIBLE[metier]] + [
           "- durée " + f"{me['duree_s']:.2f}".replace(".", ",") + " s : " + ("dans la cible 25-27 s." if me['duree_s'] <= 27.0 else
               "un peu au-dessus de la cible 25-27 s (" + f"{me['duree_s'] - 27:+.2f}".replace(".", ",") + " s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.")]

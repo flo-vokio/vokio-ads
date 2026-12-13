@@ -1,4 +1,4 @@
-# Minutage · Institut Soline (institut) · 27,31 s
+# Minutage · Institut Soline (institut) · 26,84 s
 
 Calculé par `outils/fabriquer.py` depuis la grille de BRIEF-METIERS.md (durées lisibles PRÉVUES ; mesures réelles sur le MP4 dans CONTROLE.md).
 
@@ -15,7 +15,7 @@ Calculé par `outils/fabriquer.py` depuis la grille de BRIEF-METIERS.md (durées
 | 6.84 | « Vos clientes sont ravies. / Elles oublient de le dire. » | 2.40 s | ≤ 2,4 s |
 | 8.26 | la vie du métier, visible (lampe qui s'éteint, fauteuil qui pivote, serviette, bougie, pont) |  | aucune image figée > 1,5 s |
 | 9.97 | la tablette monte (opaque) | 0,4 s | mouvement 0,4-0,8 s |
-| 10.07 | « À l’encaissement, son numéro. » | 1.61 s | 0,25 s/mot + 0,6 |
+| 9.97 | « À l’encaissement, son numéro. » | 1.74 s | 1,6 s, effacée avant le recadrage |
 | 10.42 | frappe du numéro (14 caractères, 0,06 s) |  |  |
 | 11.32 | frappe de « Mélanie » |  |  |
 | 12.01 | « Demander un avis » |  |  |
@@ -29,7 +29,7 @@ Calculé par `outils/fabriquer.py` depuis la grille de BRIEF-METIERS.md (durées
 | 17.95 | un appui sur la 5e étoile, cascade 0,2 s, tenue 0,6 s |  |  |
 | 19.00 | l'iPhone redescend | scène iPhone 4.25 s | 5 à 6 s |
 | 19.20 | « 5,0 étoiles. / 20 avis » |  |  |
-| 19.45 | compteur 20 → 48 | 1,7 s | 1,5 à 2 s, sans attente |
-| 21.17 | « en 2 mois. » avec le chiffre final | 1.85 s | 1,6 s |
-| 23.63 | poussée dans l'ampoule, la lumière remplit le cadre | 0,7 s |  |
-| 24.23 | wordmark entier, puis son point ; Réputation, prix, adresse | 2,5 s | fin ≥ 2,5 s |
+| 19.45 | compteur 20 → 48 (1,8 s, moitié linéaire, moitié sinus : les chiffres changent pendant ≈ 1,65 s) |  | 1,5 à 2 s, sans attente |
+| 20.90 | « en 2 mois. » se révèle, entier quand le chiffre final tombe | 1.70 s | 1,6 s |
+| 23.16 | poussée dans l'ampoule, la lumière remplit le cadre | 0,7 s |  |
+| 23.76 | wordmark entier, puis son point ; Réputation, prix, adresse | 2,5 s | fin ≥ 2,5 s |

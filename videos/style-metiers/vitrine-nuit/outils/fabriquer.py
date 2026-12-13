@@ -12,6 +12,7 @@
 Le rendu se fait ensuite sur `films/<metier>` (bin/hf render), le son par `outils/son.py <metier>`.
 """
 import json
+import math
 import re
 import shutil
 import sys
@@ -25,6 +26,15 @@ SORT = 0.35           # durée de sortie d'un texte
 
 def mots(*lignes):
     return sum(len([w for w in l.replace(" :", "").split() if re.search(r"\w", w)]) for l in lignes)
+
+
+DUREE_COMPTE = 1.8
+
+
+def courbe_compte(u):
+    """Courbe du compteur (identique dans composition/index.html et outils/son.py) : moitié linéaire, moitié sinus."""
+    u = min(1.0, max(0.0, u))
+    return 0.5 * u + 0.25 * (1 - math.cos(math.pi * u))
 
 
 def tenue(n):
@@ -82,9 +92,12 @@ def minutage(f):
     note(plein_rv + 0.8, "la vie du métier, visible (lampe qui s'éteint, fauteuil qui pivote, serviette, bougie, pont)", "", "aucune image figée > 1,5 s")
     # P4 · le comptoir : la tablette, la vraie saisie
     entre = rv_sortie + SORT + 0.01
-    leg = entre + 0.1
+    leg = entre                                   # contre-audit : la phrase 4 entre avec la tablette (bas du cadre, rien en commun)
     plein_leg = leg + DEC_L2 + REV + 0.05
-    numero = entre + 0.45
+    # contre-audit 13/12 : la phrase 4 est EFFACÉE (sortie 0,25 s) avant que la caméra ne s'approche de la tablette
+    # (recadrage à c.note) ; pour qu'elle reste lisible 1,65 s mesurées, la frappe démarre au besoin un peu plus tard
+    retard = max(0.0, (leg + 2.28) - (entre + 0.45 + 14 * 0.06 + 0.06 + (len(f["client"]) - 1) * 0.07 + 0.12 + 0.15 + 0.12 + 0.22))
+    numero = entre + 0.45 + retard
     prenom = numero + 14 * 0.06 + 0.06
     n = len(f["client"])
     fin_prenom = prenom + (n - 1) * 0.07
@@ -92,14 +105,13 @@ def minutage(f):
     presse = pleine + 0.15
     grandit = presse + 0.12
     note_t = grandit + 0.22
-    t_leg = T(mots(*f["p4"]))
-    leg_sortie = max(plein_leg + t_leg, note_t - 0.05)
+    leg_sortie = note_t - 0.27                    # sortie 0,25 s, finie avant le recadrage
     sortie = note_t + 0.3 + 1.25          # recadrage sur la ligne (0,3 s), puis 1,25 s lisible à ≥ 32 px
     M["comptoir"] = {"entre": r(entre), "legende": r(leg), "numero": r(numero), "pas": 0.06, "prenom": r(prenom),
                      "pas_prenom": 0.07, "n_prenom": n, "pleine": r(pleine), "presse": r(presse), "grandit": r(grandit),
                      "note": r(note_t), "legende_sortie": r(leg_sortie), "zoom": r(note_t), "sortie": r(sortie)}
     note(entre, "la tablette monte (opaque)", "0,4 s", "mouvement 0,4-0,8 s")
-    note(leg, "« %s %s »" % tuple(f["p4"]), f"{leg_sortie - plein_leg:.2f} s", "0,25 s/mot + 0,6")
+    note(leg, "« %s %s »" % tuple(f["p4"]), f"{leg_sortie - plein_leg + 0.25:.2f} s", "1,6 s, effacée avant le recadrage")
     note(numero, "frappe du numéro (14 caractères, 0,06 s)", "", "")
     note(prenom, f"frappe de « {f['client']} »", "", "")
     note(presse, "« Demander un avis »", "", "")
@@ -137,7 +149,7 @@ def minutage(f):
     # note finale (arrondi à la demi-unité supérieure) ; « en 2 mois. » arrive avec le chiffre final
     leg_r = tsortie + 0.2
     compte = leg_r + 0.25
-    compte_fin = compte + 1.7
+    compte_fin = compte + DUREE_COMPTE
     n0, a = f["avis"], f["a"]
     note0, notef = float(f["note"].replace(",", ".")), float(f["note_fin"].replace(",", "."))
     bascule = None
@@ -145,20 +157,24 @@ def minutage(f):
         from decimal import Decimal, ROUND_HALF_UP
         Nf = next(N for N in range(n0 + 1, a + 1)
                   if float(Decimal(str((note0 * n0 + 5 * (N - n0)) / N)).quantize(Decimal("0.1"), ROUND_HALF_UP)) >= notef)
-        q = (Nf - 0.5 - n0) / (a - n0)               # le compteur affiche Nf quand la valeur dépasse Nf − 0,5
-        p = (q / 4) ** (1 / 3) if q < 0.5 else 1 - (2 * (1 - q)) ** (1 / 3) / 2   # réciproque de power2.inOut (cubique chez GSAP)
-        bascule = compte + p * 1.7
-    mois = compte_fin + 0.02
+        # contre-audit : la bascule tombe sur la PREMIÈRE IMAGE (30 i/s) où le compteur affiche Nf, calculée sur les
+        # instants arrondis du minutage, avec la même courbe que la composition (aucune valeur sautée : < 1 avis/image)
+        c0, dc = r(compte), r(compte_fin) - r(compte)
+        k = next(k for k in range(int(c0 * 30), int((c0 + dc) * 30) + 3)
+                 if round(n0 + (a - n0) * courbe_compte((k / 30 - c0) / dc)) >= Nf)
+        bascule = k / 30 - 0.012                  # arrondi au centième, reste entre l'image k − 1 et l'image k
+    # « en 2 mois. » se révèle pendant que le compteur ralentit : entier quand le chiffre final tombe ; tenue 1,7 s mesurées
+    mois = compte_fin - 0.35
     plein_mois = mois + REV + 0.05
-    rs = plein_mois + T(5)
+    rs = compte_fin + 1.55
     M["resultat"] = {"allume": r(tsortie - 0.1), "legende": r(leg_r), "compte": r(compte), "compte_fin": r(compte_fin),
                      "de": n0, "a": a, "mois": r(mois), "lampe2": r(compte + 0.4), "sortie": r(rs),
                      "bascule": r(bascule) if bascule else None, "n_bascule": Nf if bascule else None}
     note(leg_r, f"« {f['note']} étoiles. / {n0} avis »", "", "")
-    note(compte, f"compteur {n0} → {a}", "1,7 s", "1,5 à 2 s, sans attente")
+    note(compte, f"compteur {n0} → {a} (1,8 s, moitié linéaire, moitié sinus : les chiffres changent pendant ≈ 1,65 s)", "", "1,5 à 2 s, sans attente")
     if bascule:
         note(bascule, f"la note passe à {f['note_fin']} quand le compteur affiche {Nf}", "", "pendant la montée")
-    note(mois, "« en 2 mois. » avec le chiffre final", f"{rs - plein_mois + 0.25:.2f} s", "1,6 s")
+    note(mois, "« en 2 mois. » se révèle, entier quand le chiffre final tombe", f"{rs + 0.15 - compte_fin:.2f} s", "1,6 s")
     # P8 · la fin
     fp = rs + 0.36                        # le résultat est sorti AVANT que l'enseigne ne monte : aucun chevauchement
     eclat = fp + 0.25
