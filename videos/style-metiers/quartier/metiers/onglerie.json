@@ -42,5 +42,7 @@
   "conc_cote": 1
  },
  "marqueur": "rond",
- "sortie": "porte"
+ "sortie": "porte",
+ "picto": "vernis",
+ "son_accroche": "minuteur"
 }

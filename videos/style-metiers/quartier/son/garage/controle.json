@@ -1,65 +1,95 @@
 {
- "images": 758,
- "duree": 25.267,
+ "images": 784,
+ "duree": 26.133,
  "titres": [
   {
    "titre": "4,8 étoiles. / 30 avis.",
    "debut": 0.0,
-   "immobile": 1.6,
+   "immobile": 2.0,
    "regle": 1.6
   },
   {
    "titre": "Le garage d’à côté : / 4,5 et 264 avis.",
-   "debut": 1.6,
+   "debut": 2.0,
    "immobile": 2.4,
    "regle": 2.4
   },
   {
    "titre": "Devinez qui / on choisit.",
-   "debut": 4.0,
-   "immobile": 1.6,
+   "debut": 4.4,
+   "immobile": 2.2,
    "regle": 1.6
   },
   {
    "titre": "Vos clients / sont ravis.",
-   "debut": 5.6,
-   "immobile": 1.6,
+   "debut": 6.6,
+   "immobile": 1.9,
    "regle": 1.6
   },
   {
    "titre": "Ils oublient / de le dire.",
-   "debut": 7.2,
-   "immobile": 1.87,
+   "debut": 8.5,
+   "immobile": 1.5,
    "regle": 1.85
   },
   {
    "titre": "À la remise des clés, / son numéro.",
-   "debut": 9.067,
-   "immobile": 3.1,
+   "debut": 10.0,
+   "immobile": 2.9,
    "regle": 2.35
   },
   {
    "titre": "Deux heures plus tard, / de retour chez lui :",
-   "debut": 12.167,
-   "immobile": 6.4,
+   "debut": 12.9,
+   "immobile": 5.77,
    "regle": 2.4
   },
   {
    "titre": "4,8 étoiles. / 30 avis.",
-   "debut": 20.567,
-   "immobile": 1.6,
+   "debut": 20.5,
+   "immobile": 2.2,
    "regle": 2.1
   }
  ],
  "note_visible": 1.2,
  "sms": {
-  "bulle": 14.033,
-  "toucher": 16.333,
-  "toucher_apres_bulle": 2.3,
-  "etoile5": 17.433,
+  "bulle": 14.733,
+  "toucher": 16.367,
+  "toucher_apres_bulle": 1.63,
+  "etoile5": 17.467,
   "etoiles_tenues": 0.67,
-  "scene_iphone": 5.21
+  "scene_iphone": 4.55,
+  "fige_avant_toucher": 0.0
  },
- "en_2_mois": 1.6,
- "fin_prix_adresse": 2.57
+ "en_2_mois": 2.2,
+ "fin_prix_adresse": 2.57,
+ "images_figees_plus_de_0_5_s": [
+  [
+   1.5,
+   4.5
+  ],
+  [
+   0.73,
+   8.63
+  ],
+  [
+   0.6,
+   11.7
+  ],
+  [
+   0.63,
+   17.53
+  ],
+  [
+   0.9,
+   21.8
+  ]
+ ],
+ "son_derniere_demi_seconde_dB": [
+  -19.3,
+  -20.1,
+  -22.4,
+  -28.3,
+  -37.3
+ ]
 }

@@ -2,37 +2,37 @@
  "grille": [
   [
    "Objet à la forme fausse ?",
-   "Non. Aucun objet de métier dessiné (ils ne seraient pas crédibles vus de dessus dans ce style : retirés, pas approximés) ; le métier passe par les noms, les textes, le lieu (quartier résidentiel, Rue Neuve, une place) et le son (clochette de porte). iPhone, Messages, toucher et page d'avis = gabarit des films Réputation (inchangé) ; horloge = géométrie de l'horloge de Carte sur table, angles exacts 10:42 → 12:42."
+   "Non. Le métier est signé par un pictogramme dessiné en encre noire dans les deux épingles (flacon de vernis), lisible à 34-72 px (gros plan vérifié), par un son de métier dès l'accroche (minuteur de lampe UV : trois bips) et par un bruitage de sortie propre (clochette de porte aiguë). Aucun objet en perspective, aucune main. iPhone, Messages, toucher et page d'avis = gabarit des films Réputation (inchangé) ; horloge = géométrie de Carte sur table, angles exacts 10:42 → 12:42."
   ],
   [
    "Symétrie, dégradés, néon, particules ?",
-   "Non. Plan dessiné par règles simples (rues hiérarchisées, carrefours en T, une rue principale nommée, une place, cours intérieures), trame FIXE à l'écran ; deux encres en aplats et trames ; les seuls dégradés sont ceux des vraies interfaces. Les passants vont quelque part."
+   "Non. Un plan propre au métier (quartier résidentiel, Rue Neuve, place à fontaine) ; fonds de parcelles tirés au hasard (graine fixe) dans chaque îlot, trame FIXE à l'écran ; deux encres en aplats et trames ; les seuls dégradés sont ceux des vraies interfaces."
   ],
   [
    "Plus de trois éléments ? Étiquettes inutiles ? Texte en double ?",
-   "Au plus trois : titre + plan ; titre + carte de saisie + plan ; titre + horloge + plan ; titre + iPhone + plan (le plan reste en bande sous la saisie, l'horloge et le SMS : le style tient tout le film). Étiquettes : les deux noms et le nom de la rue (Geist Mono, seul usage de l'écran) ; aucun chiffre répété dans une étiquette."
+   "Au plus trois : titre + plan ; titre + carte de saisie + plan ; titre + horloge + plan ; titre + iPhone + plan. Le concurrent est toujours ENTIER dans l'image ou tout à fait hors champ (cadrage choisi par règle, `cadrer()`), et sous l'iPhone il est hors champ ou caché entier derrière lui. Étiquettes : deux noms, toujours dans x 100-940, et le nom de la rue (seul usage du mono à l'écran)."
   ],
   [
    "Typographie ?",
-   "Espace insécable U+00A0 avant « : » (+ 0,07 em), apostrophes typographiques (« À l’encaissement »), virgule décimale, « 19,99 € » insécable, aucun tiret « — ». SMS mot pour mot de BRIEF-METIERS.md (insécable avant « : »)."
+   "Espace insécable U+00A0 avant « : », apostrophes typographiques (« À l’encaissement »), virgule décimale, « 19,99 € » insécable, aucun tiret « — ». SMS mot pour mot de BRIEF-METIERS.md."
   ],
   [
    "Texte coupé, orphelin, débordement, chevauchement, fragment aux transitions ?",
-   "Aucun : les 21 transitions vues image par image (images/onglerie/transitions-1..3.png, ±3 images) ; titres en bascule nette, jamais deux titres superposés ; la carte de saisie s'ouvre d'un coup (champ du numéro seul, puis prénom, puis bouton, puis confirmation : « Julie » n'apparaît jamais) ; le nom de la rue est coupé net au départ de la caméra large et revient une fois la caméra revenue (jamais rogné). "
+   "Aucun sur les 21 transitions vues image par image (images/onglerie/transitions-1..3.png, ±3 images) ; titres en bascule nette quand la caméra est posée ; la carte de saisie arrive opaque avec le premier chiffre (plus d'image semi-transparente ni d'indication « 06 12 34 56 78 »), puis s'ouvre d'un coup à chaque étape ; l'iPhone sort entièrement avant la coupe ; noms jamais rognés. "
   ],
   [
-   "Mouvement mécanique, objet qui flotte, image vide ?",
-   "Caméra en ressorts (posée en 0,6 s environ), passants et client en sine.inOut sur les trottoirs, compteur power2.inOut, vol du point 0,3 s. `flashs.py` : aucun. Aucune image tenue immobile plus de 1,5 s sans changement (la plus longue : le titre de la saisie, pendant laquelle chiffres et lettres changent toutes les 0,05 à 0,07 s)."
+   "Mouvement mécanique, objet qui flotte, image figée ?",
+   "Caméra en ressort posé en 0,6 s, AVANT le changement de titre ; passants et client en sine.inOut ; compteur power2.inOut ; vol de l'épingle 0,45 s en arc ; fin vivante (le bloc remonte doucement, prix puis adresse). Images figées mesurées ci-dessus."
   ],
   [
    "Cohérence ?",
-   "5,0 et 13 avis → 41 en 2 mois (note 5,0 : les nouveaux avis sont des 5 étoiles, (5,0 × 13 + 5 × 28) / 41 = 5,0) ; voisine 4,8 et 212 ; saisie 10:42, « aujourd’hui à 12:42 », horloge 10:42 → 12:42, iPhone 12:42 ; SMS exact ; aires ∝ avis."
+   "5,0 et 13 avis → 41 en 2 mois (note 5,0) ; voisine 4,8 et 212 ; saisie 10:42 → SMS 12:42 ; SMS exact ; aires ∝ avis."
   ],
   [
    "Son ?",
-   "Musique existante (lit-1), décalée pour que sa « résolution » tombe sur l'appui des étoiles et l'accord final sur la dernière image. Un son par geste : épingle (encre), caméras (papier), concurrent (coup + encre), chaque entrée de passant, sorties (clochette de porte), touches, clic, horloge (encre + 8 tics), iPhone (verre), notification, toucher du lien, appui sur l'étoile + montée, compteur (un tic par avis), envol et pose du point, scintillement du mot. Émergences mesurées ci-dessus. Non écouté : à vérifier au casque."
+   "Musique existante (lit-1), fondu sur les 0,3 dernières secondes seulement (mesure du son de la dernière demi-seconde ci-dessus). Son du métier dès l'accroche (minuteur de lampe UV : trois bips) ; sorties (clochette de porte aiguë) ; un son par geste (épingles, caméras, passants, touches, clic, horloge, iPhone, notification, toucher, étoile, compteur, envol et pose du point, mot). Émergences mesurées. Non écouté : à vérifier au casque, surtout les synthèses (minuteur, clochette)."
   ]
  ],
- "faible": "Le métier ne se voit que par les noms et les textes (aucun objet d'onglerie dans le plan, choix du style). Le doigt qui approche du lien est une ombre douce, discrète en petit format. Son non écouté.",
+ "faible": "Le flacon de vernis est petit dans l'épingle d'Ongles Garance en plan large (34 px). Son non écouté.",
  "note": 7.5
 }

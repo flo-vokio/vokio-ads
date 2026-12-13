@@ -34,7 +34,7 @@
  "sms_texte": "Bonjour Sarah, merci pour votre visite. Votre avis compte beaucoup pour Capucine Coiffure :",
  "lien": "https://vokio.fr/a/p2Hx6",
  "plan": {
-  "modele": "centre",
+  "modele": "marche",
   "rue": "RUE DU MAIL",
   "client_x": 140,
   "client_cote": -1,
@@ -42,5 +42,7 @@
   "conc_cote": 1
  },
  "marqueur": "rond",
- "sortie": "porte"
+ "sortie": "ciseaux",
+ "picto": "ciseaux",
+ "son_accroche": "sechoir"
 }

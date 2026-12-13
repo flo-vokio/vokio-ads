@@ -42,10 +42,17 @@ def main():
     bx, by, bw, bh = Z["bulle"]
     ex, ey, ew, eh = Z["etoile5"]
     titres, prec = [], None
+    figes, precT = [], None                    # plages où l'image ENTIÈRE ne change pas (seuil : bruit d'encodage)
     bulle = toucher = etoile = None
     note, ital, prix = [], [], []
     tel_y = []
     for i, im in enumerate(images(mp4)):
+        gt = im[::8, ::8].mean(axis=2)
+        if precT is None or (np.abs(gt - precT) > 12).sum() > 6:
+            figes.append([i, i])
+        else:
+            figes[-1][1] = i
+        precT = gt
         g = im[270:490:2, 100:940:2].mean(axis=2)
         if prec is None or (np.abs(g - prec) > 25).sum() > 30:          # (un seuil sur la moyenne voyait le bruit d'encodage)
             titres.append([i, i])
@@ -69,7 +76,7 @@ def main():
             note.append(i)
         if ((im[565:660, 106:600].min(axis=2) < 80).sum() > 800) and M["mois"]["coupe"] * FPS < i < M["fin"]["coupe"] * FPS:
             ital.append(i)
-        if (im[905:965, 300:780].min(axis=2) < 90).sum() > 500 and i > M["fin"]["coupe"] * FPS:
+        if (im[880:1080, 300:780].min(axis=2) < 90).sum() > 500 and i > M["fin"]["prix"] * FPS - 2:
             prix.append(i)
         n = i
     total = n + 1
@@ -91,6 +98,14 @@ def main():
                         etoiles_tenues=round((sortie_tel - etoile) / FPS, 2) if etoile is not None else None,
                         scene_iphone=round((sortie_tel + 0.45 * FPS - M["sms"]["tel"] * FPS) / FPS, 2)),
                en_2_mois=round(len(ital) / FPS, 2), fin_prix_adresse=round(len(prix) / FPS, 2))
+    fg = [((b - a + 1) / FPS, a / FPS) for a, b in figes if (b - a + 1) / FPS >= 0.5]
+    out["images_figees_plus_de_0_5_s"] = [[round(d, 2), round(t0, 2)] for d, t0 in fg]
+    b0, t0_ = (M["sms"]["bulle"], M["sms"]["toucher"])
+    out["sms"]["fige_avant_toucher"] = round(max([d for d, a in fg if b0 - 0.1 <= a < t0_] + [0.0]), 2)
+    # son jusqu'à la dernière image : niveau de chaque dixième de seconde sur la dernière demi-seconde
+    w = subprocess.run(["ffmpeg", "-loglevel", "error", "-sseof", "-0.5", "-i", mp4, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], capture_output=True).stdout
+    a = np.frombuffer(w, np.float32)
+    out["son_derniere_demi_seconde_dB"] = [round(float(20 * np.log10(np.sqrt((a[k:k + 4800] ** 2).mean()) + 1e-9)), 1) for k in range(0, len(a) - 4799, 4800)]
     (ICI / "son" / metier / "controle.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out, ensure_ascii=False, indent=1))
 

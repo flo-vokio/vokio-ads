@@ -1,119 +1,121 @@
 {
  "voisine": {
-  "legende": 1.6,
-  "camera": 1.5,
-  "stamp": 1.95,
-  "nom": 2.05
+  "legende": 2.0,
+  "camera": 1.4,
+  "stamp": 2.15,
+  "nom": 2.25
  },
  "devinez": {
-  "legende": 3.7,
+  "legende": 4.1,
   "passants": [
-   3.15,
-   3.35,
-   3.55,
-   3.75,
-   3.95,
-   4.15
+   2.5,
+   2.7,
+   2.9,
+   3.1,
+   3.3,
+   3.5
   ],
-  "marche": 1.3
+  "marche": 1.3,
+  "fin_gag": 5.2
  },
  "ravies": {
-  "legende": 5.3,
-  "camera": 5.2,
+  "legende": 6.3,
+  "camera": 5.7,
   "sorties": [
-   5.6,
-   6.25
+   6.55,
+   7.15
   ],
-  "marche": 2.2
+  "marche": 2.0
  },
  "oublient": {
-  "legende": 6.9
+  "legende": 8.2
  },
  "geste": {
-  "coupe": 8.75,
-  "camera": 8.65,
-  "carte": 8.85,
-  "numero": 9.1,
+  "coupe": 9.7,
+  "camera": 9.1,
+  "carte": 9.85,
+  "numero": 9.85,
   "pas": 0.045,
-  "prenom": 9.835,
+  "prenom": 10.585,
   "pas_prenom": 0.07,
-  "bouton": 10.375,
-  "pleine": 10.375,
-  "presse": 10.625,
-  "note": 10.775
+  "bouton": 11.125,
+  "pleine": 11.125,
+  "presse": 11.375,
+  "note": 11.525
  },
  "heures": {
-  "coupe": 11.975,
-  "camera": 11.925,
-  "porte": 12.125,
+  "coupe": 12.725,
+  "camera": 12.125,
+  "porte": 12.825,
   "marche": [
-   12.225,
-   13.225
+   12.925,
+   13.825
   ],
   "tourne": [
-   12.175,
-   13.075
+   12.875,
+   13.775
   ],
   "passants": [
-   12.025,
-   12.225,
-   12.425,
-   12.625
+   12.775,
+   12.975,
+   13.175,
+   13.375
   ]
  },
  "sms": {
-  "tel": 13.175,
-  "bulle": 13.775,
-  "approche": 14.975,
-  "toucher": 16.125,
-  "safari": 16.425,
-  "etoiles": 16.925,
-  "sortie": 17.925
+  "tel": 13.875,
+  "bulle": 14.475,
+  "approche": 15.275,
+  "toucher": 16.175,
+  "safari": 16.475,
+  "etoiles": 16.975,
+  "sortie": 17.975
  },
  "mois": {
-  "coupe": 18.375,
+  "coupe": 18.475,
   "compte": [
-   18.575,
-   20.375
+   18.625,
+   20.325
   ],
   "passants": [
-   18.525,
-   18.775,
-   19.025,
-   19.275,
-   19.525,
-   19.775
+   18.575,
+   18.855,
+   19.135,
+   19.415,
+   19.695,
+   19.975
   ],
   "marche": 1.4
  },
  "fin": {
-  "coupe": 21.975,
-  "vol": 0.3,
-  "mot": 22.175,
-  "sous": 22.325,
-  "prix": 22.525
+  "coupe": 22.525,
+  "vol": 0.45,
+  "mot": 22.825,
+  "sous": 23.125,
+  "prix": 23.375,
+  "site": 23.625
  },
- "duree": 25.125,
+ "duree": 25.975,
  "musique": {
   "piste": "/opt/vokio-ads/videos/reputation/ticket/son/lit-1.wav",
   "bpm": 96,
   "phase": 0.011,
-  "decalage": 8.086,
+  "decalage": 6.325,
   "creux": [
    [
-    9.0,
-    10.725
+    9.75,
+    11.475
    ],
    [
-    18.525,
-    20.475
+    18.575,
+    20.425
    ]
   ]
  },
  "titres": [
   {
    "de": 0,
-   "a": 1.6,
+   "a": 2.0,
    "cls": "grand",
    "lignes": [
     "5,0 étoiles.",
@@ -121,8 +123,8 @@
    ]
   },
   {
-   "de": 1.6,
-   "a": 3.7,
+   "de": 2.0,
+   "a": 4.1,
    "cls": "moyen",
    "lignes": [
     "La voisine :",
@@ -130,8 +132,8 @@
    ]
   },
   {
-   "de": 3.7,
-   "a": 5.3,
+   "de": 4.1,
+   "a": 6.3,
    "cls": "moyen",
    "lignes": [
     "Devinez qui",
@@ -139,8 +141,8 @@
    ]
   },
   {
-   "de": 5.3,
-   "a": 6.9,
+   "de": 6.3,
+   "a": 8.2,
    "cls": "moyen",
    "lignes": [
     "Vos clientes",
@@ -148,8 +150,8 @@
    ]
   },
   {
-   "de": 6.9,
-   "a": 8.75,
+   "de": 8.2,
+   "a": 9.7,
    "cls": "moyen",
    "lignes": [
     "Elles oublient",
@@ -157,8 +159,8 @@
    ]
   },
   {
-   "de": 8.75,
-   "a": 11.975,
+   "de": 9.7,
+   "a": 12.725,
    "cls": "moyen",
    "lignes": [
     "À l’encaissement,",
@@ -166,8 +168,8 @@
    ]
   },
   {
-   "de": 11.975,
-   "a": 18.375,
+   "de": 12.725,
+   "a": 18.475,
    "cls": "moyen",
    "lignes": [
     "Deux heures plus tard,",
@@ -175,8 +177,8 @@
    ]
   },
   {
-   "de": 18.375,
-   "a": 21.975,
+   "de": 18.475,
+   "a": 22.525,
    "cls": "grand",
    "resultat": true,
    "ital": "en 2 mois.",

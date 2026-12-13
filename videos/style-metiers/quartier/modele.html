@@ -116,7 +116,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
 #doigt-lien{left:58%;top:55%}
 /* le doigt qui approche (avant le contact : ombre douce, pas de main dessinée), puis le disque d'iOS au contact */
 #approche{position:absolute;width:calc(46 * var(--k) * 1px);height:calc(46 * var(--k) * 1px);margin:calc(-23 * var(--k) * 1px) 0 0 calc(-23 * var(--k) * 1px);
-          border-radius:50%;background:radial-gradient(closest-side,rgba(40,40,48,.20),rgba(40,40,48,.10) 60%,rgba(40,40,48,0));opacity:0;z-index:4}
+          border-radius:50%;background:radial-gradient(closest-side,rgba(60,60,67,.34) 78%,rgba(60,60,67,0) 100%);opacity:0;z-index:4}
 #web{background:#FFFFFF;opacity:0;border-radius:calc(55 * var(--k) * 1px);overflow:hidden;box-shadow:0 0 calc(30 * var(--k) * 1px) rgba(0,0,0,.18)}
 #w-fermer{left:calc(18 * var(--k) * 1px);top:calc(70 * var(--k) * 1px);width:calc(22 * var(--k) * 1px);height:calc(22 * var(--k) * 1px)}
 #w-titre{left:calc(58 * var(--k) * 1px);right:calc(18 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);font-size:calc(22 * var(--k) * 1px);
@@ -214,7 +214,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   const sio = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
   const p2io = (x) => { x = clamp(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
   // ressort en forme close ; réglage « caméra » : k 90 / d 19 (posé en 0,6 s environ, grille de rythme : 0,4 à 0,8 s)
-  function ressort(t, k = 90, d = 19) {
+  function ressort(t, k = 150, d = 24.5) {
     if (t <= 0) return 0;
     const w = Math.sqrt(k), z = d / (2 * w);
     if (z < 1) { const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + (z * w / wd) * Math.sin(wd * t)); }
@@ -225,31 +225,51 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   const entre = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
   const virgule = (x) => x.toFixed(1).replace(".", ",");
 
-  // ── trois plans fictifs (fiche.plan.modele) : quartier résidentiel, centre ancien serré, zone d'activité ───────────
+  // ── cinq plans fictifs, un par métier (fiche.plan.modele) : quartier à fontaine (onglerie), quartier à jardin
+  //    (institut), centre à halle de marché (coiffure), vieux centre à kiosque et rue en biais (barbier), zone d'activité
+  //    (garage). Chaque îlot porte ses fonds de parcelles (traits du cadastre) : le bâti n'est plus une trame uniforme ───
   const PLANS = {
     quartier: {
       HS: [{ y: (x) => -430 + 28 * Math.sin(x / 720 + 0.4), l: 20 }, { y: (x) => 300 + 38 * Math.sin((x + 300) / 820), l: 36 },
            { y: (x) => 1010 + 22 * Math.sin(x / 640 + 1.1), l: 20 }],
       HAUT: -1400, BAS: 2000, principale: 1,
       VS: [[-1520, 0.02, 18], [-1020, 0.05, 18], [-560, -0.03, 18], [-80, 0.04, 22], [360, 0.02, 18], [820, -0.035, 18], [1300, 0.03, 18], [1800, 0, 18], [2300, 0.02, 18]],
-      ABSENT: { 0: [4, 6], 1: [6], 2: [7], 3: [3, 5] }, PLACE: [2, 3], cours: 1,
+      ABSENT: { 0: [4, 6], 1: [6], 2: [7], 3: [3, 5] }, PLACE: [2, 3], place: "fontaine", cours: 1, graine: 3,
     },
-    centre: {
-      HS: [{ y: (x) => -560 + 20 * Math.sin(x / 500 + 0.3), l: 14 }, { y: (x) => 220 + 55 * Math.sin((x + 200) / 600), l: 28 },
-           { y: (x) => 790 + 25 * Math.sin(x / 450 + 1), l: 14 }, { y: (x) => 1330 + 15 * Math.sin(x / 500), l: 14 }],
+    jardin: {
+      HS: [{ y: (x) => -520 + 35 * Math.sin(x / 600 + 1.4), l: 18 }, { y: (x) => 280 + 60 * Math.sin((x - 400) / 950), l: 34 },
+           { y: (x) => 1080 + 30 * Math.sin(x / 520 + 0.2), l: 18 }],
       HAUT: -1500, BAS: 2100, principale: 1,
-      VS: [[-1690, 0.03, 13], [-1350, -0.02, 13], [-1000, 0.04, 13], [-640, -0.03, 13], [-330, 0.05, 16], [-20, -0.02, 13], [300, 0.03, 13],
-           [620, -0.04, 13], [950, 0.02, 13], [1290, -0.03, 13], [1650, 0.02, 13], [2000, 0, 13]],
-      ABSENT: { 0: [3, 7, 9], 1: [2, 8], 2: [6, 9], 3: [1, 7], 4: [5, 8] }, PLACE: [2, 4], cours: 2,
+      VS: [[-1700, -0.02, 18], [-1150, 0.06, 18], [-690, -0.05, 20], [-150, 0.03, 18], [420, -0.02, 18], [940, 0.05, 18], [1480, -0.02, 18], [2050, 0.03, 18]],
+      ABSENT: { 0: [3, 5], 1: [5], 2: [], 3: [4] }, PLACE: [2, 2], place: "parc", cours: 2, graine: 17,
+    },
+    marche: {
+      HS: [{ y: (x) => -470 + 18 * Math.sin(x / 480 + 0.9), l: 14 }, { y: (x) => 220 + 45 * Math.sin((x + 200) / 600), l: 28 },
+           { y: (x) => 720 + 25 * Math.sin(x / 450 + 1), l: 14 }, { y: (x) => 1180 + 15 * Math.sin(x / 500), l: 14 }],
+      HAUT: -1500, BAS: 2100, principale: 1,
+      VS: [[-1690, 0.03, 13], [-1390, -0.02, 13], [-1080, 0.04, 13], [-760, -0.03, 13], [-450, 0.05, 16], [-160, -0.02, 13], [300, 0.03, 13],
+           [560, -0.04, 13], [850, 0.02, 13], [1160, -0.03, 13], [1460, 0.02, 13], [1800, 0, 13]],
+      ABSENT: { 0: [3, 8], 1: [9], 2: [8], 3: [2, 7], 4: [6] }, PLACE: [2, 4], place: "halle", cours: 3, graine: 29,
+    },
+    vieux: {
+      HS: [{ y: (x) => -620 + 30 * Math.sin(x / 400 + 2.1), l: 13 }, { y: (x) => 250 + 70 * Math.sin((x - 100) / 520), l: 26 },
+           { y: (x) => 860 + 35 * Math.sin(x / 380 + 0.4), l: 13 }, { y: (x) => 1400 + 20 * Math.sin(x / 450), l: 13 }],
+      HAUT: -1600, BAS: 2200, principale: 1,
+      VS: [[-1800, 0.08, 12], [-1480, -0.06, 12], [-1150, 0.1, 12], [-860, -0.04, 15], [-560, 0.07, 12], [-260, -0.08, 12], [80, 0.06, 12],
+           [380, -0.05, 12], [720, 0.09, 12], [1040, -0.06, 12], [1380, 0.04, 12], [1720, -0.03, 12], [2050, 0, 12]],
+      ABSENT: { 0: [4, 9], 1: [3, 10], 2: [6, 9], 3: [2, 8], 4: [5] }, PLACE: [2, 4], place: "kiosque", cours: 2, graine: 41,
+      BIAIS: { a: [-1400, 1900], b: [900, 900], l: 16 },
     },
     zone: {
       HS: [{ y: () => -820, l: 26 }, { y: (x) => 300 + 14 * Math.sin(x / 1500), l: 52 }, { y: () => 1420, l: 26 }],
       HAUT: -2000, BAS: 2500, principale: 1,
       VS: [[-2300, 0, 28], [-1500, 0.01, 28], [-700, -0.01, 28], [100, 0, 30], [900, 0.01, 28], [1700, 0, 28], [2500, 0, 28]],
-      ABSENT: {}, PLACE: null, cours: 0, zone: true, ROND: 2,
+      ABSENT: {}, PLACE: null, cours: 0, zone: true, ROND: 2, graine: 53,
     },
   };
   const PL = PLANS[FI.plan.modele];
+  let graine = PL.graine;
+  const alea = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
   const HS = PL.HS, VS = PL.VS.map(([x0, s, l]) => ({ x0, s, l })), NR = HS.length + 1;
   const vx = (v, y) => v.x0 + v.s * y;
   const haut = (r) => (r === 0 ? () => PL.HAUT : (x) => HS[r - 1].y(x) + HS[r - 1].l);
@@ -263,28 +283,59 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     for (let i = 0; i <= N; i++) { const x = lerp(x2, x3, i / N); P.push([x, yb(x)]); }
     return P;
   }
+  function couper(poly, n, c) {          // demi-plan n·p >= c (Sutherland-Hodgman)
+    const out = [], s = (p) => n[0] * p[0] + n[1] * p[1] - c;
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length], sp = s(p), sq = s(q);
+      if (sp >= 0) out.push(p);
+      if ((sp >= 0) !== (sq >= 0)) { const u = sp / (sp - sq); out.push([p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])]); }
+    }
+    return out;
+  }
+  const aire = (P) => { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a / 2); };
   const bornes = (P) => { const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
-  const ILOTS = [], COURS = [], HANGARS = [], LOTS = [], PLACES_PARK = [];
+  const ILOTS = [], COURS = [], HANGARS = [], LOTS = [], PLACES_PARK = [], PARCELLES = [];
   let PLACE = null;
   for (let r = 0; r < NR; r++) {
     const pres = VS.map((_, i) => i).filter((i) => !(PL.ABSENT[r] || []).includes(i));
     for (let k = 0; k < pres.length - 1; k++) {
-      const P = ilot(r, pres[k], pres[k + 1]);
+      let P = ilot(r, pres[k], pres[k + 1]);
       if (PL.PLACE && r === PL.PLACE[0] && pres[k] === PL.PLACE[1]) { PLACE = P; continue; }
       const [x0, y0, x1, y1] = bornes(P), lx = x1 - x0, ly = y1 - y0;
       if (PL.zone) {
-        // zone d'activité : la parcelle (clôture en pointillé), un hangar tramé en retrait, un parking côté avenue
+        // zone d'activité : parcelle clôturée, hangar(s) tramé(s) de tailles différentes, parking côté avenue (rangée inégale)
         LOTS.push(P);
-        const cote = r === PL.principale ? 1 : r === PL.principale + 1 ? -1 : 0;     // côté de l'avenue : 1 = au sud du lot
-        const m = 70, park = 170;
+        const cote = r === PL.principale ? 1 : r === PL.principale + 1 ? -1 : 0;
+        const m = 60 + alea() * 50, park = 150 + alea() * 60;
         const hy0 = y0 + m + (cote === -1 ? park : 0), hy1 = y1 - m - (cote === 1 ? park : 0);
-        const hx0 = x0 + m + ((r + k) % 2 ? 40 : 0), hx1 = x1 - m - ((r + k) % 2 ? 0 : 60);
-        HANGARS.push([[hx0, hy0], [hx1, hy0], [hx1, hy1], [hx0, hy1]]);
-        if (cote) { const py0 = cote === 1 ? y1 - park + 10 : y0 + 20, py1 = py0 + park - 40;
-          for (let x = hx0 + 20; x < hx1 - 20; x += 46) PLACES_PARK.push([[x, py0], [x, py1]]); }
+        const hx0 = x0 + m + alea() * 90, hx1 = x1 - m - alea() * 160;
+        if (alea() < 0.45) {               // deux bâtiments : un atelier et un plus petit
+          const xm = lerp(hx0, hx1, 0.55 + alea() * 0.15);
+          HANGARS.push([[hx0, hy0], [xm - 30, hy0], [xm - 30, hy1], [hx0, hy1]]);
+          HANGARS.push([[xm + 20, hy0 + (hy1 - hy0) * 0.35], [hx1, hy0 + (hy1 - hy0) * 0.35], [hx1, hy1], [xm + 20, hy1]]);
+        } else HANGARS.push([[hx0, hy0], [hx1, hy0], [hx1, hy1], [hx0, hy1]]);
+        if (cote) { const py0 = cote === 1 ? y1 - park + 10 : y0 + 20, py1 = py0 + park - 40, pas = 42 + Math.round(alea() * 8), fin = hx1 - 20 - alea() * 200;
+          for (let x = hx0 + 10 + alea() * 30; x < fin; x += pas) PLACES_PARK.push([[x, py0], [x, py1]]); }
         continue;
       }
-      ILOTS.push(P);
+      if (PL.BIAIS) {                       // rue en biais du vieux centre : l'îlot est coupé en deux morceaux
+        const d = [PL.BIAIS.b[0] - PL.BIAIS.a[0], PL.BIAIS.b[1] - PL.BIAIS.a[1]], L = Math.hypot(d[0], d[1]), n = [-d[1] / L, d[0] / L];
+        const c0 = n[0] * PL.BIAIS.a[0] + n[1] * PL.BIAIS.a[1];
+        const m = [couper(P, n, c0 + PL.BIAIS.l), couper(P, [-n[0], -n[1]], -c0 + PL.BIAIS.l)].filter((q) => q.length > 2 && aire(q) > 3000);
+        m.forEach((q) => ILOTS.push(q));
+        if (m.length !== 1 || aire(m[0]) < aire(P) * 0.99) continue;
+        P = m[0];
+      } else ILOTS.push(P);
+      // fonds de parcelles : des traits depuis les façades vers le cœur d'îlot, espacés au hasard (graine fixe)
+      const N = (P.length / 2) | 0;
+      for (const [deb, fin_, sensY] of [[0, N - 1, 1], [N, P.length - 1, -1]]) {
+        let u = 0.08 + alea() * 0.12;
+        while (u < 0.92) {
+          const i = deb + Math.floor(u * (fin_ - deb)), p = P[i];
+          PARCELLES.push([p, [p[0] + (alea() - 0.5) * 12, p[1] + sensY * ly * (0.26 + alea() * 0.14)]]);
+          u += 0.11 + alea() * 0.14;
+        }
+      }
       if (lx > 330 && ly > 330 && (r + k) % PL.cours === 0) {
         const cx = (x0 + x1) / 2 + lx * 0.08, cy = (y0 + y1) / 2 - ly * 0.06, w = lx * 0.26, h = ly * 0.22;
         COURS.push([[cx - w, cy - h], [cx + w * 0.9, cy - h * 1.05], [cx + w, cy + h], [cx - w * 1.05, cy + h * 0.92]]);
@@ -293,11 +344,34 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   }
   const centre = (P) => { let x = 0, y = 0; P.forEach((p) => { x += p[0]; y += p[1]; }); return [x / P.length, y / P.length]; };
   const CP = PLACE ? centre(PLACE) : null;
-  const ARBRES = [];
-  if (PLACE) { const [bx0, by0, bx1, by1] = bornes(PLACE), rx = (bx1 - bx0) * 0.36, ry = (by1 - by0) * 0.3;
-    let g = 11; const al = () => { g = (g * 16807) % 2147483647; return (g - 1) / 2147483646; };
-    for (let k = 0; k < 9; k++) { const a = (k / 9) * 2 * Math.PI + 0.35 + (al() - 0.5) * 0.3, s = 0.92 + (al() - 0.5) * 0.12;
-      ARBRES.push([CP[0] + Math.cos(a) * rx * s, CP[1] + Math.sin(a) * ry * s, 17 + al() * 6]); } }
+  // le contenu de la place, propre à chaque plan
+  const ARBRES = [], RONDS = [], TRAITS = [], TRAMES_PLACE = [];
+  if (PLACE) {
+    const [bx0, by0, bx1, by1] = bornes(PLACE), W = bx1 - bx0, Hh = by1 - by0, rx = W * 0.36, ry = Hh * 0.3;
+    if (PL.place === "fontaine") {
+      RONDS.push([CP, 46], [CP, 20]);
+      for (let k = 0; k < 9; k++) { const a = (k / 9) * 2 * Math.PI + 0.35 + (alea() - 0.5) * 0.3, s = 0.92 + (alea() - 0.5) * 0.12;
+        ARBRES.push([CP[0] + Math.cos(a) * rx * s, CP[1] + Math.sin(a) * ry * s, 17 + alea() * 6]); }
+    } else if (PL.place === "parc") {
+      // jardin public : bosquets, un bassin ovale, une allée courbe en pointillé
+      for (let k = 0; k < 22; k++) { const x = bx0 + W * (0.1 + 0.8 * alea()), y = by0 + Hh * (0.1 + 0.8 * alea());
+        if (Math.hypot((x - CP[0]) / (W * 0.22), (y - CP[1] - Hh * 0.12) / (Hh * 0.14)) > 1.25) ARBRES.push([x, y, 14 + alea() * 12]); }
+      RONDS.push([[CP[0], CP[1] + Hh * 0.12], 0, W * 0.2, Hh * 0.11]);
+      const allee = []; for (let i = 0; i <= 16; i++) { const u = i / 16; allee.push([bx0 + W * u, by0 + Hh * (0.25 + 0.5 * u) + Math.sin(u * 6) * Hh * 0.06]); }
+      TRAITS.push(allee);
+    } else if (PL.place === "halle") {
+      // place du marché : la halle couverte (toit tramé, travées)
+      const hw = W * 0.3, hh = Hh * 0.22;
+      TRAMES_PLACE.push([[CP[0] - hw, CP[1] - hh], [CP[0] + hw, CP[1] - hh], [CP[0] + hw, CP[1] + hh], [CP[0] - hw, CP[1] + hh]]);
+      for (let k = 1; k < 6; k++) TRAITS.push([[CP[0] - hw + (2 * hw * k) / 6, CP[1] - hh], [CP[0] - hw + (2 * hw * k) / 6, CP[1] + hh]]);
+      for (let k = 0; k < 6; k++) ARBRES.push([CP[0] - hw * 1.1 + (2.2 * hw * k) / 5, CP[1] + hh + Hh * 0.13, 15]);
+    } else if (PL.place === "kiosque") {
+      // place à kiosque : octogone au centre, deux alignements d'arbres
+      const o = []; for (let k = 0; k < 8; k++) { const a = (k / 8) * 2 * Math.PI + Math.PI / 8; o.push([CP[0] + Math.cos(a) * 52, CP[1] + Math.sin(a) * 52]); }
+      TRAMES_PLACE.push(o);
+      for (const dy of [-0.3, 0.3]) for (let k = 0; k < 5; k++) ARBRES.push([bx0 + W * (0.15 + 0.175 * k), CP[1] + Hh * dy, 15]);
+    }
+  }
   const RUE = HS[PL.principale], yRue = RUE.y;
   const ROND = PL.ROND !== undefined ? [vx(VS[PL.ROND], yRue(VS[PL.ROND].x0)), yRue(VS[PL.ROND].x0)] : null;
 
@@ -368,20 +442,48 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     `<path id="p-park" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-linecap="round"></path>` +
     `<path id="p-place" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 11" stroke-linecap="round"></path>` +
     `<path id="p-rond" fill="${PAPIER}" stroke="none"></path><path id="p-ilot-rond" fill="url(#tn)" stroke="${NOIR}" stroke-width="3"></path>` +
+    `<path id="p-parcelles" fill="none" stroke="${NOIR}" stroke-width="2" stroke-linecap="round"></path>` +
+    `<path id="p-trplace" fill="url(#tn)" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round"></path>` +
+    `<path id="p-traits" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-linecap="round" ${PL.place === "parc" ? 'stroke-dasharray="2 10"' : ""}></path>` +
     `<path id="p-fontaine" fill="none" stroke="${NOIR}" stroke-width="4"></path><path id="p-arbres" fill="url(#tn)" stroke="${NOIR}" stroke-width="2.5"></path>` +
     `<circle id="reserve-cl" fill="${PAPIER}"></circle><circle id="reserve-co" fill="${PAPIER}"></circle>` +
     `<circle id="anneau-cl" fill="none" stroke="${NOIR}" stroke-width="3"></circle><circle id="anneau-co" fill="none" stroke="${NOIR}" stroke-width="3.5"></circle></g>`;
   svg += `<g id="sol" class="solaire" transform="translate(4 3.5)"><path id="trace" fill="none" stroke="${SOL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 19"></path>` +
     `<circle id="disque-cl" fill="${SOL}"></circle><circle id="disque-co" fill="${SOL}"></circle></g>`;
+  svg += `<g id="picto-cl"></g><g id="picto-co"></g>`;
   svg += `<circle id="avant-cl" fill="none" stroke="${NOIR}" stroke-width="3" stroke-dasharray="7 9"></circle><g id="gens"></g></g>`;
   svg += `<text id="nom-rue" class="rue" text-anchor="end" dominant-baseline="central">${FI.plan.rue}</text>`;
   svg += `<text id="nom-cl" text-anchor="middle">${FI.nom}</text><text id="nom-co" text-anchor="middle">${FI.concurrent}</text>`;
   $("#plan").innerHTML = svg;
+  // pictogramme du métier, en encre noire sur l'épingle (repère 100 × 100), le même pour le commerce et son concurrent
+  const PICTOS = {
+    vernis: `<rect x="31" y="46" width="38" height="46" rx="10"/><rect x="43" y="36" width="14" height="12"/><rect x="38" y="6" width="24" height="32" rx="4"/>`,
+    lotus: `<path d="M50 16C64 34 64 60 50 80C36 60 36 34 50 16Z"/><path d="M46 82C28 80 12 66 8 46C26 48 40 62 46 82Z"/><path d="M54 82C72 80 88 66 92 46C74 48 60 62 54 82Z"/><rect x="20" y="86" width="60" height="7" rx="3.5"/>`,
+    ciseaux: `<g fill="none" stroke="${NOIR}" stroke-width="8"><circle cx="30" cy="75" r="13"/><circle cx="70" cy="75" r="13"/></g><path d="M37 64L75 6L82 11L46 67Z"/><path d="M63 64L25 6L18 11L54 67Z"/>`,
+    poteau: `<defs><clipPath id="clip-poteau-ID"><rect x="36" y="17" width="28" height="66" rx="5"/></clipPath></defs>` +
+            `<g clip-path="url(#clip-poteau-ID)"><g class="rayures">${[...Array(9)].map((_, i) => `<path d="M36 ${i * 18 - 10}L64 ${i * 18 - 24}V${i * 18 - 15}L36 ${i * 18 - 1}Z"/>`).join("")}</g></g>` +
+            `<rect x="36" y="17" width="28" height="66" rx="5" fill="none" stroke="${NOIR}" stroke-width="5"/><rect x="29" y="7" width="42" height="11" rx="4"/><rect x="29" y="82" width="42" height="11" rx="4"/>`,
+    cle: `<path d="M30 72L62 40" stroke="${NOIR}" stroke-width="14" stroke-linecap="round"/><path d="M83.8 27.6A14 14 0 1 1 72.4 16.2" fill="none" stroke="${NOIR}" stroke-width="12"/>` +
+         `<circle cx="27" cy="75" r="9" fill="none" stroke="${NOIR}" stroke-width="6"/>`,
+  };
+  $("#picto-cl").innerHTML = `<g class="p" fill="${NOIR}">${PICTOS[FI.picto].replace(/-ID/g, "-cl")}</g>`;
+  $("#picto-co").innerHTML = `<g class="p" fill="${NOIR}">${PICTOS[FI.picto].replace(/-ID/g, "-co")}</g>`;
+  const placerPicto = (sel, c, r, t) => {
+    const taille = clamp(1.3 * r, 34, 72), g = $(sel);
+    g.setAttribute("transform", `translate(${f1(c[0] - taille / 2)} ${f1(c[1] - taille / 2)}) scale(${(taille / 100).toFixed(4)})`);
+    const ray = g.querySelector(".rayures");                              // le poteau du barbier tourne : les rayures défilent
+    if (ray) ray.setAttribute("transform", `translate(0 ${f2((t * 24) % 18)})`);
+  };
   const gens = $("#gens");
   const marqueur = () => {
-    const c = document.createElementNS(NS, voiture ? "rect" : "circle");
-    if (voiture) { c.setAttribute("width", "50"); c.setAttribute("height", "26"); c.setAttribute("x", "-25"); c.setAttribute("y", "-13"); c.setAttribute("rx", "9"); }
-    else c.setAttribute("r", "17");
+    if (voiture) {                       // voiture vue de dessus : carrosserie, pare-brise et lunette arrière en réserve
+      const g = document.createElementNS(NS, "g");
+      g.innerHTML = `<rect x="-30" y="-15" width="60" height="30" rx="9" fill="${NOIR}" stroke="${PAPIER}" stroke-width="6" paint-order="stroke"></rect>` +
+        `<rect x="6" y="-11" width="10" height="22" rx="3" fill="${PAPIER}"></rect><rect x="-22" y="-10" width="7" height="20" rx="2.5" fill="${PAPIER}"></rect>`;
+      gens.appendChild(g); return g;
+    }
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", "17");
     c.setAttribute("fill", NOIR); c.setAttribute("stroke", PAPIER); c.setAttribute("stroke-width", "6"); c.setAttribute("paint-order", "stroke");
     gens.appendChild(c); return c;
   };
@@ -436,9 +538,30 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   const dx = Math.abs(CONC[0] - CLIENT[0]), kL = Math.min(0.95, 520 / dx), gauche = Math.min(CLIENT[0], CONC[0]);
   const SERRE = cam(CLIENT, kS, 540, 950);
   const LARGE = { x: gauche + dx / 2, y: (CLIENT[1] + CONC[1]) / 2 + (F[1] - 920) / kL, k: kL };
-  const RAVIES = cam(CLIENT, 1.15, 560, 820);
-  const GESTE = cam(CLIENT, 1.3, 540, 1500);                                        // la boutique sous la carte de saisie
-  const HEURES = voiture ? cam(CLIENT, 0.95, 640, 1430) : cam(CLIENT, 1.0, 640, 1320);   // le nom de la rue reste dans le cadre, puis sous l'iPhone
+  // cadrage choisi parmi des candidats : le client entier dans x 100-940 ; le concurrent ENTIER dans l'image ou TOUT
+  // à fait hors champ (jamais rogné par le bord) ; pendant l'attente, le client et sa destination sous l'iPhone (x 170-890)
+  // et le concurrent hors champ ou entier sous l'iPhone (caché quand il est monté)
+  const BANDE_Y = [690, 1800];
+  function cadrer(k0, ex0, ey, sousTel) {
+    const rcl = rayon(N0), rco = rayon(FI.c_avis);
+    for (const f of [1, 0.88, 1.12, 0.78, 0.7]) for (const dy_ of [0, 80, -80]) for (const dx_ of [0, -60, 60, -120, 120, -180, 180, -240, 240, -300, 300]) {
+      const k = k0 * f, ex = ex0 + dx_, c = cam(CLIENT, k, ex, ey + dy_), sc = (p) => [F[0] + (p[0] - c.x) * k, F[1] + (p[1] - c.y) * k];
+      const pc = sc(CLIENT), po = sc(CONC), R = rco * k;
+      if (pc[0] - rcl * k < 100 || pc[0] + rcl * k > 940) continue;
+      const dedans = po[0] - R >= 10 && po[0] + R <= 1070 && po[1] - R >= BANDE_Y[0] + 10 && po[1] + R <= BANDE_Y[1] - 10;
+      const dehors = po[0] + R + 8 <= 0 || po[0] - R - 8 >= 1080 || po[1] + R + 8 <= BANDE_Y[0] || po[1] - R - 8 >= BANDE_Y[1];
+      if (!(dedans || dehors)) continue;
+      if (sousTel) { const d = DEST ? sc(DEST) : pc; if (pc[0] < 170 || pc[0] > 890 || d[0] < 170 || d[0] > 890) continue;
+        if (dedans && (po[0] - R < 140 || po[0] + R > 924)) continue; }   // sous l'iPhone : concurrent hors champ, ou entier SOUS l'iPhone (x 128-936)
+      return c;
+    }
+    console.warn("cadrage : aucun candidat ne respecte les règles");
+    window.__cadrage_impossible = (window.__cadrage_impossible || 0) + 1;
+    return cam(CLIENT, k0, ex0, ey);
+  }
+  const RAVIES = cadrer(1.15, 560, 820, false);
+  const GESTE = cadrer(1.3, 540, 1500, false);                                     // la boutique sous la carte de saisie
+  const HEURES = voiture ? cadrer(0.95, 640, 1430, true) : cadrer(1.0, 640, 1320, true);
   const CAM = [[0, SERRE], [M.voisine.camera, LARGE], [M.ravies.camera, RAVIES], [M.geste.camera, GESTE], [M.heures.camera, HEURES]];
   function camera(t) {
     if (t >= M.mois.coupe) { const u = sio((t - M.mois.coupe) / 3.2); return { x: SERRE.x, y: SERRE.y, k: SERRE.k * (1 + 0.03 * u) }; }
@@ -449,9 +572,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   const ecran = (cm, p) => [F[0] + (p[0] - cm.x) * cm.k, F[1] + (p[1] - cm.y) * cm.k];
   const cheminEcran = (cm, P, ferme = true) => "M" + P.map((p) => { const q = ecran(cm, p); return f1(q[0]) + " " + f1(q[1]); }).join("L") + (ferme ? "Z" : "");
   const rondEcran = (cm, c, r) => { const q = ecran(cm, c), R = r * cm.k; return `M${f1(q[0] + R)} ${f1(q[1])}a${f1(R)} ${f1(R)} 0 1 0 ${f1(-2 * R)} 0a${f1(R)} ${f1(R)} 0 1 0 ${f1(2 * R)} 0Z`; };
+  const ovaleEcran = (cm, c, rx, ry) => { const q = ecran(cm, c), X = rx * cm.k, Y = ry * cm.k; return `M${f1(q[0] + X)} ${f1(q[1])}a${f1(X)} ${f1(Y)} 0 1 0 ${f1(-2 * X)} 0a${f1(X)} ${f1(Y)} 0 1 0 ${f1(2 * X)} 0Z`; };
   const cercle = (el, c, r) => { el.setAttribute("cx", f1(c[0])); el.setAttribute("cy", f1(c[1])); el.setAttribute("r", f2(Math.max(0, r))); };
 
-  let POINT = null, LONG_RUE = 600;
+  let POINT = null, LONG_RUE = 600, LARG = { cl: 300, co: 300 };
   Promise.all([document.fonts.load('140px "Instrument Serif"'), document.fonts.load('italic 84px "Instrument Serif"'),
                document.fonts.load('38px "Geist"'), document.fonts.load('42px "Geist Mono"'), document.fonts.load('600 32px "Inter"')])
     .then(() => document.fonts.ready).then(monter);
@@ -462,6 +586,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     POINT = { x: r.left - rr.left + r.width / 2, y: r.top - rr.top + r.height / 2, r: r.width / 2 };
     $("#fin").classList.add("cache");
     LONG_RUE = $("#nom-rue").getComputedTextLength() + 4;
+    LARG = { cl: $("#nom-cl").getComputedTextLength() + 12, co: $("#nom-co").getComputedTextLength() + 12 };
     // position du lien dans l'écran de l'iPhone (pour l'approche du doigt), mesurée à la construction
     $("#s-tel").style.display = "block";
     const e = $("#ecran").getBoundingClientRect(), l = $("#lien").getBoundingClientRect();
@@ -483,7 +608,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     ETATS.push("prenom-pleine", "prenom-presse", "prenom-note");
     const montre = (e_, t) => tl.set("#planche", { y: -H * ETATS.indexOf(e_) }, t);
     tl.set("#planche", { y: 0 }, 0);
-    tl.fromTo("#form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: P3o }, g.carte);
+    tl.fromTo("#form", { y: 24 }, { y: 0, duration: 0.3, ease: P3o }, g.carte);
     for (let i = 1; i <= 14; i++) montre(`saisie-${String(i).padStart(2, "0")}`, g.numero + g.pas * (i - 1));
     for (let i = 1; i <= n; i++) montre(`prenom-${i}`, g.prenom + g.pas_prenom * (i - 1));
     montre("prenom-pleine", g.pleine); montre("prenom-presse", g.presse); montre("prenom-note", g.note);
@@ -493,9 +618,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.6, ease: "power3.out" }, s.tel);
     tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, s.bulle);
     tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, s.bulle);
-    gsap.set("#approche", { left: LIEN.x, top: LIEN.y });
-    tl.fromTo("#approche", { x: 150, y: 330, opacity: 0, scale: 1.35 },
-              { x: 0, y: 0, opacity: 1, scale: 1, duration: s.toucher - s.approche, ease: "power2.inOut" }, s.approche);
+    gsap.set("#approche", { left: LIEN.x, top: LIEN.y, opacity: 0 });
+    tl.fromTo("#approche", { x: 170, y: 360, opacity: 0.55, scale: 1.6 },
+              { x: 0, y: 0, opacity: 1, scale: 1, duration: s.toucher - s.approche, ease: "power2.inOut", immediateRender: false }, s.approche);
     tl.set("#approche", { opacity: 0 }, s.toucher);
     const tt = s.toucher;
     tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, tt);
@@ -514,6 +639,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     for (let k = 0; k < 5; k++) tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2.2)", immediateRender: false }, te + 0.04 * k);   // cascade 0,16 s + 0,12
     tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, te + 0.2);
     tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.2, ease: "power1.out" }, te + 0.2);
+    // lente poussée vers la bulle pendant la lecture (jamais d'écran figé), relâchée à l'ouverture de Safari
+    tl.fromTo("#tel", { scale: 1 }, { scale: 1.035, duration: s.safari - s.bulle, ease: "sine.inOut", transformOrigin: "35% 30%", immediateRender: false }, s.bulle);
+    tl.to("#tel", { scale: 1, duration: 0.5, ease: "power2.inOut" }, s.safari);
     tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, s.sortie);
     tl.fromTo("#mention", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "power1.out", immediateRender: false }, s.tel - 0.2);
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, M.mois.coupe);
@@ -531,7 +659,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   function rendu(t) {
     const mois = t >= M.mois.coupe, enPlan = t < M.fin.coupe;
     montrer("#plan", enPlan);
-    montrer("#s-geste", t >= M.geste.coupe && t < M.heures.coupe);
+    montrer("#s-geste", t >= M.geste.carte && t < M.heures.coupe);
     montrer("#horloge", t >= M.heures.coupe && t < M.sms.tel + 0.6);
     montrer("#fin", t >= M.fin.coupe);
     montrer("#vol", t >= M.fin.coupe && t < M.fin.coupe + M.fin.vol);
@@ -544,10 +672,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
       $("#p-cours").setAttribute("d", COURS.map((P) => cheminEcran(cm, P)).join(""));
       $("#p-lots").setAttribute("d", LOTS.map((P) => cheminEcran(cm, P)).join(""));
       $("#p-park").setAttribute("d", PLACES_PARK.map((P) => cheminEcran(cm, P, false)).join(""));
+      $("#p-parcelles").setAttribute("d", PARCELLES.map((P) => cheminEcran(cm, P, false)).join(""));
       if (PLACE) {
         $("#p-place").setAttribute("d", cheminEcran(cm, PLACE));
-        $("#p-fontaine").setAttribute("d", rondEcran(cm, CP, 46) + rondEcran(cm, CP, 20));
+        $("#p-fontaine").setAttribute("d", RONDS.map((R) => R.length === 2 ? rondEcran(cm, R[0], R[1]) : ovaleEcran(cm, R[0], R[2], R[3])).join(""));
         $("#p-arbres").setAttribute("d", ARBRES.map(([x, y, r]) => rondEcran(cm, [x, y], r)).join(""));
+        $("#p-trplace").setAttribute("d", TRAMES_PLACE.map((P) => cheminEcran(cm, P)).join(""));
+        $("#p-traits").setAttribute("d", TRAITS.map((P) => cheminEcran(cm, P, false)).join(""));
       }
       if (ROND) { $("#p-rond").setAttribute("d", rondEcran(cm, ROND, 150)); $("#p-ilot-rond").setAttribute("d", rondEcran(cm, ROND, 72)); }
       // nom de la rue : dans l'axe de la rue principale, finit à gauche de l'épingle du client (lisible entier dans les plans
@@ -559,15 +690,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
       montrer(rue, (t < M.voisine.camera || t >= M.ravies.camera + 0.6) && nr[0] - LONG_RUE >= 8 && nr[0] <= 1072);   // jamais rogné par le cadre
       const avis = avisA(t), pc = ecran(cm, CLIENT), po = ecran(cm, CONC), rc = rayon(avis) * cm.k, ro = rayon(FI.c_avis) * cm.k;
       cercle($("#reserve-cl"), pc, rc + 4); cercle($("#disque-cl"), pc, rc); cercle($("#anneau-cl"), [pc[0] - 3, pc[1] - 2.5], rc);
+      placerPicto("#picto-cl", pc, rc, t);
       const coVis = !mois && t >= M.voisine.stamp;
-      ["#reserve-co", "#disque-co", "#anneau-co"].forEach((s) => montrer(s, coVis));
+      ["#reserve-co", "#disque-co", "#anneau-co", "#picto-co"].forEach((s) => montrer(s, coVis));
       if (coVis) { const [lx, ly] = passe(t, M.voisine.stamp, 18, 16);
-        cercle($("#reserve-co"), po, ro + 4); cercle($("#disque-co"), [po[0] + lx, po[1] + ly], ro); cercle($("#anneau-co"), [po[0] - 3, po[1] - 2.5], ro); }
+        cercle($("#reserve-co"), po, ro + 4); cercle($("#disque-co"), [po[0] + lx, po[1] + ly], ro); cercle($("#anneau-co"), [po[0] - 3, po[1] - 2.5], ro);
+        placerPicto("#picto-co", po, ro, t); }
       montrer("#avant-cl", mois); cercle($("#avant-cl"), pc, rayon(N0) * cm.k);
       if (mois) { const nn = Math.floor(avis + 1e-6); $("#compte").textContent = String(nn); $("#note").textContent = virgule(noteA(nn)); }
       const ncl = $("#nom-cl"), nco = $("#nom-co");
-      ncl.setAttribute("x", f1(pc[0])); ncl.setAttribute("y", f1(FI.plan.client_cote > 0 ? pc[1] + rc + 44 : pc[1] - rc - 22));   // côté opposé à la rue
-      nco.setAttribute("x", f1(po[0])); nco.setAttribute("y", f1(FI.plan.conc_cote > 0 ? po[1] + ro + 44 : po[1] - ro - 22));
+      ncl.setAttribute("x", f1(clamp(pc[0], 100 + LARG.cl / 2, 940 - LARG.cl / 2))); ncl.setAttribute("y", f1(FI.plan.client_cote > 0 ? pc[1] + rc + 44 : pc[1] - rc - 22));   // côté opposé à la rue
+      nco.setAttribute("x", f1(clamp(po[0], 100 + LARG.co / 2, 940 - LARG.co / 2))); nco.setAttribute("y", f1(FI.plan.conc_cote > 0 ? po[1] + ro + 44 : po[1] - ro - 22));
       montrer(nco, coVis && t >= M.voisine.nom && t < M.ravies.camera);
       PASSANTS.forEach((p) => { const r = etatPassant(p, t); montrer(p.el, !!r); if (r) placer(p.el, ecran(cm, r.p), r.dir); });
       // le client de l'histoire sort quand on passe à « Deux heures plus tard » et s'en va (place, ou voiture qui part)
@@ -586,11 +719,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
       const cm = camera(M.fin.coupe - 1e-4), dep = ecran(cm, CLIENT);
       dep[0] += 4; dep[1] += 3.5;
       const r0 = rayon(N1) * cm.k, u = p3o((t - M.fin.coupe) / M.fin.vol);
-      cercle($("#vol-disque"), [lerp(dep[0], POINT.x, u), lerp(dep[1], POINT.y, u) - 90 * Math.sin(Math.PI * u)], lerp(r0, POINT.r, u));
+      const fy = -16 * sio((t - M.fin.prix) / (D - M.fin.prix));
+      cercle($("#vol-disque"), [lerp(dep[0], POINT.x, u), lerp(dep[1], POINT.y + fy, u) - 140 * Math.sin(Math.PI * u)], lerp(r0, POINT.r, u));
       montrer("#mot-pt", t >= M.fin.coupe + M.fin.vol);
       ["#mot-a", "#mot-o"].forEach((s) => ($(s).style.opacity = t >= M.fin.mot ? 1 : 0));
       $("#mot-i").style.color = t >= M.fin.mot ? NOIR : "transparent";
-      montrer("#sous", t >= M.fin.sous); montrer("#prix", t >= M.fin.prix); montrer("#site", t >= M.fin.prix);
+      montrer("#sous", t >= M.fin.sous); montrer("#prix", t >= M.fin.prix); montrer("#site", t >= M.fin.site);
+      $("#fin").style.transform = `translateY(${f2(-16 * sio((t - M.fin.prix) / (D - M.fin.prix)))}px)`;   // la fin vit : le bloc remonte doucement
     }
   }
   window.__rendu = (t) => rendu(t);

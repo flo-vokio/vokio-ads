@@ -34,13 +34,15 @@
  "sms_texte": "Bonjour Yanis, merci pour votre visite. Votre avis compte beaucoup pour Barbier Hélix :",
  "lien": "https://vokio.fr/a/m9Kc3",
  "plan": {
-  "modele": "centre",
+  "modele": "vieux",
   "rue": "RUE DU PORTAIL",
-  "client_x": 150,
+  "client_x": 200,
   "client_cote": 1,
   "conc_x": 560,
   "conc_cote": 1
  },
  "marqueur": "rond",
- "sortie": "porte"
+ "sortie": "tondeuse",
+ "picto": "poteau",
+ "son_accroche": "tondeuse"
 }

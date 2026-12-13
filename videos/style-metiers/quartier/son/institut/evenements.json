@@ -1,38 +1,38 @@
 [
  {
   "cible": "conc",
-  "entree": 4.143
+  "entree": 3.494
  },
  {
   "cible": "conc",
-  "entree": 4.296
+  "entree": 3.646
  },
  {
   "cible": "conc",
-  "entree": 4.619
+  "entree": 3.97
  },
  {
   "cible": "conc",
-  "entree": 4.694
+  "entree": 4.044
  },
  {
   "cible": "conc",
-  "entree": 4.998
+  "entree": 4.349
  },
  {
   "cible": "conc",
-  "entree": 5.177
+  "entree": 4.527
  },
  {
   "cible": "client",
-  "entree": 19.679
+  "entree": 19.726
  },
  {
   "cible": "client",
-  "entree": 20.167
+  "entree": 20.276
  },
  {
   "cible": "client",
-  "entree": 20.666
+  "entree": 20.836
  }
 ]

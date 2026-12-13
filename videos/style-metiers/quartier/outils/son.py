@@ -38,11 +38,14 @@ PRISES = {
     "touche": "sfx-6ccc6f5de6ac5b",            # toucher d'écran
     "clic": "sfx-bc74c7df3e870c",              # clic de bouton
     "souffle": "sfx-7017ae2169bab3",           # souffle court
+    "sechoir": "sfx-ea93e1c3279510",           # sèche-cheveux qui s'allume (lu à l'envers : il se tait)
+    "ciseaux": "sfx-eb1875baa36317",           # coup de ciseaux de coiffeur
 }
 # écart visé (dB) entre la crête du bruitage et le niveau efficace de la musique autour de l'instant
 ECARTS = {"encre": 4.0, "coup": 3.0, "papier": 6.0, "plume": -3.0, "porte": 3.0, "tic": 4.0, "entree": 6.0,
           "touche": 3.0, "clic": 5.0, "verre": 8.0, "notif": 4.0, "toucher": 3.0, "souffle": 4.0, "logo": 0.0,
-          "compte": 2.0, "moteur": 2.0}
+          "compte": 2.0, "moteur": 2.0, "metier": 0.0, "minuteur": -2.0, "bol": 0.0, "carillon": 2.0, "tondeuse": 0.0, "sechoir": -2.0,
+          "ciseaux": 3.0}
 
 
 def prise(nom):
@@ -92,6 +95,67 @@ def moteur(duree=2.4):
     return B.normal(np.stack([out, out * 0.96], 1))
 
 
+def minuteur():
+    """Minuteur d'une lampe UV/LED d'onglerie : trois bips courts, doux (2,7 kHz)."""
+    s = np.zeros(int(0.9 * SR))
+    for k in range(3):
+        n = int(0.07 * SR)
+        t = np.arange(n) / SR
+        b = np.sin(2 * np.pi * 2700 * t) * np.minimum(1, np.minimum(t / 0.004, (0.07 - t) / 0.01))
+        i = int(0.22 * k * SR)
+        s[i:i + n] += b
+    return B.normal(np.stack([s, s], 1))
+
+
+def bol():
+    """Bol chantant : un coup feutré, deux partiels qui battent lentement, longue résonance."""
+    t = np.arange(int(3.0 * SR)) / SR
+    s = (np.sin(2 * np.pi * 412 * t) + 0.6 * np.sin(2 * np.pi * 415 * t) + 0.35 * np.sin(2 * np.pi * 1130 * t)) * np.exp(-t / 1.1)
+    s *= np.minimum(1, t / 0.01)
+    return B.normal(labo.reverbe(np.stack([s, s], 1), secondes=2.0, mix=0.3))
+
+
+def carillon():
+    """Carillon de porte doux (trois tubes qui descendent)."""
+    s = np.zeros(int(1.8 * SR))
+    for k, f in enumerate((1568.0, 1318.5, 1046.5)):
+        c = labo.cloche(f, 1.4, brillance=0.35, decroissance=2.6)
+        i = int(0.16 * k * SR)
+        s[i:i + len(c)] += (0.9 ** k) * c[:len(s) - i]
+    return B.normal(labo.reverbe(np.stack([s, s], 1), secondes=1.4, mix=0.25))
+
+
+def tondeuse(duree=1.1):
+    """Tondeuse de barbier qui ronronne puis s'arrête : bourdonnement à 120 Hz riche en harmoniques, chute à la fin."""
+    n = int(duree * SR)
+    t = np.arange(n) / SR
+    f = 120 * (1 - 0.35 * np.clip((t - (duree - 0.25)) / 0.25, 0, 1))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = sum((0.75 ** k) * np.sign(np.sin(k * ph)) * 0.3 + (0.8 ** k) * np.sin(k * ph) for k in range(1, 7))
+    s += 0.15 * np.random.default_rng(9).standard_normal(n)
+    env = np.minimum(1, t / 0.03) * np.where(t < duree - 0.25, 1.0, np.clip((duree - t) / 0.25, 0, 1) ** 1.5)
+    return B.normal(np.stack([s * env, s * env * 0.97], 1))
+
+
+def sechoir():
+    """Sèche-cheveux qui se tait : la prise en cache (qui s'allume) lue à l'envers, 1,4 s, fin en douceur."""
+    x = prise("sechoir")[::-1].copy()
+    x = x[int(len(x) - 1.4 * SR):] if len(x) > 1.4 * SR else x
+    f = int(0.05 * SR)
+    x[:f] *= np.linspace(0, 1, f)[:, None]
+    return B.normal(x)
+
+
+def ciseaux():
+    """Deux coups de ciseaux (prise en cache)."""
+    c = prise("ciseaux")
+    s = np.zeros((int(0.6 * SR), 2))
+    s[:len(c)] += c[:len(s)]
+    i = int(0.22 * SR)
+    s[i:i + len(c)] += 0.8 * c[:len(s) - i]
+    return B.normal(s)
+
+
 def lire_minutage(metier):
     return json.loads((ICI / "metiers" / f"{metier}.minutage.json").read_text())
 
@@ -118,8 +182,8 @@ def musique(M):
     k = int(0.3 * SR)
     gdb = np.convolve(np.pad(gdb, k, mode="edge"), np.ones(k) / k, "same")[k:-k]
     out *= (10 ** (gdb / 20))[:, None]
-    f = int(0.6 * SR)
-    out[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
+    f = int(0.3 * SR)                                     # fondu sur les 0,3 dernières secondes seulement : son jusqu'au bout
+    out[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.2
     out[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
     return out
 
@@ -143,8 +207,10 @@ def fabriquer(metier):
         journal.append((round(t, 3), genre))
 
     P = {k: prise(k) for k in PRISES}
-    sortie = (lambda t, k=0: poser(moteur(), t, "moteur", pan=-0.2 + 0.1 * k, plus=-3 * k)) if F["sortie"] == "moteur" \
-        else (lambda t, k=0: poser(porte(), t, "porte", pan=-0.15, plus=-2 * k))
+    SONS = {"porte": porte, "moteur": moteur, "carillon": carillon, "ciseaux": ciseaux, "tondeuse": tondeuse,
+            "minuteur": minuteur, "bol": bol, "sechoir": sechoir}
+    sortie = lambda t, k=0: poser(SONS[F["sortie"]](), t, F["sortie"], pan=-0.15, plus=-2 * k)
+    poser(SONS[F["son_accroche"]](), 0.05, F["son_accroche"], pan=0.1)   # le son du métier, dès l'accroche
     v, r, g, h, s, mo, fi = (M[k] for k in ("voisine", "ravies", "geste", "heures", "sms", "mois", "fin"))
     poser(P["encre"], 0.0, "encre")                                      # l'épingle du client, image 0
     poser(P["papier"], v["camera"] + 0.05, "papier", pan=0.1)            # la caméra recule

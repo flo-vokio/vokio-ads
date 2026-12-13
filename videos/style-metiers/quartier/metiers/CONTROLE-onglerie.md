@@ -1,66 +1,89 @@
 # Ongles Garance (onglerie) · auto-audit · série « C · Le quartier » (12/12/2026)
 
-Film : `/root/vokio-uploads/videos/style-metiers/quartier/onglerie.mp4` (747 images, 24,90 s, 1080×1920, 30 i/s) ; planche `/root/vokio-uploads/videos/style-metiers/quartier/onglerie-planche.png`.
+Film : `/root/vokio-uploads/videos/style-metiers/quartier/onglerie.mp4` (772 images, 25,73 s, 1080×1920, 30 i/s) ; planche `/root/vokio-uploads/videos/style-metiers/quartier/onglerie-planche.png`.
 Minutage calculé avant rendu : `metiers/minutage-onglerie.md`. Preuves : `images/onglerie/` (zones.png, transitions-1..3.png,
 chaque transition image par image à ±3 images).
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/controle.py`, image par image)
 
-| Moment | Mesuré | Règle (BRIEF-METIERS) | Respectée |
+| Moment | Mesuré | Règle (BRIEF-METIERS, répartition de l'audit du 13/12) | Respectée |
 |---|---|---|---|
-| « 5,0 étoiles. / 13 avis. » | 1,60 s immobile | ≥ 1,60 s | oui |
+| « 5,0 étoiles. / 13 avis. » | 2,00 s immobile | ≥ 2,00 s | oui |
 | « La voisine : / 4,8 et 212 avis. » | 2,10 s immobile | ≥ 2,10 s | oui |
-| « Devinez qui / on choisit. » | 1,60 s immobile | ≥ 1,60 s | oui |
-| « Vos clientes / sont ravies. » | 1,60 s immobile | ≥ 1,60 s | oui |
-| « Elles oublient / de le dire. » | 1,87 s immobile | ≥ 1,85 s | oui |
-| « À l’encaissement, / son numéro. » | 3,00 s immobile | ≥ 1,60 s | oui |
-| « Deux heures plus tard, / vernis sec : » | 6,40 s immobile | ≥ 2,10 s | oui |
-| chiffre final « 41 avis. » (immobile) | 1,60 s immobile | ≥ 1,60 s | oui |
+| « Devinez qui / on choisit. » | 2,20 s immobile | ≥ 2,20 s | oui |
+| « Vos clientes / sont ravies. » | 1,90 s immobile | ≥ 1,90 s | oui |
+| « Elles oublient / de le dire. » | 1,50 s immobile | ≥ 1,50 s | oui |
+| « À l’encaissement, / son numéro. » | 2,83 s immobile | ≥ 1,60 s | oui |
+| « Deux heures plus tard, / vernis sec : » | 5,73 s immobile | ≥ 2,10 s | oui |
+| chiffre final « 41 avis. » (immobile) | 2,20 s immobile | ≥ 2,20 s | oui |
 | « C’est noté » | 1,20 s | 1,2 s | oui |
-| SMS : toucher après l'arrivée de la bulle | 2,30 s (bulle 13,67 s, toucher 15,97 s) | 2,2 à 2,5 s | oui |
-| Étoiles pleines tenues avant la sortie | 0,63 s | 0,6 s | oui |
-| Scène iPhone entière | 5,19 s | 5 à 6 s | oui |
-| « en 2 mois. » (avec le chiffre final) | 1,60 s | ≥ 1,6 s | oui |
-| Fin : prix + adresse | 2,60 s | ≥ 2,5 s | oui |
-| Durée totale | 24,90 s | 24 à 27 s | oui |
+| SMS : toucher après l'arrivée de la bulle | 1,63 s (bulle 14,37 s, toucher 16,00 s) | 1,6 à 1,8 s (règle de série du 13/12) | oui |
+| SMS : plus longue image figée entre la bulle et le toucher | 0,00 s | aucune attente (< 0,5 s) | oui |
+| Étoiles pleines tenues avant la sortie | 0,67 s | 0,6 s | oui |
+| Scène iPhone entière | 4,55 s | 5 à 6 s | NON |
+| « en 2 mois. » (avec le chiffre final) | 2,20 s | ≥ 1,6 s | oui |
+| Fin : prix (puis adresse) lisibles | 2,57 s | ≥ 2,5 s | oui |
+| Son sur la dernière demi-seconde (par 0,1 s) | -19,30, -20,00, -22,30, -28,30, -37,20 dB | son jusqu'à la dernière image | oui |
+| Images entièrement figées ≥ 0,5 s | 1,17 s à 4,53 s; 0,73 s à 8,40 s; 0,60 s à 11,33 s; 0,63 s à 17,17 s; 0,87 s à 21,47 s | ≤ 1,5 s | oui |
+| Durée totale | 25,73 s | 24 à 27 s | oui |
 
 ## Mesures techniques
 
-- `flashs.py` : onglerie.mp4 747 images, flashs : aucun
-- Sonie du MP4 : I:         -13.8 LUFS · Peak:       -1.5 dBFS (visé -14 LUFS, crête ≤ -1 dBTP)
+- `flashs.py` : onglerie.mp4 772 images, flashs : aucun
+- Sonie du MP4 : I:         -13.8 LUFS · Peak:       -1.4 dBFS (visé -14 LUFS, crête ≤ -1 dBTP)
 - Émergence des bruitages (crête contre niveau efficace de la musique, `outils/emergence.py`) :
 
 ```
 clic     n= 1  émergence min  +5.0 dB  moyenne  +5.0 dB
-compte   n=28  émergence min  +2.9 dB  moyenne  +4.9 dB
-coup     n= 1  émergence min  +6.6 dB  moyenne  +6.6 dB
-encre    n= 4  émergence min  +4.0 dB  moyenne  +5.4 dB
-entree   n= 9  émergence min  +6.9 dB  moyenne  +8.1 dB
-logo     n= 1  émergence min  +6.4 dB  moyenne  +6.4 dB
-montee   n= 1  émergence min  +3.0 dB  moyenne  +3.0 dB
+compte   n=28  émergence min  -1.1 dB  moyenne  +5.0 dB
+coup     n= 1  émergence min  +5.2 dB  moyenne  +5.2 dB
+encre    n= 4  émergence min  +4.0 dB  moyenne  +4.7 dB
+entree   n= 9  émergence min  +6.8 dB  moyenne  +8.2 dB
+logo     n= 1  émergence min  +5.4 dB  moyenne  +5.4 dB
+minuteur n= 1  émergence min  -0.0 dB  moyenne  -0.0 dB
+montee   n= 1  émergence min  +2.8 dB  moyenne  +2.8 dB
 notif    n= 1  émergence min  +4.0 dB  moyenne  +4.0 dB
-papier   n= 4  émergence min  +2.5 dB  moyenne  +4.2 dB
-porte    n= 3  émergence min  +1.4 dB  moyenne  +4.2 dB
-souffle  n= 2  émergence min  +4.0 dB  moyenne  +7.8 dB
-tic      n= 8  émergence min  +4.6 dB  moyenne  +5.2 dB
-touche   n=18  émergence min  +3.2 dB  moyenne  +5.4 dB
+papier   n= 4  émergence min  +1.7 dB  moyenne  +2.5 dB
+porte    n= 3  émergence min  +1.6 dB  moyenne  +2.4 dB
+souffle  n= 2  émergence min  +4.0 dB  moyenne  +8.0 dB
+tic      n= 8  émergence min  +3.1 dB  moyenne  +4.9 dB
+touche   n=18  émergence min  +3.4 dB  moyenne  +4.4 dB
 toucher  n= 2  émergence min  +3.0 dB  moyenne  +3.0 dB
 verre    n= 1  émergence min  +7.8 dB  moyenne  +7.8 dB
 ```
 
 ## Grille « ça fait IA ? »
 
-1. **Objet à la forme fausse ?** Non. Aucun objet de métier dessiné (ils ne seraient pas crédibles vus de dessus dans ce style : retirés, pas approximés) ; le métier passe par les noms, les textes, le lieu (quartier résidentiel, Rue Neuve, une place) et le son (clochette de porte). iPhone, Messages, toucher et page d'avis = gabarit des films Réputation (inchangé) ; horloge = géométrie de l'horloge de Carte sur table, angles exacts 10:42 → 12:42.
-2. **Symétrie, dégradés, néon, particules ?** Non. Plan dessiné par règles simples (rues hiérarchisées, carrefours en T, une rue principale nommée, une place, cours intérieures), trame FIXE à l'écran ; deux encres en aplats et trames ; les seuls dégradés sont ceux des vraies interfaces. Les passants vont quelque part.
-3. **Plus de trois éléments ? Étiquettes inutiles ? Texte en double ?** Au plus trois : titre + plan ; titre + carte de saisie + plan ; titre + horloge + plan ; titre + iPhone + plan (le plan reste en bande sous la saisie, l'horloge et le SMS : le style tient tout le film). Étiquettes : les deux noms et le nom de la rue (Geist Mono, seul usage de l'écran) ; aucun chiffre répété dans une étiquette.
-4. **Typographie ?** Espace insécable U+00A0 avant « : » (+ 0,07 em), apostrophes typographiques (« À l’encaissement »), virgule décimale, « 19,99 € » insécable, aucun tiret « — ». SMS mot pour mot de BRIEF-METIERS.md (insécable avant « : »).
-5. **Texte coupé, orphelin, débordement, chevauchement, fragment aux transitions ?** Aucun : les 21 transitions vues image par image (images/onglerie/transitions-1..3.png, ±3 images) ; titres en bascule nette, jamais deux titres superposés ; la carte de saisie s'ouvre d'un coup (champ du numéro seul, puis prénom, puis bouton, puis confirmation : « Julie » n'apparaît jamais) ; le nom de la rue est coupé net au départ de la caméra large et revient une fois la caméra revenue (jamais rogné). 
-6. **Mouvement mécanique, objet qui flotte, image vide ?** Caméra en ressorts (posée en 0,6 s environ), passants et client en sine.inOut sur les trottoirs, compteur power2.inOut, vol du point 0,3 s. `flashs.py` : aucun. Aucune image tenue immobile plus de 1,5 s sans changement (la plus longue : le titre de la saisie, pendant laquelle chiffres et lettres changent toutes les 0,05 à 0,07 s).
-7. **Cohérence ?** 5,0 et 13 avis → 41 en 2 mois (note 5,0 : les nouveaux avis sont des 5 étoiles, (5,0 × 13 + 5 × 28) / 41 = 5,0) ; voisine 4,8 et 212 ; saisie 10:42, « aujourd’hui à 12:42 », horloge 10:42 → 12:42, iPhone 12:42 ; SMS exact ; aires ∝ avis.
-8. **Son ?** Musique existante (lit-1), décalée pour que sa « résolution » tombe sur l'appui des étoiles et l'accord final sur la dernière image. Un son par geste : épingle (encre), caméras (papier), concurrent (coup + encre), chaque entrée de passant, sorties (clochette de porte), touches, clic, horloge (encre + 8 tics), iPhone (verre), notification, toucher du lien, appui sur l'étoile + montée, compteur (un tic par avis), envol et pose du point, scintillement du mot. Émergences mesurées ci-dessus. Non écouté : à vérifier au casque.
+1. **Objet à la forme fausse ?** Non. Le métier est signé par un pictogramme dessiné en encre noire dans les deux épingles (flacon de vernis), lisible à 34-72 px (gros plan vérifié), par un son de métier dès l'accroche (minuteur de lampe UV : trois bips) et par un bruitage de sortie propre (clochette de porte aiguë). Aucun objet en perspective, aucune main. iPhone, Messages, toucher et page d'avis = gabarit des films Réputation (inchangé) ; horloge = géométrie de Carte sur table, angles exacts 10:42 → 12:42.
+2. **Symétrie, dégradés, néon, particules ?** Non. Un plan propre au métier (quartier résidentiel, Rue Neuve, place à fontaine) ; fonds de parcelles tirés au hasard (graine fixe) dans chaque îlot, trame FIXE à l'écran ; deux encres en aplats et trames ; les seuls dégradés sont ceux des vraies interfaces.
+3. **Plus de trois éléments ? Étiquettes inutiles ? Texte en double ?** Au plus trois : titre + plan ; titre + carte de saisie + plan ; titre + horloge + plan ; titre + iPhone + plan. Le concurrent est toujours ENTIER dans l'image ou tout à fait hors champ (cadrage choisi par règle, `cadrer()`), et sous l'iPhone il est hors champ ou caché entier derrière lui. Étiquettes : deux noms, toujours dans x 100-940, et le nom de la rue (seul usage du mono à l'écran).
+4. **Typographie ?** Espace insécable U+00A0 avant « : », apostrophes typographiques (« À l’encaissement »), virgule décimale, « 19,99 € » insécable, aucun tiret « — ». SMS mot pour mot de BRIEF-METIERS.md.
+5. **Texte coupé, orphelin, débordement, chevauchement, fragment aux transitions ?** Aucun sur les 21 transitions vues image par image (images/onglerie/transitions-1..3.png, ±3 images) ; titres en bascule nette quand la caméra est posée ; la carte de saisie arrive opaque avec le premier chiffre (plus d'image semi-transparente ni d'indication « 06 12 34 56 78 »), puis s'ouvre d'un coup à chaque étape ; l'iPhone sort entièrement avant la coupe ; noms jamais rognés. 
+6. **Mouvement mécanique, objet qui flotte, image figée ?** Caméra en ressort posé en 0,6 s, AVANT le changement de titre ; passants et client en sine.inOut ; compteur power2.inOut ; vol de l'épingle 0,45 s en arc ; fin vivante (le bloc remonte doucement, prix puis adresse). Images figées mesurées ci-dessus.
+7. **Cohérence ?** 5,0 et 13 avis → 41 en 2 mois (note 5,0) ; voisine 4,8 et 212 ; saisie 10:42 → SMS 12:42 ; SMS exact ; aires ∝ avis.
+8. **Son ?** Musique existante (lit-1), fondu sur les 0,3 dernières secondes seulement (mesure du son de la dernière demi-seconde ci-dessus). Son du métier dès l'accroche (minuteur de lampe UV : trois bips) ; sorties (clochette de porte aiguë) ; un son par geste (épingles, caméras, passants, touches, clic, horloge, iPhone, notification, toucher, étoile, compteur, envol et pose du point, mot). Émergences mesurées. Non écouté : à vérifier au casque, surtout les synthèses (minuteur, clochette).
+
+## Après audit (audit indépendant du 13/12, `/root/vokio-uploads/videos/style-metiers/audit-quartier-metiers/RAPPORT.md`)
+
+| Point de l'audit | Correction | État |
+|---|---|---|
+| C1 (bloquant) métier invisible hors textes | pictogramme du métier en encre noire dans les deux épingles (flacon de vernis, lotus, ciseaux, poteau de barbier qui tourne, clé plate) ; son du métier dès l'accroche ; bruitage de sortie propre au métier ; un plan différent par métier (fontaine, jardin public, halle de marché, vieux centre à kiosque et rue en biais, zone d'activité) ; fonds de parcelles dans les îlots | corrigé |
+| C2 SMS figé, doigt presque invisible | le doigt (disque gris net, plus grand au départ, qui se resserre) part à bulle + 0,8 s ; appui à bulle + 1,7 s (règle de série du 13/12 : 1,6 à 1,8 s) ; lente poussée de l'iPhone vers la bulle ; image figée mesurée entre la bulle et l'appui : 0 s | corrigé |
+| C3 coupe de l'iPhone en plein mouvement | l'iPhone sort entièrement (0,45 s) puis 0,05 s avant la coupe ; vu image par image | corrigé |
+| C4 concurrent rogné au bord | cadrages choisis par règle (`cadrer()`) : le concurrent est entier dans l'image ou tout à fait hors champ, et sous l'iPhone hors champ ou caché entier derrière lui ; noms toujours dans x 100-940 | corrigé |
+| C5 vol de l'épingle 0,2 s | 0,45 s en arc, le mot s'imprime à l'arrivée, puis « Réputation » | corrigé |
+| C6 son coupé avant l'image | musique décalée pour finir sur une partie encore sonore de la piste, fondu sur les 0,3 dernières secondes seulement ; niveau mesuré sur la dernière demi-seconde ci-dessus | corrigé |
+| C7 carte de saisie transparente, indication « 06 12 34 56 78 » | la carte arrive opaque avec le premier chiffre (plus de fondu, plus d'indication) | corrigé |
+| C8 caméras trop longues, sur les changements de titre | ressort posé en 0,6 s environ, le mouvement se fait AVANT le changement de titre (le titre bascule caméra posée) | corrigé |
+| C9 fin figée 2,5 s | fin vivante : le bloc remonte doucement, prix puis adresse à +0,25 s, son jusqu'au bout | corrigé |
+| Répartition des durées (§ 4) | accroche 2,0 s ; Devinez 2,2 s, gag fini avant la caméra ; ravies 1,9 s ; oublient 1,5 s ; chute 2,2 s ; vol 0,45 s (mesures ci-dessus) | corrigé |
+| Scène iPhone 5-6 s | avec l'appui avancé à 1,7 s (règle de série du 13/12), la scène fait 4,55 s ; je n'ai pas rallongé artificiellement | écart assumé, à trancher |
+| C10 mention au pluriel, C11 la voisine absente de la chute | inchangés (signalés, pas des défauts) | voulu |
+| Garage : « Garage de la Garrigue » hors zone, lots identiques, voitures-tirets | nom recalé dans x 100-940 ; hangars, nombres de bâtiments et parkings tirés au hasard par lot ; voitures avec pare-brise et lunette arrière | corrigé |
+| Institut : trait pointillé visible à droite de l'iPhone | le client et sa destination sont cadrés sous l'iPhone pendant l'attente | corrigé |
 
 ## Ce qui reste faible
 
-Le métier ne se voit que par les noms et les textes (aucun objet d'onglerie dans le plan, choix du style). Le doigt qui approche du lien est une ombre douce, discrète en petit format. Son non écouté.
+Le flacon de vernis est petit dans l'épingle d'Ongles Garance en plan large (34 px). Son non écouté.
 
 **Note : 7.5 / 10.**

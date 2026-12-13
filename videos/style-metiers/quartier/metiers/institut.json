@@ -34,13 +34,15 @@
  "sms_texte": "Bonjour Mélanie, merci pour votre visite. Votre avis compte beaucoup pour Institut Soline :",
  "lien": "https://vokio.fr/a/r4Vt8",
  "plan": {
-  "modele": "quartier",
+  "modele": "jardin",
   "rue": "RUE DES ORMES",
-  "client_x": -300,
-  "client_cote": 1,
-  "conc_x": 250,
-  "conc_cote": -1
+  "client_x": 120,
+  "client_cote": -1,
+  "conc_x": 680,
+  "conc_cote": 1
  },
  "marqueur": "rond",
- "sortie": "porte"
+ "sortie": "carillon",
+ "picto": "lotus",
+ "son_accroche": "bol"
 }

@@ -1,65 +1,95 @@
 {
- "images": 747,
- "duree": 24.9,
+ "images": 772,
+ "duree": 25.733,
  "titres": [
   {
    "titre": "5,0 étoiles. / 13 avis.",
    "debut": 0.0,
-   "immobile": 1.6,
+   "immobile": 2.0,
    "regle": 1.6
   },
   {
    "titre": "La voisine : / 4,8 et 212 avis.",
-   "debut": 1.6,
+   "debut": 2.0,
    "immobile": 2.1,
    "regle": 2.1
   },
   {
    "titre": "Devinez qui / on choisit.",
-   "debut": 3.7,
-   "immobile": 1.6,
+   "debut": 4.1,
+   "immobile": 2.2,
    "regle": 1.6
   },
   {
    "titre": "Vos clientes / sont ravies.",
-   "debut": 5.3,
-   "immobile": 1.6,
+   "debut": 6.3,
+   "immobile": 1.9,
    "regle": 1.6
   },
   {
    "titre": "Elles oublient / de le dire.",
-   "debut": 6.9,
-   "immobile": 1.87,
+   "debut": 8.2,
+   "immobile": 1.5,
    "regle": 1.85
   },
   {
    "titre": "À l’encaissement, / son numéro.",
-   "debut": 8.767,
-   "immobile": 3.0,
+   "debut": 9.7,
+   "immobile": 2.83,
    "regle": 1.6
   },
   {
    "titre": "Deux heures plus tard, / vernis sec :",
-   "debut": 11.767,
-   "immobile": 6.4,
+   "debut": 12.533,
+   "immobile": 5.73,
    "regle": 2.1
   },
   {
    "titre": "5,0 étoiles. / 13 avis.",
-   "debut": 20.167,
-   "immobile": 1.6,
+   "debut": 20.133,
+   "immobile": 2.2,
    "regle": 2.1
   }
  ],
  "note_visible": 1.2,
  "sms": {
-  "bulle": 13.667,
-  "toucher": 15.967,
-  "toucher_apres_bulle": 2.3,
-  "etoile5": 17.067,
-  "etoiles_tenues": 0.63,
-  "scene_iphone": 5.19
+  "bulle": 14.367,
+  "toucher": 16.0,
+  "toucher_apres_bulle": 1.63,
+  "etoile5": 17.1,
+  "etoiles_tenues": 0.67,
+  "scene_iphone": 4.55,
+  "fige_avant_toucher": 0.0
  },
- "en_2_mois": 1.6,
- "fin_prix_adresse": 2.6
+ "en_2_mois": 2.2,
+ "fin_prix_adresse": 2.57,
+ "images_figees_plus_de_0_5_s": [
+  [
+   1.17,
+   4.53
+  ],
+  [
+   0.73,
+   8.4
+  ],
+  [
+   0.6,
+   11.33
+  ],
+  [
+   0.63,
+   17.17
+  ],
+  [
+   0.87,
+   21.47
+  ]
+ ],
+ "son_derniere_demi_seconde_dB": [
+  -19.3,
+  -20.0,
+  -22.3,
+  -28.3,
+  -37.2
+ ]
 }

@@ -42,5 +42,7 @@
   "conc_cote": -1
  },
  "marqueur": "voiture",
- "sortie": "moteur"
+ "sortie": "moteur",
+ "picto": "cle",
+ "son_accroche": "moteur"
 }

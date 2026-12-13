@@ -9,63 +9,55 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
 COMMUN = [
-    ("Objet à la forme fausse ?", "Non. Aucun objet de métier dessiné (ils ne seraient pas crédibles vus de dessus dans ce style : retirés, pas "
-     "approximés) ; le métier passe par les noms, les textes, le lieu ({lieu}) et le son ({son}). iPhone, Messages, toucher et page d'avis = "
-     "gabarit des films Réputation (inchangé) ; horloge = géométrie de l'horloge de Carte sur table, angles exacts 10:42 → 12:42."),
-    ("Symétrie, dégradés, néon, particules ?", "Non. Plan dessiné par règles simples (rues hiérarchisées, carrefours en T, {details}), "
-     "trame FIXE à l'écran ; deux encres en aplats et trames ; les seuls dégradés sont ceux des vraies interfaces. Les passants vont quelque part."),
-    ("Plus de trois éléments ? Étiquettes inutiles ? Texte en double ?", "Au plus trois : titre + plan ; titre + carte de saisie + plan ; titre "
-     "+ horloge + plan ; titre + iPhone + plan (le plan reste en bande sous la saisie, l'horloge et le SMS : le style tient tout le film). "
-     "Étiquettes : les deux noms et le nom de la rue (Geist Mono, seul usage de l'écran) ; aucun chiffre répété dans une étiquette."),
-    ("Typographie ?", "Espace insécable U+00A0 avant « : » (+ 0,07 em), apostrophes typographiques (« {apos} »), virgule décimale, "
-     "« 19,99 € » insécable, aucun tiret « — ». SMS mot pour mot de BRIEF-METIERS.md (insécable avant « : »)."),
-    ("Texte coupé, orphelin, débordement, chevauchement, fragment aux transitions ?", "Aucun : les 21 transitions vues image par image "
-     "(images/{m}/transitions-1..3.png, ±3 images) ; titres en bascule nette, jamais deux titres superposés ; la carte de saisie s'ouvre d'un "
-     "coup (champ du numéro seul, puis prénom, puis bouton, puis confirmation : « Julie » n'apparaît jamais) ; le nom de la rue est coupé net "
-     "au départ de la caméra large et revient une fois la caméra revenue (jamais rogné). {transitions}"),
-    ("Mouvement mécanique, objet qui flotte, image vide ?", "Caméra en ressorts (posée en 0,6 s environ), passants et client en sine.inOut "
-     "sur les trottoirs, compteur power2.inOut, vol du point 0,3 s. `flashs.py` : aucun. Aucune image tenue immobile plus de 1,5 s sans "
-     "changement (la plus longue : le titre de la saisie, pendant laquelle chiffres et lettres changent toutes les 0,05 à 0,07 s)."),
+    ("Objet à la forme fausse ?", "Non. Le métier est signé par un pictogramme dessiné en encre noire dans les deux épingles ({picto}), "
+     "lisible à 34-72 px (gros plan vérifié), par un son de métier dès l'accroche ({son_acc}) et par un bruitage de sortie propre "
+     "({son_sortie}). Aucun objet en perspective, aucune main. iPhone, Messages, toucher et page d'avis = gabarit des films "
+     "Réputation (inchangé) ; horloge = géométrie de Carte sur table, angles exacts 10:42 → 12:42."),
+    ("Symétrie, dégradés, néon, particules ?", "Non. Un plan propre au métier ({lieu}) ; fonds de parcelles tirés au hasard (graine "
+     "fixe) dans chaque îlot, trame FIXE à l'écran ; deux encres en aplats et trames ; les seuls dégradés sont ceux des vraies interfaces."),
+    ("Plus de trois éléments ? Étiquettes inutiles ? Texte en double ?", "Au plus trois : titre + plan ; titre + carte de saisie + plan ; "
+     "titre + horloge + plan ; titre + iPhone + plan. Le concurrent est toujours ENTIER dans l'image ou tout à fait hors champ (cadrage "
+     "choisi par règle, `cadrer()`), et sous l'iPhone il est hors champ ou caché entier derrière lui. Étiquettes : deux noms, toujours "
+     "dans x 100-940, et le nom de la rue (seul usage du mono à l'écran)."),
+    ("Typographie ?", "Espace insécable U+00A0 avant « : », apostrophes typographiques (« {apos} »), virgule décimale, « 19,99 € » "
+     "insécable, aucun tiret « — ». SMS mot pour mot de BRIEF-METIERS.md."),
+    ("Texte coupé, orphelin, débordement, chevauchement, fragment aux transitions ?", "Aucun sur les 21 transitions vues image par "
+     "image (images/{m}/transitions-1..3.png, ±3 images) ; titres en bascule nette quand la caméra est posée ; la carte de saisie arrive "
+     "opaque avec le premier chiffre (plus d'image semi-transparente ni d'indication « 06 12 34 56 78 »), puis s'ouvre d'un coup à chaque "
+     "étape ; l'iPhone sort entièrement avant la coupe ; noms jamais rognés. {transitions}"),
+    ("Mouvement mécanique, objet qui flotte, image figée ?", "Caméra en ressort posé en 0,6 s, AVANT le changement de titre ; passants "
+     "et client en sine.inOut ; compteur power2.inOut ; vol de l'épingle 0,45 s en arc ; fin vivante (le bloc remonte doucement, prix "
+     "puis adresse). Images figées mesurées ci-dessus."),
     ("Cohérence ?", "{coherence}"),
-    ("Son ?", "Musique existante (lit-1), décalée pour que sa « résolution » tombe sur l'appui des étoiles et l'accord final sur la dernière "
-     "image. Un son par geste : épingle (encre), caméras (papier), concurrent (coup + encre), chaque entrée de passant, sorties ({son}), "
-     "touches, clic, horloge (encre + 8 tics), iPhone (verre), notification, toucher du lien, appui sur l'étoile + montée, compteur (un tic "
-     "par avis), envol et pose du point, scintillement du mot. Émergences mesurées ci-dessus. Non écouté : à vérifier au casque."),
+    ("Son ?", "Musique existante (lit-1), fondu sur les 0,3 dernières secondes seulement (mesure du son de la dernière demi-seconde "
+     "ci-dessus). Son du métier dès l'accroche ({son_acc}) ; sorties ({son_sortie}) ; un son par geste (épingles, caméras, passants, "
+     "touches, clic, horloge, iPhone, notification, toucher, étoile, compteur, envol et pose du point, mot). Émergences mesurées. "
+     "Non écouté : à vérifier au casque, surtout les synthèses ({synth})."),
 ]
 FILMS = {
-    "onglerie": dict(lieu="quartier résidentiel, Rue Neuve, une place", son="clochette de porte", details="une rue principale nommée, une place, cours intérieures",
-                     apos="À l’encaissement", transitions="", note=7.5,
-                     coherence="5,0 et 13 avis → 41 en 2 mois (note 5,0 : les nouveaux avis sont des 5 étoiles, (5,0 × 13 + 5 × 28) / 41 = 5,0) ; "
-                     "voisine 4,8 et 212 ; saisie 10:42, « aujourd’hui à 12:42 », horloge 10:42 → 12:42, iPhone 12:42 ; SMS exact ; aires ∝ avis.",
-                     faible="Le métier ne se voit que par les noms et les textes (aucun objet d'onglerie dans le plan, choix du style). Le doigt qui approche "
-                     "du lien est une ombre douce, discrète en petit format. Son non écouté."),
-    "institut": dict(lieu="quartier résidentiel, Rue des Ormes, l'institut côté sud", son="clochette de porte", details="une rue principale nommée, une place, cours intérieures",
-                     apos="À l’encaissement", transitions="", note=7,
-                     coherence="5,0 et 20 avis → 48 en 2 mois (note (5,0 × 20 + 5 × 28) / 48 = 5,0) ; voisine 4,7 et 186 ; saisie 10:42, « aujourd’hui à 12:42 », "
-                     "horloge, iPhone 12:42 ; SMS exact (Mélanie, Institut Soline, r4Vt8) ; aires ∝ avis.",
-                     faible="Rien ne dit « institut » à l'image en dehors des noms et du texte (« encore toute détendue ») : la cabine, la bougie, la serviette "
-                     "ne sont pas crédibles en plan vu de dessus, elles sont retirées. Même plan que l'onglerie (autre rue, autre côté) : un spectateur des deux "
-                     "films reconnaîtra le quartier."),
-    "coiffure": dict(lieu="centre ancien serré, Rue du Mail, le salon d'en face de l'autre côté de la rue", son="clochette de porte",
-                     details="îlots plus petits du centre ancien, une place", apos="Le salon d’en face", transitions="", note=7,
-                     coherence="4,8 et 44 avis → 79 en 2 mois ; note affichée 4,8 → 4,9 pendant le compteur ((4,8 × 44 + 5 × 35) / 79 = 4,89) ; "
-                     "salon d'en face 4,6 et 318 ; saisie 10:42 → SMS 12:42 ; SMS exact (Sarah, Capucine Coiffure, p2Hx6) ; aires ∝ avis.",
-                     faible="Le disque du salon d'en face (318 avis) reste visible et énorme sous la saisie et l'horloge : honnête, mais il pèse. Aucun objet "
-                     "de coiffure (miroir, fauteuil) : retirés, pas crédibles vus de dessus."),
-    "barbier": dict(lieu="centre ancien serré, Rue du Portail, le voisin du même côté", son="clochette de porte", details="îlots plus petits du centre ancien, une place",
-                    apos="À l’encaissement", transitions="", note=7,
-                    coherence="4,8 et 27 avis → 58 en 2 mois ; note 4,8 → 4,9 ((4,8 × 27 + 5 × 31) / 58 = 4,91) ; voisin 4,7 et 241 ; « Vos clients sont ravis. "
-                    "Ils oublient de le dire. » ; SMS exact (Yanis, Barbier Hélix, m9Kc3) ; aires ∝ avis.",
-                    faible="Même plan de centre ancien que la coiffure. Le poteau tournant, la serviette chaude, la tondeuse : retirés (pas crédibles en plan ; "
-                    "une tondeuse sans image serait un son orphelin). Le nom « Le Comptoir du Barbier » est long sous son disque."),
-    "garage": dict(lieu="zone d'activité : avenue large, rond-point, parcelles clôturées, hangars, parkings ; voitures au lieu de passants",
-                   son="moteur synthétisé qui démarre et s'éloigne", details="parcelles, hangars en retrait, places de parking, un rond-point",
-                   apos="Le garage d’à côté", transitions="Les voitures roulent sur l'avenue et passent par moments sur les lettres de « AV. DES ARTISANS » (comme sur un vrai plan ; ce n'est pas un titre).", note=6.5,
-                   coherence="4,8 et 30 avis → 52 en 2 mois ; note 4,8 → 4,9 ((4,8 × 30 + 5 × 22) / 52 = 4,88) ; garage d'à côté 4,5 et 264 ; « À la remise des clés, "
-                   "son numéro. » ; SMS exact avec « merci pour votre confiance » (métier d'intervention) ; Karim repart en voiture ; aires ∝ avis.",
-                   faible="Le moteur est une synthèse (aucune prise de moteur en cache, aucun appel payant) : à écouter, il peut sonner faux. Les voitures "
-                   "sont des rectangles arrondis vus de dessus, lisibles mais abstraits. La zone d'activité est plus vide (c'est vrai d'une zone, mais "
-                   "moins riche à l'œil)."),
+    "onglerie": dict(picto="flacon de vernis", son_acc="minuteur de lampe UV : trois bips", son_sortie="clochette de porte aiguë",
+                     lieu="quartier résidentiel, Rue Neuve, place à fontaine", apos="À l’encaissement", transitions="", synth="minuteur, clochette",
+                     coherence="5,0 et 13 avis → 41 en 2 mois (note 5,0) ; voisine 4,8 et 212 ; saisie 10:42 → SMS 12:42 ; SMS exact ; aires ∝ avis.",
+                     faible="Le flacon de vernis est petit dans l'épingle d'Ongles Garance en plan large (34 px). Son non écouté.", note=7.5),
+    "institut": dict(picto="fleur de lotus", son_acc="bol chantant", son_sortie="carillon de porte doux",
+                     lieu="quartier à jardin public : bosquets, bassin ovale, allée, Rue des Ormes", apos="À l’encaissement", transitions="",
+                     synth="bol chantant, carillon",
+                     coherence="5,0 et 20 avis → 48 en 2 mois (5,0) ; voisine 4,7 et 186 ; saisie 10:42 → SMS 12:42 ; SMS exact (Mélanie, r4Vt8) ; aires ∝ avis.",
+                     faible="Le lotus, petit, peut se lire comme une flamme ; le bol chantant est une synthèse. Son non écouté.", note=7),
+    "coiffure": dict(picto="ciseaux", son_acc="sèche-cheveux qui se tait (prise en cache lue à l'envers)", son_sortie="deux coups de ciseaux (prise en cache)",
+                     lieu="centre à halle de marché, Rue du Mail", apos="Le salon d’en face", transitions="", synth="aucune pour la coiffure",
+                     coherence="4,8 et 44 avis → 79 en 2 mois, note 4,8 → 4,9 ((4,8 × 44 + 5 × 35) / 79 = 4,89) ; salon d'en face 4,6 et 318 ; SMS exact (Sarah, p2Hx6).",
+                     faible="Le salon d'en face, tout proche, reste entier dans l'image sous la saisie (règle « entier ou hors champ » : entier) ; il pèse dans le cadre.", note=7),
+    "barbier": dict(picto="poteau de barbier dont les rayures défilent", son_acc="tondeuse qui ronronne puis s'arrête", son_sortie="tondeuse qui s'arrête",
+                    lieu="vieux centre à kiosque, rue en biais, Rue du Portail", apos="À l’encaissement", transitions="", synth="tondeuse",
+                    coherence="4,8 et 27 avis → 58 en 2 mois, note 4,8 → 4,9 ((4,8 × 27 + 5 × 31) / 58 = 4,91) ; voisin 4,7 et 241 ; « Vos clients sont ravis. » ; SMS exact (Yanis, m9Kc3).",
+                    faible="La tondeuse est une synthèse (pas de prise en cache) : à écouter. Le même son sert à l'accroche et aux sorties.", note=7),
+    "garage": dict(picto="clé plate", son_acc="moteur au ralenti", son_sortie="moteur qui démarre et s'éloigne",
+                   lieu="zone d'activité : avenue, rond-point, parcelles, hangars de tailles différentes, parkings inégaux ; voitures vues de dessus (pare-brise, lunette)",
+                   apos="Le garage d’à côté", transitions="Les voitures roulent sur l'avenue et passent parfois sur « AV. DES ARTISANS » (comme sur un vrai plan).",
+                   synth="moteur",
+                   coherence="4,8 et 30 avis → 52 en 2 mois, note 4,8 → 4,9 ((4,8 × 30 + 5 × 22) / 52 = 4,88) ; garage d'à côté 4,5 et 264 ; « À la remise des clés » ; « merci pour votre confiance » ; SMS exact (Karim, t5Wd7).",
+                   faible="Moteur synthétisé (aucune prise en cache, aucun appel payant) : peut sonner faux, à écouter.", note=7.5),
 }
 for m, f in FILMS.items():
     g = [(q, r.format(m=m, **f)) for q, r in COMMUN]
