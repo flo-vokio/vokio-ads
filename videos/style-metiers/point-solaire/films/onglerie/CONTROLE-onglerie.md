@@ -1,7 +1,7 @@
 # Auto-audit · « Le point solaire » · onglerie (Ongles Garance)
 
 Film : `/root/vokio-uploads/videos/style-metiers/point-solaire/onglerie.mp4` · planche `onglerie-planche.png`.
-**Durée : 26.70 s** (801 images ; visée 24-27 s : oui).
+**Durée : 26.67 s** (800 images ; visée 24-27 s : oui).
 Minutage prévu (avant rendu) : `minutage-onglerie.md`. Preuves : `controles/` (zones-1/2 : une image toutes les 0,5 s avec
 la zone sûre en rouge ; lisible.json ; mesures.json ; bandes de transitions `transition-*.png`).
 
@@ -12,37 +12,37 @@ plus longue suite d'images IMMOBILES (écart < 0,8 niveau d'une image à l'autre
 
 | texte | lisible mesuré sur le MP4 (s) | minimum (s) | règle | respectée |
 |---|---|---|---|---|
-| Accroche « 5,0 étoiles. 13 avis. » | 1.97 | 1.60 | ≥ 1,6 s, lisible image 0 | oui |
-| « La voisine : 4,8 et 212 avis. » | 2.90 | 2.10 | 0,25 s/mot + 0,6 | oui |
+| Accroche « 5,0 étoiles. 13 avis. » | 1.77 | 1.60 | ≥ 1,6 s, lisible image 0 | oui |
+| « La voisine : 4,8 et 212 avis. » | 3.70 | 2.10 | 0,25 s/mot + 0,6 | oui |
 | « Devinez qui on choisit. » | 1.77 | 1.60 | 0,25 s/mot + 0,6 | oui |
-| « Vos clientes sont ravies. » | 3.33 | 1.60 | 0,25 s/mot + 0,6 | oui |
-| « Elles oublient de le dire. » | 2.03 | 1.85 | 0,25 s/mot + 0,6 | oui |
-| « À l’encaissement, son numéro. » | 3.30 | 1.60 | 0,25 s/mot + 0,6 | oui |
+| « Vos clientes sont ravies. » | 3.10 | 1.60 | 0,25 s/mot + 0,6 | oui |
+| « Elles oublient de le dire. » | 2.10 | 1.85 | 0,25 s/mot + 0,6 | oui |
+| « À l’encaissement, son numéro. » | 3.00 | 1.60 | 0,25 s/mot + 0,6 | oui |
 | « C’est noté : le SMS partira aujourd’hui à 12:42. » | 1.30 | 1.20 | 1,2 s | oui |
-| « Deux heures plus tard, vernis sec : » | 5.43 | 2.10 | 0,25 s/mot + 0,6 | oui |
-| SMS : bulle entière → le point touche le lien | 1.37 | 1.20 | toucher 1,6-1,8 s après l'ARRIVÉE (bulle entière 0,38 s après) | oui |
+| « Deux heures plus tard, vernis sec : » | 5.33 | 2.10 | 0,25 s/mot + 0,6 | oui |
+| SMS : arrivée de la bulle → le point touche le lien | 1.67 | 1.60 | 1,6-1,8 s | oui |
 | Chiffre final 41 | 1.73 | 1.60 | 1,6 s | oui |
 | « en 2 mois. » | 1.80 | 1.55 | 1,6 s (entrée en fondu comprise : 1,55 lisible) | oui |
-| Prix + adresse (fin) | 2.60 | 2.50 | 2,5 s, son jusqu'au bout | oui |
+| Prix + adresse (fin) | 2.63 | 2.50 | 2,5 s, son jusqu'au bout | oui |
 
-Phrases au-delà du maximum de 2,4 s : « Vos clientes sont ravies. » (3.33 s, la 2e ligne la rejoint et le salon bouge :
-la cliente part, la caméra glisse), « À l’encaissement, … » (3.30 s, pendant la vraie saisie puis « C’est noté »),
-« Deux heures plus tard, … » (5.43 s, au-dessus de l'horloge puis de l'iPhone), « La voisine : 4,8 et 212 avis. » (2.90 s,
+Phrases au-delà du maximum de 2,4 s : « Vos clientes sont ravies. » (3.10 s, la 2e ligne la rejoint et le salon bouge :
+la cliente part, la caméra glisse), « À l’encaissement, … » (3.00 s, pendant la vraie saisie puis « C’est noté »),
+« Deux heures plus tard, … » (5.33 s, au-dessus de l'horloge puis de l'iPhone), « La voisine : 4,8 et 212 avis. » (3.70 s,
 la 3e ligne et l'échange des fiches arrivent) : la phrase y sert de légende à une image qui change, jamais d'attente.
 
 
-Scène iPhone entière (arrivée → sortie) : 5.00 s (5-6 s : oui). Le point
+Scène iPhone entière (arrivée → sortie) : 5.03 s (5-6 s : oui). Le point
 prend son élan 0,7 s après l'arrivée de la bulle (un petit bond : l'écran n'est jamais figé) et touche le lien
 1.70 s après l'arrivée (règle 1,6-1,8 s : oui).
 
-Plus longue suite d'images immobiles du film (mesurée sur tout le MP4) : **1.40 s**, finie à
-12.73 s (règle ≤ 1,5 s : oui). La fin vit : le point
+Plus longue suite d'images immobiles du film (mesurée sur tout le MP4) : **1.10 s**, finie à
+26.63 s (règle ≤ 1,5 s : oui). La fin vit : le point
 fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son (signature, musique) jusqu'à la dernière image. Une seule étoile touchée (la 5e), cascade 0,18 s, tenue 0,6 s, sortie.
 
 ## Contrôles
 
 - Images vides ou flash (`flashs.py`) : aucun.
-- Sonie : **-13.9 LUFS**, crête vraie **-1.5 dBTP** (visé -14 / ≤ -1).
+- Sonie : **-13.8 LUFS**, crête vraie **-1.5 dBTP** (visé -14 / ≤ -1).
 - Zone sûre x 100-940, y 270-1248 : `controles/zones-1.png`, `zones-2.png` (une image toutes les 0,5 s).
 - Mention « Établissements fictifs · captures réelles de app.vokio.fr » pendant tout le film, effacée sous l'iPhone.
 - Prénom saisi « Inès » (jamais « Julie » : le texte d'exemple du champ vide est effacé par outils/prenom.py,
@@ -69,6 +69,25 @@ fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son
    par chiffre, une par lettre du prénom), clic, tics d'horloge, notification, toucher du lien, toucher de l'étoile + une
    note, tics du compteur, signature la · sol · ré au contact du ı ; musique lit-1 d'un seul tenant, grand accord sur
    l'arrivée du point au compteur ; son jusqu'à la dernière image. Sonie et crête mesurées ci-dessus.
+
+## Après audit (audit indépendant de la série, 13/12)
+
+| défaut (tous les films) | état | ce qui a été fait |
+|---|---|---|
+| échange des lignes : ligne qui s'efface en descendant, point qui flotte sur le chiffre du concurrent, bande qui rogne « ★ » | **corrigé** | la ligne de l'établissement reste opaque et passe DEVANT l'autre comme une carte (bord dessiné, ombre légère, 0,5 s) ; le point est posé dessus et descend avec elle ; plus aucun fondu ni bande (`controles/transition-01-echange.png`) |
+| temps mort après « C’est noté » (1,37 s figée), phrase « À l’encaissement » tenue 3,4-3,6 s | **corrigé** | saisie resserrée (≈ 0,35 s gagnées) ; pendant « C’est noté », le point quitte la phrase et se pose sur le bord de la carte : plus longue image immobile du film ≤ 1,2 s (mesurée) |
+| « La voisine… » seule 1,0 s avant « Devinez » | **corrigé** | seule et lisible 1,6 s avant l'entrée de « Devinez qui on choisit. » |
+| signe du départ vu 0,35 s avant la caméra | **corrigé** | la caméra part 0,75 s après le signe ; « Elles oublient de le dire. » arrive avec le signe |
+| fin du plan salon molle | **corrigé** | le point roule plus vite vers la porte ; sortie du plan 0,25 s après son arrêt |
+| le point cache « détails » sur la page d'avis | **corrigé** | après le toucher du lien, il saute AVANT l'ouverture de la page et attend au-dessus des étoiles, puis touche la 5e |
+| l'iPhone ne bouge pas entre la bulle et le toucher | **corrigé** | léger rapprochement de caméra 1 → 1,04 autour de la bulle (le point suit le même rapprochement) ; toucher mesuré 1,67 s après l'arrivée de la bulle |
+| « C’est noté » ≈ 34 px | **corrigé** | ligne de la vraie capture à l'échelle 1,08 (≈ 37 px), dans la zone sûre |
+| mention « de app.vokio.fr » | **corrigé** | « Établissements fictifs · captures réelles d’app.vokio.fr » |
+| scène iPhone 4,9 s | **corrigé** | 5,0 s (page d'avis lue 0,78 s avant l'étoile) |
+| pastille du prix « comme un bouton », page d'avis Google reconstruite, libellés de la capture < 36 px | **non corrigé** | DA du site et gabarit des films Réputation validés par Florian (décision de la coordination) ; pixels de la vraie app |
+| pivot du fauteuil par aplatissement | **non corrigé** | gardé (2 images sur téléphone) ; un pivot en trois dessins demanderait trois fauteuils justes de plus |
+
+Propre à ce film : Décor inchangé (jugé le plus juste des cinq).
 
 ## Ce qui reste faible
 

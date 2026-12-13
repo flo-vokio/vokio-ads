@@ -81,12 +81,14 @@ for k, fr in crops.items():
     res[k] = round(max(len(s_) for s_, e in zip(suites, enc) if e >= 0.9 * m) / 30, 2)
 # SMS : bulle entière (début de sa suite stable) → premier surlignage du lien
 fr = crops["bulle SMS"]
-encre = np.array([e for _, _, e in fr])
-ref = min(fr, key=lambda x: abs(x[0] - (EV["bulle"] + 0.9)))[1]      # bulle posée, avant le toucher
-t_bulle = next(t for (t, g, _) in fr if np.nanmean(np.abs(g - ref)) < 1.5)
-base = np.median([v for t, v in lienc if t < t_bulle + 0.5])
-t_toucher = next((t for t, v in lienc if t > t_bulle and base - v > 6), None)
-res["SMS : bulle entière → toucher du lien"] = round(t_toucher - t_bulle, 2) if t_toucher else None
+# arrivée de la bulle : première image où la zone de la bulle a pris 30 % de son encre (le rapprochement de caméra qui
+# suit empêche de chercher une bulle « immobile ») ; toucher : premier surlignage gris du lien
+enc = np.array([e for _, _, e in fr])
+base_e = enc[:3].mean()
+t_bulle = next(t for (t, g, e) in fr if e - base_e >= 0.3 * (enc.max() - base_e))
+base = np.median([v for t, v in lienc if t_bulle + 0.3 < t < t_bulle + 1.0])
+t_toucher = next((t for t, v in lienc if t > t_bulle + 1.0 and base - v > 6), None)
+res["SMS : arrivée de la bulle → toucher du lien"] = round(t_toucher - t_bulle, 2) if t_toucher else None
 res["durée du film"] = round(n / 30, 3)
 out = json.dumps(res, ensure_ascii=False, indent=1)
 print(out)

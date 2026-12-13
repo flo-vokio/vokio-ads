@@ -250,7 +250,7 @@ def fabriquer(film):
         poser(clochette(), T["salon"]["ouvre"] + 0.02, "clochette", -1.0, pan=0.25)
         poser(clochette() * 0.8, T["salon"]["ferme1"], "clochette", -4.0, pan=0.1)
     if "moteur" in sons:                        # dehors, la voiture démarre et s'éloigne
-        poser(moteur(), T["salon"]["ferme1"] + 0.3, "moteur", -6.0, pan=0.5)
+        poser(moteur(), T["salon"]["ouvre"], "moteur", -6.0, pan=0.5)   # pendant que le point court vers la porte
     poser(clac(), T["salon"]["ferme1"], "battant", -4.0, pan=0.1)
     # ── la saisie ──
     touche = cache_sfx("single very soft tap on a smartphone touchscreen keyboard, dry, close, very short", 0.5)

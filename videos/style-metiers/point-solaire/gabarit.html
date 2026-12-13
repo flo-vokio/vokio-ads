@@ -64,8 +64,8 @@ svg.lc{position:absolute;overflow:visible}
 #battant .t{vector-effect:non-scaling-stroke}
 #v2{top:476px}   /* « Devinez qui on choisit. » en 3e ligne, sous la 1re phrase : jamais deux titres l'un sur l'autre */
 /* la ligne « C’est noté… » de la vraie capture, à une échelle lisible (≈ 38 px) */
-#note{left:152px;top:760px;width:775px;height:77px;border-radius:24px}
-#note img{width:775px;height:77px}
+#note{left:103px;top:760px;width:837px;height:83px;border-radius:26px}   /* × 1,08 : corps ≈ 37 px (audit série) */
+#note img{width:837px;height:83px}
 
 /* ── D · la vraie saisie de app.vokio.fr : une planche de tous les états, qu'on fait défiler ── */
 .carte{position:absolute;overflow:hidden;border-radius:48px;border:3px solid rgba(38,32,25,.10);
@@ -185,7 +185,7 @@ svg.lc{position:absolute;overflow:visible}
 <div id="root" data-composition-id="main" data-start="0" data-duration="29.6667" data-width="1080" data-height="1920">
 
   <section id="s-mention" class="scene clip" data-start="0.0000" data-duration="29.6667" data-track-index="8">
-    <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
+    <p id="mention">Établissements fictifs · captures réelles d’app.vokio.fr</p>
   </section>
 
   <!-- A · l'accroche, entière dès l'image 0 ; le point solaire EST le point final de « étoiles » -->
@@ -462,6 +462,7 @@ svg.lc{position:absolute;overflow:visible}
   // ── tout ce qui dépend du temps de façon continue : point, lignes de la fiche, caméra, porte, cloche,
   //    aiguilles, compteur ; une seule fonction du temps (seek dans n'importe quel ordre) ──
   const el = $("#point"), dot = $("#mot-pt");
+  { const o = M.zoomO(); $("#tel").style.transformOrigin = `${(o[0] - 128).toFixed(1)}px ${(o[1] - 530).toFixed(1)}px`; }
   const amorti = (d, a, k, f) => d < 0 ? 0 : a * Math.exp(-d * k) * Math.sin(2 * Math.PI * f * d);
   const p2o = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - (1 - u) * (1 - u);
   const p2i = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u;
@@ -472,10 +473,13 @@ svg.lc{position:absolute;overflow:visible}
     el.style.opacity = fini ? 0 : e.opacite;
     dot.style.opacity = fini ? 1 : 0;
     $("#r-g").style.transform = `translateY(${M.decalG(t).toFixed(2)}px)`;
-    // pendant que les lignes se croisent, celle de Garance est effacée (sinon l'autre la couperait : « 1Ↄ ») ; le point,
-    // lui, descend avec elle et elle réapparaît sous lui, à sa nouvelle place
-    const dx = t - T.vois.echange;
-    $("#r-g").style.opacity = dx < 0 ? 1 : dx < 0.05 ? (1 - dx / 0.05).toFixed(3) : dx < 0.3 ? 0 : dx < 0.42 ? ((dx - 0.3) / 0.12).toFixed(3) : 1;
+    // échange (audit série) : la ligne de l'établissement, OPAQUE et jamais effacée, passe DEVANT l'autre comme une
+    // carte qu'on glisse (bord dessiné, ombre légère) ; le point est posé dessus et descend avec elle
+    const dx = t - T.vois.echange, carte = dx < 0 ? 0 : dx < 0.08 ? dx / 0.08 : dx < 0.55 ? 1 : dx < 0.7 ? 1 - (dx - 0.55) / 0.15 : 0;
+    $("#r-g").style.opacity = 1;
+    $("#r-g").style.zIndex = 3;
+    $("#r-g").style.borderRadius = "26px";
+    $("#r-g").style.boxShadow = carte > 0 ? `0 0 0 3px rgba(38,32,25,${carte.toFixed(3)}), 0 12px 26px rgba(38,32,25,${(0.14 * carte).toFixed(3)})` : "none";
     $("#r-l").style.transform = `translateY(${M.decalL(t).toFixed(2)}px)`;
     $("#l-nb").style.transform = `scaleY(${(1 - Math.max(0, amorti(t - EV.pese, 0.07, 11, 4.5))).toFixed(4)})`;
     $("#monde").style.transform = `translateX(${M.cam(t).toFixed(2)}px)`;
@@ -485,7 +489,7 @@ svg.lc{position:absolute;overflow:visible}
     if (t >= T.salon.ouvre && t < T.salon.ferme0) ouv = 0.78 * p2o((t - T.salon.ouvre) / 0.3);
     else if (t >= T.salon.ferme0 && t < T.salon.ferme1) ouv = 0.78 * (1 - p2i((t - T.salon.ferme0) / (T.salon.ferme1 - T.salon.ferme0)));
     else if (t >= T.salon.ferme1) ouv = 0.06 * Math.exp(-(t - T.salon.ferme1) * 9) * Math.abs(Math.sin(Math.PI * 2.6 * (t - T.salon.ferme1)));
-    $("#battant").setAttribute("transform", `translate(1318 0) scale(${(1 - ouv).toFixed(4)} 1) translate(-1318 0)`);
+    if ($("#battant")) $("#battant").setAttribute("transform", `translate(1318 0) scale(${(1 - ouv).toFixed(4)} 1) translate(-1318 0)`);
     // le signe du départ de la cliente, propre au métier (fiche du décor) ; le poteau du barbier tourne sans fin
     for (const an of M.decor.anims) {
       const e2 = $(an.sel); if (!e2) continue;
@@ -505,12 +509,21 @@ svg.lc{position:absolute;overflow:visible}
         e2.setAttribute("stroke-dashoffset", (1 - v).toFixed(3));
         e2.style.opacity = d0 < 0.08 ? 0 : Math.max(0, 1 - Math.max(0, d0 - 0.5) / (an.d - 0.5)).toFixed(3);
         e2.setAttribute("transform", `translate(0 ${(-14 * Math.max(0, d0 - 0.4)).toFixed(2)})`);
+      } else if (an.type === "vibre") {          // l'appareil tourne (petite vibration), puis s'arrête au départ
+        const on = d0 < 0 && t >= T.salon.dessin + 0.5;
+        const vx = on ? 0.9 * Math.sin(t * 157) : 0, vy = on ? 0.6 * Math.sin(t * 211 + 1) : 0;
+        e2.setAttribute("transform", `translate(${vx.toFixed(2)} ${vy.toFixed(2)})`);
+      } else if (an.type === "tire") {           // on prend les clés hors champ : tirées vers la gauche, elles sortent du cadre
+        const w = u * u * (3 - 2 * u * 0.6);
+        e2.setAttribute("transform", `translate(${(an.dx * w).toFixed(2)} ${(-6 * Math.sin(Math.PI * u)).toFixed(2)}) rotate(${(-8 * Math.sin(Math.PI * u)).toFixed(2)} ${an.cx} ${an.cy})`);
       } else if (an.type === "monte") {           // on prend les clés : elles quittent le comptoir vers le haut
         const w = u * u;
         e2.setAttribute("transform", `translate(0 ${(an.dy * w).toFixed(2)})`);
         e2.style.opacity = (1 - Math.max(0, (u - 0.5) / 0.5)).toFixed(3);
       }
     }
+    // rapprochement léger de la caméra sur l'iPhone (bulle → toucher du lien), autour du centre de la bulle
+    $("#tel").style.scale = M.zoomTel(t).toFixed(4);
     const ray = $("#rayures");
     if (ray) ray.setAttribute("transform", `translate(0 ${(-((t * 70) % 40)).toFixed(2)})`);
     const cl = amorti(t - T.salon.ouvre, 16, 3.2, 3.1) + amorti(t - T.salon.ferme1, 11, 3.6, 3.1);

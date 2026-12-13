@@ -12,7 +12,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ICI / "outils"))
-from notes_audit import NOTES  # noqa: E402
+from notes_audit import NOTES, APRES, APRES_COMMUN  # noqa: E402
 
 code = sys.argv[1]
 film = ICI / "films" / code
@@ -44,7 +44,7 @@ lignes = [
     ("« %s »" % d1, L["d1"], lect(mots(d1)), "0,25 s/mot + 0,6"),
     ("« C’est noté : le SMS partira aujourd’hui à 12:42. »", L["C’est noté"], 1.2, "1,2 s"),
     ("« %s »" % e1, L["e1"], lect(mots(e1)), "0,25 s/mot + 0,6"),
-    ("SMS : bulle entière → le point touche le lien", L["SMS : bulle entière → toucher du lien"], 1.2, "toucher 1,6-1,8 s après l'ARRIVÉE (bulle entière 0,38 s après)"),
+    ("SMS : arrivée de la bulle → le point touche le lien", L["SMS : arrivée de la bulle → toucher du lien"], 1.6, "1,6-1,8 s"),
     ("Chiffre final %s" % m["avis_fin"], L["chiffre final"], 1.6, "1,6 s"),
     ("« en 2 mois. »", L["en 2 mois."], 1.55, "1,6 s (entrée en fondu comprise : 1,55 lisible)"),
     ("Prix + adresse (fin)", L["prix + adresse"], 2.5, "2,5 s, son jusqu'au bout"),
@@ -96,6 +96,12 @@ fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son
 ## Grille « ça fait IA ? »
 
 {N.get('grille', '(à compléter)')}
+
+## Après audit (audit indépendant de la série, 13/12)
+
+{APRES_COMMUN}
+
+Propre à ce film : {APRES.get(code, "")}
 
 ## Ce qui reste faible
 
