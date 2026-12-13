@@ -2,3 +2,7 @@
 assets/
 son/*.wav
 controles/*.png
+films/*/assets/
+films/*/son/*.wav
+films/*/controles/*.png
+archives/onglerie-v2/*.png

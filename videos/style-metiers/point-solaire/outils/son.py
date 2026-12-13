@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Bande son de l'ébauche « Le point solaire » (onglerie) : AUCUN appel payant.
 
-    node outils/journal.js > son/journal.json      (instants calculés par minutage.js, les mêmes que l'image)
-    python3 outils/son.py                           → son/musique.wav, son/bruitages.wav, son/mix.wav + mesures
-    python3 outils/son.py --livrer muet.mp4 sortie.mp4
+    python3 outils/son.py films/<métier>                         → films/<métier>/son/{musique,bruitages,mix}.wav + mesures
+    python3 outils/son.py films/<métier> --livrer muet.mp4 sortie.mp4
+(films/<métier>/son/journal.json est écrit par outils/construire.py : mêmes instants que l'image.)
 
 Musique : reputation/ticket/son/lit-1.wav (Rhodes, contrebasse, balais, 96 BPM, fa majeur), déjà payée, d'un seul
 tenant depuis 1,13 s (intro sans batterie) : le GRAND ACCORD de la piste (attaque mesurée à 24,735 s) tombe sur
@@ -110,6 +110,53 @@ def roulement(d):
     return s / np.abs(s).max()
 
 
+def souffle():
+    """On souffle la bougie : une bouffée d'air courte, bande 600-3 000 Hz, attaque douce."""
+    d = 0.4
+    t = np.arange(int(d * SR)) / SR
+    r = np.random.default_rng(21).standard_normal(len(t))
+    r = np.convolve(r, np.ones(6) / 6, "same") - np.convolve(r, np.ones(40) / 40, "same")
+    env = np.clip(t / 0.06, 0, 1) * np.exp(-np.clip(t - 0.08, 0, None) * 9)
+    s = r * env
+    return s / np.abs(s).max()
+
+
+def tondeuse(d):
+    """Tondeuse de barbier : ronronnement à 118 Hz (harmoniques impaires), léger bruit, arrêt net mais amorti."""
+    t = np.arange(int(d * SR)) / SR
+    s = sum((1 / k) * np.sin(2 * np.pi * 118 * k * t) for k in (1, 3, 5, 7, 9))
+    s += 0.15 * np.random.default_rng(23).standard_normal(len(t))
+    env = np.clip(t / 0.12, 0, 1) * np.clip((d - t) / 0.09, 0, 1)
+    s *= env
+    return s / np.abs(s).max()
+
+
+def cles():
+    """On prend le trousseau : quatre petits tintements métalliques."""
+    out = np.zeros(int(0.6 * SR))
+    for k, (dt, f, a) in enumerate([(0, 3900, 1.0), (0.05, 5200, 0.7), (0.11, 4400, 0.55), (0.19, 6100, 0.35)]):
+        c = labo.cloche(f, 0.4, brillance=0.5, decroissance=16)
+        i = int(dt * SR)
+        out[i:i + len(c)] += a * c[:len(out) - i]
+    return out / np.abs(out).max()
+
+
+def moteur():
+    """Dehors, une voiture démarre et s'éloigne : démarreur, ralenti grave qui monte, puis s'efface."""
+    d = 2.6
+    t = np.arange(int(d * SR)) / SR
+    dem = np.sin(2 * np.pi * 9 * t) * (t < 0.45)                      # démarreur
+    f = 32 + 18 * np.clip((t - 0.5) / 1.4, 0, 1)                         # régime qui monte
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.35 * np.sin(3 * ph) + 0.2 * np.sin(4 * ph)) * (t >= 0.42)
+    r = np.random.default_rng(29).standard_normal(len(t))
+    r = np.convolve(r, np.ones(60) / 60, "same")
+    s = s + 0.8 * r * (t < 0.45) * (0.5 + 0.5 * np.abs(dem))
+    env = np.clip(t / 0.05, 0, 1) * np.exp(-np.clip(t - 0.9, 0, None) * 1.6)
+    s *= env
+    return s / np.abs(s).max()
+
+
 def clac():
     """Le battant vitré qui revient contre l'huisserie (groom) : choc sourd, court."""
     d = 0.35
@@ -121,8 +168,9 @@ def clac():
     return s / np.abs(s).max()
 
 
-def fabriquer():
-    j = json.loads((ICI / "son" / "journal.json").read_text())
+def fabriquer(film):
+    j = json.loads((film / "son" / "journal.json").read_text())
+    me_ = j["fiche"]
     T, EV = j["T"], j["EV"]
     duree = T["duree"]
     # ── musique : lit-1 d'un seul tenant (après audit, film de 29,6 s : plus besoin de saut), prise de façon que son
@@ -140,7 +188,7 @@ def fabriquer():
     tt = np.arange(n) / SR
     ts = EV["fin_contact"] - RE_SIGNATURE
     duck = 1 - 0.5 * np.clip((tt - ts + 0.1) / 0.4, 0, 1)                      # -6 dB sous la signature
-    fin = np.clip((duree - tt) / 0.8, 0, 1) ** 1.5                              # fondu final
+    fin = np.clip((duree - tt) / 0.3, 0, 1)                                     # fondu final court : du son jusqu'à la dernière image
     mus *= (duck * fin)[:, None]
     mono = mus.mean(axis=1)
     piste = np.zeros_like(mus)
@@ -156,16 +204,20 @@ def fabriquer():
         journal.append((round(t, 3), genre))
 
     # ── le point : un impact par appui ──
-    HAUT = {"pose": 760, "rebond": 900, "lourd": 330, "bond": 1010, "i": None}
+    HAUT = {"pose": 760, "rebond": 900, "lourd": 330, "bond": 1010, "prepare": 980, "vie": 1080, "i": None}
     for k, i in enumerate(j["impacts"]):
-        if i["nom"] == "i":
-            continue                                   # le contact sur le ı = le ré de la signature
+        if i["nom"] in ("i", "entre", "touche"):
+            continue          # ı : le ré de la signature ; bulle : la notification ; lien et étoile : le toucher d'écran
         f0 = HAUT.get(i["nom"], 760) * (1 + 0.025 * ((k * 7) % 5 - 2))
         ec = 3.0 + 20 * np.log10(0.25 + i["f"] * 3.2)
         if i["nom"] == "lourd":
             ec += 3.0
         if i["nom"] == "bond":
             ec -= 10.0
+        if i["nom"] == "prepare":
+            ec -= 5.0
+        if i["nom"] == "vie":
+            ec -= 4.0
         poser(pok(f0, k), i["t"], "point-" + i["nom"], ec, pan=0.0)
     # ── le trait qui se dessine : la plume, très bas ──
     plume = fichier_cache("sfx-prise1-e01d4a0*.wav")
@@ -175,9 +227,30 @@ def fabriquer():
     glisse = cache_sfx("very soft short airy whoosh, subtle swipe, clean", 0.7)
     poser(glisse, T["vois"]["echange"] - 0.05, "echange", -3.0)
     # ── la porte : clochette à l'ouverture (hors champ) et à la fermeture, battant ──
-    poser(roulettes(), T["salon"]["tabouret"], "tabouret", -6.0, pan=-0.5)        # la cliente se lève
-    poser(clochette(), T["salon"]["ouvre"] + 0.02, "clochette", -1.0, pan=0.25)
-    poser(clochette() * 0.8, T["salon"]["ferme1"], "clochette", -4.0, pan=0.1)
+    # le départ de la cliente, propre au métier
+    dep, sons = T["salon"]["depart"], me_["sons"]
+    if "roulettes" in sons:
+        poser(roulettes(), dep, "tabouret", -6.0, pan=-0.5)
+    if "souffle" in sons:
+        poser(souffle(), dep - 0.04, "bougie-soufflee", -4.0, pan=0.15)
+    if "sechoir" in sons:                       # le sèche-cheveux souffle pendant le salon, puis se tait
+        sech = fichier_cache("sfx-ea93e1c3279510.wav")[int(1.6 * SR):]
+        d0 = T["salon"]["dessin"]; dd = dep - d0 + 0.05
+        z = sech[:int(dd * SR)].copy(); z[:int(0.15 * SR)] *= np.linspace(0, 1, int(0.15 * SR))[:, None]
+        z[-int(0.22 * SR):] *= np.linspace(1, 0, int(0.22 * SR))[:, None] ** 2
+        poser(z, d0, "sechoir", -12.0, pan=0.2)
+    if "tondeuse" in sons:                      # la tondeuse ronronne, puis s'arrête
+        d0 = T["salon"]["dessin"]
+        poser(tondeuse(dep - d0 + 0.05), d0, "tondeuse", -13.0, pan=0.2)
+    if "pivot" in sons:
+        poser(glisse[:int(0.5 * SR)], dep, "fauteuil-pivote", -10.0, pan=-0.4)
+    if "cles" in sons:
+        poser(cles(), dep, "cles", -5.0, pan=0.1)
+    if me_["cloche"]:
+        poser(clochette(), T["salon"]["ouvre"] + 0.02, "clochette", -1.0, pan=0.25)
+        poser(clochette() * 0.8, T["salon"]["ferme1"], "clochette", -4.0, pan=0.1)
+    if "moteur" in sons:                        # dehors, la voiture démarre et s'éloigne
+        poser(moteur(), T["salon"]["ferme1"] + 0.3, "moteur", -6.0, pan=0.5)
     poser(clac(), T["salon"]["ferme1"], "battant", -4.0, pan=0.1)
     # ── la saisie ──
     touche = cache_sfx("single very soft tap on a smartphone touchscreen keyboard, dry, close, very short", 0.5)
@@ -187,7 +260,7 @@ def fabriquer():
     for k, c in enumerate(numero):
         if c != " ":
             poser(touche * (0.85 + 0.15 * ((k * 7) % 3) / 2), g["numero"] + g["pas"] * k, "touche", -7.0, pan=0.12 if k % 2 else -0.12)
-    for k in range(4):
+    for k in range(g["n_prenom"]):
         poser(touche, g["prenom"] + g["pas_prenom"] * k, "touche", -7.0, pan=0.12 if k % 2 else -0.12)
     poser(clic, g["presse"], "clic", 2.0)
     # ── l'horloge : un tic par graduation passée ──
@@ -204,18 +277,17 @@ def fabriquer():
     rms = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9)
     poser(touche, tl["etoile"], "appui-etoile", 0.0)
     poser(B.note_etoile(698.5), tl["etoile"] + 0.04, "etoiles", -3.0)
-    eclot = fichier_cache("sfx-prise1-62a82fb*.wav")
-    poser(coupe(eclot, 0.5, 0.2), EV["eclot"] - 0.02, "eclosion", -7.0, pan=0.3)
     poser(glisse, tl["sortie"], "tel-sortie", -15.0)
-    # ── le compteur : un tic par avis, de 14 à 41 ──
+    # ── le compteur : un tic par avis ──
     r0, r1 = T["cpt"]["roule0"], T["cpt"]["roule1"]
+    A0, A1 = me_["avis"], me_["avis_fin"]
     lisse = lambda u: 0 if u <= 0 else 1 if u >= 1 else u * u * (3 - 2 * u)
-    prec, tics = 13, []
+    prec, tics = A0, []
     for tt_ in np.arange(pose_cpt - 0.01, r1 + 0.05, 0.001):
-        nb = 14 if tt_ >= pose_cpt else 13
-        u = (tt_ - r0 - 0.12) / (r1 - r0 - 0.12)
+        nb = A0 + 1 if tt_ >= pose_cpt else A0
+        u = (tt_ - r0 - 0.1) / (r1 - r0 - 0.1)
         if u > 0:
-            nb = 14 + round(27 * lisse(min(1, u)))
+            nb = A0 + 1 + round((A1 - A0 - 1) * lisse(min(1, u)))
         if nb > prec:
             tics.append(round(float(tt_), 3)); prec = nb
     for k, t in enumerate(tics):
@@ -230,7 +302,7 @@ def fabriquer():
     labo.placer(piste, sig, ts, gain_db=ref + 2.0 - rms(sig[:int(1.5 * SR)].mean(axis=1)))
     journal.append((round(ts, 3), "signature (la)")); journal.append((round(ts + RE_SIGNATURE, 3), "signature (ré)"))
 
-    d = ICI / "son"
+    d = film / "son"
     labo.ecrire(d / "musique.wav", mus)
     labo.ecrire(d / "bruitages.wav", piste)
     mix = mus + piste
@@ -246,16 +318,17 @@ def fabriquer():
     return sortie, labo.mesurer(sortie), round(a0, 3)
 
 
-def livrer(muet, sortie):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(muet), "-i", str(ICI / "son" / "mix.wav"),
+def livrer(film, muet, sortie):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(muet), "-i", str(film / "son" / "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest",
                     "-movflags", "+faststart", str(sortie)], check=True)
     return sortie
 
 
 if __name__ == "__main__":
+    film = Path(sys.argv[1]).resolve()
     if "--livrer" in sys.argv:
         i = sys.argv.index("--livrer")
-        print(livrer(sys.argv[i + 1], sys.argv[i + 2]))
+        print(livrer(film, sys.argv[i + 1], sys.argv[i + 2]))
     else:
-        print(*fabriquer())
+        print(*fabriquer(film))

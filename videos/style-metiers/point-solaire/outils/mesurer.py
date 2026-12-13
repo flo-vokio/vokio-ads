@@ -2,7 +2,7 @@
 """Mesure, dans la page, les positions où le point se pose (fin de « étoiles », dessus du « 13 », chiffres de la fiche,
 fin de « son numéro », bulle du SMS, 5e étoile, compteur, point du ı) et écrit ../ancres.js.
 
-    /root/.pwtest/bin/python /opt/vokio-ads/videos/style-metiers/point-solaire/outils/mesurer.py
+    /root/.pwtest/bin/python /opt/vokio-ads/videos/style-metiers/point-solaire/outils/mesurer.py films/<métier>
 
 À relancer après tout changement de mise en page des textes. Positions de mise en page (getBoundingClientRect en mode ?mesure, où aucune animation
 n'est posée), en px du film ; `asc` = hauteur d'encre des chiffres au-dessus de la ligne de base (canvas
@@ -10,6 +10,7 @@ measureText, même police et même corps), pour poser le point SUR les chiffres.
 en ligne (.ancre), dont le bas est la ligne de base du texte.
 """
 import json
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -17,7 +18,7 @@ from playwright.sync_api import sync_playwright
 ICI = Path(__file__).resolve().parent.parent
 IDS = {"acc_pt": "acc-pt", "acc_13": "acc-13", "acc_b2": "acc-b2", "g_nb": "g-nb", "g_b": "g-b", "l_nb": "l-nb",
        "l_b": "l-b", "d_pt": "d-pt", "bulle": "bulle", "etoile5": "etoile5-ancre", "c_nb": "c-nb", "c_b": "c-b",
-       "mot_pt": "mot-pt", "acc_s": "acc-s"}
+       "mot_pt": "mot-pt", "acc_s": "acc-s", "lien": "lien"}
 JS = """(ids) => {
   const root = document.getElementById('root');
   const cv = document.createElement('canvas').getContext('2d');
@@ -43,18 +44,18 @@ JS = """(ids) => {
 
 
 def main():
+    film = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ICI
     with sync_playwright() as p:
         nav = p.chromium.launch(args=["--disable-gpu", "--font-render-hinting=none"])
         pg = nav.new_page(viewport={"width": 1080, "height": 1920})
-        pg.goto((ICI / "index.html").as_uri() + "?mesure=1", wait_until="networkidle")
+        pg.goto((film / "index.html").as_uri() + "?mesure=1", wait_until="networkidle")
         pg.evaluate("document.fonts.ready.then(() => true)")
         pg.wait_for_timeout(400)
         a = pg.evaluate(JS, IDS)
         nav.close()
-    (ICI / "ancres.js").write_text("/* ancres.js · GÉNÉRÉ par outils/mesurer.py (positions des textes, en px du film) : ne pas éditer. */\n"
+    (film / "ancres.js").write_text("/* ancres.js · GÉNÉRÉ par outils/mesurer.py (positions des textes, en px du film) : ne pas éditer. */\n"
                                    f"window.ANCRES = {json.dumps(a, ensure_ascii=False)};\n")
-    for k, v in a.items():
-        print(f"{k:8} {v}")
+    print(film.name, "ancres :", ", ".join(a))
 
 
 if __name__ == "__main__":

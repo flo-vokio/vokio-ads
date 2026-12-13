@@ -114,3 +114,13 @@ semaine pour un salon qui voit 40 à 60 clientes par semaine, plausible.
     python3 outils/son.py --livrer /dev/shm/point-solaire-muet.mp4 /root/vokio-uploads/videos/style-metiers/point-solaire-onglerie.mp4
     python3 outils/planche.py <mp4> /root/vokio-uploads/videos/style-metiers/point-solaire-planche.png
     python3 outils/bande.py <mp4> <png> DEBUT FIN [PAS] [x,y,l,h] [colonnes]   # un mouvement image par image
+
+## Série par métier (12/12 soir, BRIEF-METIERS.md)
+
+La composition de l'onglerie v2 est archivée (`archives/onglerie-v2/`, MP4 dans
+`/root/vokio-uploads/videos/style-metiers/point-solaire/archives/onglerie-v2/`). La série est factorisée :
+`metiers/<métier>.json` (textes, chiffres, SMS) + `outils/decors.py` (décor en ligne claire, signe du départ de la
+cliente) + `gabarit.html` + `minutage.js` (nouvelle grille de rythme, commune) → `outils/construire.py <métier>` →
+`films/<métier>/` (GÉNÉRÉ). Chaîne complète : `python3 outils/produire.py <métier>` (construire, son, rendu bridé,
+livraison, planche, mesures sur le MP4), puis `outils/transitions.py`, `outils/controle_md.py`. Minutage prévu :
+`films/<métier>/minutage-<métier>.md` ; audit : `films/<métier>/CONTROLE-<métier>.md`.
