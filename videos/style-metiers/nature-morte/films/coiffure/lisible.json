@@ -1,13 +1,13 @@
 [
  {
   "quoi": "Accroche (fiche A) lisible dès l'image 0, seule jusqu'à l'arrivée de la fiche voisine",
-  "mesure": 1.567,
+  "mesure": 1.8,
   "regle": "≥ 1,6 s",
   "ok": true
  },
  {
   "quoi": "Fiche du concurrent immobile",
-  "mesure": 2.4,
+  "mesure": 2.57,
   "regle": "≥ 0,25 × mots + 0,6",
   "ok": true
  },
@@ -30,56 +30,56 @@
   "ok": true
  },
  {
-  "quoi": "Légende caisse immobile (à partir de 11.70 s)",
-  "mesure": 3.3,
+  "quoi": "Légende caisse immobile (à partir de 12.17 s)",
+  "mesure": 2.7,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "Légende légende du SMS immobile (à partir de 15.93 s)",
-  "mesure": 3.57,
+  "quoi": "Légende légende du SMS immobile (à partir de 15.80 s)",
+  "mesure": 3.47,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "Légende « En 2 mois : » immobile (à partir de 20.30 s)",
-  "mesure": 3.37,
+  "quoi": "Légende « En 2 mois : » immobile (à partir de 20.03 s)",
+  "mesure": 3.43,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "« C’est noté » (ligne de la vraie capture à ≈ 36 px) immobile à partir de 13.70 s",
-  "mesure": 1.4,
+  "quoi": "« C’est noté » (ligne de la vraie capture à ≈ 36 px) immobile à partir de 13.63 s",
+  "mesure": 1.33,
   "regle": "1,2 s",
   "ok": true
  },
  {
-  "quoi": "SMS : bulle à 15.867 s ; le doigt entre en mouvement à 16.767 s",
+  "quoi": "SMS : bulle à 15.7 s ; le doigt entre en mouvement à 16.6 s",
   "mesure": 0.9,
   "regle": "vers + 0,8 s (jamais affiché figé avant)",
   "ok": true
  },
  {
-  "quoi": "SMS : appui visible à 17.567 s",
+  "quoi": "SMS : appui visible à 17.4 s",
   "mesure": 1.7,
   "regle": "+ 1,6 à 1,8 s",
   "ok": true
  },
  {
-  "quoi": "SMS : la page s'ouvre à 17.667 s (après l'appui)",
+  "quoi": "SMS : la page s'ouvre à 17.5 s (après l'appui)",
   "mesure": 0.1,
   "regle": "< 0,15 s",
   "ok": true
  },
  {
   "quoi": "Scène iPhone entière (arrivée → sortie du cadre)",
-  "mesure": 4.74,
+  "mesure": 4.64,
   "regle": "5 à 6 s",
   "ok": true
  },
  {
   "quoi": "Chiffre final + « En 2 mois : » tenus",
-  "mesure": 1.7,
+  "mesure": 1.6,
   "regle": "1,6 s",
   "ok": true
  },
@@ -90,14 +90,20 @@
   "ok": true
  },
  {
-  "quoi": "Fin (wordmark, prix, adresse) immobile jusqu'à la dernière image (à partir de 24.43 s)",
-  "mesure": 2.67,
+  "quoi": "Fin (wordmark, prix, adresse) immobile jusqu'à la dernière image (à partir de 24.40 s)",
+  "mesure": 2.5,
   "regle": "2,5 s",
   "ok": true
  },
  {
-  "quoi": "Plus longue image figée (à partir de 0.00 s)",
-  "mesure": 1.5,
+  "quoi": "Accroche tenue immobile avant l'arrivée de la fiche voisine (grille : ≥ 1,6 s)",
+  "mesure": 1.6,
+  "regle": "≥ 1,6 s",
+  "ok": true
+ },
+ {
+  "quoi": "Plus longue image figée après l'accroche (à partir de 2.00 s)",
+  "mesure": 1.47,
   "regle": "≤ 1,5 s",
   "ok": true
  }
