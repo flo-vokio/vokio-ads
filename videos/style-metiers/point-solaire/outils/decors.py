@@ -55,12 +55,15 @@ DECORS["onglerie"] = dict(
 #    desserte, serviettes pliées, flacon pompe, bougie qu'on souffle ──
 DECORS["institut"] = dict(
     svg=f'''
-        <!-- table de soin vue par la tête : matelas, têtière en fer à cheval (repose-visage) devant, pieds et entretoise -->
+        <!-- table de soin vue de profil, entière : matelas, têtière (coussin repose-visage sur son bras réglable) au bout
+             de la tête, traversin aux pieds, serviette pliée, deux pieds et entretoise (contre-audit 13/12 : le « U » vu
+             en bout se lisait comme une cuvette) -->
         <g id="siege">
-          <rect {t("d1", "fond")} x="40" y="1000" width="250" height="34" rx="14"/>
-          <path {t("d1")} d="M70 1034V1190M90 1034V1190M240 1034V1190M260 1034V1190M90 1150H240"/>
-          <path {t("d1")} d="M165 1012V1000"/>
-          <path {t("d1", "fond")} d="M113 966C113 996 136 1012 165 1012C194 1012 217 996 217 966H195C195 982 182 992 165 992C148 992 135 982 135 966Z"/>
+          <rect {t("d1", "fond")} x="126" y="924" width="314" height="32" rx="12"/>
+          <path {t("d1")} d="M126 942H108M126 952L110 956"/>
+          <rect {t("d1", "fond")} x="42" y="932" width="70" height="26" rx="12" transform="rotate(-7 112 945)"/>
+          <path {t("d1", "fond")} d="M350 924C350 908 360 900 376 900H396C412 900 422 908 422 924Z"/>
+          <path {t("d1")} d="M160 956V1190M408 956V1190M160 1140H408M176 956V990M392 956V990"/>
         </g>
         <!-- desserte à roulettes : plateau, étagère basse, montants -->
         <path {t("d2")} d="M492 930H766Q780 930 780 943Q780 952 768 952H492Q480 952 480 941Q480 930 492 930Z"/>
@@ -191,34 +194,30 @@ DECORS["garage"] = dict(
           <circle {t("d1", "fond")} cx="62" cy="1180" r="9"/>
           <circle {t("d1", "fond")} cx="188" cy="1180" r="9"/>
         </g>
-        <!-- établi : plateau épais, pieds, étagère basse, étau -->
+        <!-- établi : plateau épais, pieds, étau ; dessous, deux pneus empilés (bande de roulement rainurée), entiers dans
+             le cadre (contre-audit 13/12 : au bord droit, ils étaient coupés) -->
         <path {t("d2")} d="M272 930H766Q780 930 780 943Q780 958 768 958H272Q260 958 260 944Q260 930 272 930Z"/>
-        <path {t("d2")} d="M280 958V1190M300 958V1190M720 958V1190M740 958V1190M300 1110H720"/>
+        <path {t("d2")} d="M280 958V1190M300 958V1190M720 958V1190M740 958V1190"/>
         <path {t("d3")} d="M300 930V900H350V930M290 900H360M325 900V884M310 884H340"/>
-        <!-- au mur, au-dessus de l'établi : planchette à pince accrochée à un clou, clé plate suspendue -->
-        <circle {t("d3")} cx="450" cy="742" r="4"/>
-        <rect {t("d3", "fond")} x="400" y="752" width="100" height="132" rx="5"/>
-        <rect {t("d3", "fond")} x="432" y="744" width="36" height="16" rx="4"/>
-        <path {t("d3")} d="M414 790H486M414 814H486M414 838H472M414 862H482"/>
-        <circle {t("d3")} cx="580" cy="742" r="4"/>
-        <path {t("d3", "fond")} d="M572 760C566 750 570 738 580 738C590 738 594 750 588 760L584 772V860L590 870C594 880 588 890 580 890C572 890 566 880 570 870L576 860V772Z"/>''',
-    mur='''
-        <!-- pneus empilés (bande de roulement rainurée) -->
-        <rect class="t d5 fond" pathLength="1" x="880" y="1074" width="130" height="58" rx="22"/>
-        <rect class="t d5 fond" pathLength="1" x="880" y="1132" width="130" height="58" rx="22"/>
-        <path class="t d5" pathLength="1" d="M898 1080V1126M918 1080V1126M938 1080V1126M958 1080V1126M978 1080V1126M898 1138V1184M918 1138V1184M938 1138V1184M958 1138V1184M978 1138V1184"/>
-        <!-- pont élévateur deux colonnes, vide : colonnes sur platines, poutre haute, boîtier de commande, bras baissés
-             avec leurs tampons -->
-        <rect class="t d5 fond" pathLength="1" x="1030" y="610" width="206" height="22" rx="4"/>
-        <rect class="t d5 fond" pathLength="1" x="1040" y="632" width="30" height="548" rx="3"/>
-        <rect class="t d5 fond" pathLength="1" x="1196" y="632" width="30" height="548" rx="3"/>
-        <path class="t d5" pathLength="1" d="M1030 1190H1080M1186 1190H1236"/>
-        <rect class="t d5 fond" pathLength="1" x="1006" y="880" width="34" height="56" rx="4"/>
-        <path class="t d5" pathLength="1" d="M1070 1138L1124 1150M1196 1138L1142 1150"/>
-        <rect class="t d5 fond" pathLength="1" x="1114" y="1146" width="22" height="12" rx="3"/>
-        <rect class="t d5 fond" pathLength="1" x="1130" y="1146" width="22" height="12" rx="3"/>''',
+        <rect {t("d1", "fond")} x="436" y="1074" width="140" height="58" rx="22"/>
+        <rect {t("d1", "fond")} x="436" y="1132" width="140" height="58" rx="22"/>
+        <path {t("d1")} d="M456 1080V1126M476 1080V1126M496 1080V1126M516 1080V1126M536 1080V1126M556 1080V1126M456 1138V1184M476 1138V1184M496 1138V1184M516 1138V1184M536 1138V1184M556 1138V1184"/>
+        <!-- au mur, au-dessus de l'établi : panneau perforé ; la planchette à pince pend à son crochet, la clé plate
+             (mâchoire ouverte en haut, œil en bas) est posée sur deux chevilles -->
+        <rect {t("d2")} x="378" y="712" width="260" height="192" rx="6"/>
+        <path {t("d2")} d="M398 734h1M424 734h1M450 734h1M476 734h1M502 734h1M528 734h1M554 734h1M606 734h1M528 760h1M554 760h1M606 760h1M528 786h1M554 786h1M606 786h1M528 812h1M554 812h1M606 812h1M528 838h1M554 838h1M606 838h1M528 864h1M554 864h1M606 864h1M528 890h1M554 890h1M606 890h1"/>
+        <path {t("d3")} d="M450 734V748"/>
+        <rect {t("d3", "fond")} x="400" y="756" width="100" height="132" rx="5"/>
+        <rect {t("d3", "fond")} x="432" y="748" width="36" height="16" rx="4"/>
+        <path {t("d3")} d="M414 794H486M414 818H486M414 842H472M414 866H482"/>
+        <path {t("d3", "fond")} d="M570 782C550 774 546 750 560 736L574 752L592 744L594 734C610 748 608 774 590 782Z"/>
+        <rect {t("d3", "fond")} x="574" y="778" width="12" height="82" rx="4"/>
+        <circle {t("d3", "fond")} cx="580" cy="872" r="17"/>
+        <circle {t("d3")} cx="580" cy="872" r="7"/>
+        <path {t("d3")} d="M580 750V760M580 812V822"/>''',
+    mur='',
     porte="rideau",
-    anims=[dict(sel="#cles", type="tire", dx=-260, d=0.45, cx=125, cy=694)],
+    anims=[dict(sel="#cles", type="coupe", d=0.05)],
     sons=["cles", "moteur"],
 )
 

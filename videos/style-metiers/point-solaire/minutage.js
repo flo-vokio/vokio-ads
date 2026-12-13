@@ -178,23 +178,23 @@
   g.p = T.salon.sortie + 0.32; g.carte = g.p + 0.05; g.numero = g.p + 0.3;
   g.prenom = g.numero + g.pas * 13 + 0.08; g.pleine = g.prenom + g.pas_prenom * (L - 1) + 0.1;
   g.presse = g.pleine + 0.12; g.note = g.presse + 0.12; g.n_prenom = L;
-  g.sortie = Math.max(g.note + 0.2 + VIS + 1.2, g.p + VIS + lecture(mots(ME.p4[0] + " " + ME.p4[1])));
-  LU.d1 = g.sortie - g.p - VIS; LU.note = g.sortie - (g.note + 0.2 + VIS);
+  // contre-audit : le passage « C’est noté » raccourci de ≈ 0,45 s (la ligne arrive dès que la carte part, tenue 1,0 s :
+  // ≈ 1,1 s lue immobile, 1,55 s de présence au lieu de 2,0)
+  g.note_entre = g.note + 0.12; g.note_vis = g.note_entre + 0.25;
+  g.sortie = Math.max(g.note_vis + 1.0, g.p + VIS + lecture(mots(ME.p4[0] + " " + ME.p4[1])));
+  LU.d1 = g.sortie - g.p - VIS; LU.note = g.sortie - g.note_vis;
   ev("geste_saut", t); saut(ANC.numPt, 60, { nom: "pose" }); ev("geste_pose", t);
   rebond(10);
-  // pendant « C’est noté », l'image ne s'arrête pas : le point quitte la phrase et se pose sur le bord de la carte
-  tenir(g.note + 0.2 + VIS + 0.35);
-  ev("note_saut", t); saut(ANC.note, 50, { nom: "pose" }); ev("note_pose", t);
-  rebond(9);
-  tenir(g.sortie + 0.04);
+  // il quitte la phrase quand la ligne « C’est noté » est déjà partie : il ne passe sur aucun texte
+  tenir(g.sortie + 0.22);
 
   // ── E · l'horloge (deux heures), puis le vrai iPhone : le point tombe dans la bulle, se met en route vers le lien,
   //    le touche, puis touche la 5e étoile ──
   const dx = T.deux;
-  dx.horloge = g.sortie + 0.3;
+  dx.horloge = g.sortie + 0.28;
   ev("horloge_saut", t); saut(ANC.bout, 20, { nom: "pose" }); ev("horloge_pose", t);
   dx.p = dx.horloge + 0.25;
-  dx.tour0 = Math.max(t + 0.1, dx.horloge + 0.4); dx.tour1 = dx.tour0 + 0.6; dx.defait = dx.tour1 + 0.05;
+  dx.tour0 = Math.max(t + 0.05, dx.horloge + 0.4); dx.tour1 = dx.tour0 + 0.6; dx.defait = dx.tour1 + 0.05;
   T.tel.monte = dx.tour1 + 0.1;
   tenir(dx.tour0);
   fn(dx.tour1, tt => bout(tt), "tours");
@@ -203,18 +203,26 @@
   const B = t; T.tel.bulle = B;
   // règle de série (12/12, nuit) : le point touche le lien 1,7 s après l'arrivée de la bulle ; il ne reste jamais
   // immobile : un petit bond d'élan à 0,7 s, puis le saut
-  tenir(B + 0.7);
-  ev("prepare", t); rebond(16, "prepare");
+  // contre-audit : il ne passe sur AUCUNE ligne du SMS : il roule le long du bord bas de la bulle (hors du texte)
+  // jusque sous le lien, puis fait un petit bond vertical sur le lien
+  tenir(B + 0.6);
+  ev("prepare", t); rebond(14, "prepare");
   T.tel.toucher = B + 1.7;               // visé ; recalé à l'atterrissage réel ci-dessous
-  { const dl = dureeSaut(cur, ANC.lien, 46, t); tenir(Math.max(t + 0.05, B + 1.7 - dl)); }
-  ev("lien_saut", t); saut(ANC.lien, 46, { nom: "touche", f: 0.18 }); ev("lien", t);
+  {
+    const p0 = cur(t), cx = ANC.lien(B + 1.7)[0], yb = tt => zoomP([cx, A.bulle.y + A.bulle.h + 6], tt)[1], dl = dureeSaut(tt => [cx, yb(tt)], ANC.lien, 10, B + 1.4);
+    const t0 = t + 0.05, t1 = B + 1.7 - dl;
+    tenir(t0);
+    fn(t1, tt => { const u = (tt - t0) / (t1 - t0), e = u * u * (3 - 2 * u); return [p0[0] + (cx - p0[0]) * e, yb(tt)]; }, "roule-bulle");
+    ev("roule_bulle", t0);
+    cur = tt => [cx, yb(tt)];
+  }
+  ev("lien_saut", t); saut(ANC.lien, 10, { nom: "touche", f: 0.18 }); ev("lien", t);
   T.tel.toucher = t;
   LU.sms_toucher = t - B;
-  T.tel.safari = t + 0.3;
-  // il quitte le lien AVANT que la page d'avis s'ouvre et attend au-dessus des étoiles (il ne cache aucun mot)
-  tenir(t + 0.1);
+  T.tel.safari = t + 0.1;                // la page d'avis s'ouvre 0,1 s après le toucher (feuille encore vide) :
+  tenir(T.tel.safari);                   // le point saute au-dessus d'elle, ni sur le SMS ni sur le champ de texte
   ev("attente_saut", t); saut(ANC.attente, 40, { nom: "prepare" }); ev("attente", t);
-  tenir(T.tel.safari + 0.78);          // la page d'avis s'ouvre : on lit le nom et les étoiles vides (scène iPhone ≥ 5 s)
+  tenir(T.tel.safari + 0.98);          // la page d'avis s'ouvre : on lit le nom et les étoiles vides (scène iPhone ≥ 5 s)
   ev("etoile_saut", t); saut(ANC.etoile5, 60, { nom: "touche", f: 0.18 }); ev("etoile", t);
   T.tel.etoile = t;
   T.tel.sortie = t + 0.2 + 0.6;

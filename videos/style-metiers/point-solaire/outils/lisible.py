@@ -29,7 +29,7 @@ Z = {  # nom : (x0, y0, x1, y1, t0, t1)
     "c1": (90, 280, 950, 385, T["salon"]["p1"], T["salon"]["sortie"] + 0.3),
     "c2": (90, 380, 950, 485, T["salon"]["p2"], T["salon"]["sortie"] + 0.3),
     "d1": (90, 280, 950, 480, T["geste"]["p"], T["geste"]["sortie"] + 0.3),
-    "C’est noté": (150, 755, 930, 842, T["geste"]["note"] + 0.2, T["geste"]["sortie"] + 0.3),
+    "C’est noté": (150, 755, 930, 842, T["geste"]["note"] + 0.12, T["geste"]["sortie"] + 0.3),
     "e1": (90, 280, 950, 480, T["deux"]["p"], T["deux"]["sortie"] + 0.3),
     "bulle SMS": (int(b["x"]) + 10, int(b["y"]), int(b["x"] + b["w"]), int(b["y"] + b["h"]) - 24, EV["bulle"], T["tel"]["toucher"] + 0.1),
     "en 2 mois.": (90, 870, 950, 1000, T["cpt"]["mois"], T["cpt"]["sortie"] + 0.3),

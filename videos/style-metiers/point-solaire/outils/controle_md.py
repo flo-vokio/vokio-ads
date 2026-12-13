@@ -12,7 +12,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ICI / "outils"))
-from notes_audit import NOTES, APRES, APRES_COMMUN  # noqa: E402
+from notes_audit import NOTES, APRES, APRES_COMMUN, CONTRE, CONTRE_COMMUN  # noqa: E402
 
 code = sys.argv[1]
 film = ICI / "films" / code
@@ -42,7 +42,7 @@ lignes = [
     ("« %s »" % m["p3"][0], L["c1"], lect(mots(m["p3"][0])), "0,25 s/mot + 0,6"),
     ("« %s »" % m["p3"][1], L["c2"], lect(mots(m["p3"][1])), "0,25 s/mot + 0,6"),
     ("« %s »" % d1, L["d1"], lect(mots(d1)), "0,25 s/mot + 0,6"),
-    ("« C’est noté : le SMS partira aujourd’hui à 12:42. »", L["C’est noté"], 1.2, "1,2 s"),
+    ("« C’est noté : le SMS partira aujourd’hui à 12:42. »", L["C’est noté"], 1.05, "≥ 1,05 s lue (contre-audit : −0,45 s de présence)"),
     ("« %s »" % e1, L["e1"], lect(mots(e1)), "0,25 s/mot + 0,6"),
     ("SMS : arrivée de la bulle → le point touche le lien", L["SMS : arrivée de la bulle → toucher du lien"], 1.6, "1,6-1,8 s"),
     ("Chiffre final %s" % m["avis_fin"], L["chiffre final"], 1.6, "1,6 s"),
@@ -102,6 +102,12 @@ fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son
 {APRES_COMMUN}
 
 Propre à ce film : {APRES.get(code, "")}
+
+## Après contre-audit (13/12)
+
+{CONTRE_COMMUN}
+
+Propre à ce film : {CONTRE.get(code, "")}
 
 ## Ce qui reste faible
 

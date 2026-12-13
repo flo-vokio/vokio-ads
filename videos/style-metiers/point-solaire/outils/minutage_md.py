@@ -41,7 +41,7 @@ r.append((T["salon"]["p2"], "« %s »" % m["p3"][1], LU["c2"], f"≥ {lect(mots(
 r.append((T["salon"]["ouvre"], "la porte s'ouvre ; se referme à %.2f s" % T["salon"]["ferme1"], None, "", ""))
 d1 = m["p4"][0] + " " + m["p4"][1]
 r.append((T["geste"]["p"], "« %s. » + vraie saisie (numéro, prénom %s)" % (d1, m["prenom"]), LU["d1"], f"≥ {lect(mots(d1)):.2f} s", ok(LU["d1"] >= lect(mots(d1)) - 0.01)))
-r.append((T["geste"]["note"] + 0.2, "« C’est noté : le SMS partira aujourd’hui à 12:42. »", LU["note"], "1,2 s", ok(LU["note"] >= 1.19)))
+r.append((T["geste"]["note"] + 0.12, "« C’est noté : le SMS partira aujourd’hui à 12:42. »", LU["note"], "1,0 s prévue (présence 1,55 s)", ok(LU["note"] >= 0.99)))
 e1 = m["p5"][0] + " " + m["p5"][1]
 r.append((T["deux"]["p"], "« %s » + horloge (deux tours)" % e1, LU["e1"], f"≥ {lect(mots(e1)):.2f} s", ok(LU["e1"] >= lect(mots(e1)) - 0.01)))
 r.append((EV["bulle"], "SMS : la bulle arrive (notification)", None, "", ""))

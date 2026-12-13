@@ -26,15 +26,15 @@ NOTES = {
             note="5,0", mouvement="Le tabouret recule de 70 px avec un balancement amorti (la cliente se lève).",
             coherence="5,0 / 13 avis ; voisine 4,8 / 212 ; saisie 10:42, « C’est noté … 12:42 », horloge 10:42 → 12:42, iPhone 12:42 ; SMS exact ; 13 → 41 « en 2 mois. », note 5,0.",
             sons="roulettes du tabouret, clochette (ouverture et fermeture), battant,"),
-        faible="Le tabouret reste petit, au bord gauche : son recul se lit surtout au son des roulettes. Le point passe deux images devant le texte de la bulle quand il saute sur le lien.",
+        faible="Le tabouret reste petit, au bord gauche : son recul se lit surtout au son des roulettes. ",
         note=8),
     "institut": dict(
         grille=COMMUN.format(
-            objets="Table de soin vue par sa tête, entière (matelas, têtière en fer à cheval, pieds), desserte à roulettes, serviettes pliées, flacon pompe, bougie.",
+            objets="Table de soin vue de profil, entière (matelas, têtière coussinée sur son bras au bout de la tête, traversin aux pieds, deux pieds et entretoise), desserte à roulettes, serviettes pliées, flacon pompe, bougie.",
             note="5,0", mouvement="La flamme se couche et s'éteint, un filet de fumée monte puis se dissipe (le soin est fini).",
             coherence="5,0 / 20 avis ; voisine 4,7 / 186 ; saisie 10:42 → SMS 12:42 ; SMS exact (Mélanie, Institut Soline) ; 20 → 48 « en 2 mois. », note 5,0.",
             sons="bougie soufflée, clochette, battant,"),
-        faible="La bougie est petite (40 px) : le geste « soufflée » se voit mais demande de l'attention ; la table vue de bout se lit surtout grâce à la têtière ; la « pénombre » du brief n'est pas rendue (choix de marque : ivoire).",
+        faible="La bougie est petite (40 px) : le geste « soufflée » se voit mais demande de l'attention ; la têtière reste un petit coussin (70 px) : c'est le traversin et la hauteur de la table qui la font lire ; la « pénombre » du brief n'est pas rendue (choix de marque : ivoire).",
         note=7.5),
     "coiffure": dict(
         grille=COMMUN.format(
@@ -54,11 +54,11 @@ NOTES = {
         note=8),
     "garage": dict(
         grille=COMMUN.format(
-            objets="Atelier : établi avec étau, servante à outils, planche à clés, planchette et clé plate au mur, pneus à bande de roulement, pont élévateur vide, porte sectionnelle relevée. La voiture n'est pas dessinée : elle démarre et s'éloigne au son.",
+            objets="Atelier : établi avec étau, servante à outils, planche à clés, panneau perforé avec planchette (à son crochet) et clé plate (sur deux chevilles), deux pneus à bande de roulement sous l'établi, porte sectionnelle relevée. La voiture n'est pas dessinée : elle démarre et s'éloigne au son.",
             note="4,8", mouvement="On prend les clés : elles quittent le comptoir vers le haut et disparaissent.",
             coherence="4,8 / 30 avis ; garage d’à côté 4,5 / 264 ; « À la remise des clés, son numéro. » ; saisie 10:42 → SMS 12:42 ; SMS exact, « merci pour votre confiance » (métier d'intervention) ; 30 → 52, note 4,8 → 4,9.",
             sons="trousseau qu'on prend, moteur qui démarre et s'éloigne pendant que le point court vers la porte,"),
-        faible="Beaucoup d'objets petits (clés, clé plate) ; le pont élévateur vide se lit grâce à son boîtier et à ses bras, mieux de près que sur téléphone. La porte sectionnelle ouverte n'a pas de geste (pas de porte qui se ferme).",
+        faible="Beaucoup d'objets petits (clés, clé plate) ; plus de pont élévateur (retiré, règle du brief), l'atelier tient à la porte sectionnelle, aux pneus et à l'établi. La porte sectionnelle ouverte n'a pas de geste (pas de porte qui se ferme).",
         note=7),
 }
 
@@ -85,4 +85,21 @@ APRES = {
     "coiffure": "**Miroir à main** : accroché au mur à un clou, à gauche de la glace (plus debout sur son manche). **Fauteuil** : grand socle rond, vérin à pompe court et pédale, repose-pieds, appui-tête ; l'accoudoir s'arrête au dossier (plus aucun trait qui traverse). **Sèche-cheveux** : dessiné sur la console (corps, grille, embout, poignée, fil) ; il vibre tant qu'on l'entend et s'arrête au départ de la cliente. **Corrigé.**",
     "barbier": "**Rasoir illisible** remplacé par la **tondeuse** posée (corps, bouton, tête à peigne, fil) : elle vibre tant qu'on l'entend et s'arrête au départ du client, l'arrêt sonore devient un geste visible. **Corrigé.**",
     "garage": "**Bloquant corrigé : on est dans l'atelier.** Établi avec étau, servante à outils à tiroirs, planche à clés au mur, planchette ACCROCHÉE à un clou et clé plate suspendue, pneus empilés à bande de roulement rainurée (plus des « serviettes »), pont élévateur deux colonnes vide (poutre, boîtier de commande, bras baissés), porte sectionnelle relevée à la place de la porte vitrée. **Clés** : le trousseau est tiré hors champ par la gauche (accélère, se balance) au lieu de s'envoler. Le moteur démarre pendant que le point court vers la porte : plus d'image figée pendant le démarrage.",
+}
+
+
+# ── Après le contre-audit (13/12, `audit-point-solaire-metiers/CONTRE-AUDIT.md`) ──
+CONTRE_COMMUN = """| point du contre-audit | état | ce qui a été fait |
+|---|---|---|
+| le point passe sur le texte du SMS, à l'aller et au retour | **corrigé** | à l'aller, il ROULE le long du bord bas de la bulle (sous la dernière ligne, hors du texte) jusque sous le lien, puis fait un petit bond vertical sur le lien (toucher toujours 1,7 s après la bulle) ; au retour, la page d’avis s’ouvre 0,1 s après le toucher, feuille blanche d’abord (son contenu arrive 0,2 s plus tard, comme une page qui se charge) : le point saute au-dessus de la page encore vide ni sur le champ de texte (`controles/verif-contre-sms.png`) |
+| « C’est noté » : écran presque vide trop longtemps | **corrigé** | la ligne arrive dès que la carte part (fondu 0,12 s), tenue 1,0 s prévue (≈ 1,1 s lue immobile, présence 1,55 s au lieu de 2,0), le point ne fait plus de saut sur la pastille et part vers l'horloge quand elle s'est effacée : présence de la ligne 2,0 → 1,55 s, films raccourcis de 0,23 à 0,4 s (26,40-26,57 s) ; plus longue image immobile du film toujours ≤ 1,2 s |
+| le point tombe sur la pastille « C’est noté » qui s'efface | **corrigé** | il reste sur la phrase jusqu'à l'effacement de la pastille, puis saute vers l'horloge |
+| bord de la carte d'échange qui traîne (5,07-5,17 s) | **corrigé** | bord et ombre tenus 0,3 s puis effacés en 0,12 s (au lieu de 0,55 + 0,15) |"""
+
+CONTRE = {
+    "onglerie": "Rien de propre à ce film.",
+    "institut": "**Têtière** : la table de soin est maintenant vue de PROFIL, entière dans le cadre : matelas, têtière coussinée inclinée sur son bras au bout de la tête, traversin aux pieds, deux pieds et entretoise. Plus de « U » vu de bout (`controles/verif-contre-decor.png`). **Corrigé.**",
+    "coiffure": "Rien de propre à ce film (les deux fauteuils coiffure / barbier restent proches de silhouette : non traité, ils ne passent pas l'un après l'autre).",
+    "barbier": "Rien de propre à ce film.",
+    "garage": "**Pneus** : deux pneus empilés SOUS l'établi, entiers dans x 100-940 pendant la tenue, et sortis entiers du cadre par le panoramique (jamais coupés en bord de plan). **Pont élévateur** : retiré (règle du brief : pas crédible au trait à 390 px) ; la porte sectionnelle, les pneus et l'établi font l'atelier. **Clés** : coupe nette sur le son du trousseau (la clé disparaît de son crochet d'une image à l'autre), plus de sortie par la gauche. **Attaches** : panneau perforé derrière la planchette (pendue à son crochet) et la clé plate (mâchoire ouverte, œil, posée sur deux chevilles). **Corrigé.** (`controles/verif-contre-decor.png`)",
 }
