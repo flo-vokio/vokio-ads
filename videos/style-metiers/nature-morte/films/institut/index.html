@@ -71,7 +71,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
 #form img{display:block;position:absolute;left:0;top:0}
 
 /* légendes : en haut, deux lignes, la seconde en italique (films 4 à 6) */
-.situ{position:absolute;left:100px;right:140px;top:285px;font-size:76px;line-height:1.08;letter-spacing:-.014em}
+.situ{position:absolute;left:120px;right:130px;top:285px;font-size:76px;line-height:1.08;letter-spacing:-.014em}
 .situ em{font-style:italic;display:block}
 
 /* la fin (copie de la carte de fin des films 4 à 6, wordmark du site) */
@@ -92,6 +92,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
 #tel{--ox:3;--oy:6;--ob:10;--oa:.26;
      box-shadow:calc(var(--ox) * 1px) calc(var(--oy) * 1px) calc(var(--ob) * 1px) rgba(38,32,25,var(--oa)),0 1px 2px rgba(38,32,25,.18)!important}
 
+#note{position:absolute;left:152px;top:1128px;width:775px;height:77px;border-radius:24px;overflow:hidden;
+      border:2px solid rgba(38,32,25,.10);background:#F4F1E8}
+#note img{display:block;width:775px;height:77px}
 .cpt-notes{display:flex;flex-direction:column}.cpt-notes span{display:block;height:104px;line-height:104px}
 .decor{pointer-events:none}
 #ticket{left:520px}
@@ -176,17 +179,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <pattern id="tex-papier" patternUnits="userSpaceOnUse" width="512" height="512"><image href="assets/textures/papier.png" width="512" height="512"/></pattern>
 </defs></svg>
-<div id="root" data-composition-id="main" data-start="0" data-duration="27.0" data-width="1080" data-height="1920">
-  <section id="s-fond" class="scene clip" data-start="0" data-duration="27.0" data-track-index="2"><div id="fond"></div></section>
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.0" data-track-index="8">
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.2" data-width="1080" data-height="1920">
+  <section id="s-fond" class="scene clip" data-start="0" data-duration="27.2" data-track-index="2"><div id="fond"></div></section>
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.2" data-track-index="8">
     <p id="mention">Établissements fictifs</p>
   </section>
-  <section id="s-table" class="scene clip" data-start="0" data-duration="27.0" data-track-index="0">
+  <section id="s-table" class="scene clip" data-start="0" data-duration="27.2" data-track-index="0">
     <div id="table">
-      <div class="obj decor" id="serv-1" style="left:120px;top:1400px;transform:rotate(-6deg)"><svg viewBox="0 0 440 150" width="440" height="150"><defs><rect id="sil-serv-1" x="0" y="0" width="440" height="150" rx="40"/></defs>
-      <use href="#sil-serv-1" fill="#FFFFFF"/>
-      <rect x="40" y="0" width="14" height="150" fill="#D9DFD2"/><rect x="386" y="0" width="14" height="150" fill="#D9DFD2"/>
-      <path d="M0 58h440M0 96h440" stroke="#000" stroke-opacity=".05" stroke-width="10"/><use href="#sil-serv-1" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div><div class="obj decor" id="euca-1" style="left:560px;top:1280px;transform:rotate(14deg)"><svg viewBox="0 0 480 160" width="480" height="160"><path d="M20 82C140 76 300 86 460 78" stroke="#7E8F7F" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="c" cx="70" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="132" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="194" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="256" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="318" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="380" cy="50" rx="36" ry="30" fill="#9DB3A6"/></svg></div>
+      <div class="obj decor" id="serv-1" style="left:110px;top:1400px;transform:rotate(-6deg) scale(.85)"><svg viewBox="0 0 420 280" width="420" height="280"><defs><path id="sil-serv-1" d="M8 14h400v258H8z"/></defs>
+      <rect class="c" x="16" y="22" width="396" height="254" rx="8" fill="#A3B09A"/>
+      <path class="c" d="M8 8h396v196l-70 70H8z" fill="#B7C3AE"/>
+      <path class="c" d="M404 204l-70 70v-70z" fill="#A3B09A"/>
+      <rect x="8" y="30" width="396" height="16" fill="#EEF0E8" opacity=".85"/>
+      <path d="M8 120h396" stroke="#000" stroke-opacity=".06" stroke-width="4"/><use href="#sil-serv-1" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div><div class="obj decor" id="euca-1" style="left:560px;top:1280px;transform:rotate(14deg)"><svg viewBox="0 0 480 160" width="480" height="160"><path d="M20 82C140 76 300 86 460 78" stroke="#7E8F7F" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="c" cx="70" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="132" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="194" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="256" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="318" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="380" cy="50" rx="36" ry="30" fill="#9DB3A6"/></svg></div>
       <div class="obj fiche" id="fiche-a">
       <div class="f-tete"><span class="f-nom">Institut Soline</span><span class="f-et"><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg></span></div>
       <p class="f-l serif">5,0 étoiles.</p>
@@ -205,22 +210,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
       <rect x="137" y="128" width="6" height="22" rx="3" fill="#262019" transform="rotate(18 140 140)"/>
       <g id="bougie-flamme"><circle cx="140" cy="140" r="58" fill="#FFE7A3" opacity=".42"/>
         <circle cx="140" cy="140" r="24" fill="#FFCF5C"/><circle cx="140" cy="140" r="11" fill="#FFF6D8"/></g>
-      <path id="bougie-fumee" d="M146 132c16-22 -8-36 10-58s-4-34 6-52" stroke="#A9A298" stroke-width="5" fill="none" stroke-linecap="round" opacity="0"/><use href="#sil-bougie" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div><div class="obj" id="galets" style="left:110px;top:2520px"><svg viewBox="0 0 420 260" width="588" height="364"><defs><path id="sil-galets" d="M30 170c0-50 50-80 110-76c50 4 90 36 86 80c-4 46-56 70-110 66c-52-4-86-30-86-70z"/></defs>
+      <g id="bougie-fumee" opacity="0"><path d="M146 132c22-24-12-40 12-66s-8-40 8-62" stroke="#8F877C" stroke-width="13" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M136 120c-18-20 10-34-8-56" stroke="#A39B90" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/></g><use href="#sil-bougie" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div><div class="obj" id="galets" style="left:110px;top:2520px"><svg viewBox="0 0 420 260" width="588" height="364"><defs><path id="sil-galets" d="M30 170c0-50 50-80 110-76c50 4 90 36 86 80c-4 46-56 70-110 66c-52-4-86-30-86-70z"/></defs>
       <path class="c" d="M30 170c0-50 50-80 110-76c50 4 90 36 86 80c-4 46-56 70-110 66c-52-4-86-30-86-70z" fill="#4B4743"/>
       <path class="c" d="M150 120c4-46 52-72 104-68c52 4 84 36 80 76c-4 40-50 62-100 58c-50-4-88-26-84-66z" fill="#5E5A55"/>
       <path class="c" d="M282 88c6-36 40-56 78-52c36 4 56 28 52 58c-4 30-36 48-72 44c-36-4-62-22-58-50z" fill="#6E6A64"/>
       <path d="M200 76q30-14 64-6" stroke="#85807A" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
       <path d="M70 124q30-16 66-10" stroke="#6A655F" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/><use href="#sil-galets" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div>
-      <div class="obj decor" id="serv-2" style="left:120px;top:3000px;transform:rotate(-6deg)"><svg viewBox="0 0 440 150" width="440" height="150"><defs><rect id="sil-serv-2" x="0" y="0" width="440" height="150" rx="40"/></defs>
-      <use href="#sil-serv-2" fill="#FFFFFF"/>
-      <rect x="40" y="0" width="14" height="150" fill="#D9DFD2"/><rect x="386" y="0" width="14" height="150" fill="#D9DFD2"/>
-      <path d="M0 58h440M0 96h440" stroke="#000" stroke-opacity=".05" stroke-width="10"/><use href="#sil-serv-2" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div><div class="obj decor" id="euca-2" style="left:560px;top:2880px;transform:rotate(14deg)"><svg viewBox="0 0 480 160" width="480" height="160"><path d="M20 82C140 76 300 86 460 78" stroke="#7E8F7F" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="c" cx="70" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="132" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="194" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="256" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="318" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="380" cy="50" rx="36" ry="30" fill="#9DB3A6"/></svg></div>
-      <div class="obj decor" id="serv-3" style="left:120px;top:4700px;transform:rotate(-6deg)"><svg viewBox="0 0 440 150" width="440" height="150"><defs><rect id="sil-serv-3" x="0" y="0" width="440" height="150" rx="40"/></defs>
-      <use href="#sil-serv-3" fill="#FFFFFF"/>
-      <rect x="40" y="0" width="14" height="150" fill="#D9DFD2"/><rect x="386" y="0" width="14" height="150" fill="#D9DFD2"/>
-      <path d="M0 58h440M0 96h440" stroke="#000" stroke-opacity=".05" stroke-width="10"/><use href="#sil-serv-3" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div><div class="obj decor" id="euca-3" style="left:560px;top:4580px;transform:rotate(14deg)"><svg viewBox="0 0 480 160" width="480" height="160"><path d="M20 82C140 76 300 86 460 78" stroke="#7E8F7F" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="c" cx="70" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="132" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="194" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="256" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="318" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="380" cy="50" rx="36" ry="30" fill="#9DB3A6"/></svg></div>
+      <div class="obj decor" id="serv-3" style="left:110px;top:4700px;transform:rotate(-6deg) scale(.85)"><svg viewBox="0 0 420 280" width="420" height="280"><defs><path id="sil-serv-3" d="M8 14h400v258H8z"/></defs>
+      <rect class="c" x="16" y="22" width="396" height="254" rx="8" fill="#A3B09A"/>
+      <path class="c" d="M8 8h396v196l-70 70H8z" fill="#B7C3AE"/>
+      <path class="c" d="M404 204l-70 70v-70z" fill="#A3B09A"/>
+      <rect x="8" y="30" width="396" height="16" fill="#EEF0E8" opacity=".85"/>
+      <path d="M8 120h396" stroke="#000" stroke-opacity=".06" stroke-width="4"/><use href="#sil-serv-3" fill="url(#tex-papier)" style="mix-blend-mode:multiply"/></svg></div><div class="obj decor" id="euca-3" style="left:560px;top:4580px;transform:rotate(14deg)"><svg viewBox="0 0 480 160" width="480" height="160"><path d="M20 82C140 76 300 86 460 78" stroke="#7E8F7F" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="c" cx="70" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="132" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="194" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="256" cy="50" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="318" cy="110" rx="36" ry="30" fill="#9DB3A6"/><ellipse class="c" cx="380" cy="50" rx="36" ry="30" fill="#9DB3A6"/></svg></div>
       <div class="obj" id="ticket" style="left:520px;top:3200px"><div class="t-papier"><p class="t-nom">Institut Soline</p><p>10:42   65,00 €</p></div></div>
       <div class="obj" id="form"><img id="planche" src="assets/captures/saisie-planche-institut.png" alt=""></div>
+      <div class="obj" id="note"><img src="assets/captures/note-ligne.png" alt=""></div>
       <div class="obj fiche" id="fiche-a2">
       <div class="f-tete"><span class="f-nom">Institut Soline</span><span class="f-et"><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424"/></svg><svg class="et" viewBox="0 0 100 100" width="44" height="44"><clipPath id="et-fiche-a2-50-4"><rect id="et-fiche-a2-50-4-r" x="0" y="0" width="94.6" height="100"/></clipPath><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#E4DCCD"/><path d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z" fill="#EFA424" clip-path="url(#et-fiche-a2-50-4)"/></svg></span></div>
       <p class="f-l serif"><span class="cpt"><span class="cpt-notes"><span>5,0 étoiles.</span></span></span></p>
@@ -228,14 +233,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
     </div>
     </div>
   </section>
-  <section id="s-legendes" class="scene clip" data-start="0" data-duration="27.0" data-track-index="1">
+  <section id="s-legendes" class="scene clip" data-start="0" data-duration="27.2" data-track-index="1">
     <p class="situ serif" id="situ-devinez"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Devinez</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">qui</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">on</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">choisit.</span></span></span></p>
     <p class="situ serif" id="situ-ravies"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Vos</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">clientes</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">sont</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">ravies.</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">Elles</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">oublient</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">de</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">le</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">dire.</span></span></em></p>
     <p class="situ serif" id="situ-caisse"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">À</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">l’encaissement,</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">son</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">numéro.</span></span></em></p>
     <p class="situ serif" id="situ-sms"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">Deux</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">heures</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">plus</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">tard,</span></span></span> <em><span class="m" data-layout-allow-overflow><span class="w s2">encore</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">toute</span></span> <span class="m" data-layout-allow-overflow><span class="w s2">détendue :</span></span></em></p>
     <p class="situ serif" id="situ-resultat"><span class="l1"><span class="m" data-layout-allow-overflow><span class="w s1">En</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">2</span></span> <span class="m" data-layout-allow-overflow><span class="w s1">mois :</span></span></span></p>
   </section>
-  <section id="s-fin" class="scene clip" data-start="23.48" data-duration="3.52" data-track-index="6">
+  <section id="s-fin" class="scene clip" data-start="23.88" data-duration="3.32" data-track-index="6">
     <div id="halo"></div>
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
@@ -245,7 +250,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
     </div>
   </section>
   <!-- le SMS dans un vrai iPhone, le toucher sur le lien, la page d'avis (30/11, outils/iphone_avis.py) -->
-  <section id="s-tel" class="scene clip" data-start="14.55" data-duration="5.25" data-track-index="9">
+  <section id="s-tel" class="scene clip" data-start="15.28" data-duration="4.85" data-track-index="9">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -265,7 +270,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
         <div id="web">
           <svg id="w-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#444746" stroke-width="2.2" stroke-linecap="round"/></svg>
           <p id="w-titre">Institut Soline</p>
-          <div id="w-qui"><span id="w-avatar">M</span><p id="w-nom">Mélanie Morel</p>
+          <div id="w-qui"><span id="w-avatar">M</span><p id="w-nom">Mélanie Roux</p>
             <p id="w-public">Publication publique <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#5E5E5E" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#5E5E5E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="#5E5E5E"/></svg></p></div>
           <div id="w-etoiles"><svg viewBox="0 0 100 100" style="left:calc(0 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we0" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(68 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we1" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(136 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we2" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(204 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we3" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><svg viewBox="0 0 100 100" style="left:calc(272 * var(--k) * 1px)"><path class="vide" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/><path class="pleine" id="we4" d="M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z"/></svg><i class="doigt" id="doigt-etoiles"></i></div>
           <p id="w-champ">Partagez des détails sur votre expérience dans cet établissement</p>
@@ -289,7 +294,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
 (function(){
   // les lignes des fiches s'ajustent à leur largeur (« Le garage d’à côté : » est plus long que « La voisine : »)
   document.querySelectorAll(".f-l").forEach(p => { let f = 104; while (p.scrollWidth > p.clientWidth + 1 && f > 60) { f -= 2; p.style.fontSize = f + "px"; } });
-  const M = {"b": 1.6, "devinez": 3.5, "b_reprise": 4.6, "devinez_sortie": 5.88, "pan1": 5.8667, "ravies": 6.22, "A": 6.5333, "oublient": 7.7, "B": 8.0667, "poste_sortie": 10.39, "poste_legende_sortie": 10.24, "pan2": 10.4, "caisse_legende": 10.45, "ticket_pose": 10.6667, "carte": 10.8, "numero": 11.23, "pas": 0.055, "prenom": 12.1, "pas_prenom": 0.08, "ticket": 12.6667, "pleine": 12.78, "presse": 12.98, "note": 13.13, "carte_reprise": 14.4, "caisse_sortie": 14.35, "sms_legende": 14.5, "tel": 14.6, "bulle": 15.25, "toucher": 17.55, "etoiles": 18.3, "sms_sortie": 19.2, "resultat_legende": 19.4, "fiche": 19.4, "compte": 19.9, "fin_compte": 21.75, "resultat_sortie": 23.35, "reprise": 23.3333, "halo": 23.529999999999998, "mot": 23.63, "sous": 23.779999999999998, "cta": 23.88, "site": 23.98, "duree": 27.0, "P": 6.32, "C": 10.85, "contacts": {"fiche_b": 2.0, "carte_app": 11.2, "fiche_retour": 19.8, "ticket": 11.0667}, "pose": 0.4, "leve": 0.1333, "part": 0.5333, "tics": [20.1333, 20.2333, 20.3, 20.3667, 20.4, 20.4667, 20.5333, 20.5667, 20.6, 20.6667, 20.7, 20.7333, 20.7667, 20.8333, 20.8667, 20.9, 20.9667, 21.0, 21.0333, 21.1, 21.1333, 21.1667, 21.2333, 21.3, 21.3667, 21.4333, 21.5333, 21.7333], "notes": [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]};
+  const M = {"b": 1.4667, "devinez": 3.37, "b_reprise": 4.5, "devinez_sortie": 5.75, "pan1": 6.07, "ravies": 6.47, "A": 7.3, "oublient": 7.9, "B": 9.29, "poste_sortie": 10.59, "poste_legende_sortie": 10.59, "pan2": 10.91, "caisse_legende": 10.96, "ticket_pose": 11.06, "carte": 11.31, "numero": 11.89, "pas": 0.045, "prenom": 12.62, "pas_prenom": 0.07, "ticket": 13.11, "pleine": 13.23, "presse": 13.43, "note": 13.58, "carte_reprise": 15.08, "caisse_sortie": 15.03, "sms_legende": 15.35, "tel": 15.33, "bulle": 15.98, "doigt": 16.78, "toucher": 17.68, "etoiles": 18.53, "sms_sortie": 19.53, "resultat_legende": 19.85, "fiche": 19.68, "compte": 20.28, "fin_compte": 22.08, "resultat_sortie": 23.68, "reprise": 23.68, "halo": 23.93, "mot": 24.03, "sous": 24.18, "cta": 24.28, "site": 24.380000000000003, "duree": 27.2, "P": 6.57, "C": 11.41, "contacts": {"fiche_b": 2.017, "carte_app": 11.86, "fiche_retour": 20.23, "ticket": 11.61}, "pose": 0.55, "leve": 0.1333, "part": 0.42, "tics": [20.5, 20.6, 20.6667, 20.7333, 20.7667, 20.8333, 20.8667, 20.9333, 20.9667, 21.0, 21.0667, 21.1, 21.1333, 21.1667, 21.2333, 21.2667, 21.3, 21.3333, 21.4, 21.4333, 21.4667, 21.5333, 21.5667, 21.6333, 21.7, 21.7667, 21.8667, 22.0667], "notes": [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]};
   const A = M.A, B = M.B, P0 = M.P;
   const tl = gsap.timeline({ paused: true });
   const P3o = "power3.out", P3i = "power3.in";
@@ -301,15 +306,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
     const D = M.pose;
     tl.set(sel, { autoAlpha: 0 }, 0);
     tl.set(sel, { autoAlpha: 1 }, t);
-    tl.fromTo(sel, { x: dx, y: dy, rotation: r + dr }, { x: 0, y: 0, rotation: r, duration: D, ease: apas("back.out(1.1)", D), immediateRender: false }, t);
-    tl.fromTo(sel, { scale: 1.05 }, { scale: 1, duration: D, ease: apas("power2.in", D), immediateRender: false }, t);
-    tl.fromTo(sel, { ...TENU }, { ...POSE, duration: D, ease: apas("power2.in", D), immediateRender: false }, t);
+    // 13/12 (audit) : le trajet est à 30 i/s (power3.out, sans téléportation) ; seuls les petits gestes restent à pas
+    tl.fromTo(sel, { x: dx, y: dy, rotation: r + dr }, { x: 0, y: 0, rotation: r, duration: D, ease: "power3.out", immediateRender: false }, t);
+    tl.fromTo(sel, { scale: 1.05 }, { scale: 1, duration: D, ease: "power2.in", immediateRender: false }, t);
+    tl.fromTo(sel, { ...TENU }, { ...POSE, duration: D, ease: "power2.in", immediateRender: false }, t);
     tl.fromTo(sel, { scale: 0.988 }, { scale: 1, duration: 2 * PAS, ease: apas("power1.out", 2 * PAS), immediateRender: false }, t + D);
   };
   const reprend = (sel, t, dx, dy, r, dr) => {
     const L = M.leve, Ar = M.part;
     tl.fromTo(sel, { scale: 1, ...POSE }, { scale: 1.04, ...TENU, duration: L, ease: apas("power2.out", L), immediateRender: false }, t);
-    tl.fromTo(sel, { x: 0, y: 0, rotation: r }, { x: dx, y: dy, rotation: r + dr, duration: Ar, ease: apas("power2.in", Ar), immediateRender: false }, t + L);
+    tl.fromTo(sel, { x: 0, y: 0, rotation: r }, { x: dx, y: dy, rotation: r + dr, duration: Ar, ease: "power2.in", immediateRender: false }, t + L);
     tl.set(sel, { autoAlpha: 0 }, t + L + Ar);
   };
   const entre = (id, t, t2) => {
@@ -324,30 +330,34 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
   tl.set("#fiche-a", { rotation: -1.2 }, 0);
   pose("#fiche-b", M.b, 160, 760, 1.4, 5);
   entre("situ-devinez", M.devinez);
-  reprend("#fiche-b", M.b_reprise, 1180, -90, 1.4, 7);
+  // c'est la fiche du concurrent qu'on choisit : elle est soulevée et vient se poser par-dessus la nôtre
+  tl.fromTo("#fiche-b", { scale: 1, ...POSE }, { scale: 1.04, ...TENU, duration: M.leve, ease: apas("power2.out", M.leve), immediateRender: false }, M.b_reprise);
+  tl.fromTo("#fiche-b", { y: 0, rotation: 1.4 }, { y: -420, rotation: -2.5, duration: 0.5, ease: "power3.inOut", immediateRender: false }, M.b_reprise + M.leve);
+  tl.fromTo("#fiche-b", { scale: 1.04, ...TENU }, { scale: 1.01, "--ox": 6, "--oy": 12, "--ob": 16, "--oa": 0.2, duration: 0.3, ease: "power2.out", immediateRender: false }, M.b_reprise + M.leve + 0.5);
   sort("#situ-devinez", M.devinez_sortie);
   const pan = (t, d, y0, y1) => tl.fromTo(["#fond", "#table"], { y: y0 }, { y: y1, duration: d, ease: "power3.inOut", immediateRender: false }, t);
   tl.set(["#fond", "#table"], { y: 0 }, 0);
-  pan(M.pan1, 0.45, 0, -1600);
+  pan(M.pan1, 0.5, 0, -1600);
   // 4 · le poste du métier
   entre("situ-ravies", M.ravies, M.oublient);
-  // la flamme vit (à pas : un halo qui respire), les galets chauds sont posés ; au B, on souffle la bougie
-  for (let k = 0; P0 + k * PAS < B; k++) tl.set("#bougie-flamme", { scale: 1 + 0.05 * Math.sin(k * 1.9) + 0.03 * Math.sin(k * 4.3), svgOrigin: "140 140" }, P0 + k * PAS);
+  // la flamme vit (halo qui respire, 30 i/s) ; les pierres chaudes sont posées ; au B on souffle la bougie : la fumée
+  // monte en deux filets et se dissipe (à pas : petit mouvement)
+  for (let k = 0; P0 + k / 30 < B; k++) tl.set("#bougie-flamme", { scale: 1 + 0.05 * Math.sin(k * 0.95) + 0.03 * Math.sin(k * 2.2), svgOrigin: "140 140" }, P0 + k / 30);
   pose("#galets", A, -380, 120, -6, -10);
   tl.set("#bougie-flamme", { autoAlpha: 1 }, 0);
   tl.set("#bougie-flamme", { autoAlpha: 0 }, B + 0.13);
-  tl.fromTo("#bougie-fumee", { opacity: 0, y: 0 }, { opacity: 0.8, y: -6, duration: 0.2, ease: apas("power1.out", 0.2), immediateRender: false }, B + 0.13);
-  tl.fromTo("#bougie-fumee", { opacity: 0.8, y: -6 }, { opacity: 0, y: -40, duration: 1.0, ease: apas("power1.in", 1.0), immediateRender: false }, B + 0.4);
+  tl.fromTo("#bougie-fumee", { opacity: 0, y: 0 }, { opacity: 1, y: -10, duration: 0.2, ease: apas("power1.out", 0.2), immediateRender: false }, B + 0.13);
+  tl.fromTo("#bougie-fumee", { opacity: 1, y: -10 }, { opacity: 0, y: -46, duration: 0.8, ease: apas("power1.in", 0.8), immediateRender: false }, B + 0.4);
   sort("#situ-ravies", M.poste_legende_sortie);
-  pan(M.pan2, 0.45, -1600, -3200);
+  pan(M.pan2, 0.5, -1600, -3200);
   // 5 · la caisse : le ticket (ou les clés) posé par la droite, la carte de l'app posée, numéro, prénom, envoi
   entre("situ-caisse", M.caisse_legende);
   {
     const t = M.ticket_pose, D = M.pose;
     tl.set("#ticket", { autoAlpha: 0, y: 1110 }, 0);
     tl.set("#ticket", { autoAlpha: 1 }, t);
-    tl.fromTo("#ticket", { x: 560, rotation: 6, scale: 1.05, ...TENU }, { x: 0, rotation: -3, scale: 1, ...POSE, duration: D, ease: apas("back.out(1.1)", D), immediateRender: false }, t);
-    tl.fromTo("#ticket", { x: 0, y: 1110, rotation: -3 }, { x: 700, y: 1150, rotation: 6, duration: 0.4, ease: apas("power2.in", 0.4), immediateRender: false }, M.ticket);
+    tl.fromTo("#ticket", { x: 560, rotation: 6, scale: 1.05, ...TENU }, { x: 0, rotation: -3, scale: 1, ...POSE, duration: D, ease: "power3.out", immediateRender: false }, t);
+    tl.fromTo("#ticket", { x: 0, y: 1110, rotation: -3 }, { x: 700, y: 1150, rotation: 6, duration: 0.4, ease: "power2.in", immediateRender: false }, M.ticket);
     tl.set("#ticket", { autoAlpha: 0 }, M.ticket + 0.4);
   }
   gsap.set("#form", { y: 520, scale: 0.78 });
@@ -355,8 +365,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
     const D = M.pose, t = M.carte;
     tl.set("#form", { autoAlpha: 0 }, 0);
     tl.set("#form", { autoAlpha: 1 }, t);
-    tl.fromTo("#form", { x: -140, y: 520 + 700, rotation: -5 }, { x: 0, y: 520, rotation: 0, duration: D, ease: apas("back.out(1.25)", D), immediateRender: false }, t);
-    tl.fromTo("#form", { scale: 0.78 * 1.05, ...TENU }, { scale: 0.78, ...POSE, duration: D, ease: apas("power2.in", D), immediateRender: false }, t);
+    tl.fromTo("#form", { x: -140, y: 520 + 700, rotation: -5 }, { x: 0, y: 520, rotation: 0, duration: D, ease: "power3.out", immediateRender: false }, t);
+    tl.fromTo("#form", { scale: 0.78 * 1.05, ...TENU }, { scale: 0.78, ...POSE, duration: D, ease: "power2.in", immediateRender: false }, t);
   }
   const H = 858, NP = 7;
   const montre = (k, t) => tl.set("#planche", { y: -H * k }, t);
@@ -366,12 +376,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
   montre(15 + NP, M.pleine);
   montre(16 + NP, M.presse);
   montre(17 + NP, M.note);
-  tl.fromTo("#form", { height: 777 }, { height: 861, duration: 0.3, ease: P3o, immediateRender: false }, M.note);
+  tl.set("#form", { height: 777 }, 0);
+  tl.set("#form", { height: 735 }, M.note);   // la petite ligne de la capture reste sous le bord : seule la grande se lit
+  // « C’est noté » : la ligne de la VRAIE capture, recadrée au pixel, vient sous la carte à son échelle (≈ 36 px) ;
+  // la carte ne zoome pas et garde sa hauteur (sa propre petite ligne reste cachée sous le bord)
+  tl.set("#note", { autoAlpha: 0, y: 3200 }, 0);
+  tl.fromTo("#note", { autoAlpha: 0, y: 3200 + 24 }, { autoAlpha: 1, y: 3200, duration: 0.3, ease: P3o, immediateRender: false }, M.note + 0.02);
   {
     const t = M.carte_reprise, L = M.leve, Ar = M.part;
-    tl.fromTo("#form", { scale: 0.78, ...POSE }, { scale: 0.78 * 1.04, ...TENU, duration: L, ease: apas("power2.out", L), immediateRender: false }, t);
-    tl.fromTo("#form", { x: 0, y: 520, rotation: 0 }, { x: -900, y: 520 + 180, rotation: -8, duration: Ar, ease: apas("power2.in", Ar), immediateRender: false }, t + L);
+    tl.fromTo("#form", { scale: 0.78, ...POSE }, { scale: 0.78 * 1.04, ...TENU, duration: L, ease: "power2.out", immediateRender: false }, t);
+    tl.fromTo("#form", { x: 0, y: 520, rotation: 0 }, { x: -900, y: 520 + 180, rotation: -8, duration: Ar, ease: "power2.in", immediateRender: false }, t + L);
     tl.set("#form", { autoAlpha: 0 }, t + L + Ar);
+    tl.fromTo("#note", { x: 0, y: 3200, rotation: 0 }, { x: -900, y: 3200 + 180, rotation: -8, duration: Ar, ease: "power2.in", immediateRender: false }, t + L);
+    tl.set("#note", { autoAlpha: 0 }, t + L + Ar);
   }
   sort("#situ-caisse", M.caisse_sortie);
   // 6 · le SMS
@@ -391,20 +408,24 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
       if (r) tl.set(r, { attr: { width: 5.4 + 89.2 * Math.min(1, Math.max(0, M.notes[k + 1] - 4)) } }, t - 0.005);
     }
   });
+  tl.fromTo("#fiche-a2 .f-et .et", { scale: 1 }, { scale: 1.18, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.05, transformOrigin: "50% 50%", immediateRender: false }, M.fin_compte + 0.55);
   sort("#situ-resultat", M.resultat_sortie);
   reprend("#fiche-a2", M.reprise, 60, 1450, -1.2, 5);
   // 8 · la fin
   tl.fromTo("#halo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.6, ease: "sine.out" }, M.halo);
+  tl.fromTo("#halo", { scale: 1 }, { scale: 1.06, duration: M.duree - M.halo - 0.6, ease: "sine.inOut", immediateRender: false }, M.halo + 0.6);
+  // la carte de fin s'approche très lentement (2 %) : jamais d'image figée, le texte reste lisible
+  tl.fromTo("#fin", { scale: 1 }, { scale: 1.025, duration: M.duree - M.site, ease: "none", transformOrigin: "50% 40%", immediateRender: false }, M.site);
   tl.fromTo("#mot", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: P3o }, M.mot);
   tl.fromTo("#mot-pt", { scale: 1 }, { scale: 1.35, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, M.mot + 0.3);
   tl.fromTo("#sous .r", { yPercent: 160 }, { yPercent: 0, duration: 0.5, ease: P3o }, M.sous);
   tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: P3o }, M.cta);
   tl.fromTo("#site", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, M.site);
-  tl.to({}, { duration: 0.01 }, 26.99);
+  tl.to({}, { duration: 0.01 }, 27.19);
 
   // ── le téléphone (30/11, outils/iphone_avis.py) : entre, reçoit le SMS, le lien est touché, Safari ouvre la page d'avis,
   //    le doigt passe sur les 5 étoiles (une toutes les 0,17 s, sur le son de montée), Publier s'active, il redescend ──
-  const TEL = {tel: 14.6, bulle: 15.25, toucher: 17.55, etoiles: 18.3, sortie: 19.2};
+  const TEL = {tel: 15.33, bulle: 15.98, toucher: 17.68, etoiles: 18.53, sortie: 19.53};
   tl.set("#tel", { x: 150, y: 1150, rotation: 7, scale: 1.05, "--ox": 14, "--oy": 34, "--ob": 40, "--oa": 0.14 }, 0);
   tl.fromTo("#tel", { x: 150, y: 1150, rotation: 7, scale: 1.05 }, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.55, ease: "back.out(1.15)" }, TEL.tel);
   tl.fromTo("#tel", { "--ox": 14, "--oy": 34, "--ob": 40, "--oa": 0.14 }, { "--ox": 3, "--oy": 6, "--ob": 10, "--oa": 0.26, duration: 0.55, ease: "power2.in" }, TEL.tel);
@@ -413,13 +434,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#EDE6D8}
   tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%" }, TEL.bulle);
   // le toucher sur le lien : le disque apparaît, iOS surligne le lien en gris, puis Safari s'ouvre
   const tt = TEL.toucher;
-  tl.fromTo("#doigt-lien", { opacity: 0.4, scale: 1.9, x: 150, y: 210 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 1.1, ease: "power2.out" }, tt - 1.1);
+  tl.fromTo("#doigt-lien", { opacity: 0.45, scale: 1.9, x: 150, y: 210 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.85, ease: "power1.inOut" }, tt - 0.9);
+  tl.fromTo("#doigt-lien", { scale: 1 }, { scale: 0.84, duration: 0.08, ease: "power2.out", immediateRender: false }, tt);   // l'appui : le doigt s'enfonce
   tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0)" },
             { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
   tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, tt + 0.2);
   // Safari s'ouvre comme une app iOS : sa fenêtre, opaque, grandit depuis le centre PAR-DESSUS Messages (jamais de fondu
   // enchaîné entre les deux textes), Messages s'efface derrière ; l'heure laisse la place à « ◀ Messages »
-  const to = tt + 0.3;
+  const to = tt + 0.1;
   tl.set("#web", { opacity: 1 }, to);
   tl.fromTo("#web", { scale: 0.86 }, { scale: 1, duration: 0.42, ease: "power3.out", transformOrigin: "50% 45%" }, to);
   tl.to("#msg", { opacity: 0, duration: 0.2, ease: "power1.in" }, to + 0.12);
