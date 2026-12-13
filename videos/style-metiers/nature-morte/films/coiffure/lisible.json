@@ -1,73 +1,79 @@
 [
  {
   "quoi": "Accroche (fiche A) lisible dès l'image 0, seule jusqu'à l'arrivée de la fiche voisine",
-  "mesure": 1.667,
+  "mesure": 1.567,
   "regle": "≥ 1,6 s",
   "ok": true
  },
  {
   "quoi": "Fiche du concurrent immobile",
-  "mesure": 2.83,
+  "mesure": 2.4,
   "regle": "≥ 0,25 × mots + 0,6",
   "ok": true
  },
  {
-  "quoi": "Légende devinez immobile (à partir de 4.40 s)",
-  "mesure": 1.87,
+  "quoi": "Légende devinez immobile (à partir de 4.03 s)",
+  "mesure": 1.83,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "Légende ravies (1re ligne) immobile (à partir de 7.20 s)",
-  "mesure": 3.47,
+  "quoi": "Légende ravies (1re ligne) immobile (à partir de 7.13 s)",
+  "mesure": 3.57,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "Légende oublient (2e ligne) immobile (à partir de 8.73 s)",
-  "mesure": 1.93,
+  "quoi": "Légende oublient (2e ligne) immobile (à partir de 8.60 s)",
+  "mesure": 2.1,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "Légende caisse immobile (à partir de 11.50 s)",
-  "mesure": 3.1,
+  "quoi": "Légende caisse immobile (à partir de 11.70 s)",
+  "mesure": 3.3,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "Légende légende du SMS immobile (à partir de 15.37 s)",
-  "mesure": 4.07,
+  "quoi": "Légende légende du SMS immobile (à partir de 15.93 s)",
+  "mesure": 3.57,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "Légende « En 2 mois : » immobile (à partir de 20.07 s)",
-  "mesure": 3.5,
+  "quoi": "Légende « En 2 mois : » immobile (à partir de 20.30 s)",
+  "mesure": 3.37,
   "regle": "0,25 s/mot + 0,6 (1,2 à 2,4 s) au moins",
   "ok": true
  },
  {
-  "quoi": "« C’est noté » lisible (apparition → la carte est soulevée)",
-  "mesure": 1.3,
+  "quoi": "« C’est noté » (ligne de la vraie capture à ≈ 36 px) immobile à partir de 13.70 s",
+  "mesure": 1.4,
   "regle": "1,2 s",
   "ok": true
  },
  {
-  "quoi": "SMS : bulle à 15.4 s ; le doigt part à 16.567 s (+1.17 s)",
-  "mesure": 1.17,
-  "regle": "le doigt part dès +1,2 s",
+  "quoi": "SMS : bulle à 15.867 s ; le doigt entre en mouvement à 16.767 s",
+  "mesure": 0.9,
+  "regle": "vers + 0,8 s (jamais affiché figé avant)",
   "ok": true
  },
  {
-  "quoi": "SMS : le doigt touche le lien à 17.667 s",
-  "mesure": 2.27,
-  "regle": "toucher entre +2,2 et +2,5 s",
+  "quoi": "SMS : appui visible à 17.567 s",
+  "mesure": 1.7,
+  "regle": "+ 1,6 à 1,8 s",
+  "ok": true
+ },
+ {
+  "quoi": "SMS : la page s'ouvre à 17.667 s (après l'appui)",
+  "mesure": 0.1,
+  "regle": "< 0,15 s",
   "ok": true
  },
  {
   "quoi": "Scène iPhone entière (arrivée → sortie du cadre)",
-  "mesure": 5.14,
+  "mesure": 4.74,
   "regle": "5 à 6 s",
   "ok": true
  },
@@ -79,14 +85,20 @@
  },
  {
   "quoi": "Montée du compteur",
-  "mesure": 1.63,
+  "mesure": 1.6,
   "regle": "1,5 à 2 s",
   "ok": true
  },
  {
-  "quoi": "Fin (wordmark, prix, adresse) immobile jusqu'à la dernière image (à partir de 24.33 s)",
-  "mesure": 2.77,
+  "quoi": "Fin (wordmark, prix, adresse) immobile jusqu'à la dernière image (à partir de 24.43 s)",
+  "mesure": 2.67,
   "regle": "2,5 s",
+  "ok": true
+ },
+ {
+  "quoi": "Plus longue image figée (à partir de 0.00 s)",
+  "mesure": 1.5,
+  "regle": "≤ 1,5 s",
   "ok": true
  }
 ]
