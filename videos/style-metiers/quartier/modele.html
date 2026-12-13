@@ -379,7 +379,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   const facade = (x, c) => [x, yRue(x) + c * (RUE.l + 8)];
   const CLIENT = facade(FI.plan.client_x, FI.plan.client_cote), CONC = facade(FI.plan.conc_x, FI.plan.conc_cote);
   const rayon = (avis) => 30 * Math.sqrt(avis / 13);                              // AIRE ∝ avis, même échelle pour les 5 films
-  const voie = (c) => c * (PL.zone ? RUE.l - 26 : RUE.l + 4);                  // trottoir le long des façades (gens, loin du nom de la rue) ou voie (voitures)
+  // aucun trait de parcelle ne part de sous une épingle (il « pendrait » sous le disque, contre-audit du 13/12)
+  for (let i = PARCELLES.length - 1; i >= 0; i--) {
+    const p = PARCELLES[i][0];
+    if (Math.hypot(p[0] - CLIENT[0], p[1] - CLIENT[1]) < rayon(FI.final_avis) + 45 || Math.hypot(p[0] - CONC[0], p[1] - CONC[1]) < rayon(FI.c_avis) + 45) PARCELLES.splice(i, 1);
+  }
+  const voie = (c) => c * (PL.zone ? RUE.l - 12 : RUE.l + 4);                  // trottoir le long des façades (gens, loin du nom de la rue) ou voie (voitures)
   const ligne = (x0, x1, c) => { const P = []; for (let i = 0; i <= 12; i++) { const x = lerp(x0, x1, i / 12); P.push([x, yRue(x) + voie(c)]); } return P; };
   const voiture = FI.marqueur === "voiture";
   const sens = (x0, x1) => (voiture ? (x1 > x0 ? 1 : -1) : null);                // à droite : vers l'est = voie sud
@@ -391,6 +396,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   // « Devinez qui on choisit. » : tous entrent chez le concurrent (ceux de l'ouest passent devant chez le client)
   M.devinez.passants.forEach((t0, k) => { const ouest = k % 2 === 0, x0 = ouest ? xc - 520 - 60 * k : dc + 560 + 60 * k;
     PASSANTS.push({ T: trajet(x0, dc + (ouest ? -60 : 60), cc, CONC), t0, d: M.devinez.marche * (0.94 + 0.03 * (k % 3)), cible: "conc" }); });
+  // « La voisine » : deux passants traversent le plan d'un bord à l'autre sur le trottoir d'en face (la rue vit pendant
+  // la lecture ; ils n'entrent nulle part)
+  // (sur la rue parallèle au sud, loin des épingles : ils ne passent jamais sur un disque)
+  const RUE2 = HS[PL.principale + 1];
+  (M.voisine.passants || []).forEach((t0, k) => { const g0 = Math.min(xc, dc) - 1100, d0 = Math.max(xc, dc) + 1100, T = [];
+    for (let i = 0; i <= 16; i++) { const x = lerp(k % 2 ? d0 : g0, k % 2 ? g0 : d0, i / 16); T.push([x, RUE2.y(x) + (k % 2 ? -1 : 1) * (voiture ? RUE2.l - 10 : RUE2.l + 4)]); }
+    PASSANTS.push({ T, t0, d: 3.6, cible: "passe" }); });
   // « Vos clientes sont ravies. » : deux clientes sortent de chez le client et s'en vont (rien ne se passe)
   M.ravies.sorties.forEach((t0, k) => PASSANTS.push({ T: depuis(CLIENT, xc - 700 - 100 * k, ccl), t0, d: M.ravies.marche, cible: "sort" }));
   // « Deux heures plus tard » : le temps passe (passants rapides) ; le client part vers la place (ou la voiture s'en va)
@@ -436,22 +448,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     `<circle cx="${pas / 2}" cy="${pas / 2}" r="${r}" fill="${couleur}"></circle></pattern>`;
   let svg = `<defs><clipPath id="bande"><rect x="-10" y="${BANDE[0]}" width="1100" height="${BANDE[1] - BANDE[0]}"></rect></clipPath>` +
     trame("tn", NOIR, 13, 3.0) + `</defs><g clip-path="url(#bande)">`;
-  svg += `<g id="noir"><path id="p-ilots" fill="url(#tn)"></path><path id="p-cours" fill="${PAPIER}"></path>` +
+  svg += `<g id="noir"><path id="p-ilots" fill="url(#tn)"></path><path id="p-parcelles" fill="none" stroke="${NOIR}" stroke-width="2" stroke-linecap="round"></path><path id="p-cours" fill="${PAPIER}"></path>` +
     `<path id="p-contours" fill="none" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round" transform="translate(-3 -2.5)"></path>` +
     `<path id="p-lots" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"></path>` +
     `<path id="p-park" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-linecap="round"></path>` +
     `<path id="p-place" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-dasharray="2 11" stroke-linecap="round"></path>` +
     `<path id="p-rond" fill="${PAPIER}" stroke="none"></path><path id="p-ilot-rond" fill="url(#tn)" stroke="${NOIR}" stroke-width="3"></path>` +
-    `<path id="p-parcelles" fill="none" stroke="${NOIR}" stroke-width="2" stroke-linecap="round"></path>` +
     `<path id="p-trplace" fill="url(#tn)" stroke="${NOIR}" stroke-width="3" stroke-linejoin="round"></path>` +
     `<path id="p-traits" fill="none" stroke="${NOIR}" stroke-width="2.5" stroke-linecap="round" ${PL.place === "parc" ? 'stroke-dasharray="2 10"' : ""}></path>` +
     `<path id="p-fontaine" fill="none" stroke="${NOIR}" stroke-width="4"></path><path id="p-arbres" fill="url(#tn)" stroke="${NOIR}" stroke-width="2.5"></path>` +
     `<circle id="reserve-cl" fill="${PAPIER}"></circle><circle id="reserve-co" fill="${PAPIER}"></circle>` +
     `<circle id="anneau-cl" fill="none" stroke="${NOIR}" stroke-width="3"></circle><circle id="anneau-co" fill="none" stroke="${NOIR}" stroke-width="3.5"></circle></g>`;
+  if (FI.marqueur === "voiture") svg += `<g id="gens"></g>`;          // les voitures roulent SOUS les épingles
   svg += `<g id="sol" class="solaire" transform="translate(4 3.5)"><path id="trace" fill="none" stroke="${SOL}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 19"></path>` +
     `<circle id="disque-cl" fill="${SOL}"></circle><circle id="disque-co" fill="${SOL}"></circle></g>`;
   svg += `<g id="picto-cl"></g><g id="picto-co"></g>`;
-  svg += `<circle id="avant-cl" fill="none" stroke="${NOIR}" stroke-width="3" stroke-dasharray="7 9"></circle><g id="gens"></g></g>`;
+  svg += `<circle id="avant-cl" fill="none" stroke="${NOIR}" stroke-width="3" stroke-dasharray="7 9"></circle>${FI.marqueur === "voiture" ? "" : '<g id="gens"></g>'}</g>`;
   svg += `<text id="nom-rue" class="rue" text-anchor="end" dominant-baseline="central">${FI.plan.rue}</text>`;
   svg += `<text id="nom-cl" text-anchor="middle">${FI.nom}</text><text id="nom-co" text-anchor="middle">${FI.concurrent}</text>`;
   $("#plan").innerHTML = svg;
@@ -542,26 +554,45 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
   // à fait hors champ (jamais rogné par le bord) ; pendant l'attente, le client et sa destination sous l'iPhone (x 170-890)
   // et le concurrent hors champ ou entier sous l'iPhone (caché quand il est monté)
   const BANDE_Y = [690, 1800];
-  function cadrer(k0, ex0, ey, sousTel) {
+  // cadrages choisis par règle (contre-audit du 13/12) :
+  //  « ravies » : le concurrent ENTIER dans x 100-940 et au-dessus de y 1248, ou tout à fait hors champ ;
+  //  saisie : le concurrent hors champ ; le client visible entier sous la carte (y ≥ 1260, x 100-940) de préférence,
+  //           sinon hors champ lui aussi (on voit un autre coin du quartier sous la carte) ;
+  //  attente : le client et sa destination sous l'iPhone (x 170-890), le concurrent hors champ ou entier sous l'iPhone.
+  const CARTE_R = [100, 500, 945, 1245];
+  function cadrer(k0, ex0, ey, mode) {
     const rcl = rayon(N0), rco = rayon(FI.c_avis);
-    for (const f of [1, 0.88, 1.12, 0.78, 0.7]) for (const dy_ of [0, 80, -80]) for (const dx_ of [0, -60, 60, -120, 120, -180, 180, -240, 240, -300, 300]) {
+    const essais = [];
+    for (const f of [1, 0.88, 1.12, 0.78, 0.7, 0.62]) for (const dy_ of [0, 80, -80, 160, -160, -320, -480, -640, 400, 560, 720]) for (const dx_ of [0, -60, 60, -120, 120, -180, 180, -240, 240, -300, 300, -360, 360, -420, 420]) {
       const k = k0 * f, ex = ex0 + dx_, c = cam(CLIENT, k, ex, ey + dy_), sc = (p) => [F[0] + (p[0] - c.x) * k, F[1] + (p[1] - c.y) * k];
-      const pc = sc(CLIENT), po = sc(CONC), R = rco * k;
-      if (pc[0] - rcl * k < 100 || pc[0] + rcl * k > 940) continue;
-      const dedans = po[0] - R >= 10 && po[0] + R <= 1070 && po[1] - R >= BANDE_Y[0] + 10 && po[1] + R <= BANDE_Y[1] - 10;
+      const pc = sc(CLIENT), po = sc(CONC), R = rco * k, r = rcl * k;
       const dehors = po[0] + R + 8 <= 0 || po[0] - R - 8 >= 1080 || po[1] + R + 8 <= BANDE_Y[0] || po[1] - R - 8 >= BANDE_Y[1];
-      if (!(dedans || dehors)) continue;
-      if (sousTel) { const d = DEST ? sc(DEST) : pc; if (pc[0] < 170 || pc[0] > 890 || d[0] < 170 || d[0] > 890) continue;
-        if (dedans && (po[0] - R < 140 || po[0] + R > 924)) continue; }   // sous l'iPhone : concurrent hors champ, ou entier SOUS l'iPhone (x 128-936)
-      return c;
+      const zone = po[0] - R >= 100 && po[0] + R <= 940 && po[1] - R >= BANDE_Y[0] + 10 && po[1] + R <= 1248;
+      const sousCarte = (q, rr) => q[0] - rr >= CARTE_R[0] + 6 && q[0] + rr <= CARTE_R[2] - 6 && q[1] - rr >= CARTE_R[1] + 6 && q[1] + rr <= CARTE_R[3] - 6;
+      let score = null;
+      if (mode === "ravies") {
+        if (pc[0] - r >= 100 && pc[0] + r <= 940 && pc[1] - r >= BANDE_Y[0] + 30 && pc[1] + r <= 1248 && (dehors || zone)) score = 0;
+      } else if (mode === "saisie") {
+        // la carte s'ouvre en trois tailles : rien ne doit compter sur elle pour cacher une épingle
+        const clDehors = pc[0] + r + 8 <= 0 || pc[0] - r - 8 >= 1080 || pc[1] + r + 8 <= BANDE_Y[0] || pc[1] - r - 8 >= BANDE_Y[1];
+        if (dehors && pc[0] - r >= 100 && pc[0] + r <= 940 && pc[1] - r >= 1262 && pc[1] + r <= BANDE_Y[1] - 20) score = 0;
+        else if (dehors && clDehors) score = 1;                         // un autre coin du quartier sous la carte
+      } else {
+        const d = DEST ? sc(DEST) : pc;
+        if (pc[0] >= 170 && pc[0] <= 890 && d[0] >= 170 && d[0] <= 890 && pc[1] - r >= BANDE_Y[0] + 60 && pc[1] + r <= BANDE_Y[1] - 60 &&
+            d[1] >= BANDE_Y[0] + 40 && d[1] <= BANDE_Y[1] - 40 && (dehors || (po[0] - R >= 140 && po[0] + R <= 924)))
+          score = dehors ? 0 : 1;
+      }
+      if (score !== null) essais.push([score, Math.abs(dx_) / 100 + Math.abs(1 - f) * 3 + Math.abs(dy_) / 200, c]);
     }
-    console.warn("cadrage : aucun candidat ne respecte les règles");
+    if (essais.length) { essais.sort((a, b) => a[0] - b[0] || a[1] - b[1]); return essais[0][2]; }
+    console.warn("cadrage : aucun candidat ne respecte les règles", mode);
     window.__cadrage_impossible = (window.__cadrage_impossible || 0) + 1;
     return cam(CLIENT, k0, ex0, ey);
   }
-  const RAVIES = cadrer(1.15, 560, 820, false);
-  const GESTE = cadrer(1.3, 540, 1500, false);                                     // la boutique sous la carte de saisie
-  const HEURES = voiture ? cadrer(0.95, 640, 1430, true) : cadrer(1.0, 640, 1320, true);
+  const RAVIES = cadrer(1.15, 560, 820, "ravies");
+  const GESTE = cadrer(1.3, 540, 1500, "saisie");
+  const HEURES = voiture ? cadrer(0.95, 640, 1430, "attente") : cadrer(1.0, 640, 1320, "attente");
   const CAM = [[0, SERRE], [M.voisine.camera, LARGE], [M.ravies.camera, RAVIES], [M.geste.camera, GESTE], [M.heures.camera, HEURES]];
   function camera(t) {
     if (t >= M.mois.coupe) { const u = sio((t - M.mois.coupe) / 3.2); return { x: SERRE.x, y: SERRE.y, k: SERRE.k * (1 + 0.03 * u) }; }
@@ -621,9 +652,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     gsap.set("#approche", { left: LIEN.x, top: LIEN.y, opacity: 0 });
     tl.fromTo("#approche", { x: 170, y: 360, opacity: 0.55, scale: 1.6 },
               { x: 0, y: 0, opacity: 1, scale: 1, duration: s.toucher - s.approche, ease: "power2.inOut", immediateRender: false }, s.approche);
-    tl.set("#approche", { opacity: 0 }, s.toucher);
+    tl.to("#approche", { opacity: 0, duration: 0.1, ease: "power1.in" }, s.toucher + 0.03);   // s'efface APRÈS l'arrivée du disque d'iOS
     const tt = s.toucher;
-    tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, tt);
+    tl.fromTo("#doigt-lien", { opacity: 0.7, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, tt - 0.02);
+    tl.set("#doigt-lien", { opacity: 0 }, 0);
     tl.fromTo("#lien", { backgroundColor: "rgba(0,0,0,0)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0)" },
               { backgroundColor: "rgba(0,0,0,0.13)", boxShadow: "0 0 0 3.8px rgba(0,0,0,0.13)", duration: 0.08, ease: "none" }, tt);
     tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, tt + 0.18);
@@ -653,6 +685,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     window.__timelines["main"] = tl;
   }
 
+  const dansBande = (y) => y >= BANDE[0] + 30 && y <= BANDE[1] - 12;           // une étiquette n'existe que dans la bande du plan
   const montrer = (sel, oui) => { const e = typeof sel === "string" ? $(sel) : sel; e.style.display = oui ? (e.classList.contains("cache") ? "block" : "") : "none"; };
   const passe = (t, t0, dx_ = 16, dy = 14) => { const u = 1 - p3o((t - t0) / 0.26); return [dx_ * u, dy * u]; };
 
@@ -687,7 +720,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
       const xr = CLIENT[0] - rayon(N1) - 30 / kS, nr = ecran(cm, [xr, yRue(xr)]);
       const pente = Math.atan2(yRue(xr + 20) - yRue(xr - 20), 40) * 180 / Math.PI;
       const rue = $("#nom-rue"); rue.setAttribute("x", f1(nr[0])); rue.setAttribute("y", f1(nr[1])); rue.setAttribute("transform", `rotate(${f2(pente)} ${f1(nr[0])} ${f1(nr[1])})`);
-      montrer(rue, (t < M.voisine.camera || t >= M.ravies.camera + 0.6) && nr[0] - LONG_RUE >= 8 && nr[0] <= 1072);   // jamais rogné par le cadre
+      montrer(rue, (t < M.voisine.camera || t >= M.ravies.camera + 0.6) && nr[0] - LONG_RUE >= 8 && nr[0] <= 1072 && dansBande(nr[1] + 13) && dansBande(nr[1] - 13));   // jamais rogné par le cadre ni la bande
       const avis = avisA(t), pc = ecran(cm, CLIENT), po = ecran(cm, CONC), rc = rayon(avis) * cm.k, ro = rayon(FI.c_avis) * cm.k;
       cercle($("#reserve-cl"), pc, rc + 4); cercle($("#disque-cl"), pc, rc); cercle($("#anneau-cl"), [pc[0] - 3, pc[1] - 2.5], rc);
       placerPicto("#picto-cl", pc, rc, t);
@@ -701,7 +734,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
       const ncl = $("#nom-cl"), nco = $("#nom-co");
       ncl.setAttribute("x", f1(clamp(pc[0], 100 + LARG.cl / 2, 940 - LARG.cl / 2))); ncl.setAttribute("y", f1(FI.plan.client_cote > 0 ? pc[1] + rc + 44 : pc[1] - rc - 22));   // côté opposé à la rue
       nco.setAttribute("x", f1(clamp(po[0], 100 + LARG.co / 2, 940 - LARG.co / 2))); nco.setAttribute("y", f1(FI.plan.conc_cote > 0 ? po[1] + ro + 44 : po[1] - ro - 22));
-      montrer(nco, coVis && t >= M.voisine.nom && t < M.ravies.camera);
+      montrer(nco, coVis && t >= M.voisine.nom && t < M.ravies.camera && dansBande(+nco.getAttribute("y")));
+      montrer(ncl, dansBande(+ncl.getAttribute("y")));
       PASSANTS.forEach((p) => { const r = etatPassant(p, t); montrer(p.el, !!r); if (r) placer(p.el, ecran(cm, r.p), r.dir); });
       // le client de l'histoire sort quand on passe à « Deux heures plus tard » et s'en va (place, ou voiture qui part)
       const [m0, m1] = M.heures.marche, total = surTrajet(TRAJET_CLIENT, 0).tot, depart = rayon(N0) + 14;
@@ -718,9 +752,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--papier)}
     if (t >= M.fin.coupe && POINT) {
       const cm = camera(M.fin.coupe - 1e-4), dep = ecran(cm, CLIENT);
       dep[0] += 4; dep[1] += 3.5;
-      const r0 = rayon(N1) * cm.k, u = p3o((t - M.fin.coupe) / M.fin.vol);
+      const r0 = rayon(N1) * cm.k, u = p2io((t - M.fin.coupe) / M.fin.vol);       // départ et arrivée adoucis
       const fy = -16 * sio((t - M.fin.prix) / (D - M.fin.prix));
-      cercle($("#vol-disque"), [lerp(dep[0], POINT.x, u), lerp(dep[1], POINT.y + fy, u) - 140 * Math.sin(Math.PI * u)], lerp(r0, POINT.r, u));
+      cercle($("#vol-disque"), [lerp(dep[0], POINT.x, u) + 170 * Math.sin(Math.PI * u), lerp(dep[1], POINT.y + fy, u) - 60 * Math.sin(Math.PI * u)], lerp(r0, POINT.r, u));   // un vrai arc
       montrer("#mot-pt", t >= M.fin.coupe + M.fin.vol);
       ["#mot-a", "#mot-o"].forEach((s) => ($(s).style.opacity = t >= M.fin.mot ? 1 : 0));
       $("#mot-i").style.color = t >= M.fin.mot ? NOIR : "transparent";

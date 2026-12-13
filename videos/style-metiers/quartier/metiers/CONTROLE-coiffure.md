@@ -23,8 +23,8 @@ chaque transition image par image à ±3 images).
 | Scène iPhone entière | 4,55 s | 5 à 6 s | NON |
 | « en 2 mois. » (avec le chiffre final) | 2,20 s | ≥ 1,6 s | oui |
 | Fin : prix (puis adresse) lisibles | 2,57 s | ≥ 2,5 s | oui |
-| Son sur la dernière demi-seconde (par 0,1 s) | -19,20, -19,90, -22,30, -28,20, -37,20 dB | son jusqu'à la dernière image | oui |
-| Images entièrement figées ≥ 0,5 s | 1,50 s à 4,50 s; 0,57 s à 8,60 s; 0,60 s à 11,70 s; 0,63 s à 17,53 s; 0,87 s à 21,83 s | ≤ 1,5 s | oui |
+| Son sur la dernière demi-seconde (par 0,1 s) | -19,20, -20,00, -22,30, -28,30, -37,20 dB | son jusqu'à la dernière image | oui |
+| Images entièrement figées ≥ 0,5 s | 0,60 s à 11,70 s; 0,63 s à 17,53 s; 0,87 s à 21,83 s | ≤ 1,5 s | oui |
 | Durée totale | 26,13 s | 24 à 27 s | oui |
 
 ## Mesures techniques
@@ -34,19 +34,19 @@ chaque transition image par image à ±3 images).
 - Émergence des bruitages (crête contre niveau efficace de la musique, `outils/emergence.py`) :
 
 ```
-ciseaux  n= 3  émergence min  +1.9 dB  moyenne  +2.7 dB
+ciseaux  n= 3  émergence min +10.5 dB  moyenne +11.3 dB
 clic     n= 1  émergence min  +5.0 dB  moyenne  +5.0 dB
 compte   n=35  émergence min  +3.0 dB  moyenne  +5.6 dB
 coup     n= 1  émergence min  +5.0 dB  moyenne  +5.0 dB
-encre    n= 4  émergence min  +4.0 dB  moyenne  +4.9 dB
-entree   n= 9  émergence min  +6.9 dB  moyenne  +8.4 dB
+encre    n= 4  émergence min  +4.0 dB  moyenne  +7.2 dB
+entree   n= 9  émergence min  +6.9 dB  moyenne  +9.0 dB
 logo     n= 1  émergence min  +5.4 dB  moyenne  +5.4 dB
 montee   n= 1  émergence min  +2.8 dB  moyenne  +2.8 dB
 notif    n= 1  émergence min  +4.0 dB  moyenne  +4.0 dB
 papier   n= 4  émergence min  +1.7 dB  moyenne  +2.5 dB
 sechoir  n= 1  émergence min  -1.3 dB  moyenne  -1.3 dB
 souffle  n= 2  émergence min  +4.0 dB  moyenne  +8.0 dB
-tic      n= 8  émergence min  +2.9 dB  moyenne  +4.5 dB
+tic      n= 8  émergence min  +4.4 dB  moyenne +10.7 dB
 touche   n=19  émergence min  +3.7 dB  moyenne  +4.6 dB
 toucher  n= 2  émergence min  +3.0 dB  moyenne  +3.0 dB
 verre    n= 1  émergence min  +7.8 dB  moyenne  +7.8 dB
@@ -81,6 +81,21 @@ verre    n= 1  émergence min  +7.8 dB  moyenne  +7.8 dB
 | C10 mention au pluriel, C11 la voisine absente de la chute | inchangés (signalés, pas des défauts) | voulu |
 | Garage : « Garage de la Garrigue » hors zone, lots identiques, voitures-tirets | nom recalé dans x 100-940 ; hangars, nombres de bâtiments et parkings tirés au hasard par lot ; voitures avec pare-brise et lunette arrière | corrigé |
 | Institut : trait pointillé visible à droite de l'iPhone | le client et sa destination sont cadrés sous l'iPhone pendant l'attente | corrigé |
+
+## Après contre-audit (`audit-quartier-metiers/CONTRE-AUDIT.md`), vérifié à l'image sur le MP4 livré
+
+Planches aux instants du contre-audit : `images/coiffure/verif-N1.png` … `verif-N8.png` (`outils/verifier.py`).
+
+| Point | Correction | Vérification |
+|---|---|---|
+| N1 gag avant la question, puis plan immobile | les passants partent hors champ 0,3 s avant « Devinez qui on choisit. » et entrent chez le concurrent PENDANT la question, le dernier 0,3 s avant le départ de la caméra ; pendant « La voisine », deux passants traversent sur la rue parallèle (le plan vit, ils ne passent sur aucune épingle) | verif-N1 : aucun passant visible avant la question, entrées pendant ; images figées mesurées ci-dessus |
+| N2 traits de parcelles qui pendent | parcelles dessinées SOUS les cours (la cour les recouvre) ; aucune parcelle ne part de sous une épingle (rayon final + 45) | verif-N2 : plus aucun trait sous les épingles ni dans les cours |
+| N3 le doigt disparaît au toucher | le disque d'iOS arrive 0,02 s AVANT l'appui à 70 % d'opacité ; l'ombre d'approche s'efface ensuite en 0,1 s | verif-N3 : doigt visible et net sur les six images autour de l'appui |
+| N4 concurrent tangent au bord, hors zone pendant la saisie | cadrages par règle : « ravies » concurrent entier dans x 100-940 et au-dessus de 1248 (ou hors champ) ; saisie : concurrent HORS CHAMP (sinon un autre coin du quartier sous la carte) ; étiquettes jamais hors de la bande du plan | verif-N4 : barbier et coiffure conformes |
+| N6 vol du point brusque et droit | départ et arrivée adoucis (power2.inOut), vrai arc vers la droite | verif-N6 |
+| N7 ciseaux inaudibles | trois coups de ciseaux avec courte résonance, +12 dB (émergence mesurée +10,5 dB minimum) | mesure (non écouté) |
+| N8 voiture sur le nom de l'avenue et sur l'épingle | voitures sur une voie écartée du nom, roulant SOUS les épingles | verif-N8 (garage) |
+| N5 scène iPhone 4,55 s | acceptée par le coordinateur (Florian trouvait le SMS lent) | sans objet |
 
 ## Ce qui reste faible
 

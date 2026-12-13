@@ -7,7 +7,7 @@ Calculé par `outils/decliner.py` avec la grille de rythme de BRIEF-METIERS.md, 
 | 0,00 | accroche « 4,8 étoiles. 30 avis. » + plan serré, pictogramme du métier dans l'épingle, son du métier | 2,00 s | ≥ 1,6 s (2,0 : arrêter le pouce) |
 | 1,40 | la caméra recule (0,6 s) : le titre bascule quand elle est posée |  | caméra 0,4-0,8 s, pas sur le titre |
 | 2,00 | « Le garage d’à côté : 4,5 et 264 avis. » ; Garage de la Garrigue s'imprime à +0,15 s | 2,40 s | 8 mots → 0,25 × n + 0,6 |
-| 4,40 | « Devinez qui on choisit. » ; les passants entrent chez Garage de la Garrigue (le dernier au plus tard à 5,50 s) | 2,20 s | gag fini 0,5 s avant la caméra |
+| 4,40 | « Devinez qui on choisit. » ; les passants entrent chez Garage de la Garrigue pendant la question (le dernier au plus tard à 5,85 s) | 2,20 s | gag pendant la question, fini avant la caméra |
 | 6,60 | « Vos clients sont ravis. » ; caméra déjà posée sur Garage Ferrand ; deux clients sortent (son de sortie du métier) | 1,90 s | répartition de l'audit |
 | 8,50 | « Ils oublient de le dire. » (les clients s'éloignent encore) | 1,50 s | répartition de l'audit |
 | 10,00 | « À la remise des clés, son numéro. » ; la vraie carte de saisie arrive opaque avec le premier chiffre, Garage Ferrand dessous | 2,88 s (titre) | titre ≥ 2,35 s |

@@ -53,20 +53,20 @@ def minutage(F):
     note(0, "accroche « " + " ".join(acc) + " » + plan serré, pictogramme du métier dans l'épingle, son du métier", "2,00 s", "≥ 1,6 s (2,0 : arrêter le pouce)")
     t = h0
     hv = tenue(F["concurrent_phrase"])
-    M["voisine"] = dict(legende=r(t), camera=r(t - C), stamp=r(t + 0.15), nom=r(t + 0.25))
+    M["voisine"] = dict(legende=r(t), camera=r(t - C), stamp=r(t + 0.15), nom=r(t + 0.25), passants=[r(t - 0.4), r(t + 0.3)])
     note(t - C, "la caméra recule (0,6 s) : le titre bascule quand elle est posée", "", "caméra 0,4-0,8 s, pas sur le titre")
     note(t, "« " + " ".join(F["concurrent_phrase"]) + " » ; " + F["concurrent"] + " s'imprime à +0,15 s",
          f"{hv:.2f} s".replace(".", ","), f"{mots(F['concurrent_phrase'])} mots → 0,25 × n + 0,6")
     t += hv
     hd = 2.2
     # six passants : entrés avant devinez + 2,2 - 0,6 (départ caméra) - 0,5 (la chute porte)
-    fin_gag = t + hd - C - 0.5
-    marche = 1.3
-    debuts = [r(M["voisine"]["stamp"] + 0.35 + 0.2 * k) for k in range(6)]
-    decal = max(0.0, debuts[-1] + marche - fin_gag)
-    M["devinez"] = dict(legende=r(t), passants=[r(x - decal) for x in debuts], marche=marche, fin_gag=r(fin_gag))
-    note(t, "« Devinez qui on choisit. » ; les passants entrent chez " + F["concurrent"] + f" (le dernier au plus tard à {fin_gag:.2f} s)".replace(".", ","),
-         "2,20 s", "gag fini 0,5 s avant la caméra")
+    # contre-audit du 13/12 : les passants entrent PENDANT « Devinez » (ils partent hors champ juste avant la question),
+    # le dernier juste avant le départ de la caméra : le plan ne reste pas immobile
+    fin_gag = t + hd - C - 0.15
+    marche = 1.25
+    M["devinez"] = dict(legende=r(t), passants=[r(t - 0.3 + 0.12 * k) for k in range(6)], marche=marche, fin_gag=r(fin_gag))
+    note(t, "« Devinez qui on choisit. » ; les passants entrent chez " + F["concurrent"] + f" pendant la question (le dernier au plus tard à {fin_gag:.2f} s)".replace(".", ","),
+         "2,20 s", "gag pendant la question, fini avant la caméra")
     t += hd
     (rav, oub) = F["ravies"]
     hr, ho = 1.9, 1.5

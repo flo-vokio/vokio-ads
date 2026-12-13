@@ -7,7 +7,7 @@ Calculé par `outils/decliner.py` avec la grille de rythme de BRIEF-METIERS.md, 
 | 0,00 | accroche « 4,8 étoiles. 44 avis. » + plan serré, pictogramme du métier dans l'épingle, son du métier | 2,00 s | ≥ 1,6 s (2,0 : arrêter le pouce) |
 | 1,40 | la caméra recule (0,6 s) : le titre bascule quand elle est posée |  | caméra 0,4-0,8 s, pas sur le titre |
 | 2,00 | « Le salon d’en face : 4,6 et 318 avis. » ; Salon Opaline s'imprime à +0,15 s | 2,40 s | 8 mots → 0,25 × n + 0,6 |
-| 4,40 | « Devinez qui on choisit. » ; les passants entrent chez Salon Opaline (le dernier au plus tard à 5,50 s) | 2,20 s | gag fini 0,5 s avant la caméra |
+| 4,40 | « Devinez qui on choisit. » ; les passants entrent chez Salon Opaline pendant la question (le dernier au plus tard à 5,85 s) | 2,20 s | gag pendant la question, fini avant la caméra |
 | 6,60 | « Vos clientes sont ravies. » ; caméra déjà posée sur Capucine Coiffure ; deux clientes sortent (son de sortie du métier) | 1,90 s | répartition de l'audit |
 | 8,50 | « Elles oublient de le dire. » (les clients s'éloignent encore) | 1,50 s | répartition de l'audit |
 | 10,00 | « À l’encaissement, son numéro. » ; la vraie carte de saisie arrive opaque avec le premier chiffre, Capucine Coiffure dessous | 2,88 s (titre) | titre ≥ 1,60 s |

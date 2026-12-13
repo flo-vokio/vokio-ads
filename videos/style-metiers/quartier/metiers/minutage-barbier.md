@@ -7,7 +7,7 @@ Calculé par `outils/decliner.py` avec la grille de rythme de BRIEF-METIERS.md, 
 | 0,00 | accroche « 4,8 étoiles. 27 avis. » + plan serré, pictogramme du métier dans l'épingle, son du métier | 2,00 s | ≥ 1,6 s (2,0 : arrêter le pouce) |
 | 1,40 | la caméra recule (0,6 s) : le titre bascule quand elle est posée |  | caméra 0,4-0,8 s, pas sur le titre |
 | 2,00 | « Le voisin : 4,7 et 241 avis. » ; Le Comptoir du Barbier s'imprime à +0,15 s | 2,10 s | 6 mots → 0,25 × n + 0,6 |
-| 4,10 | « Devinez qui on choisit. » ; les passants entrent chez Le Comptoir du Barbier (le dernier au plus tard à 5,20 s) | 2,20 s | gag fini 0,5 s avant la caméra |
+| 4,10 | « Devinez qui on choisit. » ; les passants entrent chez Le Comptoir du Barbier pendant la question (le dernier au plus tard à 5,55 s) | 2,20 s | gag pendant la question, fini avant la caméra |
 | 6,30 | « Vos clients sont ravis. » ; caméra déjà posée sur Barbier Hélix ; deux clients sortent (son de sortie du métier) | 1,90 s | répartition de l'audit |
 | 8,20 | « Ils oublient de le dire. » (les clients s'éloignent encore) | 1,50 s | répartition de l'audit |
 | 9,70 | « À l’encaissement, son numéro. » ; la vraie carte de saisie arrive opaque avec le premier chiffre, Barbier Hélix dessous | 2,88 s (titre) | titre ≥ 1,60 s |

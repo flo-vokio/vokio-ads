@@ -45,7 +45,7 @@ PRISES = {
 ECARTS = {"encre": 4.0, "coup": 3.0, "papier": 6.0, "plume": -3.0, "porte": 3.0, "tic": 4.0, "entree": 6.0,
           "touche": 3.0, "clic": 5.0, "verre": 8.0, "notif": 4.0, "toucher": 3.0, "souffle": 4.0, "logo": 0.0,
           "compte": 2.0, "moteur": 2.0, "metier": 0.0, "minuteur": -2.0, "bol": 0.0, "carillon": 2.0, "tondeuse": 0.0, "sechoir": -2.0,
-          "ciseaux": 3.0}
+          "ciseaux": 12.0}
 
 
 def prise(nom):
@@ -147,13 +147,13 @@ def sechoir():
 
 
 def ciseaux():
-    """Deux coups de ciseaux (prise en cache)."""
+    """Trois coups de ciseaux (prise en cache), avec une courte résonance : audibles sous la musique (contre-audit)."""
     c = prise("ciseaux")
-    s = np.zeros((int(0.6 * SR), 2))
-    s[:len(c)] += c[:len(s)]
-    i = int(0.22 * SR)
-    s[i:i + len(c)] += 0.8 * c[:len(s) - i]
-    return B.normal(s)
+    s = np.zeros((int(0.8 * SR), 2))
+    for k, (dt, g) in enumerate(((0.0, 1.0), (0.17, 0.85), (0.34, 0.95))):
+        i = int(dt * SR)
+        s[i:i + len(c)] += g * c[:len(s) - i]
+    return B.normal(labo.reverbe(s, secondes=0.5, mix=0.15))
 
 
 def lire_minutage(metier):

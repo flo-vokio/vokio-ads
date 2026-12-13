@@ -32,6 +32,18 @@ APRES = [
 ]
 
 
+CONTRE = [
+    ("N1 gag avant la question, puis plan immobile", "les passants partent hors champ 0,3 s avant « Devinez qui on choisit. » et entrent chez le concurrent PENDANT la question, le dernier 0,3 s avant le départ de la caméra ; pendant « La voisine », deux passants traversent sur la rue parallèle (le plan vit, ils ne passent sur aucune épingle)", "verif-N1 : aucun passant visible avant la question, entrées pendant ; images figées mesurées ci-dessus"),
+    ("N2 traits de parcelles qui pendent", "parcelles dessinées SOUS les cours (la cour les recouvre) ; aucune parcelle ne part de sous une épingle (rayon final + 45)", "verif-N2 : plus aucun trait sous les épingles ni dans les cours"),
+    ("N3 le doigt disparaît au toucher", "le disque d'iOS arrive 0,02 s AVANT l'appui à 70 % d'opacité ; l'ombre d'approche s'efface ensuite en 0,1 s", "verif-N3 : doigt visible et net sur les six images autour de l'appui"),
+    ("N4 concurrent tangent au bord, hors zone pendant la saisie", "cadrages par règle : « ravies » concurrent entier dans x 100-940 et au-dessus de 1248 (ou hors champ) ; saisie : concurrent HORS CHAMP (sinon un autre coin du quartier sous la carte) ; étiquettes jamais hors de la bande du plan", "verif-N4 : barbier et coiffure conformes"),
+    ("N6 vol du point brusque et droit", "départ et arrivée adoucis (power2.inOut), vrai arc vers la droite", "verif-N6"),
+    ("N7 ciseaux inaudibles", "trois coups de ciseaux avec courte résonance, +12 dB (émergence mesurée +10,5 dB minimum)", "mesure (non écouté)"),
+    ("N8 voiture sur le nom de l'avenue et sur l'épingle", "voitures sur une voie écartée du nom, roulant SOUS les épingles", "verif-N8 (garage)"),
+    ("N5 scène iPhone 4,55 s", "acceptée par le coordinateur (Florian trouvait le SMS lent)", "sans objet"),
+]
+
+
 def main(metier):
     F = json.loads((ICI / "metiers" / f"{metier}.json").read_text())
     M = json.loads((ICI / "metiers" / f"{metier}.minutage.json").read_text())
@@ -74,6 +86,10 @@ def main(metier):
     L += ["", "## Après audit (audit indépendant du 13/12, `/root/vokio-uploads/videos/style-metiers/audit-quartier-metiers/RAPPORT.md`)", "",
           "| Point de l'audit | Correction | État |", "|---|---|---|"]
     L += [f"| {a} | {b} | {c} |" for a, b, c in APRES]
+    L += ["", "## Après contre-audit (`audit-quartier-metiers/CONTRE-AUDIT.md`), vérifié à l'image sur le MP4 livré", "",
+          f"Planches aux instants du contre-audit : `images/{metier}/verif-N1.png` … `verif-N8.png` (`outils/verifier.py`).", "",
+          "| Point | Correction | Vérification |", "|---|---|---|"]
+    L += [f"| {a} | {b} | {c} |" for a, b, c in CONTRE]
     L += ["", "## Ce qui reste faible", "", K["faible"], "", f"**Note : {K['note']} / 10.**", ""]
     (ICI / "metiers" / f"CONTROLE-{metier}.md").write_text("\n".join(L))
     print(ICI / "metiers" / f"CONTROLE-{metier}.md")
