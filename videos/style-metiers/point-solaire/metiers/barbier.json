@@ -1,0 +1,31 @@
+{
+ "code": "barbier",
+ "v2": "Devinez qui on choisit.",
+ "etab": "Barbier Hélix",
+ "note": "4,8",
+ "avis": 27,
+ "conc_intro": "Le voisin",
+ "conc_nom": "Le Comptoir du Barbier",
+ "conc_note": "4,7",
+ "conc_avis": 241,
+ "p3": [
+  "Vos clients sont ravis.",
+  "Ils oublient de le dire."
+ ],
+ "p4": [
+  "À l’encaissement,",
+  "son numéro"
+ ],
+ "p5": [
+  "Deux heures plus tard,",
+  "la barbe encore nette :"
+ ],
+ "prenom": "Yanis",
+ "client": "Yanis Ferhat",
+ "sms": "Bonjour Yanis, merci pour votre visite. Votre avis compte beaucoup pour Barbier Hélix",
+ "lien": "https://vokio.fr/a/m9Kc3",
+ "avis_fin": 58,
+ "note_fin": "4,9",
+ "decor": "barbier",
+ "cloche": true
+}
