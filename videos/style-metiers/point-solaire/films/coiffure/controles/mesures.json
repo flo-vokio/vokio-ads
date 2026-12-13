@@ -1,22 +1,22 @@
 {
- "flashs": "coiffure.mp4 801 images, flashs : aucun",
- "lufs": "-13.9",
- "crete_dbtp": "-1.4",
- "duree": 26.7,
+ "flashs": "coiffure.mp4 794 images, flashs : aucun",
+ "lufs": "-13.8",
+ "crete_dbtp": "-1.5",
+ "duree": 26.466666666666665,
  "lisible": {
   "accroche": 1.73,
   "v1 (concurrent)": 3.7,
   "v2 (Devinez…)": 1.8,
   "c1": 3.1,
   "c2": 2.1,
-  "d1": 3.07,
-  "C’est noté": 1.3,
-  "e1": 5.3,
+  "d1": 2.73,
+  "C’est noté": 1.1,
+  "e1": 5.43,
   "en 2 mois.": 1.8,
   "chiffre final": 1.73,
   "prix + adresse": 2.6,
-  "SMS : arrivée de la bulle → toucher du lien": 1.67,
-  "durée du film": 26.7
+  "SMS : arrivée de la bulle → toucher du lien": 1.7,
+  "durée du film": 26.467
  },
  "prevu": {
   "accroche": 1.6324502652631754,
@@ -24,16 +24,16 @@
   "v2": 1.6000000000000008,
   "c1": 2.9083983982454233,
   "c2": 1.91,
-  "d1": 2.879999999999998,
-  "note": 1.1999999999999993,
-  "sms_toucher": 1.699382251692839,
-  "scene_iphone": 5.030874270883697,
-  "e1": 5.130874270883697,
+  "d1": 2.549999999999998,
+  "note": 1,
+  "sms_toucher": 1.7002883034312735,
+  "scene_iphone": 5.031780322622131,
+  "e1": 5.234739271243224,
   "mois": 1.6000000000000014,
-  "fin": 2.508999999999994
+  "fin": 2.521666666666662
  },
  "immobile_max": {
   "duree": 1.2,
-  "fin": 25.27
+  "fin": 25.03
  }
 }
