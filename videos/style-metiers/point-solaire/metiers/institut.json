@@ -1,0 +1,31 @@
+{
+ "code": "institut",
+ "v2": "Devinez qui on choisit.",
+ "etab": "Institut Soline",
+ "note": "5,0",
+ "avis": 20,
+ "conc_intro": "La voisine",
+ "conc_nom": "Spa Azurine",
+ "conc_note": "4,7",
+ "conc_avis": 186,
+ "p3": [
+  "Vos clientes sont ravies.",
+  "Elles oublient de le dire."
+ ],
+ "p4": [
+  "À l’encaissement,",
+  "son numéro"
+ ],
+ "p5": [
+  "Deux heures plus tard,",
+  "encore toute détendue :"
+ ],
+ "prenom": "Mélanie",
+ "client": "Mélanie Roche",
+ "sms": "Bonjour Mélanie, merci pour votre visite. Votre avis compte beaucoup pour Institut Soline",
+ "lien": "https://vokio.fr/a/r4Vt8",
+ "avis_fin": 48,
+ "note_fin": "5,0",
+ "decor": "institut",
+ "cloche": true
+}
