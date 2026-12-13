@@ -1,7 +1,7 @@
 # Auto-audit · « Le point solaire » · garage (Garage Ferrand)
 
 Film : `/root/vokio-uploads/videos/style-metiers/point-solaire/garage.mp4` · planche `garage-planche.png`.
-**Durée : 26.70 s** (801 images ; visée 24-27 s : oui).
+**Durée : 26.47 s** (794 images ; visée 24-27 s : oui).
 Minutage prévu (avant rendu) : `minutage-garage.md`. Preuves : `controles/` (zones-1/2 : une image toutes les 0,5 s avec
 la zone sûre en rouge ; lisible.json ; mesures.json ; bandes de transitions `transition-*.png`).
 
@@ -17,17 +17,17 @@ plus longue suite d'images IMMOBILES (écart < 0,8 niveau d'une image à l'autre
 | « Devinez qui on choisit. » | 1.77 | 1.60 | 0,25 s/mot + 0,6 | oui |
 | « Vos clients sont ravis. » | 3.10 | 1.60 | 0,25 s/mot + 0,6 | oui |
 | « Ils oublient de le dire. » | 2.10 | 1.85 | 0,25 s/mot + 0,6 | oui |
-| « À la remise des clés, son numéro. » | 3.07 | 2.35 | 0,25 s/mot + 0,6 | oui |
-| « C’est noté : le SMS partira aujourd’hui à 12:42. » | 1.30 | 1.20 | 1,2 s | oui |
-| « Deux heures plus tard, de retour chez lui : » | 5.30 | 2.40 | 0,25 s/mot + 0,6 | oui |
-| SMS : arrivée de la bulle → le point touche le lien | 1.67 | 1.60 | 1,6-1,8 s | oui |
+| « À la remise des clés, son numéro. » | 2.73 | 2.35 | 0,25 s/mot + 0,6 | oui |
+| « C’est noté : le SMS partira aujourd’hui à 12:42. » | 1.10 | 1.05 | ≥ 1,05 s lue (contre-audit : −0,45 s de présence) | oui |
+| « Deux heures plus tard, de retour chez lui : » | 5.43 | 2.40 | 0,25 s/mot + 0,6 | oui |
+| SMS : arrivée de la bulle → le point touche le lien | 1.70 | 1.60 | 1,6-1,8 s | oui |
 | Chiffre final 52 | 1.73 | 1.60 | 1,6 s | oui |
-| « en 2 mois. » | 1.80 | 1.55 | 1,6 s (entrée en fondu comprise : 1,55 lisible) | oui |
+| « en 2 mois. » | 1.77 | 1.55 | 1,6 s (entrée en fondu comprise : 1,55 lisible) | oui |
 | Prix + adresse (fin) | 2.60 | 2.50 | 2,5 s, son jusqu'au bout | oui |
 
 Phrases au-delà du maximum de 2,4 s : « Vos clients sont ravis. » (3.10 s, la 2e ligne la rejoint et le salon bouge :
-la cliente part, la caméra glisse), « À la remise des clés, … » (3.07 s, pendant la vraie saisie puis « C’est noté »),
-« Deux heures plus tard, … » (5.30 s, au-dessus de l'horloge puis de l'iPhone), « Le garage d’à côté : 4,5 et 264 avis. » (3.70 s,
+la cliente part, la caméra glisse), « À la remise des clés, … » (2.73 s, pendant la vraie saisie puis « C’est noté »),
+« Deux heures plus tard, … » (5.43 s, au-dessus de l'horloge puis de l'iPhone), « Le garage d’à côté : 4,5 et 264 avis. » (3.70 s,
 la 3e ligne et l'échange des fiches arrivent) : la phrase y sert de légende à une image qui change, jamais d'attente.
 
 
@@ -36,13 +36,13 @@ prend son élan 0,7 s après l'arrivée de la bulle (un petit bond : l'écran n'
 1.70 s après l'arrivée (règle 1,6-1,8 s : oui).
 
 Plus longue suite d'images immobiles du film (mesurée sur tout le MP4) : **1.20 s**, finie à
-25.27 s (règle ≤ 1,5 s : oui). La fin vit : le point
+25.03 s (règle ≤ 1,5 s : oui). La fin vit : le point
 fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son (signature, musique) jusqu'à la dernière image. Une seule étoile touchée (la 5e), cascade 0,18 s, tenue 0,6 s, sortie.
 
 ## Contrôles
 
 - Images vides ou flash (`flashs.py`) : aucun.
-- Sonie : **-13.9 LUFS**, crête vraie **-1.5 dBTP** (visé -14 / ≤ -1).
+- Sonie : **-13.8 LUFS**, crête vraie **-1.5 dBTP** (visé -14 / ≤ -1).
 - Zone sûre x 100-940, y 270-1248 : `controles/zones-1.png`, `zones-2.png` (une image toutes les 0,5 s).
 - Mention « Établissements fictifs · captures réelles de app.vokio.fr » pendant tout le film, effacée sous l'iPhone.
 - Prénom saisi « Karim » (jamais « Julie » : le texte d'exemple du champ vide est effacé par outils/prenom.py,
@@ -52,7 +52,7 @@ fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son
 
 ## Grille « ça fait IA ? »
 
-1. **Objets faux ?** Atelier : établi avec étau, servante à outils, planche à clés, planchette et clé plate au mur, pneus à bande de roulement, pont élévateur vide, porte sectionnelle relevée. La voiture n'est pas dessinée : elle démarre et s'éloigne au son. L'iPhone, Messages et la page d'avis sont le gabarit des films Réputation, inchangé.
+1. **Objets faux ?** Atelier : établi avec étau, servante à outils, planche à clés, panneau perforé avec planchette (à son crochet) et clé plate (sur deux chevilles), deux pneus à bande de roulement sous l'établi, porte sectionnelle relevée. La voiture n'est pas dessinée : elle démarre et s'éloigne au son. L'iPhone, Messages et la page d'avis sont le gabarit des films Réputation, inchangé.
    Aucun personnage, aucune main : le point fait le doigt (lien, 5e étoile).
 2. **Symétrie, dégradés, lueurs, particules ?** Aucun. Une seule couleur vive, le solaire, pour le point.
 3. **Plus de trois éléments ? redites ?** Phrase + dessin + point dans chaque plan ; « Devinez qui on choisit. » arrive
@@ -89,8 +89,19 @@ fait encore un petit bond sur le ı 1,1 s après l'apparition de l'adresse ; son
 
 Propre à ce film : **Bloquant corrigé : on est dans l'atelier.** Établi avec étau, servante à outils à tiroirs, planche à clés au mur, planchette ACCROCHÉE à un clou et clé plate suspendue, pneus empilés à bande de roulement rainurée (plus des « serviettes »), pont élévateur deux colonnes vide (poutre, boîtier de commande, bras baissés), porte sectionnelle relevée à la place de la porte vitrée. **Clés** : le trousseau est tiré hors champ par la gauche (accélère, se balance) au lieu de s'envoler. Le moteur démarre pendant que le point court vers la porte : plus d'image figée pendant le démarrage.
 
+## Après contre-audit (13/12)
+
+| point du contre-audit | état | ce qui a été fait |
+|---|---|---|
+| le point passe sur le texte du SMS, à l'aller et au retour | **corrigé** | à l'aller, il ROULE le long du bord bas de la bulle (sous la dernière ligne, hors du texte) jusque sous le lien, puis fait un petit bond vertical sur le lien (toucher toujours 1,7 s après la bulle) ; au retour, la page d’avis s’ouvre 0,1 s après le toucher, feuille blanche d’abord (son contenu arrive 0,2 s plus tard, comme une page qui se charge) : le point saute au-dessus de la page encore vide ni sur le champ de texte (`controles/verif-contre-sms.png`) |
+| « C’est noté » : écran presque vide trop longtemps | **corrigé** | la ligne arrive dès que la carte part (fondu 0,12 s), tenue 1,0 s prévue (≈ 1,1 s lue immobile, présence 1,55 s au lieu de 2,0), le point ne fait plus de saut sur la pastille et part vers l'horloge quand elle s'est effacée : présence de la ligne 2,0 → 1,55 s, films raccourcis de 0,23 à 0,4 s (26,40-26,57 s) ; plus longue image immobile du film toujours ≤ 1,2 s |
+| le point tombe sur la pastille « C’est noté » qui s'efface | **corrigé** | il reste sur la phrase jusqu'à l'effacement de la pastille, puis saute vers l'horloge |
+| bord de la carte d'échange qui traîne (5,07-5,17 s) | **corrigé** | bord et ombre tenus 0,3 s puis effacés en 0,12 s (au lieu de 0,55 + 0,15) |
+
+Propre à ce film : **Pneus** : deux pneus empilés SOUS l'établi, entiers dans x 100-940 pendant la tenue, et sortis entiers du cadre par le panoramique (jamais coupés en bord de plan). **Pont élévateur** : retiré (règle du brief : pas crédible au trait à 390 px) ; la porte sectionnelle, les pneus et l'établi font l'atelier. **Clés** : coupe nette sur le son du trousseau (la clé disparaît de son crochet d'une image à l'autre), plus de sortie par la gauche. **Attaches** : panneau perforé derrière la planchette (pendue à son crochet) et la clé plate (mâchoire ouverte, œil, posée sur deux chevilles). **Corrigé.** (`controles/verif-contre-decor.png`)
+
 ## Ce qui reste faible
 
-Beaucoup d'objets petits (clés, clé plate) ; le pont élévateur vide se lit grâce à son boîtier et à ses bras, mieux de près que sur téléphone. La porte sectionnelle ouverte n'a pas de geste (pas de porte qui se ferme).
+Beaucoup d'objets petits (clés, clé plate) ; plus de pont élévateur (retiré, règle du brief), l'atelier tient à la porte sectionnelle, aux pneus et à l'établi. La porte sectionnelle ouverte n'a pas de geste (pas de porte qui se ferme).
 
 **Note : 7/10.**
