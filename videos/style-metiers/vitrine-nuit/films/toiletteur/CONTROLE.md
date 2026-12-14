@@ -1,6 +1,6 @@
 # Toilettage Pompon (toiletteur) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur.mp4` · 27.50 s · 825 images · MD5 3c35099c46b2230aca9ee35d3476b736
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur.mp4` · 27.50 s · 825 images · MD5 0f2e747c4ab003b63fa2daec6d47a0a5
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur-planche.png` · minutage prévu : `minutage-toiletteur.md` · minutage exécuté : `films/toiletteur/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -13,7 +13,7 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur-plan
 | phrase 3 (2 lignes) | 7.33 | 9.57 | 2.23 s | ≤ 2,4 s | OK |
 | phrase 4 (2 lignes) | 10.20 | 11.87 | 1.67 s | 1.6 s | OK |
 | C’est noté (ligne verte) | 12.60 | 13.83 | 1.23 s | 1.2 s | OK |
-| phrase 5 (2 lignes) | 15.53 | 17.90 | 2.37 s |  | OK |
+| phrase 5 (2 lignes) | 15.53 | 17.87 | 2.33 s |  | OK |
 | résultat : chiffre final + en 2 mois. | 21.93 | 23.60 | 1.67 s | 1.6 s | OK |
 | fin : wordmark, Réputation, prix, adresse | 24.80 | 27.50 | 2.70 s | 2.5 s | OK |
 
@@ -27,22 +27,22 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 96 | 0.2 · 0.1 | 0 | 27 · 0.1 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 99 | 1.0 · 0.1 | 0 | 0 · 0.0 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 96 | 0.2 · 0.0 | 0 | 27 · 0.1 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 91 | 1.0 · 0.1 | 0 | 0 · 0.0 | 0 | OK |
 | poussée à travers la vitrine | 1.30 s | 1.30 s | 24 | 8.8 · 3.0 | 18 | 4 · 1.1 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 1.1 · 0.0 | 0 | 3 · 0.0 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 1.3 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 11 | 2.6 · 1.9 | 0 | 1 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 103 | 0.5 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.6 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 5.8 · 4.4 | 11 | 12 · 1.8 | 0 | OK |
-| carte de fin | 2.50 s | 2.20 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.5 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 5.1 · 4.4 | 11 | 12 · 1.8 | 0 | OK |
+| carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS Peak: -1.4 dBFS  .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.4 dBFS .
 - Zones Reels/TikTok : `films/toiletteur/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/toiletteur/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
