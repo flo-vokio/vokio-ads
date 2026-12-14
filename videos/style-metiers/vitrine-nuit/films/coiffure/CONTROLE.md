@@ -1,6 +1,6 @@
 # Capucine Coiffure (coiffure) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure.mp4` · 27.50 s · 825 images · MD5 f98c1068cb27f148404a56522c8cc7d5
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure.mp4` · 27.50 s · 825 images · MD5 59187b1fe78e4febf9e23eeccdad146e
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure-planche.png` · minutage prévu : `minutage-coiffure.md` · minutage exécuté : `films/coiffure/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -27,17 +27,17 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 105 | 0.1 · 0.0 | 0 | 27 · 0.0 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 25 | 11.8 · 2.6 | 15 | 4 · 1.2 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.2 · 0.1 | 0 | 27 · 0.1 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.1 · 0.1 | 0 | 0 · 0.0 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 25 | 11.8 · 2.5 | 15 | 4 · 1.3 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 1.4 · 0.1 | 0 | 3 · 0.2 | 0 | OK |
-| recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.5 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
-| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 1.7 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
+| recadrage « C’est noté » | 0.60 s | 0.60 s | 11 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
+| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 1.8 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 18 | 4.3 · 2.5 | 10 | 1 · 0.1 | 0 | AU-DESSUS |
-| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 103 | 0.4 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.8 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 45 | 9.2 · 5.6 | 14 | 17 · 1.9 | 1 | OK |
-| carte de fin | 2.50 s | 2.23 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
+| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 103 | 0.5 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.2 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 45 | 9.2 · 5.6 | 14 | 17 · 2.0 | 2 | OK |
+| carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
 
