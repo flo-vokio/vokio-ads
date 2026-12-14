@@ -419,7 +419,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     });
     (OBJ[MET] || PL.objets)(t, Lm);
     if (PL && PL.plafond) PL.plafond(t, Lm);
-    else if (GAR) reglettes(Lm.l1); else { suspension(SUSP1, p1); suspension(SUSP2, p2); }
+    else if (GAR) { reglettes(Lm.l1); suspension(SUSP1, p1); }   // garage : une suspension d'atelier, la source du point solaire de la fin
+    else { suspension(SUSP1, p1); suspension(SUSP2, p2); }
   }
 
   // ===== le mur du fond, par métier (dans le plan Z 1860) =====

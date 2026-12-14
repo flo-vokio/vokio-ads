@@ -1,6 +1,6 @@
 # Garage Ferrand (garage) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/garage.mp4` · 27.80 s · 834 images · MD5 d4c4b191ffa668b7d5993e4531413a50
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/garage.mp4` · 27.80 s · 834 images · MD5 5d19d45f3d4a8f5f833deb90d273e222
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/garage-planche.png` · minutage prévu : `minutage-garage.md` · minutage exécuté : `films/garage/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
