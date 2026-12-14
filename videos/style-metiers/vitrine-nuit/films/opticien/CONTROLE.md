@@ -1,6 +1,6 @@
 # Optique Lumen (opticien) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien.mp4` · 27.50 s · 825 images · MD5 75d885d2500878f5718103605f59826a
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien.mp4` · 27.50 s · 825 images · MD5 c06249d69a4e6dac2612b135a90a83a0
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien-planche.png` · minutage prévu : `minutage-opticien.md` · minutage exécuté : `films/opticien/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -10,7 +10,7 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien-planch
 | accroche | 0.00 | 1.60 | 1.60 s | 1.6 s | OK |
 | voisine (2 lignes) | 2.37 | 5.20 | 2.83 s |  | OK |
 | Devinez qui on choisit. | 3.63 | 5.23 | 1.60 s | 1.6 s | OK |
-| phrase 3 (2 lignes) | 7.33 | 9.53 | 2.20 s | ≤ 2,4 s | OK |
+| phrase 3 (2 lignes) | 7.33 | 9.57 | 2.23 s | ≤ 2,4 s | OK |
 | phrase 4 (2 lignes) | 10.23 | 11.87 | 1.63 s | 1.6 s | OK |
 | C’est noté (ligne verte) | 12.60 | 13.83 | 1.23 s | 1.2 s | OK |
 | phrase 5 (2 lignes) | 15.47 | 17.87 | 2.40 s |  | OK |
@@ -27,17 +27,17 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 106 | 0.2 · 0.0 | 0 | 22 · 0.0 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 17 · 0.0 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 96 | 0.9 · 0.0 | 0 | 22 · 0.0 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.1 | 0 | 17 · 0.0 | 0 | OK |
 | poussée à travers la vitrine | 1.30 s | 1.30 s | 24 | 9.2 · 3.2 | 18 | 0 · 1.1 | 0 | OK |
-| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.1 · 0.1 | 0 | 3 · 0.1 | 0 | OK |
+| montée de la tablette | 0.80 s | 0.83 s | 98 | 0.7 · 0.0 | 0 | 3 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 2.0 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 20 | 3.2 · 3.0 | 0 | 1 · 0.0 | 0 | OK |
-| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.3 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.8 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 26 | 6.2 · 5.2 | 13 | 7 · 1.9 | 0 | OK |
-| carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
+| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 107 | 0.5 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.1 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 26 | 6.1 · 5.2 | 13 | 7 · 1.8 | 0 | OK |
+| carte de fin | 2.50 s | 2.23 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
 
