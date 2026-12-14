@@ -7,8 +7,8 @@
       après l'autre, de gauche à droite (0,35 s d'écart), il ne reste que les suspensions ;
    2. le tourniquet de solaires (colonne à quatre faces), au premier plan à droite : il tourne encore quand on entre
       et s'arrête (frottement), pur du temps ;
-   3. le miroir sur pied, au premier plan à gauche.
-   Dans la vitrine (côté gauche, hors du passage de la caméra) : la colonne lumineuse des solaires (caisson opale),
+   3. le miroir sur pied, au premier plan à gauche : il renvoie la vitrine et la rue de nuit.
+   Dans la vitrine (à gauche, contre le meneau, hors du passage de la caméra ; l'affiche des tarifs est à sa gauche) : la colonne lumineuse des solaires (caisson opale),
    qui s'éteint à retour.evt, vue de la rue. Le comptoir commun est redessiné après le parquet (chêne clair).
    Rien ne représente une personne ; chaque lumière a sa source dessinée ; aucun état, aucun hasard (V.h seulement).
 */
@@ -23,7 +23,7 @@
   const MONTANTS = [[128, 150], [380, 425], [655, 700], [930, 952]];
   const TOUR = { X: 694, Z: 1560, R: 46 };                       // tourniquet de solaires
   const MIR = { X: 432, Z: 1480 };                               // miroir sur pied
-  const COL = { x0: 118, x1: 262, Z: 1060 };                     // colonne lumineuse de la vitrine (hors de l'axe x 540)
+  const COL = { x0: 196, x1: 272, Z: 1060 };   // bord droit vu de la rue (≈ x 285) avant le meneau (295)                     // colonne lumineuse de la vitrine (hors de l'axe x 540)
 
   // les montures : formes variées, matières réelles, couleurs sobres
   const MONTURES = [
@@ -38,6 +38,7 @@
     { f: "pantos", a: 14, b: 11.5, mat: "ecaille", coul: "#8A5A2A" },
     { f: "rond", a: 12.5, b: 12, mat: "acetate", coul: "#34402F" },
   ];
+  const VIVES = ["#C8322E", "#2A5CC8", "#E2B22A", "#2E8A5A", "#D86A9A", "#E07A2A", "#141416", "#6A3AA8"];   // Clairvue
   // les solaires : verres teintés en dégradé (haut plus sombre)
   const SOLAIRES = [
     { f: "aviateur", a: 15, b: 12.5, mat: "metal", coul: "#C9A45C", sol: "#2F3A2C" },
@@ -123,6 +124,8 @@
     affiche: ["TARIFS", 6],                 // le titre long débordait de la feuille (84 px) : « TIERS PAYANT » passe sur la porte (facade)
     horaires: ["MAR – SAM", "9 h 30 – 19 h"],
     voisinFond: "#2C3136",
+    // vitrine transparente (15/12) : brise-vue sablé bas seulement (1400-1540), les murs de montures se voient de la rue
+    G: { x0: 0, x1: 1080, vit: [70, 760], porte: [790, 1010], haut: 840, depoli: 1400, bas: 1540 },
 
     lumieres(t, c) {
       const vie = c.m.interieur.vie, a = c.a;
@@ -134,7 +137,7 @@
     // taches sur le verre sablé : un pan de montures = une source ; la colonne opale de la vitrine
     sources(Lm) {
       return [[265, 1150, 1860, LED, 230, 0.32 * Lm.b[0]], [540, 1150, 1860, LED, 230, 0.32 * Lm.b[1]], [815, 1150, 1860, LED, 230, 0.32 * Lm.b[2]],
-              [190, 1260, 1060, OPALE, 190, 0.55 * Lm.pv]];
+              [234, 1260, 1060, OPALE, 150, 0.55 * Lm.pv]];
     },
 
     // le mur de montures (plan Z 1860 déjà ouvert)
@@ -243,10 +246,11 @@
         c.fillStyle = `rgba(255,240,220,${0.06 + 0.12 * p1})`; c.fillRect(X - R - 4, 1078, 2 * R + 8, 2);
       });
 
-      // ── le miroir sur pied : glace ovale cerclée de laiton, tournée de trois quarts vers le mur de montures qu'elle
-      //    renvoie (verre clair, rangées de montures floues) : quand les pans s'éteignent, la glace s'éteint avec eux ──
+      // ── le miroir sur pied : glace ovale cerclée de laiton, tournée vers nous ; elle renvoie ce qui est devant elle :
+      //    la vitrine et la rue de nuit (sombre, bleutée), le meneau, le lampadaire (point chaud), et sur son bord gauche
+      //    la lueur des réglettes du pan voisin (qui s'éteint avec lui) ──
       plan(MIR.Z, () => {
-        const X = MIR.X, k = 0.07 + 0.5 * p1 + 0.15 * B[0], yc = 1206, ry = 62, rx = 46, ref = 0.025 + 0.025 * p1 + 0.75 * (0.6 * B[0] + 0.4 * B[1]);
+        const X = MIR.X, k = 0.07 + 0.5 * p1 + 0.15 * B[0], yc = 1206, ry = 62, rx = 46;
         c.fillStyle = css(ecl("#1A1A1E", 0.6)); c.beginPath(); c.ellipse(X, 1532, 48, 8, 0, 0, Math.PI * 2); c.fill();
         const gt = c.createLinearGradient(X - 6, 0, X + 6, 0);
         gt.addColorStop(0, css(ecl("#7A7E86", k))); gt.addColorStop(0.4, css(ecl("#E4E6EA", k * 1.3))); gt.addColorStop(1, css(ecl("#5A5E66", k)));
@@ -259,20 +263,31 @@
         c.fillStyle = css(ecl("#5A4420", k * 0.8)); c.beginPath(); c.ellipse(X + 5, yc, rx, ry, 0, 0, Math.PI * 2); c.fill();
         c.fillStyle = css(ecl("#C29C52", k * 1.25)); c.beginPath(); c.ellipse(X, yc, rx, ry, 0, 0, Math.PI * 2); c.fill();
         c.save(); c.beginPath(); c.ellipse(X, yc, rx - 5, ry - 5, 0, 0, Math.PI * 2); c.clip();
-        // le reflet : laque claire des pans, rangées de montures (floues, de biais), montant de chêne
-        c.fillStyle = css(ecl("#D6D0C4", ref)); c.fillRect(X - rx, yc - ry, 2 * rx, 2 * ry);
-        c.fillStyle = css(ecl("#9C7A52", 0.03 + 0.05 * p1 + 0.4 * B[0])); c.fillRect(X + 14, yc - ry, 12, 2 * ry);
-        for (let r = 0; r < 6; r++) for (let j = 0; j < 4; j++) {
-          const n = 200 + r * 4 + j, mo = MONTURES[Math.floor(V.h(n, 61) * MONTURES.length)];
-          c.strokeStyle = css(ecl(mo.mat === "cristal" ? "#B8B2A6" : mo.coul, Math.max(0.05, ref)), 0.7); c.lineWidth = 1.8;
-          const xx = X - rx + 10 + j * 25 + (r % 2) * 5, yy = yc - ry + 17 + r * 20 + j * 1.5;
-          c.beginPath(); c.ellipse(xx, yy, 4.6, 3.6, 0, 0, Math.PI * 2); c.moveTo(xx + 15.6, yy); c.ellipse(xx + 11, yy, 4.6, 3.6, 0, 0, Math.PI * 2); c.stroke();
-        }
-        c.fillStyle = `rgba(150,190,175,${0.3 * ref})`; for (let r = 0; r < 6; r++) c.fillRect(X - rx, yc - ry + 24 + r * 20, 2 * rx, 1.5);
-        const gs = c.createLinearGradient(X - rx, yc - ry, X + rx, yc + ry);
-        gs.addColorStop(0, "rgba(255,255,255,0.10)"); gs.addColorStop(0.35, "rgba(255,255,255,0)"); gs.addColorStop(1, "rgba(0,0,0,0.25)");
-        c.fillStyle = gs; c.fillRect(X - rx, yc - ry, 2 * rx, 2 * ry);
+        // la nuit de la rue, vue à travers la vitrine : bleu nuit, plus clair en haut (ciel et façades d'en face)
+        const gn = c.createLinearGradient(0, yc - ry, 0, yc + ry);
+        gn.addColorStop(0, "rgb(34,40,58)"); gn.addColorStop(0.55, "rgb(16,19,30)"); gn.addColorStop(1, "rgb(10,11,18)");
+        c.fillStyle = gn; c.fillRect(X - rx, yc - ry, 2 * rx, 2 * ry);
+        // le cadre de la vitrine et le meneau, en reflet (noirs) ; le trottoir, un peu plus clair, en bas
+        c.fillStyle = "rgba(4,4,8,0.9)"; c.fillRect(X - 8, yc - ry, 7, 2 * ry); c.fillRect(X - rx, yc - 34, 2 * rx, 6);
+        c.fillStyle = "rgba(60,58,66,0.35)"; c.fillRect(X - rx, yc + 30, 2 * rx, 3);
+        // le lampadaire de la rue : petit point chaud et son halo
+        c.fillStyle = "rgba(255,232,196,0.9)"; c.beginPath(); c.arc(X + 20, yc - 40, 2, 0, Math.PI * 2); c.fill();
+        halo(X + 20, yc - 40, 14, [255, 226, 180], 0.5, 0.4);
+        // lueur des réglettes du pan de gauche, rasante sur le bord de la glace
+        const gl = c.createLinearGradient(X - rx, 0, X - rx + 34, 0);
+        gl.addColorStop(0, `rgba(255,244,226,${0.42 * B[0]})`); gl.addColorStop(1, "rgba(255,244,226,0)");
+        c.fillStyle = gl; c.fillRect(X - rx, yc - ry, 34, 2 * ry);
+        // voile du verre : un trait de lumière en biais
+        c.fillStyle = `rgba(255,255,255,${0.04 + 0.05 * p1})`; c.beginPath(); c.moveTo(X - 14, yc - ry); c.lineTo(X + 6, yc - ry); c.lineTo(X - rx, yc + 30); c.lineTo(X - rx, yc - 6); c.closePath(); c.fill();
         c.restore();
+      });
+
+      // ── sur le comptoir (vu de la rue par la porte) : un plateau de présentation en cuir avec deux montures ──
+      plan(1502, () => {
+        const kt = 0.1 + 0.55 * p1;
+        c.fillStyle = css(ecl("#2A2420", kt)); V.rr(862, 1222, 132, 18, 3); c.fill();
+        c.fillStyle = css(ecl("#5A3A26", kt)); V.rr(866, 1225, 124, 12, 2); c.fill();
+        lunettes(c, 896, 1222, MONTURES[1], kt); lunettes(c, 960, 1222, MONTURES[2], kt);
       });
     },
 
@@ -301,52 +316,70 @@
         c.fillStyle = go; c.fillRect(x0, 916, w, 590);
         // bandeau du haut : « SOLAIRES » en lettres découpées
         c.fillStyle = "#16161A"; c.fillRect(x0, 880, w, 36);
-        c.save(); c.textAlign = "center"; c.font = '15px "Geist"'; c.letterSpacing = "5px";
-        c.fillStyle = css(ecl("#F4EAD8", 0.14 + 0.86 * pv)); c.fillText("SOLAIRES", xm + 2.5, 904); c.restore();
+        c.save(); c.textAlign = "center"; c.font = '10px "Geist"'; c.letterSpacing = "2px";
+        c.fillStyle = css(ecl("#F4EAD8", 0.14 + 0.86 * pv)); c.fillText("SOLAIRES", xm + 1, 903); c.restore();
         // tablettes en verre et une paire par tablette, en contre-jour
         for (let r = 0; r < 5; r++) {
           const ys = 1000 + r * 112;
           c.fillStyle = `rgba(160,200,190,${0.35 + 0.4 * pv})`; c.fillRect(x0 + 6, ys, w - 12, 3);
-          lunettes(c, xm, ys - 18, SOLAIRES[(r * 3 + 1) % SOLAIRES.length], 0.05 + 0.2 * p1, 0.35 * pv);
+          c.save(); c.translate(xm, ys - 15); c.scale(0.82, 0.82); lunettes(c, 0, 0, SOLAIRES[(r * 3 + 1) % SOLAIRES.length], 0.05 + 0.2 * p1, 0.35 * pv); c.restore();
         }
         c.fillStyle = "#16161A"; c.fillRect(x0, 1506, w, 34);                           // socle
-        halo(xm, 1200, 120, OPALE, 0.30 * pv, 0.6, 2.8);
+        halo(xm, 1200, 90, OPALE, 0.30 * pv, 0.6, 3.6);
         halo(xm, 900, 90, OPALE, 0.18 * pv, 0.5, 0.6);
       });
     },
 
-    // la rue : le voisin d'en face, Optique Clairvue (« voisin(t) » de la composition ne reçoit pas t : tout est
-    // dessiné ici, découpé par ses ouvertures) : îlots blancs, barres LED froides, montures plus colorées
+    // le voisin d'en face, Optique Clairvue : mur du fond (plan Z 1700 déjà ouvert) : longues tablettes blanches à
+    // chant lumineux froid, montures de couleurs vives, meubles bas laqués blancs
+    voisin(t) {
+      const c = V.ctx, css = V.css, ecl = V.eclaire, halo = V.halo;
+      c.fillStyle = css(ecl("#D9DDE2", 0.42)); c.fillRect(1260, 950, 940, 330);
+      for (let r = 0; r < 5; r++) {
+        const ys = 1010 + r * 62;
+        for (let j = 0; j < 12; j++) {
+          const n = r * 12 + j, mo = MONTURES[Math.floor(V.h(n, 51) * MONTURES.length)];
+          lunettes(c, 1310 + j * 76, ys - mo.b - 4, Object.assign({}, mo, { coul: VIVES[Math.floor(V.h(n, 52) * VIVES.length)], mat: mo.mat === "ecaille" ? "acetate" : mo.mat }), 0.75);
+        }
+        c.fillStyle = "rgba(235,245,255,0.9)"; c.fillRect(1270, ys, 920, 3);              // chant lumineux de la tablette
+        halo(1730, ys + 2, 480, FROID, 0.09, 0.6, 0.05);
+      }
+      c.fillStyle = css(ecl("#E4E7EA", 0.4)); c.fillRect(1260, 1300, 940, 240);           // meubles bas laqués
+      c.fillStyle = "rgba(0,0,0,0.16)"; for (let x = 1260; x < 2200; x += 118) c.fillRect(x, 1300, 2, 240);
+      c.fillRect(1260, 1300, 940, 3); c.fillRect(1260, 1528, 940, 12);
+      c.fillStyle = css(ecl("#9AA2AA", 0.5)); for (let x = 1260; x < 2200; x += 118) c.fillRect(x + 44, 1330, 30, 3);
+      halo(1720, 1100, 700, FROID, 0.12, 0.8, 0.5);
+    },
+
+    // devant son mur : carrelage clair froid, deux îlots blancs à gradins chargés de montures, barres LED suspendues
     voisinAvant(t) {
-      const c = V.ctx, css = V.css, ecl = V.eclaire, halo = V.halo, plan = V.plan, P = V.P, L2 = V.L2;
+      const c = V.ctx, css = V.css, ecl = V.eclaire, halo = V.halo, plan = V.plan, poly = V.poly, P = V.P, L2 = V.L2, SOLB = V.SOLB;
       c.save(); c.beginPath();
       [L2.vit, L2.porte].forEach(([x0, x1]) => { const [a0, b0] = P(x0, L2.haut, 1000), [a1, b1] = P(x1, L2.bas, 1000); c.rect(a0, b0, a1 - a0, b1 - b0); });
       c.clip();
-      const VIVES = ["#C8322E", "#2A5CC8", "#E2B22A", "#2E8A5A", "#D86A9A", "#E07A2A", "#141416", "#6A3AA8"];
-      // le mur du fond : longues tablettes blanches rétroéclairées, montures de couleur
-      plan(1700, () => {
-        c.fillStyle = css(ecl("#D9DDE2", 0.42)); c.fillRect(1280, 1004, 900, 200);
-        for (let r = 0; r < 3; r++) {
-          const ys = 1062 + r * 62;
-          for (let j = 0; j < 12; j++) {
-            const n = r * 12 + j, mo = MONTURES[Math.floor(V.h(n, 51) * MONTURES.length)];
-            lunettes(c, 1320 + j * 74, ys - mo.b - 4, Object.assign({}, mo, { coul: VIVES[Math.floor(V.h(n, 52) * VIVES.length)], mat: mo.mat === "ecaille" ? "acetate" : mo.mat }), 0.75);
-          }
-          c.fillStyle = "rgba(235,245,255,0.9)"; c.fillRect(1290, ys, 880, 3);              // chant lumineux de la tablette
-          halo(1730, ys + 2, 470, FROID, 0.10, 0.6, 0.05);
-        }
-        halo(1720, 1060, 700, FROID, 0.12, 0.8, 0.5);
+      // carrelage grand format gris clair, joints fins
+      poly([[1220, SOLB, 1000], [2220, SOLB, 1000], [2220, SOLB, 1700], [1220, SOLB, 1700]], css(ecl("#B4B9BE", 0.36)));
+      for (let x = 1220; x <= 2220; x += 100) poly([[x, SOLB, 1000], [x + 1.5, SOLB, 1000], [x + 1.5, SOLB, 1700], [x, SOLB, 1700]], "rgba(40,46,54,0.35)");
+      for (let z = 1100; z < 1700; z += 100) poly([[1220, SOLB, z], [2220, SOLB, z], [2220, SOLB, z + 2], [1220, SOLB, z + 2]], "rgba(40,46,54,0.35)");
+      { const [x, y, s] = P(1720, SOLB, 1600); halo(x, y, 600 * s, FROID, 0.10, 0.6, 0.3); }
+      // îlots : socle en retrait, plateau blanc (dessus en perspective), deux gradins d'acrylique, montures
+      [[1450, 1380], [1930, 1350]].forEach(([X, Z], q) => {
+        poly([[X - 110, 1360, Z], [X + 110, 1360, Z], [X + 110, 1360, Z + 110], [X - 110, 1360, Z + 110]], css(ecl("#F0F2F4", 0.62)));
+        plan(Z, () => {
+          c.fillStyle = css(ecl("#D8DCE0", 0.42)); c.fillRect(X - 92, 1376, 184, 164);           // socle
+          c.fillStyle = "rgba(0,0,0,0.18)"; c.fillRect(X - 92, 1376, 184, 6);
+          c.fillStyle = css(ecl("#EEF0F2", 0.55)); c.fillRect(X - 110, 1360, 220, 16);           // chant du plateau
+          // gradins d'acrylique transparent (chants clairs)
+          c.fillStyle = "rgba(220,235,245,0.16)"; c.fillRect(X - 80, 1318, 160, 42); c.fillRect(X - 52, 1280, 104, 38);
+          c.fillStyle = "rgba(235,245,255,0.6)"; c.fillRect(X - 80, 1318, 160, 2); c.fillRect(X - 52, 1280, 104, 2);
+          const pos = [[-52, 1347], [0, 1347], [52, 1347], [-26, 1307], [26, 1307], [0, 1268]];
+          pos.forEach(([dx, y], u) => {
+            const n = 100 + q * 10 + u, mo = MONTURES[Math.floor(V.h(n, 53) * MONTURES.length)];
+            lunettes(c, X + dx, y - mo.b + 6, Object.assign({}, mo, { coul: VIVES[Math.floor(V.h(n, 54) * VIVES.length)], mat: "acetate" }), 0.7);
+          });
+        });
       });
-      // deux îlots : tables blanches à gradins, colonnes d'acrylique chargées de montures (on n'en voit que le haut)
-      [[1450, 1380], [1910, 1340]].forEach(([X, Z], q) => plan(Z, () => {
-        c.fillStyle = css(ecl("#ECEEF0", 0.5)); c.fillRect(X - 90, 1010, 180, 530);
-        c.fillStyle = "rgba(0,0,0,0.10)"; c.fillRect(X - 90, 1010, 180, 4);
-        for (let r = 0; r < 2; r++) for (let j = 0; j < 2; j++) {
-          const n = 100 + q * 10 + r * 2 + j, mo = MONTURES[Math.floor(V.h(n, 53) * MONTURES.length)];
-          lunettes(c, X - 42 + j * 84, 1048 + r * 60, Object.assign({}, mo, { coul: VIVES[Math.floor(V.h(n, 54) * VIVES.length)], mat: "acetate" }), 0.7);
-        }
-      }));
-      // barres LED suspendues (froides) : vraies sources, entre les suspensions
+      // barres LED suspendues (froides) : vraies sources
       [[1520, 1460], [1840, 1420]].forEach(([X, Z]) => plan(Z, () => {
         c.fillStyle = "#0C0C0E"; c.fillRect(X - 120, V.PLAF, 1.5, 880 - V.PLAF); c.fillRect(X + 118, V.PLAF, 1.5, 880 - V.PLAF);
         c.fillStyle = "#1A1C20"; c.fillRect(X - 130, 878, 260, 8);
