@@ -1,6 +1,6 @@
 # Ongles Garance (onglerie) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie.mp4` · 27.50 s · 825 images · MD5 3089a54dda1c3987c221fcecff57994b
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie.mp4` · 27.50 s · 825 images · MD5 31164b8439e27d036039fa721315213e
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie-planche.png` · minutage prévu : `minutage-onglerie.md` · minutage exécuté : `films/onglerie/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -27,22 +27,22 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 105 | 0.4 · 0.1 | 0 | 27 · 0.1 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 105 | 0.5 · 0.1 | 0 | 27 · 0.1 | 0 | OK |
 | retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 33 | 10.1 · 3.0 | 18 | 4 · 1.2 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 33 | 10.1 · 3.0 | 17 | 4 · 1.2 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 1.1 · 0.0 | 0 | 0 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.5 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.5 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 21 | 4.5 · 0.5 | 2 | 2 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.3 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
 | descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.6 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 33 | 8.2 · 5.3 | 12 | 17 · 1.8 | 0 | OK |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 33 | 8.2 · 5.2 | 12 | 17 · 1.8 | 0 | OK |
 | carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS Peak: -1.5 dBFS  .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.5 dBFS .
 - Zones Reels/TikTok : `films/onglerie/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/onglerie/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
