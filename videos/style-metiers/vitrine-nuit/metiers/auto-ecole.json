@@ -30,7 +30,5 @@
  "metier": "auto-ecole",
  "planche": "saisie-planche-auto-ecole.png",
  "sms": "Bonjour Lucas, merci pour votre visite. Votre avis compte beaucoup pour Auto-école Belvédère : https://vokio.fr/a/b8Ln4",
- "quand": "aujourd’hui",
- "z_rue": -700,
- "d_pousse": 1.2
+ "quand": "aujourd’hui"
 }

@@ -279,7 +279,9 @@ EVT_NOUVEAUX = {
     "restaurant": lambda poser, e, m: (poser(inter() * 0.5, e, "inter", plus=-6),
                                        poser(inter(), e + 0.12, "inter", plus=-2)),
     # portière, puis les feux et le clignotant de la voiture-école garée devant (1,6 Hz), étouffé une fois dedans
-    "auto-ecole": lambda poser, e, m: (poser(portiere(), e - 0.37, "loquet", pan=0.4), poser(clignotant(3, 0.625), e, "metier", pan=0.4, plus=-4)),
+    # 18/12 : la voiture-école démarre (contact à evt − 0,8, départ vers la gauche) : clignotant et moteur qui s'éloigne
+    "auto-ecole": lambda poser, e, m: (poser(clignotant(3, 0.625), e - 0.8, "metier", pan=-0.2, plus=-5),
+                                       poser(moteur_voiture(), e - 0.8, "moteur", pan=-0.3, plus=-3)),
     # la console du tapis du milieu passe en veille : double bip
     "salle-de-sport": lambda poser, e, m: (poser(bip(), e, "bip", plus=-3), poser(bip(), e + 0.14, "bip", plus=-3)),
     # la lampe au-dessus de la table s'éteint ; le séchoir tourne, étouffé derrière la vitre, jusqu'à interieur.vie
