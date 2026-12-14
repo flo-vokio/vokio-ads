@@ -1,6 +1,6 @@
 # Ongles Garance (onglerie) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie.mp4` · 27.50 s · 825 images · MD5 31164b8439e27d036039fa721315213e
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie.mp4` · 27.50 s · 825 images · MD5 c172be9b694cc0e1e1c0b4243920bba7
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie-planche.png` · minutage prévu : `minutage-onglerie.md` · minutage exécuté : `films/onglerie/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -19,7 +19,7 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/onglerie-planch
 
 **SMS** : la bulle arrive (notification) à 16.33 s, entière à 16.73 s ; le doigt touche le lien à 18.03 s, soit **1.7 s après l'arrivée** (1.3 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
 
-**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.20 s (à 3.93 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
+**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.17 s (à 8.37 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
 
 ## Vitesses MESURÉES SUR LES IMAGES DU MP4 (`outils/vitesse_mp4.py`, 15/12)
 
@@ -27,16 +27,16 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 105 | 0.5 · 0.1 | 0 | 27 · 0.1 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 33 | 10.1 · 3.0 | 17 | 4 · 1.2 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 105 | 0.3 · 0.0 | 0 | 27 · 0.1 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.1 | 0 | 0 · 0.0 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 33 | 10.0 · 3.0 | 17 | 4 · 1.2 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 1.1 · 0.0 | 0 | 0 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.5 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.5 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
-| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 21 | 4.5 · 0.5 | 2 | 2 · 0.0 | 0 | OK |
+| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 21 | 4.5 · 0.7 | 2 | 2 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.3 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
 | descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.6 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 33 | 8.2 · 5.2 | 12 | 17 · 1.8 | 0 | OK |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 33 | 8.0 · 5.3 | 13 | 17 · 1.8 | 0 | OK |
 | carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
@@ -53,7 +53,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 3. Au plus trois éléments ; aucune étiquette ; la seule interface est la vraie saisie et le vrai Messages d'iOS.
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 5,0 », « 4,8 » ; « 5,0 »/« 4,8 » d'un bloc, « 41 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Inès ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
-6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.20 s.
+6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.17 s.
 7. Faits : 5,0 / 13 avis ; La voisine 4,8 / 212 avis ; SMS mot pour mot (« Bonjour Inès, merci pour votre visite. Votre avis compte beaucoup pour Ongles Garance : https://vokio.fr/a/k7Qm2 ») ; envoi à 19:30 (saisie 2 h avant, avant 20 h) ; compteur 13 → 41, note 5,0 → 5,0 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/onglerie/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
@@ -62,7 +62,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 | Point de l'audit | Correction | Vérifié |
 |---|---|---|
 | C1 SMS figé 2,2 s | toucher 1,6-1,8 s après la bulle (remarque de Florian), lente poussée ×1,00 → ×1,08 vers la bulle, surlignage du lien 2 images avant le disque | toucher 1.7 s après la bulle ; écran figé 0.00 s |
-| C2 intérieur figé 2,6 s | phrase tenue ≤ 2,4 s ; la vie du métier, visible, à mi-phrase | phrase 3 : 2.20 s ; plus longue image figée : 1.20 s |
+| C2 intérieur figé 2,6 s | phrase tenue ≤ 2,4 s ; la vie du métier, visible, à mi-phrase | phrase 3 : 2.20 s ; plus longue image figée : 1.17 s |
 | C3 durée 28,1-28,5 s | temps morts retirés (voisin, poussée, iPhone, compteur, fin) | 27.50 s |
 | C4 voisin : attente puis texte déjà lu | « Devinez » 0,75 s après la voisine ; le caisson du voisin clignote une fois pendant la lecture ; le bloc sort AVANT le retour vers notre boutique | `images/transitions-*.png` |
 | C5 compteur : attente puis course | la montée part dès que la ligne apparaît ; contre-audit : 1,8 s, courbe moitié linéaire moitié sinus (moins plate aux bouts), < 1 avis par image | chiffres qui changent pendant 1.67 s, aucune valeur sautée |
