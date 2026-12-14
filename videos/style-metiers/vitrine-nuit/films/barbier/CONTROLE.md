@@ -1,6 +1,6 @@
 # Barbier Hélix (barbier) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/barbier.mp4` · 27.50 s · 825 images · MD5 68904dced7dbae8e393504ee06fd0e93
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/barbier.mp4` · 27.50 s · 825 images · MD5 5abb4e155c3c76d27638331bd268b972
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/barbier-planche.png` · minutage prévu : `minutage-barbier.md` · minutage exécuté : `films/barbier/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -27,16 +27,16 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 106 | 0.3 · 0.0 | 0 | 27 · 0.0 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 29 · 0.1 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 153 | 11.4 · 4.2 | 20 | 4 · 1.2 | 0 | AU-DESSUS |
-| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.2 · 0.0 | 0 | 3 · 0.1 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 106 | 0.2 · 0.1 | 0 | 27 · 0.0 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.4 · 0.1 | 0 | 29 · 0.1 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 49 | 11.5 · 4.2 | 20 | 4 · 1.2 | 0 | OK |
+| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.3 · 0.0 | 0 | 3 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.5 · 1.5 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 2.2 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
-| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 18 | 3.6 · 3.1 | 3 | 1 · 0.1 | 0 | AU-DESSUS |
+| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 18 | 3.6 · 3.1 | 4 | 1 · 0.1 | 0 | AU-DESSUS |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 103 | 0.4 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.4 · 0.1 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 54 | 9.2 · 5.7 | 14 | 17 · 1.9 | 0 | OK |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.4 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 54 | 9.2 · 5.7 | 14 | 17 · 1.8 | 0 | OK |
 | carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles

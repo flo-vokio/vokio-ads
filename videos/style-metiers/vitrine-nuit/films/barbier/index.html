@@ -422,6 +422,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       if (GAR) { halo(540, 1000, 1000, NEON, 0.26 * Lm.l1, 0.8, 0.8); }
       else { halo(500, 1080, 620, SOL, 0.20 * p1, 0.7); halo(150, 1080, 620, SOL, 0.20 * p2, 0.7); halo(895, 1150, 500, SOL, 0.10 * p1, 0.7); }
       (MUR[MET] || PL.mur)(t, Lm);
+      // 17/12 : plinthe et ligne de sol au pied du mur du fond (le sol se lit, rien ne flotte)
+      ctx.fillStyle = css(eclaire("#141012", 0.7)); ctx.fillRect(-300, 1512, 1700, 28);
+      ctx.fillStyle = `rgba(255,236,210,${(0.04 + 0.08 * p1).toFixed(3)})`; ctx.fillRect(-300, 1512, 1700, 2);
     });
     const kp = GAR ? 0.10 * Lm.l1 : 0;
     poly([[40, PLAF, 1000], [1040, PLAF, 1000], [1040, PLAF, 1860], [40, PLAF, 1860]], css(eclaire("#1E1A18", amb + kp)));
@@ -436,8 +439,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     plan(1500, () => {
       ctx.fillStyle = css(eclaire("#4A3324", kB)); ctx.fillRect(830, 1240, 200, 300);
       ctx.fillStyle = css(eclaire("#7A563C", kB * 1.2)); ctx.fillRect(830, 1240, 200, 6);
-      for (let k = 1; k < 6; k++) { ctx.fillStyle = css(eclaire("#3A281C", kB)); ctx.fillRect(830 + k * 33.3, 1252, 2, 288); }
+      for (let k = 1; k < 6; k++) { ctx.fillStyle = css(eclaire("#3A281C", kB)); ctx.fillRect(830 + k * 33.3, 1252, 2, 264); }
+      // 17/12 : socle en retrait (plinthe noire) qui pose le meuble sur le sol
+      ctx.fillStyle = css(eclaire("#120D0A", 0.6)); ctx.fillRect(838, 1516, 184, 24);
     });
+    // ombre de contact au sol devant le comptoir, et reflet doux de sa face sur le carrelage
+    poly([[826, SOLB - 0.5, 1478], [1034, SOLB - 0.5, 1478], [1034, SOLB - 0.5, 1500], [826, SOLB - 0.5, 1500]], "rgba(0,0,0,0.55)");
+    poly([[836, SOLB - 0.6, 1440], [1024, SOLB - 0.6, 1440], [1024, SOLB - 0.6, 1478], [836, SOLB - 0.6, 1478]], css(eclaire("#4A3324", kB * 0.25)));
     (OBJ[MET] || PL.objets)(t, Lm);
     if (PL && PL.plafond) PL.plafond(t, Lm);
     else if (GAR) { reglettes(Lm.l1); suspension(SUSP1, p1); }   // garage : une suspension d'atelier, la source du point solaire de la fin
@@ -996,9 +1004,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // adresse propre à chaque film : numéro émaillé au-dessus de la porte (dans la zone sûre), plaque de rue sur le mur
     const [num, rue1, rue2] = ADRESSE[MET] || (PL && PL.adresse) || ["12", "RUE", "DES ACACIAS"];
     const jo = Lm.jour || 0, kN = Math.max(0.4 + 0.5 * e, jo);
-    ctx.fillStyle = lum("#1E3A78", kN); rr(852, 805, 56, 34, 4); ctx.fill();
-    ctx.strokeStyle = `rgba(240,240,240,${0.5 + 0.4 * kN})`; ctx.lineWidth = 2; ctx.strokeRect(856, 809, 48, 26);
-    ctx.save(); ctx.fillStyle = `rgba(244,244,244,${0.6 + 0.4 * kN})`; ctx.textAlign = "center"; texteAjuste(num, 880, 831, 40, 22); ctx.restore();
+    ctx.fillStyle = "rgba(0,0,0,0.35)"; rr(855, 809, 56, 30, 4); ctx.fill();        // ombre de la plaque sur le mur
+    ctx.fillStyle = lum("#1E3A78", kN); rr(852, 806, 56, 30, 4); ctx.fill();
+    ctx.strokeStyle = `rgba(240,240,240,${0.5 + 0.4 * kN})`; ctx.lineWidth = 2; ctx.strokeRect(856, 810, 48, 22);
+    ctx.fillStyle = lum("#C8CCD2", 0.5); [858, 902].forEach(x => { ctx.beginPath(); ctx.arc(x, 821, 1.6, 0, Math.PI * 2); ctx.fill(); });   // vis
+    ctx.save(); ctx.fillStyle = `rgba(244,244,244,${0.6 + 0.4 * kN})`; ctx.textAlign = "center"; texteAjuste(num, 880, 829, 34, 19); ctx.restore();
     ctx.fillStyle = lum("#1B3A7A", Math.max(0.55, jo)); rr(790, 556, 150, 58, 5); ctx.fill();
     ctx.strokeStyle = "rgba(236,236,236,0.62)"; ctx.lineWidth = 2; rr(795, 561, 140, 48, 3); ctx.stroke();
     ctx.save(); ctx.fillStyle = "rgba(240,240,240,0.82)"; ctx.textAlign = "center"; texteAjuste(rue1, 865, 578, 124, 12);
@@ -1070,7 +1080,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (V === "neutre") srcL.push([1430, 1120, 1800, LED_MIROIR, 240, 0.45], [1830, 1120, 1760, LED_MIROIR, 240, 0.35]);
     if (!VG) depoli(L2.vit[0], L2.vit[1], L2.depoli, L2.bas, srcL, "#2A2730", 1);
     depoli(L2.porte[0], L2.porte[1], VG ? 1080 : L2.depoli, L2.bas, srcL, "#2A2730", 1);
-    if (GAR) depoli(G.porte[0], G.porte[1], G.depoli, G.bas, [[900, 1150, 1500, CHAUD, 240, 0.4 * Lm.p1]], "#1D1B21", voile);
+    if (GAR) depoli(G.porte[0], G.porte[1], 1400, G.bas, [[900, 1150, 1500, CHAUD, 240, 0.4 * Lm.p1]], "#1D1B21", voile);
     plan(1000, () => {
       // reflet du lampadaire dans les vitres (bande diagonale très faible)
       [[G.vit[0], G.vit[1]], [L2.vit[0], L2.vit[1]]].forEach(([a, b]) => {
@@ -1080,9 +1090,28 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
         ctx.fillStyle = g; ctx.fillRect(a, 840, b - a, 700); ctx.restore();
       });
       // cadres (bois peint sombre), meneau, poignées
-      const cadre = (x0, x1, y0, y1, e) => { ctx.fillStyle = "#0B0B0F"; ctx.fillRect(x0 - e, y0 - e, x1 - x0 + 2 * e, e); ctx.fillRect(x0 - e, y1, x1 - x0 + 2 * e, e);
-        ctx.fillRect(x0 - e, y0, e, y1 - y0); ctx.fillRect(x1, y0, e, y1 - y0);
-        ctx.fillStyle = "rgba(233,220,196,0.09)"; ctx.fillRect(x0 - e, y0 - e, x1 - x0 + 2 * e, 2); };
+      // 17/12 : menuiseries alu anthracite DANS la baie (dormant encastré), tableau de la baie dans l'ombre, appui en pierre
+      const ALU = css(eclaire("#2A2C32", 0.45 + 0.3 * Lm.ens)), BORD = `rgba(233,220,196,${(0.08 + 0.1 * Lm.ens).toFixed(3)})`;
+      const seuil = (x0, x1) => {   // pierre posée au ras du trottoir, nez éclairé, ombre de contact dessous
+        ctx.fillStyle = css(eclaire("#77726A", 0.35 + 0.35 * Lm.ens)); ctx.fillRect(x0 - 8, G.bas - 6, x1 - x0 + 16, 16);
+        ctx.fillStyle = `rgba(240,230,210,${(0.10 + 0.12 * Lm.ens).toFixed(3)})`; ctx.fillRect(x0 - 8, G.bas - 6, x1 - x0 + 16, 2);
+        ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fillRect(x0 - 10, G.bas + 10, x1 - x0 + 20, 6); };
+      const cadre = (x0, x1, y0, y1, e) => {
+        const g = ctx.createLinearGradient(x0, 0, x0 + 10, 0); g.addColorStop(0, "rgba(0,0,0,0.5)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = ALU; ctx.fillRect(x0, y0, x1 - x0, e); ctx.fillRect(x0, y1 - e, x1 - x0, e);
+        ctx.fillRect(x0, y0, e, y1 - y0); ctx.fillRect(x1 - e, y0, e, y1 - y0);
+        ctx.fillStyle = BORD; ctx.fillRect(x0 + e, y0 + e, x1 - x0 - 2 * e, 1.5); ctx.fillRect(x0, y0, 1.5, y1 - y0);
+        seuil(x0, x1); };
+      // porte vue de face (le voisin, fermée) : dormant fin, ouvrant à profilé fin, soubassement plein, paumelles, poignée bâton
+      const porteFace = (x0, x1, y0, y1) => {
+        ctx.fillStyle = ALU; ctx.fillRect(x0, y0, x1 - x0, 12); ctx.fillRect(x0, y0, 12, y1 - y0); ctx.fillRect(x1 - 12, y0, 12, y1 - y0);
+        const u0 = x0 + 14, u1 = x1 - 14, v0 = y0 + 14;
+        ctx.fillRect(u0, v0, u1 - u0, 10); ctx.fillRect(u0, v0, 9, y1 - 6 - v0); ctx.fillRect(u1 - 9, v0, 9, y1 - 6 - v0);
+        ctx.fillStyle = css(eclaire("#25272C", 0.4 + 0.3 * Lm.ens)); ctx.fillRect(u0, 1400, u1 - u0, y1 - 6 - 1400);
+        ctx.fillStyle = BORD; ctx.fillRect(u0, 1400, u1 - u0, 1.5); ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = 1.5; ctx.strokeRect(u0 + 14, 1414, u1 - u0 - 28, y1 - 6 - 1428);
+        ctx.fillStyle = css(eclaire("#8E9298", 0.3 + 0.4 * Lm.ens)); [v0 + 30, 1160, 1480].forEach(y => ctx.fillRect(u1 - 4, y, 7, 22));
+        ctx.fillStyle = css(eclaire("#A8ACB2", 0.3 + 0.45 * Lm.ens)); ctx.fillRect(u0 + 22, 1130, 7, 200); ctx.fillRect(u0 + 9, 1142, 20, 5); ctx.fillRect(u0 + 9, 1314, 20, 5);
+        seuil(x0, x1); };
       if (GAR) {
         // rideau métallique : son coffre, et les lames qui descendent à la fermeture
         const hb = (G.bas - G.haut) * Lm.rideau;
@@ -1092,34 +1121,39 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
         ctx.fillStyle = "#15171B"; ctx.fillRect(G.vit[0] - 18, G.haut - 26, G.vit[1] - G.vit[0] + 36, 28);
         ctx.fillStyle = "#0E1013"; ctx.fillRect(G.vit[0] - 18, G.haut, 18, G.bas - G.haut); ctx.fillRect(G.vit[1], G.haut, 18, G.bas - G.haut);
         ctx.fillStyle = "rgba(233,220,196,0.08)"; ctx.fillRect(G.vit[0] - 18, G.haut - 26, G.vit[1] - G.vit[0] + 36, 2);
-      } else { cadre(G.vit[0], G.vit[1], G.haut, G.bas, 16); ctx.fillStyle = "#0B0B0F"; ctx.fillRect(295, G.haut, 10, G.bas - G.haut); }
+      } else { cadre(G.vit[0], G.vit[1], G.haut, G.bas, 14); ctx.fillStyle = ALU; ctx.fillRect(295, G.haut, 10, G.bas - G.haut); }
       if (VG) {   // porte sectionnelle relevée : panneaux rainurés repliés sous le linteau
         ctx.fillStyle = "#24272C"; ctx.fillRect(L2.vit[0], L2.haut, L2.vit[1] - L2.vit[0], 70);
         ctx.fillStyle = "rgba(255,255,255,0.06)"; for (let y = L2.haut + 10; y < L2.haut + 70; y += 20) ctx.fillRect(L2.vit[0], y, L2.vit[1] - L2.vit[0], 2);
         ctx.fillStyle = "#0E1013"; ctx.fillRect(L2.vit[0] - 18, L2.haut - 26, L2.vit[1] - L2.vit[0] + 36, 28); ctx.fillRect(L2.vit[0] - 18, L2.haut, 18, L2.bas - L2.haut); ctx.fillRect(L2.vit[1], L2.haut, 18, L2.bas - L2.haut);
-      } else { cadre(L2.vit[0], L2.vit[1], L2.haut, L2.bas, 16); ctx.fillStyle = "#0B0B0F"; ctx.fillRect(1615, L2.haut, 10, L2.bas - L2.haut); }
-      cadre(G.porte[0], G.porte[1], G.haut, G.bas, 14); cadre(L2.porte[0], L2.porte[1], L2.haut, L2.bas, 14);
-      ctx.fillStyle = "#1A1A20"; ctx.fillRect(L2.porte[0] + 24, 1150, 8, 200);
+      } else { cadre(L2.vit[0], L2.vit[1], L2.haut, L2.bas, 14); ctx.fillStyle = ALU; ctx.fillRect(1615, L2.haut, 10, L2.bas - L2.haut); }
+      porteFace(L2.porte[0], L2.porte[1], L2.haut, L2.bas);
+      // notre porte : dormant encastré et seuil ici, l'ouvrant (qui pivote) est dessiné en 3D plus bas
+      ctx.fillStyle = ALU; ctx.fillRect(G.porte[0], G.haut, G.porte[1] - G.porte[0], 12); ctx.fillRect(G.porte[0], G.haut, 12, G.bas - G.haut); ctx.fillRect(G.porte[1] - 12, G.haut, 12, G.bas - G.haut);
+      ctx.fillStyle = BORD; ctx.fillRect(G.porte[0], G.haut, 1.5, G.bas - G.haut);
+      seuil(G.porte[0], G.porte[1]);
     });
-    // porte de Garance : battant qui pivote vers l'intérieur autour de ses gonds (x 1010)
-    const a = anglePorte(t), Lb = 220, xb = 1010 - Lb * Math.cos(a), zb = 1000 + Lb * Math.sin(a);
-    const bord = (Y) => P(xb, Y, zb), gond = (Y) => P(1010, Y, 1000);
-    if (zb - C.z > 6) {
-      // dépoli du battant
-      const pts = [[xb + 18 * Math.cos(a), G.depoli, zb - 18 * Math.sin(a)], [1010, G.depoli, 1000], [1010, G.bas, 1000], [xb + 18 * Math.cos(a), G.bas, zb - 18 * Math.sin(a)]];
-      if (voile > 0.001) {
-        ctx.save(); ctx.globalAlpha = voile; poly(pts, "#1D1B21"); ctx.restore();
-      }
-      // montants du battant
-      ctx.fillStyle = "#0B0B0F";
-      const montant = (x1, z1, w) => poly([[x1, G.haut, z1], [x1 + w * Math.cos(a), G.haut, z1 - w * Math.sin(a)], [x1 + w * Math.cos(a), G.bas, z1 - w * Math.sin(a)], [x1, G.bas, z1]], "#0B0B0F");
-      montant(xb, zb, 18); montant(1010 - 18 * Math.cos(a), 1000 + 18 * Math.sin(a), 18);
-      poly([[xb, G.haut, zb], [1010, G.haut, 1000], [1010, G.haut + 18, 1000], [xb, G.haut + 18, zb]], "#0B0B0F");
-      poly([[xb, G.depoli - 6, zb], [1010, G.depoli - 6, 1000], [1010, G.depoli + 6, 1000], [xb, G.depoli + 6, zb]], "#0B0B0F");
-      // poignée en laiton
-      const xp = xb + 34 * Math.cos(a), zp = zb - 34 * Math.sin(a);
-      poly([[xp, 1170, zp], [xp + 7 * Math.cos(a), 1170, zp - 7 * Math.sin(a)], [xp + 7 * Math.cos(a), 1340, zp - 7 * Math.sin(a)], [xp, 1340, zp]],
-           css(eclaire("#9A7A48", 0.25 + 0.25 * Lm.ens)));
+    // porte (17/12) : ouvrant vitré DANS le dormant, qui pivote vers l'intérieur sur ses paumelles (x 998) ; profilé fin,
+    // traverse haute, soubassement plein (au niveau de la bande sablée de la vitrine), poignée bâton sur deux supports
+    const a = anglePorte(t), XH = G.porte[1] - 12, LB = (G.porte[1] - G.porte[0]) - 24;
+    const PB = (u, Y) => [XH - u * Math.cos(a), Y, 1000 + u * Math.sin(a)];
+    const rectB = (u0, u1, y0, y1, col) => poly([PB(u0, y0), PB(u1, y0), PB(u1, y1), PB(u0, y1)], col);
+    if (1000 + LB * Math.sin(a) - C.z > 6) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);   // les polygones sont projetés en coordonnées écran (P inclut BK)
+      const k = 0.45 + 0.3 * Lm.ens, alu = css(eclaire("#2A2C32", k)), clair = css(eclaire("#5A5E66", k));
+      const y0 = G.haut + 14, y1 = G.bas - 8;
+      rectB(LB - 9, LB, y0, y1, alu); rectB(0, 9, y0, y1, alu);                 // montants
+      rectB(0, LB, y0, y0 + 10, alu);                                            // traverse haute
+      rectB(0, LB, 1400, y1, css(eclaire("#25272C", 0.4 + 0.3 * Lm.ens)));       // soubassement plein
+      rectB(9, LB - 9, 1400, 1401.5, `rgba(233,220,196,${(0.08 + 0.1 * Lm.ens).toFixed(3)})`);
+      rectB(LB - 1.5, LB, y0, y1, clair);                                        // arête éclairée côté serrure
+      const pm = css(eclaire("#8E9298", 0.3 + 0.4 * Lm.ens));
+      [y0 + 30, 1160, 1480].forEach(y => rectB(-4, 3, y, y + 22, pm));           // paumelles
+      // poignée bâton : barre verticale décollée de l'ouvrant (ombre portée sur le verre), deux supports
+      const ub = LB - 30, inox = css(eclaire("#A8ACB2", 0.3 + 0.45 * Lm.ens));
+      rectB(ub - 1, ub + 5, 1136, 1336, "rgba(0,0,0,0.35)");
+      rectB(LB - 22, ub, 1142, 1147, inox); rectB(LB - 22, ub, 1314, 1319, inox);
+      rectB(ub - 7, ub, 1130, 1330, inox);
     }
     // la clochette : support à ressort fixé en haut du cadre, côté intérieur, vue à travers le haut clair de la porte
     if (!GAR) plan(1006, () => {
@@ -1165,9 +1199,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       [o.vit, o.porte].forEach(([x0, x1]) => { const [a0, b0] = P(x0, o.haut, 1000), [a1, b1] = P(x1, o.bas, 1000); ctx.rect(a0, b0, a1 - a0, b1 - b0); });
       ctx.clip(); fn(); ctx.restore();
     };
-    parOuvertures(G, () => interieur(t, Lm)); if (C.z < 995) parOuvertures(L2, () => interieurLys(t));   // de l'intérieur de Garance, la voisine n'existe pas
-    if (C.z < 995) { rue(t, Lm); facades(t, Lm); }
-    menuiseries(t, Lm);
+    // 17/12 : chaque étape repart d'une transformation neutre (un état de dessin resté en place décalait les polygones
+    // dessinés ensuite : c'est ce qui faisait « flotter » l'ouvrant de la porte au résultat)
+    const neutre = () => ctx.setTransform(1, 0, 0, 1, 0, 0);
+    neutre(); parOuvertures(G, () => interieur(t, Lm)); neutre(); if (C.z < 995) parOuvertures(L2, () => interieurLys(t));   // de l'intérieur de Garance, la voisine n'existe pas
+    neutre(); if (C.z < 995) { rue(t, Lm); neutre(); facades(t, Lm); }
+    neutre();
+    menuiseries(t, Lm); neutre();
     if (C.z < 995 && PL && PL.rue) PL.rue(t, Lm);                     // module de métier : devant la façade (Z 940-990), devant ses vitres
     if (Lm.jour > 0) { ctx.fillStyle = `rgba(226,228,230,${0.20 * Lm.jour})`; ctx.fillRect(0, 0, W * BK, H * BK); }   // le matin : les noirs se lèvent
     if (C.z < 995) lampadaireDevant(t);
