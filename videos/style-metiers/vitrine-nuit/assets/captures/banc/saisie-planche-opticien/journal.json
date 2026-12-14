@@ -1,0 +1,245 @@
+[
+ {
+  "etalonnage_formulaire_entier": "saisie-20.png",
+  "psnr_db": 75.3,
+  "ecart_max": 5,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etalonnage_formulaire_entier": "saisie-pleine.png",
+  "psnr_db": 59.1,
+  "ecart_max": 5,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etalonnage_formulaire_entier": "saisie-note.png",
+  "psnr_db": 62.7,
+  "ecart_max": 5,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "prenom-M",
+  "bande": [
+   441,
+   489
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "prenom-Ma",
+  "bande": [
+   441,
+   489
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "prenom-Mar",
+  "bande": [
+   441,
+   489
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "prenom-Marc",
+  "bande": [
+   441,
+   489
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "pleine",
+  "bande": [
+   441,
+   489
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "presse",
+  "bande": [
+   441,
+   489
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "note-19h30",
+  "bande": [
+   751,
+   795
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "sans-exemple-00",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 99.0,
+  "ecart_max": 0,
+  "part_pixels_plus_16": 0.0
+ },
+ {
+  "etat": "sans-exemple-01",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-02",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-03",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-04",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-05",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-06",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-07",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-08",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-09",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-10",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-11",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-12",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-13",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "sans-exemple-14",
+  "bande": [
+   442,
+   489
+  ],
+  "etalonnage_psnr_db": 45.0,
+  "ecart_max": 33,
+  "part_pixels_plus_16": 0.00669
+ },
+ {
+  "etat": "envoye (banc entier)",
+  "haut_du_formulaire_contre_saisie-presse_psnr_db": 28.6,
+  "ecart_max": 217
+ }
+]
