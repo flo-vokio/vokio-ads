@@ -1,6 +1,6 @@
 # Le Tilleul (restaurant) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.87 s · 836 images · MD5 a3a4092788ff7f6ace93f7483e848979
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.87 s · 836 images · MD5 cf767822094eaad9058729a0f441d17a
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant-planche.png` · minutage prévu : `minutage-restaurant.md` · minutage exécuté : `films/restaurant/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -27,7 +27,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.5 · 0.1 | 0 | 24 · 0.1 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.3 · 0.1 | 0 | 24 · 0.1 | 0 | OK |
 | retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 25 · 0.0 | 0 | OK |
 | poussée à travers la vitrine | 1.30 s | 1.30 s | 18 | 9.3 · 2.6 | 16 | 5 · 1.5 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 0.8 · 0.1 | 0 | 0 · 0.1 | 0 | OK |
@@ -35,14 +35,14 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.1 · 0.0 | 0 | 15 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 13 | 2.9 · 1.3 | 0 | 1 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.2 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.3 · 0.0 | 0 | 36 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 7.9 · 4.9 | 12 | 9 · 1.6 | 0 | OK |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.2 · 0.0 | 0 | 36 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 7.8 · 4.9 | 12 | 9 · 1.6 | 0 | OK |
 | carte de fin | 2.50 s | 2.13 s | 1 | 0.1 · 0.0 | 0 | 1 · 0.0 | 0 | OK |
 
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.1 LUFS Peak: -1.2 dBFS  .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.1 LUFS  Peak: -1.2 dBFS .
 - Zones Reels/TikTok : `films/restaurant/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/restaurant/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
