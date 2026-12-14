@@ -1,6 +1,6 @@
 # Optique Lumen (opticien) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien.mp4` · 27.50 s · 825 images · MD5 464d0e4b9320ca8622dda2204587aa69
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien.mp4` · 27.50 s · 825 images · MD5 f6814154554abf1cefe7bc89f66583e1
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien-planche.png` · minutage prévu : `minutage-opticien.md` · minutage exécuté : `films/opticien/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -13,7 +13,7 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien-planch
 | phrase 3 (2 lignes) | 7.33 | 9.53 | 2.20 s | ≤ 2,4 s | OK |
 | phrase 4 (2 lignes) | 10.23 | 11.87 | 1.63 s | 1.6 s | OK |
 | C’est noté (ligne verte) | 12.60 | 13.83 | 1.23 s | 1.2 s | OK |
-| phrase 5 (2 lignes) | 15.47 | 17.90 | 2.43 s |  | OK |
+| phrase 5 (2 lignes) | 15.47 | 17.87 | 2.40 s |  | OK |
 | résultat : chiffre final + en 2 mois. | 21.93 | 23.60 | 1.67 s | 1.6 s | OK |
 | fin : wordmark, Réputation, prix, adresse | 24.80 | 27.50 | 2.70 s | 2.5 s | OK |
 
@@ -27,12 +27,12 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 106 | 0.3 · 0.0 | 0 | 15 · 0.0 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.0 | 0 | 17 · 0.0 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 24 | 9.2 · 3.1 | 17 | 0 · 1.2 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 96 | 0.2 · 0.0 | 0 | 22 · 0.1 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.4 · 0.1 | 0 | 17 · 0.0 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 24 | 9.2 · 3.2 | 17 | 0 · 1.2 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 1.2 · 0.1 | 0 | 3 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
-| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 2.1 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
+| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 2.2 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 20 | 3.2 · 3.0 | 0 | 1 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.3 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
 | descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.8 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
@@ -42,7 +42,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS Peak: -1.5 dBFS  .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.5 dBFS .
 - Zones Reels/TikTok : `films/opticien/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/opticien/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
@@ -54,7 +54,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 4,9 », « 4,7 » ; « 5,0 »/« 4,8 » d'un bloc, « 64 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Marc ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
 6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.13 s.
-7. Faits : 4,9 / 38 avis ; L’opticien d’en face 4,7 / 279 avis ; SMS mot pour mot (« Bonjour Marc, merci pour votre visite. Votre avis compte beaucoup pour Optique Lumen : https://vokio.fr/a/w2Jy5 ») ; envoi à 19:50 (saisie 2 h avant, avant 20 h) ; compteur 38 → 64, note 4,9 → 4,9 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
+7. Faits : 4,9 / 38 avis ; L’opticien d’à côté 4,7 / 279 avis ; SMS mot pour mot (« Bonjour Marc, merci pour votre visite. Votre avis compte beaucoup pour Optique Lumen : https://vokio.fr/a/w2Jy5 ») ; envoi à 19:50 (saisie 2 h avant, avant 20 h) ; compteur 38 → 64, note 4,9 → 4,9 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/opticien/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
 ## Auto-audit (BRIEF-METIERS-2)
