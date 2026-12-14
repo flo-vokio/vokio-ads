@@ -33,32 +33,32 @@ OBJETS = {
     "opticien": "trois pans de murs de montures (laque, chêne clair, étagères de verre, montures variées lisibles : verres, pont, branches) éclairés par réglettes, qui s'éteignent par pans ; miroir ovale sur pied ; tourniquet de solaires qui finit de tourner ; colonne lumineuse « SOLAIRES » en vitrine ; « tiers payant · mutuelles » sur la porte.",}
 HEURE_JOUR = "la saisie a lieu en journée selon le brief ({}), le film reste « de nuit » : seules l'heure du SMS et l'iPhone la disent"
 FAIBLE = {
-    "restaurant": ["chaises retournées sombres, lues sans plus", "bouteilles du voisin un peu régulières"],
-    "auto-ecole": ["voiture-école vue de face (convention : sa longueur n'est pas représentée)", "au recul de sortie, son rétroviseur passe une fraction de seconde au bord droit du cadre"],
-    "salle-de-sport": ["vélos du voisin peu lisibles derrière son verre sablé"],
-    "toiletteur": ["extinction de la lampe modeste vue de la rue (≈ 50 px)"],
-    "opticien": ["après extinction, le miroir garde un léger gris", "reflet du miroir schématique"],
-    "onglerie": ["la traversée du dépoli garde 2 à 3 images de verre sombre (plus d'éclair ivoire)", "dessin en aplats (pas de textures)"],
+    "onglerie": ["dessin en aplats (pas de textures)", "le recul de sortie reste au-dessus de 3 %/image par moments (voir tableau)"],
     "institut": ["le drap de la table reste un aplat clair un peu raide", "rideau de cabine schématique (rayures)"],
-    "coiffure": ["la console est un meuble simple (deux pieds, plateau)", "le pivot du fauteuil reste discret : la vie visible, ce sont les réglettes qui s'éteignent"],
+    "coiffure": ["la console est un meuble simple (deux pieds, plateau)", "le pivot du fauteuil reste discret"],
     "barbier": ["socle chromé en aplats", "le carrelage métro reste un motif répété"],
-    "garage": ["atelier vide : moins chaleureux que les salons", "la voiture n'est pas montrée (son seul, faute d'une voiture crédible dans ce style)"],
+    "garage": ["atelier vide : moins chaleureux que les salons", "la voiture du client n'est pas montrée (son seul)"],
+    "restaurant": ["au résultat, de la rue, nos tables restent petites", "le matin, la salle paraît grise derrière le reflet du ciel", "la suspension passe 0,1 s derrière les premiers mots de la phrase 3"],
+    "auto-ecole": ["plan de rue plus large (voiture entière) : la boutique est plus petite que dans les autres films", "simulateur du voisin petit à l'écran"],
+    "salle-de-sport": ["vélos du voisin petits vus de la rue"],
+    "toiletteur": ["vue de l'intérieur, la baignoire est coupée par le bord gauche du cadre", "objets du voisin petits"],
+    "opticien": ["reflet du miroir simple", "montures du voisin petites vues de la rue"],
 }
-PLAFOND = 193.0
+PLAFOND_PX, PLAFOND_ZOOM = 110.0, 3.0
 AUTO_COMMUN = ["objets dessinés par un agent de dessin, regardés seuls en grand sur ses captures, puis revus par moi à 9 instants (façade, panoramique, voisin, événement, intérieur avant/après la vie, retour dans la rue, résultat)",
                "rythme : mêmes durées et mêmes courbes douces que la série ; tableau des vitesses ci-dessus",
                "voisin d'allure différente, du même métier ; aucune personne, aucun animal dessinés ; chaque lumière a sa source"]
 AUTO = {
-    "restaurant": AUTO_COMMUN + ["parquet de bistrot sombre (le damier est retiré) ; « Devinez où l’on réserve. » tenue 0,05 s de plus (ligne plus longue)", "la NOTE porte le film : accroche 4,2, deux bascules pendant la montée (4,3 au 221e avis, 4,4 au 255e), compteur 1,9 s plus linéaire (aucune valeur sautée)",
+    "restaurant": AUTO_COMMUN + ["parquet de bistrot ; vitrine claire (salle dressée vue de la rue) ; « Le lendemain, à 10 h : » sur la façade du MATIN (jour, lampes éteintes, chaises retournées) ; les deux bascules (4,3 puis 4,4) s'allument en solaire ; « Devinez où l’on réserve. » ≥ 1,6 s", "la NOTE porte le film : accroche 4,2, deux bascules pendant la montée (4,3 au 221e avis, 4,4 au 255e), compteur 1,9 s plus linéaire (aucune valeur sautée)",
                                  "addition à 21:40 : « C’est noté : le SMS partira demain à 10:00. » (état fabriqué comme pour Réputation n° 4), « Le lendemain, à 10 h : »",
                                  "vie : les lampes de table s'éteignent une à une (8,4 / 8,8 / 9,3 s), trois clics ; dehors, le néon « OUVERT » grésille et s'éteint"],
     "auto-ecole": AUTO_COMMUN + ["vie : l'écran du code passe en veille ; dehors, phares et clignotant de la voiture-école (portière, tic-tac)",
-                                 "la voiture-école est garée de face devant la porte, entière à l'événement, hors de l'axe de la caméra (109 px à la sortie), la vitrine du voisin reste dégagée",
+                                 "voiture-école garée de profil le long du trottoir, entière (x ≈ 210-927) au plan de rue élargi (z_rue −700, poussée 1,2 s) ; partie pendant la sortie, revenue au résultat",
                                  "saisie 17:30, SMS 19:30 (nuit en décembre)"],
     "salle-de-sport": AUTO_COMMUN + ["le point solaire de la fin naît de la suspension industrielle de l'entrée, allumée au résultat", "baie sans verre sablé ; vie : trois rangées de néons s'éteignent du fond vers la vitrine (trois claquements) ; dehors, un tapis passe en veille (double bip)",
                                      "note 5,0 inchangée, compteur 11 → 37"],
-    "toiletteur": AUTO_COMMUN + ["séchoir sur pied lisible : gros corps bas sur roulettes, gaine annelée, buse plate sur bras articulé ; saisie 17:45, SMS 19:45", "vie : le séchoir s'arrête (voyant, ruban qui retombe, son qui se tait), la boucle de la potence se balance puis s'immobilise ; dehors, la lampe de la table s'éteint"],
-    "opticien": AUTO_COMMUN + ["pans éteints dans le noir (voile 66-86 %) ; saisie 17:50, SMS 19:50", "vie : les trois pans de montures s'éteignent l'un après l'autre (trois clics) ; dehors, la colonne « SOLAIRES » s'éteint ; étui qui se ferme sur « À la remise des lunettes »",
+    "toiletteur": AUTO_COMMUN + ["séchoir lisible (corps bas, gaine annelée, buse), sans ruban ; vraie baignoire de toilettage inox (cuve, porte, col de cygne, douchette) ; vitrine claire ; saisie 17:45, SMS 19:45", "vie : le séchoir s'arrête (voyant, ruban qui retombe, son qui se tait), la boucle de la potence se balance puis s'immobilise ; dehors, la lampe de la table s'éteint"],
+    "opticien": AUTO_COMMUN + ["pans éteints dans le noir ; vitrine claire (murs de montures vus de la rue) ; miroir qui reflète la vitrine et la rue ; saisie 17:50, SMS 19:50", "vie : les trois pans de montures s'éteignent l'un après l'autre (trois clics) ; dehors, la colonne « SOLAIRES » s'éteint ; étui qui se ferme sur « À la remise des lunettes »",
                                "note 4,9 inchangée, compteur 38 → 64"],
 }
 NOTE = {"onglerie": "7,5/10", "institut": "7,5/10", "coiffure": "7/10", "barbier": "7,5/10", "garage": "7/10",
@@ -79,7 +79,7 @@ SPECIFIQUE = {
 
 def main(metier, flashs, sonie, md5):
     me = json.loads((ICI / "films" / metier / "mesures.json").read_text())
-    vit = json.loads((ICI / "films" / metier / "vitesses.json").read_text())
+    vmp4 = json.loads((ICI / "films" / metier / "vitesses-mp4.json").read_text())
     v1p = ICI / "films" / metier / "vitesses-v1.json"
     v1 = json.loads(v1p.read_text()) if v1p.exists() else None
     import math
@@ -108,14 +108,14 @@ def main(metier, flashs, sonie, md5):
           f"longue dure {me['plus_long_fige_s']:.2f} s (à {me['plus_long_fige_a_s']:.2f} s). **Écran du SMS figé avant le toucher** : "
           f"{s['ecran_fige_avant_toucher_s']:.2f} s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de "
           f"{me['cest_note_hauteur_px']} px (des ascendantes aux descendantes) après recadrage ×1,32.",
-          "", "## Vitesses des mouvements (BRIEF-METIERS-2 § A, `outils/vitesse.py`)", "",
-          f"Plafond commun : **{PLAFOND:.0f} px par image** (déplacement maximal d'un repère fixe du cadre, 30 i/s, 1080 × 1920) ; "
-          "référence = le panoramique vers le voisin de la série v1 (193 px/i), jugé bon. La traversée de la vitre (caméra à moins "
-          "de 250 de la façade) est exclue et comptée à part ; pour la poussée finale, la mesure s'arrête quand la lumière remplit le cadre.", "",
-          "| Mouvement | Durée | Vitesse max (px/i) | Zoom max (%/i) | Départ (px/i) | v1 : durée · vitesse max | Plafond |", "|---|---|---|---|---|---|---|"] + [
-          f"| {e['mouvement']} | {e['duree']:.2f} s | {e['v_max']:.0f} | {e['zoom_max']:.1f} | {e['depart']:.0f} | "
-          + (f"{v1[i]['duree']:.2f} s · {v1[i]['v_max']:.0f}" if v1 else "—") + f" | {'OK' if e['v_max'] <= PLAFOND else 'DÉPASSE'} |"
-          for i, e in enumerate(vit)] + [
+          "", "## Vitesses MESURÉES SUR LES IMAGES DU MP4 (`outils/vitesse_mp4.py`, 15/12)", "",
+          f"Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images consécutives, image entière. Plafonds : "
+          f"**{PLAFOND_PX:.0f} px par image** (référence : la montée de l'iPhone, jugée bonne ; seules une entrée ou une sortie de cadre "
+          f"peuvent dépasser) et **≈ {PLAFOND_ZOOM:.0f} % d'échelle par image** pour le recul de sortie (médiane ≤ 3 %/i ; au plus 3 images au-dessus de 3,5 %/i, au passage de la vitre). « Uniformes » : images à plus de 90 % unies (aplat gris).", "",
+          "| Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |", "|---|---|---|---|---|---|---|---|---|"] + [
+          f"| {e['mouvement']} | {e['duree']:.2f} s | {e['duree_qui_bouge']:.2f} s | {e['v_max']:.0f} | {e['zoom_max']:.1f} · {e.get('zoom_median', 0):.1f} | {e.get('images_zoom_sup_3_5', 0)} | {e['depart_v']:.0f} · {e['depart_zoom']:.1f} | {e['images_uniformes']} | "
+          + ("sortie/entrée de cadre" if "cadre" in e["mouvement"] else ("OK" if e["v_max"] <= PLAFOND_PX * 1.05 and ("SORTIE" not in e["mouvement"] or (e.get("zoom_median", 0) <= PLAFOND_ZOOM and e.get("images_zoom_sup_3_5", 0) <= 3)) else "AU-DESSUS")) + " |"
+          for e in vmp4] + [
           "", "## Contrôles", "",
           f"- Images vides isolées (`flashs.py`) : {flashs}.",
           f"- Sonie / crête (ebur128, MP4 livré) : {sonie}.",

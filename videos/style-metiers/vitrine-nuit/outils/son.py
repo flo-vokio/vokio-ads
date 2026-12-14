@@ -276,7 +276,7 @@ def instants_compteur(R):
 # instants des nouveaux métiers (retour.evt = e, interieur.vie = vi ; s = minutage de la sortie) ; à régler sur les dessins
 EVT_NOUVEAUX = {
     # le néon « OUVERT » grésille et s'éteint (5,92-6,07) ; couverts rangés juste avant, au loin
-    "restaurant": lambda poser, e, m: (poser(couverts(), e - 0.3, "metier", plus=-4), poser(inter() * 0.5, e, "inter", plus=-6),
+    "restaurant": lambda poser, e, m: (poser(inter() * 0.5, e, "inter", plus=-6),
                                        poser(inter(), e + 0.12, "inter", plus=-2)),
     # portière, puis les feux et le clignotant de la voiture-école garée devant (1,6 Hz), étouffé une fois dedans
     "auto-ecole": lambda poser, e, m: (poser(portiere(), e - 0.37, "loquet", pan=0.4), poser(clignotant(3, 0.625), e, "metier", pan=0.4, plus=-4)),
@@ -296,7 +296,7 @@ VIE_NOUVEAUX = {
     "salle-de-sport": lambda poser, vi, m: [poser(inter(), vi + 0.32 * k, "inter", pan=0.2 * (k - 1), plus=-1) for k in range(3)],
     "toiletteur": lambda poser, vi, m: poser(medaille(), m["sortie"]["porte"] + 0.1, "vie", pan=0.3, plus=-4),
     "opticien": lambda poser, vi, m: ([poser(inter(), vi + 0.35 * k, "inter", pan=0.2 * (k - 1), plus=-1) for k in range(3)],
-                                      poser(etui(), m["comptoir"]["legende"], "metier", plus=-3)),
+                                      ),   # 15/12 : plus de bruit d'étui (aucun étui à l'écran)
 }
 
 
@@ -362,10 +362,7 @@ def fabriquer():
         poser(touche, c["prenom"] + c["pas_prenom"] * n, "touche", pan=0.12 if n % 2 else -0.12)
     poser(clic, c["presse"], "clic")
     # la sortie : la clochette (elle sonne quand la porte bouge), le pêne, la boutique ferme
-    if MET != "garage":
-        poser(clochette(), s["clochette"], "clochette", pan=0.35)
-        poser(clochette()[: int(0.6 * SR)] * 0.5, s["loquet"] + 0.01, "clochette", pan=0.35, plus=-7)
-    poser(loquet(), s["loquet"], "loquet", pan=0.35)
+    # 15/12 : la caméra sort par le verre clair de la vitrine, la porte n'est pas à l'image : plus de clochette ni de pêne
     if MET == "garage":
         poser(moteur_voiture(), s["recul"] + 0.25, "moteur", pan=0.3)   # la voiture du client démarre et s'éloigne
         poser(rideau(), s["rideau"], "rideau")                           # le rideau métallique descend (visible, avant l'iPhone)

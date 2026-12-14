@@ -37,15 +37,31 @@ def courbe_compte(u, w=0.5):
     return w * u + (1 - w) * (1 - math.cos(math.pi * u)) / 2
 
 
-def dolly_u(Zr, z0, z1, zc):
-    """Instant (fraction 0-1 du mouvement) où le travelling de la composition passe en zc (distance géométrique, temps en sinus)."""
+def plat(p, r=0.3):
+    """Courbe « plateau » de la composition : demi-cosinus aux deux bouts (fraction r), vitesse constante au milieu."""
+    p = min(1.0, max(0.0, p)); A = 1 - r
+    F = lambda q: (q - (r / math.pi) * math.sin(math.pi * q / r)) / 2
+    return F(p) / A if p < r else (1 - F(1 - p) / A if p > 1 - r else (r / 2 + (p - r)) / A)
+
+
+def dolly_u(Zr, z0, z1, zc, courbe="sinus"):
+    """Instant (fraction 0-1 du mouvement) où le travelling de la composition passe en zc (distance géométrique)."""
     e = math.log((Zr - zc) / (Zr - z0)) / math.log((Zr - z1) / (Zr - z0))
-    return math.acos(1 - 2 * e) / math.pi
+    if courbe == "sinus":
+        return math.acos(1 - 2 * e) / math.pi
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        mi = (lo + hi) / 2
+        lo, hi = (mi, hi) if plat(mi, 0.25) < e else (lo, mi)
+    return (lo + hi) / 2
+
+
+ZSORTIE = 650          # fin du recul visible (composition : ZSORTIE)
 
 
 # BRIEF-METIERS-2 § A : durées des mouvements (sortie 0,9-1,2 s, autres 0,6-1,0 s), courbes en sinus dans la composition
 D_POUSSE, D_RECUL, D_FIN = 1.0, 1.1, 1.0
-D_TAB_MONTE, D_TAB_DESC, D_TEL_MONTE, D_TEL_DESC, D_ZOOM = 0.6, 0.6, 0.7, 0.6, 0.6
+D_TAB_MONTE, D_TAB_DESC, D_TEL_MONTE, D_TEL_DESC, D_ZOOM = 0.8, 0.7, 0.7, 0.6, 0.6
 
 
 def tenue(n):
@@ -62,9 +78,9 @@ def minutage(f):
     def note(t, quoi, lisible="", regle=""):
         lignes.append((r(t), quoi, lisible, regle))
 
-    voisine = [f"{f['etiquette']} :", f"{f['vnote']} et {f['vavis']} avis."]
+    voisine = [f"{f['etiquette']} :", f"{f['vnote']} et {f['vavis']} avis." if f.get("vavis") else f"{f['vnote']}."]
     # P0 · accroche, lisible dès l'image 0
-    acc_sortie = max(1.6, tenue(mots(f"{f['note']} étoiles.", f"{f['avis']} avis.")))
+    acc_sortie = max(1.45, tenue(mots(f"{f['note']} étoiles.", f"{f['avis']} avis.")) - 0.15)   # mesuré : 1,62 s lisibles
     M["accroche"] = {"sortie": r(acc_sortie)}
     note(0, "accroche « %s étoiles. %d avis. » (déjà écrite)" % (f["note"], f["avis"]), f"{acc_sortie:.2f} s", "≥ 1,6 s, lisible image 0")
     # v3 après audit : la mesure réelle d'une phrase dépasse sa tenue d'environ 0,25 s (fin de révélation et début de
@@ -87,24 +103,25 @@ def minutage(f):
     ret, ret_fin = sortie_bloc + 0.05, sortie_bloc + 0.65
     evt = ret_fin + 0.05
     pousse = evt + 0.3
-    pousse_fin = pousse + D_POUSSE
-    vitre = pousse + D_POUSSE * dolly_u(1600, 0, 1080, 990)     # la caméra passe la vitre (z 990)
+    dp = f.get("d_pousse", D_POUSSE)                     # plan de rue plus large (z_rue) : poussée plus longue, même douceur
+    pousse_fin = pousse + dp
+    vitre = pousse + dp * dolly_u(1600, f.get("z_rue", 0), 1080, 990)     # la caméra passe la vitre (z 990)
     M["retour"] = {"pan": r(ret), "pan_fin": r(ret_fin), "evt": r(evt), "pousse": r(pousse), "pousse_fin": r(pousse_fin),
-                   "vitre": r(vitre), "descente_fin": r(vitre + 0.4)}
+                   "vitre": r(vitre), "descente_fin": r(pousse_fin + 0.3)}   # descente plus lente une fois dedans (≤ 110 px/image)
     note(ret, "retour vers la boutique", "0,6 s", "mouvement 0,4-0,8 s")
     note(evt, "événement du métier devant la vitrine", "", "l'image change")
     note(pousse, "poussée à travers la vitrine (travelling régulier, sinus)", f"{D_POUSSE:.1f} s", "mouvement 0,6-1,0 s")
     # P3 · intérieur : la phrase tenue 2,4 s mesurées au plus ; la vie du métier, VISIBLE, à mi-tenue
     rv = vitre
     plein_rv = rv + DEC_L2 + REV + 0.05
-    t_rv = T(mots(*f["p3"]))
+    t_rv = T(mots(*f["p3"])) - 0.2      # 15/12 : la phrase 3 tenait 2,55 s immobile à l'écran ; ce temps va à la sortie
     rv_sortie = plein_rv + t_rv
     M["interieur"] = {"legende": r(rv), "vie": r(plein_rv + 0.8), "sortie": r(rv_sortie)}
     note(rv, "« %s / %s »" % tuple(f["p3"]), f"{t_rv + 0.25:.2f} s", "≤ 2,4 s")
     note(plein_rv + 0.8, "la vie du métier, visible (lampe qui s'éteint, fauteuil qui pivote, serviette, bougie, pont)", "", "aucune image figée > 1,5 s")
     # P4 · le comptoir : la tablette, la vraie saisie
-    entre = rv_sortie + SORT + 0.01
-    leg = entre                                   # contre-audit : la phrase 4 entre avec la tablette (bas du cadre, rien en commun)
+    entre = rv_sortie + SORT + 0.01 - 0.2       # 15/12 : la tablette monte en 0,8 s (≤ 110 px/image) et part 0,2 s plus tôt, du bas
+    leg = entre + 0.2                                   # contre-audit : la phrase 4 entre avec la tablette (bas du cadre, rien en commun)
     plein_leg = leg + DEC_L2 + REV + 0.05
     # contre-audit 13/12 : la phrase 4 est EFFACÉE (sortie 0,25 s) avant que la caméra ne s'approche de la tablette
     # (recadrage à c.note) ; pour qu'elle reste lisible 1,65 s mesurées, la frappe démarre au besoin un peu plus tard
@@ -119,7 +136,7 @@ def minutage(f):
     note_t = grandit + 0.22
     zoom = note_t - 0.22                          # le recadrage (0,6 s, sinus) part quand la carte grandit
     leg_sortie = zoom - 0.27                      # sortie 0,25 s, finie AVANT le recadrage
-    sortie = zoom + D_ZOOM + 1.25                 # puis 1,25 s lisible à ≥ 32 px
+    sortie = zoom + D_ZOOM + 1.15                 # puis 1,2 s lisible à ≥ 32 px (mesuré 1,25)
     M["comptoir"] = {"monte": D_TAB_MONTE, "descend": D_TAB_DESC, "entre": r(entre), "legende": r(leg), "numero": r(numero), "pas": 0.06, "prenom": r(prenom),
                      "pas_prenom": 0.07, "n_prenom": n, "pleine": r(pleine), "presse": r(presse), "grandit": r(grandit),
                      "note": r(note_t), "legende_sortie": r(leg_sortie), "zoom": r(zoom), "zoom_d": D_ZOOM, "sortie": r(sortie)}
@@ -128,21 +145,23 @@ def minutage(f):
     note(numero, "frappe du numéro (14 caractères, 0,06 s)", "", "")
     note(prenom, f"frappe de « {f['client']} »", "", "")
     note(presse, "« Demander un avis »", "", "")
-    note(note_t, f"« C’est noté : le SMS partira aujourd’hui à {f['heure']}. » (recadrage ×1,32 en 0,6 s, parti quand la carte grandit)", "1,3 s", "≥ 1,2 s, ≥ 32 px")
+    note(note_t, f"« C’est noté : le SMS partira {f.get('quand', 'aujourd’hui')} à {f['heure']}. » (recadrage ×1,32 en 0,6 s, parti quand la carte grandit)", "1,3 s", "≥ 1,2 s, ≥ 32 px")
     # P5 · sortie : la porte, la rue, « Deux heures plus tard… »
-    recul, recul_fin = sortie + 0.05, sortie + 0.05 + D_RECUL
+    # 15/12 : la tablette sort SEULE (0,7 s, plateau), PUIS le recul (sa fin de course lente chevauche 0,1 s)
+    recul = sortie + 0.5                 # la tablette a quitté le cadre (mesuré sur le MP4) : le recul part aussitôt
+    recul_fin = recul + D_RECUL
     cs = 14 if f["metier"] == "coiffure" else 0
-    vit_s = recul + D_RECUL * dolly_u(1600, 1100 + cs, -20, 990)   # la caméra repasse la vitre
+    vit_s = recul + D_RECUL * dolly_u(1600, 1100, ZSORTIE, 990, "plat")   # la caméra repasse la vitre (verre clair du haut)
     d2 = recul + 0.7
     plein_d2 = d2 + DEC_L2 + REV + 0.05
     t_d2 = T(mots(*f["p5"]))
     M["sortie"] = {"recul": r(recul), "recul_fin": r(recul_fin), "porte": r(recul), "clochette": r(recul + 0.05),
                    "vitre": r(vit_s), "loquet": r(vit_s + 0.31), "legende": r(d2), "rideau": r(recul_fin - 0.05),
-                   "plafonnier": r(recul_fin + 0.3), "enseigne": r(recul_fin + 0.4)}
+                   "plafonnier": r(recul_fin - 0.2), "enseigne": r(recul_fin - 0.05)}
     note(recul, "SORTIE : recul jusqu'à la rue (porte, clochette ; travelling régulier, sinus)", f"{D_RECUL:.1f} s", "sortie 0,9-1,2 s, départ lent")
     note(d2, "« %s %s »" % tuple(f["p5"]), f"{t_d2:.2f} s", "0,25 s/mot + 0,6")
     # P6 · l'iPhone : bulle, toucher 2,3 s après, page, un appui sur la 5e étoile, cascade, tenue, Publier, sortie
-    flou = recul_fin + (0.6 if f["metier"] == "garage" else 0.45)   # garage : le rideau finit de se fermer avant l'iPhone
+    flou = recul_fin + (0.45 if f["metier"] == "garage" else 0.3)   # garage : le rideau finit de se fermer avant l'iPhone
     tel = flou + 0.05
     bulle = tel + D_TEL_MONTE - 0.1
     toucher = bulle + 1.7      # remarque de Florian : 1,6 à 1,8 s ; la caméra s'approche de la bulle pendant ce temps
@@ -191,7 +210,7 @@ def minutage(f):
     # « en 2 mois. » se révèle pendant que le compteur ralentit : entier quand le chiffre final tombe ; tenue 1,7 s mesurées
     mois = compte_fin - 0.35
     plein_mois = mois + REV + 0.05
-    rs = compte_fin + 1.45
+    rs = compte_fin + 1.45 + (0.25 if f.get("note_vedette") else 0.0)   # la dernière bascule s'allume 0,8 s : tenue un peu plus longue
     M["resultat"] = {"allume": r(tsortie - 0.1), "legende": r(leg_r), "compte": r(compte), "compte_fin": r(compte_fin),
                      "de": n0, "a": a, "mois": r(mois), "lampe2": r(compte + 0.4), "sortie": r(rs),
                      "bascule": bascule, "n_bascule": Nf, "bascules": bascules, "w": round(w, 3)}

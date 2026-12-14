@@ -15,6 +15,7 @@ python3 outils/son.py $M --livrer /dev/shm/vn-$M-muet.mp4 $OUT/$M.mp4
 F=$OUT/$M.mp4
 SO=$(ffmpeg -hide_banner -nostats -i $F -af ebur128=peak=true -f null - 2>&1 | grep -E "^\s+(I|Peak):" | tr -s ' ' | tr '\n' ' '); echo "$SO"
 systemd-run --scope -q -p MemoryMax=2G -- python3 outils/mesure.py $M $F
+systemd-run --scope -q -p MemoryMax=2G -- python3 outils/vitesse_mp4.py $M $F --json films/$M/vitesses-mp4.json   # 15/12 : mesuré sur les images
 systemd-run --scope -q -p MemoryMax=2G -- python3 outils/transitions.py $F films/$M/images/transitions.png $M > /dev/null
 T=$(python3 -c "
 import json;s=open('films/$M/minutage.js').read();M=json.loads(s[s.index('/*JSON*/')+8:s.index('/*FIN*/')])

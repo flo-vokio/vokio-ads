@@ -29,7 +29,7 @@
     const R = Lm.rangs || [1, 1, 1, 1];
     let s = 0, w = 0;
     RANGS.forEach((Zk, k) => { const p = Math.exp(-Math.pow((Z - Zk) / 240, 2)) + 0.12; s += p * R[k]; w += p; });
-    return 0.04 + 0.86 * s / w;
+    return 0.10 + 0.80 * s / w;   // 0,10 : la veilleuse du bloc de secours, toujours là
   }
   // un tube fluorescent qui démarre (starter) : deux éclats, puis allumé ; 0 avant t0
   function demarre(t, t0, k) {
@@ -173,6 +173,34 @@
     }));
   }
 
+  // un vélo de biking de profil, tourné vers la gauche : piètement, volant d'inertie chromé dans son carter, cadre,
+  // tige de selle, selle, potence et cintre ; k = lumière reçue (froide)
+  function velo(x, y, k) {
+    const ctx = V.ctx, css = V.css, eclaire = V.eclaire, rr = V.rr;
+    const noir = css(eclaire("#16181D", 0.4 + 0.5 * k)), bord = `rgba(200,220,255,${0.10 + 0.25 * k})`;
+    ctx.lineCap = "round"; ctx.strokeStyle = noir;
+    ctx.fillStyle = noir; rr(x - 150, y - 12, 90, 12, 4); ctx.fill(); rr(x + 70, y - 12, 90, 12, 4); ctx.fill();   // pieds
+    ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x - 105, y - 12); ctx.lineTo(x + 115, y - 12); ctx.stroke();   // longeron
+    ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(x + 100, y - 14); ctx.lineTo(x + 50, y - 170); ctx.lineTo(x - 70, y - 215); ctx.stroke();   // cadre
+    // volant d'inertie sous son carter noir : seuls la jante chromée (en bas, à l'avant) et le moyeu brillent
+    ctx.fillStyle = noir; ctx.beginPath(); ctx.arc(x - 85, y - 105, 80, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = css(eclaire("#9AA3B0", 0.3 + 0.6 * k)); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x - 85, y - 105, 76, Math.PI * 0.55, Math.PI * 1.05); ctx.stroke();
+    ctx.strokeStyle = bord; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x - 85, y - 105, 80, Math.PI * 1.15, Math.PI * 1.7); ctx.stroke();
+    ctx.fillStyle = css(eclaire("#7A828E", 0.4 + 0.5 * k)); ctx.beginPath(); ctx.arc(x - 85, y - 105, 14, 0, Math.PI * 2); ctx.fill();
+    // pédalier
+    ctx.fillStyle = noir; ctx.beginPath(); ctx.arc(x + 5, y - 120, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = noir; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x + 5, y - 120); ctx.lineTo(x + 35, y - 70); ctx.stroke();
+    rr(x + 22, y - 74, 34, 9, 3); ctx.fill();
+    // tige de selle et selle
+    ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x + 62, y - 160); ctx.lineTo(x + 48, y - 285); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + 10, y - 296); ctx.quadraticCurveTo(x + 50, y - 306, x + 92, y - 296); ctx.lineTo(x + 88, y - 284); ctx.quadraticCurveTo(x + 48, y - 290, x + 12, y - 284); ctx.closePath(); ctx.fill();
+    // potence et cintre (cornes de vache)
+    ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x - 62, y - 212); ctx.lineTo(x - 78, y - 318); ctx.stroke();
+    ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - 62, y - 322); ctx.lineTo(x - 128, y - 322); ctx.quadraticCurveTo(x - 150, y - 320, x - 148, y - 298); ctx.stroke();
+    // lumière de bord sur le dessus (anneaux LED au-dessus)
+    ctx.fillStyle = bord; ctx.fillRect(x + 16, y - 302, 70, 2); ctx.fillRect(x - 130, y - 328, 66, 2); ctx.fillRect(x - 160, y - 18, 300, 2);
+  }
+
   // ---------- le voisin : Club Pégase, un studio de biking (sombre, froid) ----------
   const LED_V = [190, 214, 255];
   function voisinBiking() {
@@ -194,22 +222,17 @@
       halo(1710, 1015, 260, [120, 160, 230], 0.22, 0.6, 0.7);
       halo(1640, 1110, 560, LED_V, 0.10, 0.8, 0.45);   // le bandeau lave le bas du mur : les vélos s'y découpent
     });
-    // vélos de biking sur gradins : selles, guidons, carters découpés sur le mur éclairé
-    [[1560, 1180], [1420, 1235]].forEach(([Z, Ysol], r) => plan(Z, () => {
-      ctx.fillStyle = css(eclaire("#121318", 0.8)); ctx.fillRect(1100, Ysol, 1300, 400);
-      ctx.fillStyle = "rgba(190,214,255,0.10)"; ctx.fillRect(1100, Ysol, 1300, 2);
-      for (let i = 0; i < 5; i++) {
-        const x = 1290 + i * 170 + r * 70, y = Ysol;
-        ctx.strokeStyle = "#08090B"; ctx.lineCap = "round";
-        ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(x - 6, y - 96); ctx.stroke();               // tige de selle
-        ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x + 4, y - 40); ctx.lineTo(x + 62, y - 70); ctx.stroke();          // cadre
-        ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x + 62, y - 70); ctx.lineTo(x + 68, y - 112); ctx.stroke();        // potence
-        ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x + 58, y - 114); ctx.lineTo(x + 92, y - 114); ctx.quadraticCurveTo(x + 104, y - 112, x + 100, y - 98); ctx.stroke();   // cintre
-        ctx.fillStyle = "#08090B"; ctx.beginPath(); ctx.moveTo(x - 30, y - 104); ctx.quadraticCurveTo(x - 6, y - 110, x + 14, y - 102); ctx.lineTo(x + 12, y - 96); ctx.quadraticCurveTo(x - 10, y - 98, x - 30, y - 98); ctx.closePath(); ctx.fill();   // selle
-        ctx.beginPath(); ctx.ellipse(x + 70, y - 18, 40, 30, 0, Math.PI, 2 * Math.PI); ctx.fill();                       // carter du volant
-        ctx.fillStyle = "rgba(190,214,255,0.18)"; ctx.fillRect(x - 26, y - 107, 36, 1.5); ctx.fillRect(x + 60, y - 117, 32, 1.5);
-      }
-    }));
+    // sol du studio (béton ciré sombre, reflet froid), gradin, deux rangées de vélos de biking entiers, de profil
+    V.poly([[1180, 1540, 1000], [2260, 1540, 1000], [2260, 1540, 1700], [1180, 1540, 1700]], css(eclaire("#16181D", 0.7)));
+    { const [x, y, s] = P(1640, 1540, 1350); halo(x, y, 700 * s, LED_V, 0.08, 0.7, 0.2); }
+    V.poly([[1180, 1470, 1450], [2260, 1470, 1450], [2260, 1470, 1700], [1180, 1470, 1700]], css(eclaire("#1C1F26", 0.7)));
+    [1350, 1640, 1930].forEach(x => plan(1560, () => velo(x, 1470, 0.55)));
+    plan(1450, () => {
+      ctx.fillStyle = css(eclaire("#121419", 0.75)); ctx.fillRect(1100, 1470, 1300, 70);
+      ctx.fillStyle = "rgba(190,214,255,0.22)"; ctx.fillRect(1100, 1470, 1300, 2);           // nez de marche (lumière de bord)
+      ctx.fillStyle = "rgba(150,200,255,0.55)"; ctx.fillRect(1100, 1534, 1300, 2);            // ruban LED au pied du gradin
+    });
+    [1260, 1530, 1800].forEach(x => plan(1300, () => velo(x, 1540, 0.7)));
     // anneaux LED suspendus (vraies sources froides), vus un peu par en dessous
     [[1380, 1300], [1700, 1380], [1990, 1300]].forEach(([x, Z]) => plan(Z, () => {
       ctx.fillStyle = "#0A0B0E"; ctx.fillRect(x - 1, V.PLAF, 2, 160);
@@ -260,6 +283,13 @@
         ctx.fillStyle = css(eclaire("#2A2C30", 0.4 + 0.4 * k)); ctx.beginPath(); ctx.arc(x + 54, y + 92, 5, 0, Math.PI * 2); ctx.fill();   // serrure
         ctx.fillStyle = `rgba(230,236,255,${0.04 + 0.10 * k})`; ctx.fillRect(x, y, 66, 1.5);
       }
+      // bloc de secours (BAES) au-dessus des casiers : toujours allumé, vraie source verte ; il garde la salle lisible
+      // quand les néons sont éteints
+      ctx.fillStyle = css(eclaire("#E8EAE6", 0.35 + 0.4 * k)); rr(180, 926, 124, 44, 4); ctx.fill();
+      ctx.fillStyle = "rgba(60,215,120,0.95)"; rr(186, 931, 112, 34, 2); ctx.fill();
+      ctx.fillStyle = "rgba(240,255,245,0.95)"; ctx.beginPath(); ctx.moveTo(196, 948); ctx.lineTo(210, 938); ctx.lineTo(210, 944); ctx.lineTo(226, 944); ctx.lineTo(226, 952); ctx.lineTo(210, 952); ctx.lineTo(210, 958); ctx.closePath(); ctx.fill();
+      ctx.font = '13px "Geist"'; ctx.textAlign = "left"; ctx.fillText("SORTIE", 234, 953);
+      halo(242, 948, 70, [80, 235, 140], 0.45, 0.45, 0.6); halo(242, 1000, 420, [80, 235, 140], 0.09, 0.8, 0.9);
       // le grand miroir : cadre alu fin ; il renvoie la salle (rangées de néons, dos des consoles)
       const [x0, x1, y0, y1] = MIR;
       ctx.fillStyle = css(eclaire("#8A9098", 0.15 + 0.6 * k)); ctx.fillRect(x0 - 6, y0 - 6, x1 - x0 + 12, y1 - y0 + 12);

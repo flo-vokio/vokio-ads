@@ -51,6 +51,12 @@ def present(img, zm, genre):
         ok = lum > 185
     elif genre == "sombre":
         ok = lum < 110
+        # la carte de fin se rapproche lentement (×1,06) : présence tolérante à 8 px de glissement (demi-résolution)
+        for ax in (0, 1):
+            o = ok.copy()
+            for d in range(1, 9):
+                o |= np.roll(ok, d, axis=ax) | np.roll(ok, -d, axis=ax)
+            ok = o
     elif genre == "bulle":
         if (lum > 170).mean() < 0.5:      # la zone n'est pas (encore) la bulle grise sur l'écran blanc
             return 0.0
