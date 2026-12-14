@@ -1,6 +1,6 @@
 # Auto-école Belvédère (auto-ecole) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole.mp4` · 27.70 s · 831 images · MD5 82f15ba7619f7b36a0ef367b1108298c
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole.mp4` · 27.50 s · 825 images · MD5 27324d40dc136f0167c79579979c094c
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole-planche.png` · minutage prévu : `minutage-auto-ecole.md` · minutage exécuté : `films/auto-ecole/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -10,16 +10,16 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole-plan
 | accroche | 0.00 | 1.60 | 1.60 s | 1.6 s | OK |
 | voisine (2 lignes) | 2.37 | 5.23 | 2.87 s |  | OK |
 | Devinez qui on choisit. | 3.63 | 5.23 | 1.60 s | 1.6 s | OK |
-| phrase 3 (2 lignes) | 7.53 | 9.73 | 2.20 s | ≤ 2,4 s | OK |
-| phrase 4 (2 lignes) | 10.40 | 12.03 | 1.63 s | 1.6 s | OK |
-| C’est noté (ligne verte) | 12.80 | 14.00 | 1.20 s | 1.2 s | OK |
-| phrase 5 (2 lignes) | 15.70 | 18.07 | 2.37 s |  | OK |
-| résultat : chiffre final + en 2 mois. | 22.13 | 23.77 | 1.63 s | 1.6 s | OK |
-| fin : wordmark, Réputation, prix, adresse | 25.00 | 27.70 | 2.70 s | 2.5 s | OK |
+| phrase 3 (2 lignes) | 7.33 | 9.53 | 2.20 s | ≤ 2,4 s | OK |
+| phrase 4 (2 lignes) | 10.20 | 11.87 | 1.67 s | 1.6 s | OK |
+| C’est noté (ligne verte) | 12.60 | 13.83 | 1.23 s | 1.2 s | OK |
+| phrase 5 (2 lignes) | 15.50 | 17.87 | 2.37 s |  | OK |
+| résultat : chiffre final + en 2 mois. | 21.93 | 23.60 | 1.67 s | 1.6 s | OK |
+| fin : wordmark, Réputation, prix, adresse | 24.80 | 27.50 | 2.70 s | 2.5 s | OK |
 
-**SMS** : la bulle arrive (notification) à 16.53 s, entière à 16.9 s ; le doigt touche le lien à 18.23 s, soit **1.7 s après l'arrivée** (1.33 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
+**SMS** : la bulle arrive (notification) à 16.33 s, entière à 16.73 s ; le doigt touche le lien à 18.03 s, soit **1.7 s après l'arrivée** (1.3 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
 
-**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.13 s (à 12.87 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
+**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.13 s (à 8.40 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
 
 ## Vitesses MESURÉES SUR LES IMAGES DU MP4 (`outils/vitesse_mp4.py`, 15/12)
 
@@ -27,22 +27,22 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 62 | 0.2 · 0.0 | 0 | 16 · 0.1 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 62 | 0.3 · 0.1 | 0 | 13 · 0.1 | 0 | OK |
-| poussée à travers la vitrine | 1.50 s | 1.50 s | 22 | 12.1 · 3.3 | 22 | 1 · 0.8 | 0 | OK |
-| montée de la tablette | 0.80 s | 0.80 s | 98 | 0.6 · 0.1 | 0 | 4 · 0.1 | 0 | OK |
-| recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.7 | 0 | OK |
-| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.4 · 0.0 | 0 | 18 · 0.0 | 0 | sortie/entrée de cadre |
-| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 14 | 2.8 · 1.4 | 0 | 1 · 0.0 | 0 | OK |
-| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 106 | 0.3 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.3 · 0.0 | 0 | 41 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 15.1 · 7.0 | 13 | 4 · 0.8 | 0 | OK |
-| carte de fin | 2.50 s | 2.20 s | 1 | 0.1 · 0.0 | 0 | 1 · 0.0 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 106 | 0.3 · 0.0 | 0 | 27 · 0.0 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.1 | 0 | 17 · 0.0 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 22 | 19.5 · 3.0 | 17 | 4 · 1.3 | 0 | OK |
+| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.2 · 0.1 | 0 | 4 · 0.1 | 0 | OK |
+| recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
+| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.3 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
+| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 14 | 2.9 · 1.3 | 0 | 1 · 0.0 | 0 | OK |
+| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 103 | 0.5 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.1 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 27 | 6.6 · 4.2 | 12 | 17 · 1.7 | 1 | OK |
+| carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.4 dBFS .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.5 dBFS .
 - Zones Reels/TikTok : `films/auto-ecole/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/auto-ecole/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
@@ -71,4 +71,4 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 Ce qui reste faible :
 - plan de rue plus large (voiture entière) : la boutique est plus petite que dans les autres films
 - simulateur du voisin petit à l'écran
-- durée 27,70 s : un peu au-dessus de la cible 25-27 s (+0,70 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
+- durée 27,50 s : un peu au-dessus de la cible 25-27 s (+0,50 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
