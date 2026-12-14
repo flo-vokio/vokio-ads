@@ -13,6 +13,7 @@
 <script src="assets/gsap.min.js"></script>
 <script src="fiche.js"></script>
 <script src="minutage.js"></script>
+<script src="metier.js"></script>
 <style>
 @font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/GeistMono-Regular.woff2") format("woff2");}
 @font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Geist-Regular.woff2") format("woff2");}
@@ -36,7 +37,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 #acc .l{display:block}
 #res{top:282px;font-size:124px;line-height:.95;letter-spacing:-.03em}
 #noteW{position:relative;display:inline-block}
-#noteB{position:absolute;left:0;top:0}
+#noteW .nt:not(:first-child){position:absolute;left:0;top:0}
 #res .l{display:block}
 #res .it{font-style:italic;font-size:92px;letter-spacing:-.015em;margin-top:.1em}
 .situ{top:285px;font-size:82px;line-height:1.08;letter-spacing:-.014em}
@@ -136,18 +137,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="26.89" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.81" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="26.89" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.81" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="26.89" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.81" data-track-index="1">
     <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="26.89" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.81" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -157,7 +158,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div class="carte" id="form"><img id="planche" src="" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="26.89" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.81" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r">Réputation</span></span></p>
@@ -167,7 +168,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone de la cliente, deux heures plus tard -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="26.89" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.81" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -207,7 +208,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 <script>
 (function () {
   const MZ = window.MINUTAGE, D = MZ.duree;
-  const FI = window.FICHE, MET = FI.metier, GAR = MET === "garage";   // la fiche du métier (metiers/<metier>.json)
+  const FI = window.FICHE, MET = FI.metier, GAR = MET === "garage";
+  // métiers ajoutés en module (composition/metiers/<métier>.js → films/<métier>/metier.js) : ils dessinent avec les
+  // outils de ce script, exposés en lecture par window.VN (V.ctx, V.plan, V.halo… toujours la valeur courante)
+  const PL = (window.VN_METIERS || {})[MET] || null;
+  window.VN = new Proxy({}, { get: (_, k) => eval(String(k)) });   // la fiche du métier (metiers/<metier>.json)
   const W = 1080, H = 1920, FOC = 1000;
   const cv = document.getElementById("toile");
   const ctx0 = cv.getContext("2d");
@@ -284,22 +289,35 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const m = MZ, r = m.retour, so = m.sortie, f = m.fin;
     // axe x 540 (centre de la boutique, centre de l'enseigne) pour entrer et sortir : l'enseigne sort du cadre par le
     // haut, entière ; le meneau (x 295-305) reste loin des traversées de vitre
-    C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin) - 1180 * seg(t, r.pan, r.pan_fin)
-        + (500 - 540) * seg(t, f.pousse + 0.45, f.pousse_fin);                    // vers l'ampoule, une fois dedans
-    C.y = 960 + 40 * seg(t, r.pousse, r.vitre) + 290 * seg(t, r.vitre, r.vitre + 0.4, sine) - 330 * seg(t, so.recul, so.recul_fin)
+    // BRIEF-METIERS-2 § A (14/12) : toutes les courbes de caméra en sinus (départ et arrivée lents, pic ≈ 1,57 × la
+    // vitesse moyenne au lieu de 3 × en cubique et 5 × en quintique) ; les travellings avant/arrière interpolent la
+    // DISTANCE au plan visé en géométrique (dolly) : le grossissement ressenti est régulier, sans coup près de la cible
+    const Cs = MET === "coiffure" ? 14 : 0;
+    C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine) - 1180 * seg(t, r.pan, r.pan_fin, sine)
+        + (500 - 540) * seg(t, f.pousse + 0.5 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);   // vers l'ampoule, une fois dedans
+    C.y = 960 + 40 * seg(t, r.pousse, r.vitre, sine) + 290 * seg(t, r.vitre, r.descente_fin, sine)
+        - 330 * seg(t, so.recul, so.recul_fin, sine)
         // fin : la caméra monte d'abord (l'enseigne sort du cadre par le haut avant d'être plus large que lui), puis
         // redescend sur l'ampoule
-        + 190 * seg(t, f.pousse, f.pousse + 0.3) - 150 * seg(t, f.pousse + 0.3, f.pousse_fin)
+        + 190 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine) - 150 * seg(t, f.pousse + 0.4 * (f.pousse_fin - f.pousse), f.pousse_fin, sine)
         // le résultat : cadre un peu plus haut, « en 2 mois. » ne touche pas les appliques de l'enseigne
-        - 50 * seg(t, MZ.tel.net - 0.1, MZ.tel.net + 0.4) + 50 * seg(t, f.pousse, f.pousse + 0.3);
-    C.z = 40 * seg(t, 0, m.voisine.pan, sine) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin)
-        + 10 * seg(t, m.voisine.pan_fin, r.pan, sine) - 35 * seg(t, r.pan, r.pan_fin)
-        + 1080 * seg(t, r.pousse, r.pousse_fin, quint)
-        + 20 * seg(t, r.pousse_fin, so.recul, sine) - 1100 * seg(t, so.recul, so.recul_fin, quint)
+        - 50 * seg(t, MZ.tel.net - 0.1, MZ.tel.net + 0.4, sine) + 50 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine);
+    C.z = 40 * seg(t, 0, m.voisine.pan, sine) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine)
+        + 10 * seg(t, m.voisine.pan_fin, r.pan, sine) - 35 * seg(t, r.pan, r.pan_fin, sine)
+        + dolly(t, r.pousse, r.pousse_fin, 1600, 0, 1080)                       // entrée : distance au mur du fond 1600 → 520
+        + 20 * seg(t, r.pousse_fin, so.recul, sine)
         // coiffure : lente poussée (≈ 3 %) pendant « Vos clientes sont ravies… » : l'intérieur ne reste jamais figé
-        + (MET === "coiffure" ? 14 * (seg(t, r.pousse_fin, m.interieur.sortie, sine) - seg(t, so.recul, so.recul_fin, quint)) : 0)
-        - 40 * seg(t, so.recul_fin, m.tel.net, sine) + 40 * seg(t, m.tel.net, m.tel.net + 0.5)
-        + 30 * seg(t, m.tel.net + 0.5, f.pousse, sine) + 1270 * seg(t, f.pousse, f.pousse_fin, quint);
+        + Cs * seg(t, r.pousse_fin, m.interieur.sortie, sine)
+        + dolly(t, so.recul, so.recul_fin, 1600, 1100 + Cs, -20)               // SORTIE : 1,1 s, distance 500 → 1 620
+        - 40 * seg(t, so.recul_fin, m.tel.net, sine) + 40 * seg(t, m.tel.net, m.tel.net + 0.5, sine)
+        + 30 * seg(t, m.tel.net + 0.5, f.pousse, sine)
+        + dolly(t, f.pousse, f.pousse_fin, 1600, 10, 1010);                      // poussée finale vers l'ampoule (même courbe que l'entrée)
+  }
+  // travelling (dolly) de z0 à z1 vers le plan Zr : distance interpolée en géométrique, temps en sinus ; renvoie l'apport
+  // (0 au départ, z1 − z0 à l'arrivée)
+  function dolly(t, a, b, Zr, z0, z1) {
+    const u = sine(inv(a, b, t)), d0 = Zr - z0;
+    return d0 - d0 * Math.pow((Zr - z1) / d0, u);
   }
   const P = (X, Y, Z) => { const s = FOC / Math.max(1, Z - C.z); return [(540 + s * (X - C.x)) * BK, (960 + s * (Y - C.y)) * BK, s * BK]; };
   // dessin dans un plan parallèle aux façades, à la profondeur Z (unités du monde)
@@ -331,13 +349,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // coiffure (contre-audit) : fin de journée, les deux réglettes du miroir s'éteignent l'une après l'autre à mi-phrase
     let r1 = 1, r2 = 1;
     if (MET === "coiffure") { r1 = cl(1 - marche(t, m.interieur.vie, 0.08) + marche(t, a, 0.4)); r2 = cl(1 - marche(t, m.interieur.vie + 0.4, 0.08) + marche(t, a, 0.4)); }
-    return { r1, r2,
+    return Object.assign({ r1, r2,
       p1: ouvert * (MET === "institut" ? 0.7 : 1), p2: marche(t, m.resultat.lampe2, 0.1), l1, l2, ouvert,
       ens: cl(1 - marche(t, m.sortie.enseigne, 0.1) + marche(t, a, 0.4)),
       vie: marche(t, m.interieur.vie, 0.5),
       // garage : le rideau métallique descend à la fermeture, remonte un autre soir (sous le flou de l'iPhone)
       rideau: GAR ? cl(marche(t, m.sortie.rideau, 0.6) - marche(t, a - 0.7, 0.5)) : 0,
-    };
+    }, PL && PL.lumieres ? PL.lumieres(t, { m, a, fin, ouvert, evt }) : {});
   }
 
   // =====================================================================================================
@@ -345,7 +363,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   // =====================================================================================================
   const SOLR = 1560, SOLB = 1540, PLAF = 700;
   // garage : une baie d'atelier ouverte (sans verre) et la porte vitrée de l'accueil
-  const G = GAR ? { x0: 0, x1: 1080, vit: [80, 760], porte: [790, 1010], haut: 860, depoli: 1080, bas: 1540 }
+  const G = PL && PL.G ? PL.G : GAR ? { x0: 0, x1: 1080, vit: [80, 760], porte: [790, 1010], haut: 860, depoli: 1080, bas: 1540 }
           : MET === "barbier" ? { x0: 0, x1: 1080, vit: [70, 640], porte: [790, 1010], haut: 840, depoli: 1080, bas: 1540 }
                 : { x0: 0, x1: 1080, vit: [70, 760], porte: [790, 1010], haut: 840, depoli: 1080, bas: 1540 };
   // le voisin, différent par métier : boutique à dépoli (onglerie, spa), salon et barbier au dépoli bas (on voit les
@@ -377,12 +395,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function interieur(t, Lm) {
     const p1 = Lm.p1, p2 = Lm.p2;
     const amb = 0.05 + 0.02 * (p1 + p2) + (GAR ? 0.10 * Lm.l1 : 0);
-    const mur = MURS[MET];
+    const mur = MURS[MET] || PL.murCouleur;
     plan(1860, () => {
       ctx.fillStyle = css(eclaire(mur, amb + 0.05 * p1)); ctx.fillRect(-300, 560, 1700, 1000);
       if (GAR) { halo(540, 1000, 1000, NEON, 0.26 * Lm.l1, 0.8, 0.8); }
       else { halo(500, 1080, 620, SOL, 0.20 * p1, 0.7); halo(150, 1080, 620, SOL, 0.20 * p2, 0.7); halo(895, 1150, 500, SOL, 0.10 * p1, 0.7); }
-      MUR[MET](t, Lm);
+      (MUR[MET] || PL.mur)(t, Lm);
     });
     const kp = GAR ? 0.10 * Lm.l1 : 0;
     poly([[40, PLAF, 1000], [1040, PLAF, 1000], [1040, PLAF, 1860], [40, PLAF, 1860]], css(eclaire("#1E1A18", amb + kp)));
@@ -399,8 +417,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = css(eclaire("#7A563C", kB * 1.2)); ctx.fillRect(830, 1240, 200, 6);
       for (let k = 1; k < 6; k++) { ctx.fillStyle = css(eclaire("#3A281C", kB)); ctx.fillRect(830 + k * 33.3, 1252, 2, 288); }
     });
-    OBJ[MET](t, Lm);
-    if (GAR) reglettes(Lm.l1); else { suspension(SUSP1, p1); suspension(SUSP2, p2); }
+    (OBJ[MET] || PL.objets)(t, Lm);
+    if (PL && PL.plafond) PL.plafond(t, Lm);
+    else if (GAR) reglettes(Lm.l1); else { suspension(SUSP1, p1); suspension(SUSP2, p2); }
   }
 
   // ===== le mur du fond, par métier (dans le plan Z 1860) =====
@@ -756,9 +775,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   }
 
   // ---------- intérieur de Nail Studio Lys (vu de loin, plus de sources allumées) ----------
-  function interieurLys() {
+  function interieurLys(t) {
     const V = VT, cV = V === "chaud" ? [255, 190, 130] : V === "neons" ? NEON : NEUTRE;
-    const fond = V === "neons" ? "#33363C" : MET === "institut" ? "#4A4036" : "#3A342E";
+    const fond = PL && PL.voisinFond ? PL.voisinFond : V === "neons" ? "#33363C" : MET === "institut" ? "#4A4036" : "#3A342E";
     plan(1700, () => {
       ctx.fillStyle = css(eclaire(fond, 0.6)); ctx.fillRect(400, 560, 2700, 1000);
       halo(1720, 1000, 900, cV, 0.16, 0.8);
@@ -777,6 +796,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
         ctx.fillStyle = css(eclaire("#5A5048", 0.7)); ctx.fillRect(1300, 1000, 360, 220);
         for (let i = 0; i < 4; i++) { ctx.fillStyle = "#141416"; rr(1900, 1540 - 70 * (i + 1), 170, 66, 18); ctx.fill(); }
       }
+      if (PL && PL.voisin) PL.voisin(t);                              // module de métier : le fond du voisin (plan 1700)
     });
     poly([[1220, PLAF, 1000], [2220, PLAF, 1000], [2220, PLAF, 1700], [1220, PLAF, 1700]], css(eclaire(fond, 0.42)));
     if (MET === "institut") [1300, 1960].forEach(x => plan(1080, () => {   // spa : grandes plantes en pot derrière la vitre
@@ -858,14 +878,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = "#0B0A0F"; ctx.fillRect(-1600, 1540, 5600, 20);
 
       // ── Ongles Garance : bandeau peint (vert très sombre), lettres crème, deux appliques col-de-cygne ──
-      ctx.fillStyle = { onglerie: "#121A16", institut: "#1E1915", coiffure: "#15181F", barbier: "#0F1A16", garage: "#151B26" }[MET]; rr(50, 690, 980, 112, 4); ctx.fill();
+      ctx.fillStyle = ({ onglerie: "#121A16", institut: "#1E1915", coiffure: "#15181F", barbier: "#0F1A16", garage: "#151B26" }[MET] || PL.enseigne.fond); rr(50, 690, 980, 112, 4); ctx.fill();
       ctx.save(); ctx.beginPath(); ctx.rect(50, 690, 980, 112); ctx.clip();
       halo(300, 700, 300, SOL, 0.32 * Lm.ens, 0.6, 0.55); halo(780, 700, 300, SOL, 0.32 * Lm.ens, 0.6, 0.55);
       ctx.restore();
       ctx.strokeStyle = `rgba(210,190,150,${0.10 + 0.14 * Lm.ens})`; ctx.lineWidth = 2; ctx.strokeRect(62, 702, 956, 88);
       ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
       ctx.fillStyle = `rgba(231,221,198,${0.22 + 0.70 * Lm.ens})`;
-      if (GAR) { ctx.font = '50px "Geist"'; ctx.save(); ctx.letterSpacing = "12px"; ctx.fillText(FI.nom.toUpperCase(), 546, 764); ctx.restore(); }
+      if (GAR || (PL && PL.enseigne.capitales)) { ctx.font = '50px "Geist"'; ctx.save(); ctx.letterSpacing = "12px"; ctx.fillText(FI.nom.toUpperCase(), 546, 764); ctx.restore(); }
       else { ctx.font = 'italic 72px "Instrument Serif"'; ctx.fillText(FI.nom, 540, 773); }
       [300, 780].forEach(x => {
         ctx.fillStyle = "#08080A"; ctx.fillRect(x - 10, 626, 20, 10);
@@ -884,9 +904,58 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillText(FI.voisin, 1720 + Math.round(tv * 0.15), 746 + tv * 0.36); ctx.restore();
       halo(1720, 746, 640, NEUTRE, 0.16 * clig, 0.6, 0.45);
       if (MET === "barbier") { poteauBarbier(t, Lm); poteauBarbier(t + 0.37, { ens: 1 }, 1272); }   // le voisin a aussi le sien
+      detailsReels(t, Lm);                                              // BRIEF-METIERS-2 § B : la boutique réaliste
+      if (PL && PL.facade) PL.facade(t, Lm);
     });
   }
 
+  // ---------- détails réels d'une devanture française, la nuit (BRIEF-METIERS-2 § B, 14/12) ----------
+  // store banne replié dans son coffre, horaires en vinyle blanc sur la porte, affichage des prix (obligatoire) posé
+  // contre la vitre, numéro de rue, plaque de rue émaillée ; tout est éclairé par les appliques (Lm.ens) ou le lampadaire
+  const STORE = { onglerie: "#5A2230", institut: "#6A5A44", coiffure: "#2A3448", barbier: "#1E4A3A", garage: "#2A3A5A" };
+  const AFFICHE = { onglerie: ["TARIFS", 6], institut: ["TARIFS DES SOINS", 7], coiffure: ["TARIFS", 7], barbier: ["TARIFS", 5], garage: ["TAUX HORAIRE", 4] };
+  const HORAIRES = { garage: ["LUN – VEN", "8 h – 12 h", "14 h – 18 h 30"], institut: ["MAR – SAM", "9 h 30 – 19 h"] };
+  function detailsReels(t, Lm) {
+    const e = Lm.ens, lum = (c, k) => css(eclaire(c, k));
+    // store banne replié : coffre en alu laqué, lisière de toile, sous l'enseigne (pas sur une porte de garage)
+    if (!GAR) {
+      const toile = (PL && PL.store) || STORE[MET] || "#3A3A44";
+      ctx.fillStyle = lum("#24252A", 0.35 + 0.5 * e); rr(G.vit[0] - 6, 808, G.vit[1] - G.vit[0] + 12, 24, 5); ctx.fill();
+      ctx.fillStyle = `rgba(255,236,210,${0.05 + 0.14 * e})`; ctx.fillRect(G.vit[0] - 2, 810, G.vit[1] - G.vit[0] + 4, 2);   // lumière de bord (appliques)
+      ctx.fillStyle = lum(toile, 0.25 + 0.5 * e); ctx.fillRect(G.vit[0] + 4, 830, G.vit[1] - G.vit[0] - 8, 7);
+      ctx.fillStyle = "rgba(0,0,0,0.35)"; for (let x = G.vit[0] + 4; x < G.vit[1] - 4; x += 36) ctx.fillRect(x, 830, 2, 7);
+    }
+    // horaires : lettrage vinyle blanc sur le verre de la porte (lu à l'envers de l'intérieur, à l'endroit de la rue)
+    const hor = (PL && PL.horaires) || HORAIRES[MET] || ["MAR – SAM", "9 h – 19 h"];
+    ctx.save(); ctx.textAlign = "center"; ctx.fillStyle = `rgba(240,236,228,${0.42 + 0.25 * e})`;
+    ctx.font = '13px "Geist"'; ctx.letterSpacing = "3px"; ctx.fillText("HORAIRES", 900, 1000);
+    ctx.letterSpacing = "0px"; ctx.font = '12px "Geist"'; hor.forEach((l, i) => ctx.fillText(l, 900, 1022 + 17 * i));
+    ctx.fillRect(872, 1006, 56, 1);
+    ctx.restore();
+    // numéro de rue : plaque émaillée bleue à côté de la porte
+    ctx.fillStyle = lum("#1E3A78", 0.35 + 0.45 * e); rr(1016, 880, 30, 26, 3); ctx.fill();
+    ctx.strokeStyle = `rgba(240,240,240,${0.35 + 0.4 * e})`; ctx.lineWidth = 1.5; ctx.strokeRect(1019, 883, 24, 20);
+    ctx.save(); ctx.fillStyle = `rgba(240,240,240,${0.45 + 0.45 * e})`; ctx.font = '15px "Geist"'; ctx.textAlign = "center"; ctx.fillText("12", 1031, 899); ctx.restore();
+    // plaque de rue émaillée (bleu, liseré blanc), sur le trumeau entre les deux boutiques, éclairée par le lampadaire
+    ctx.fillStyle = lum("#1B3A7A", 0.55); rr(880, 586, 150, 58, 5); ctx.fill();
+    ctx.strokeStyle = "rgba(236,236,236,0.62)"; ctx.lineWidth = 2; rr(885, 591, 140, 48, 3); ctx.stroke();
+    ctx.save(); ctx.fillStyle = "rgba(240,240,240,0.78)"; ctx.textAlign = "center"; ctx.font = '12px "Geist"'; ctx.fillText("RUE", 955, 608);
+    ctx.font = '17px "Geist"'; ctx.letterSpacing = "1px"; ctx.fillText("DES ACACIAS", 955, 628); ctx.restore();
+  }
+
+  // l'affichage des prix est collé contre la vitre, DEVANT le verre sablé (dessiné après lui, dans menuiseries)
+  function afficheVitre(Lm) {
+    const e = Lm.ens, lum = (c, k) => css(eclaire(c, k));
+    // affichage des prix (obligatoire) : feuille blanche scotchée contre la vitre, en bas à droite, éclairée de l'intérieur
+    const [titre, n] = (PL && PL.affiche) || AFFICHE[MET] || ["TARIFS", 6];
+    const ax = G.vit[0] + 40, ay = 1150,   // coin bas gauche : loin de l'axe x 540 où la caméra traverse la vitre
+    k = 0.25 + 0.45 * Lm.p1 + 0.15 * e;
+    ctx.fillStyle = lum("#F2EEE6", k); ctx.fillRect(ax, ay, 84, 116);
+    ctx.fillStyle = `rgba(255,255,255,${0.10 * k})`; ctx.fillRect(ax - 3, ay - 3, 18, 7); ctx.fillRect(ax + 69, ay - 3, 18, 7);   // scotch
+    ctx.save(); ctx.fillStyle = lum("#2A2A2E", k * 1.1); ctx.textAlign = "center"; ctx.font = '9px "Geist"'; ctx.letterSpacing = "1px";
+    ctx.fillText(titre, ax + 42, ay + 16); ctx.restore();
+    ctx.fillStyle = lum("#8A8680", k); for (let i = 0; i < n; i++) { ctx.fillRect(ax + 9, ay + 28 + i * 12, 44 - 8 * (i % 3), 2); ctx.fillRect(ax + 62, ay + 28 + i * 12, 14, 2); }
+  }
   // barbier : le poteau tournant à l'angle de la vitrine (tube de verre éclairé de l'intérieur, bandes qui montent)
   function poteauBarbier(t, Lm, xp = 715) {
     const x = xp, y0 = 860, y1 = 1100, r = 21, on = Lm.ens;
@@ -916,9 +985,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       coiffure: [[361, 1140, 1850, LED_MIROIR, 260, 0.4 * Lm.p1 * Lm.r1], [719, 1140, 1850, LED_MIROIR, 260, 0.4 * Lm.p1 * Lm.r2]],
       barbier: [],
       garage: [],
-    }[MET];
+    }[MET] || (PL && PL.sources ? PL.sources(Lm) : []);
     const srcG = [[...SUSP1, CHAUD, 330, (MET === "institut" ? 0.35 : 0.55) * Lm.p1], [...SUSP2, CHAUD, 300, 0.5 * Lm.p2], ...SRC];
     if (!GAR) depoli(G.vit[0], G.vit[1], G.depoli, G.bas, srcG, "#1D1B21", voile);
+    if (voile > 0) plan(1000, () => afficheVitre(Lm));
     // le voisin : lumière d'ambiance de boutique, deux postes inégaux, suspensions décalées (jamais symétrique)
     const V = FI.lumiere_voisin, cV = V === "chaud" ? [255, 190, 130] : V === "neons" ? NEON : NEUTRE;
     const srcL = [[1700, 960, 1500, cV, 720, 0.55], [1380, 1000, 1330, cV, 380, 0.35], [1655, 1000, 1360, cV, 330, 0.3], [1990, 1000, 1310, cV, 300, 0.28]];
@@ -1007,6 +1077,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const V = FI.lumiere_voisin;
     flaque(1620, 930, 640, V === "chaud" ? [255, 190, 130] : V === "neons" ? NEON : NEUTRE, 0.10);
     if (V === "violet") flaque(1620, 930, 420, VIOLET, 0.06);
+    if (PL && PL.voisinAvant) PL.voisinAvant(t);                      // module de métier : objets du voisin près de sa vitre
   }
 
   function monde(t, Lm) {
@@ -1019,9 +1090,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       [o.vit, o.porte].forEach(([x0, x1]) => { const [a0, b0] = P(x0, o.haut, 1000), [a1, b1] = P(x1, o.bas, 1000); ctx.rect(a0, b0, a1 - a0, b1 - b0); });
       ctx.clip(); fn(); ctx.restore();
     };
-    parOuvertures(G, () => interieur(t, Lm)); if (C.z < 995) parOuvertures(L2, () => interieurLys());   // de l'intérieur de Garance, la voisine n'existe pas
+    parOuvertures(G, () => interieur(t, Lm)); if (C.z < 995) parOuvertures(L2, () => interieurLys(t));   // de l'intérieur de Garance, la voisine n'existe pas
     if (C.z < 995) { rue(t, Lm); facades(t, Lm); }
     menuiseries(t, Lm);
+    if (C.z < 995 && PL && PL.rue) PL.rue(t, Lm);                     // module de métier : devant la façade (Z 940-990), devant ses vitres
     if (C.z < 995) lampadaireDevant(t);
   }
   // le fût du lampadaire est DEVANT la façade (Z 930) : redessiné après elle
@@ -1101,17 +1173,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function comptoirPos(t) {
     const c = MZ.comptoir;
     let y = 1500;
-    if (t >= c.entre && t < c.sortie) y = 1500 * (1 - outQ(inv(c.entre, c.entre + 0.4, t)));
-    else if (t >= c.sortie) y = 2700 * Math.pow(inv(c.sortie, c.sortie + 0.3, t), 1.6);   // zoomée, la tablette dépasse : elle descend plus loin
-    const k = 1 + 0.32 * cubic(inv(c.zoom, c.zoom + 0.3, t));   // ≈ 34 px ; le reste de la carte sort du cadre, la ligne reste dans la zone
-    return [t < c.entre ? 1500 : y, k, -40 * cubic(inv(c.zoom, c.zoom + 0.3, t))];
+    // montée et descente en sinus (BRIEF-METIERS-2 § A) : départ et arrivée lents, jamais un départ sec
+    if (t >= c.entre && t < c.sortie) y = 1500 * (1 - sine(inv(c.entre, c.entre + c.monte, t)));
+    else if (t >= c.sortie) y = 1750 * sine(inv(c.sortie, c.sortie + c.descend, t));   // zoomée (haut à y ≈ 295) : à 1 750 elle a quitté le cadre
+    const k = 1 + 0.32 * sine(inv(c.zoom, c.zoom + c.zoom_d, t));   // ≈ 34 px ; le reste de la carte sort du cadre, la ligne reste dans la zone
+    return [t < c.entre ? 1500 : y, k, -40 * sine(inv(c.zoom, c.zoom + c.zoom_d, t))];
   }
   const tab = document.getElementById("tablette");
   const c_entre = () => MZ.comptoir.entre;
   function comptoir(t) {
     const [y, k, dx] = comptoirPos(t);
     tab.style.transform = `translate(${dx.toFixed(2)}px, ${y.toFixed(2)}px) scale(${k.toFixed(4)})`;
-    if (t < c_entre() || y >= 2690) { tab.style.visibility = "hidden"; return; }
+    if (t < c_entre() || y >= 1745) { tab.style.visibility = "hidden"; return; }
     tab.style.visibility = "visible";
     ctx.save(); ctx.translate(ORIG[0] + dx, ORIG[1] + y); ctx.scale(k, k); ctx.translate(-ORIG[0], -ORIG[1]);
     // plateau du comptoir (noyer sombre), bord arrière éclairé par la suspension, veinage à graine fixe
@@ -1159,9 +1232,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function telDecalage(t) {
     const m = MZ.tel;
     if (t < m.tel) return 1450;
-    if (t < m.tel + 0.75) return 1450 * (1 - outQ(inv(m.tel, m.tel + 0.75, t)));
+    if (t < m.tel + m.monte) return 1450 * (1 - sine(inv(m.tel, m.tel + m.monte, t)));
     if (t < m.sortie) return 0;
-    return 1450 * Math.pow(inv(m.sortie, m.sortie + 0.45, t), 2);
+    return 1450 * sine(inv(m.sortie, m.sortie + m.descend, t));
   }
 
   // ---------- textes : mots qui montent derrière leur cache ----------
@@ -1175,12 +1248,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const mots_ = (txt) => txt.split(" ").map(w => W_(w, /^[\d,]+$/.test(w) ? " ch" : "")).join(" ");
   document.getElementById("acc").innerHTML = `<span class="l">${W_(FI.note, " ch5")} ${W_("étoiles.")}</span><span class="l">${W_(String(FI.avis), " ch")} ${W_("avis.")}</span>`;
   // la voisine, puis « Devinez qui on choisit. » en 3e ligne du même bloc
-  document.getElementById("voisine").innerHTML = `<span class="l">${mots_(FI.etiquette + NNBSP + ":")}</span><span class="l it">${mots_(FI.vnote + " et " + FI.vavis + " avis.")}</span><span class="l dv">${mots_("Devinez qui on choisit.")}</span>`;
+  document.getElementById("voisine").innerHTML = `<span class="l">${mots_(FI.etiquette + NNBSP + ":")}</span><span class="l it">${mots_(FI.vavis ? FI.vnote + " et " + FI.vavis + " avis." : FI.vnote + ".")}</span><span class="l dv">${mots_(FI.devinez || "Devinez qui on choisit.")}</span>`;
   legende("ravies", FI.p3[0], FI.p3[1]);
   legende("encaisse", FI.p4[0], FI.p4[1]);
   legende("deuxh", FI.p5[0], FI.p5[1]);
   const change = FI.note_fin !== FI.note;
-  document.getElementById("res").innerHTML = `<span class="l"><span class="m"><span class="w" id="noteW"><span id="noteA" class="ch5">${FI.note}</span>${change ? `<span id="noteB" class="ch5">${FI.note_fin}</span>` : ""}</span></span> ${W_("étoiles.")}</span>`
+  document.getElementById("res").innerHTML = `<span class="l"><span class="m"><span class="w" id="noteW">${[FI.note, ...(MZ.resultat.bascules || []).map(b => b.note)].map((n, i) => `<span id="note${i}" class="ch5 nt">${n}</span>`).join("")}</span></span> ${W_("étoiles.")}</span>`
     + `<span class="l">${W_(`<span id="compte" class="ch">${FI.avis}</span>&nbsp;avis`)}</span><span class="l it">${W_("en 2 mois.")}</span>`;
   document.getElementById("planche").src = "assets/captures/" + FI.planche;
   document.getElementById("heure").textContent = FI.heure;
@@ -1229,7 +1302,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     entreL("deuxh", m.sortie.legende); sort("#deuxh", m.tel.legende_sortie);
     // P6 · l'iPhone (mêmes gestes que les films Réputation)
     const T = m.tel;
-    tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: "power3.out", immediateRender: false }, T.tel);
+    tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: T.monte, ease: "sine.inOut", immediateRender: false }, T.tel);
     tl.set("#tel", { y: 1450 }, 0);
     tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, T.bulle);
     tl.set("#horo", { opacity: 0 }, 0);
@@ -1263,22 +1336,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.fromTo("#doigt-publier", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, T.publier - 0.03);
     tl.fromTo("#w-publier", { backgroundColor: "#1C1C1E" }, { backgroundColor: "#3A3A3C", duration: 0.06, ease: "none", immediateRender: false }, T.publier);
     tl.to("#doigt-publier", { opacity: 0, scale: 1.15, duration: 0.2, ease: "power1.in" }, T.publier + 0.18);
-    tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, T.sortie);
+    tl.to("#tel", { y: 1450, duration: T.descend, ease: "sine.inOut" }, T.sortie);
     tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel - 0.3);   // effacée avant que l'iPhone ne la croise
-    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.sortie + 0.45);
+    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.sortie + T.descend);
     // P7 · le résultat : 13 → 41 avis, en 2 mois
     const R = m.resultat;
     entre("#res .l:nth-child(-n+2)", R.legende); entre("#res .l.it", R.mois);
     const cpt = document.getElementById("compte"), obj = { n: R.de };
     tl.set(obj, { n: R.de }, 0);
-    tl.fromTo(obj, { n: R.de }, { n: R.a, duration: R.compte_fin - R.compte, ease: (u) => 0.5 * u + 0.25 * (1 - Math.cos(Math.PI * u)), immediateRender: false,
+    tl.fromTo(obj, { n: R.de }, { n: R.a, duration: R.compte_fin - R.compte, ease: (u) => (R.w || 0.5) * u + (1 - (R.w || 0.5)) * (1 - Math.cos(Math.PI * u)) / 2, immediateRender: false,
       onUpdate: () => { cpt.textContent = String(Math.round(obj.n)); } }, R.compte);
     tl.call(() => { cpt.textContent = String(R.de); }, null, 0);
     // la note passe à la décimale suivante quand le compteur arrive (les nouveaux avis sont des 5 étoiles)
-    if (document.getElementById("noteB") && R.bascule) {
-      tl.set("#noteB", { opacity: 0 }, 0); tl.set("#noteA", { opacity: 1 }, 0);
-      tl.set("#noteA", { opacity: 0 }, R.bascule); tl.set("#noteB", { opacity: 1 }, R.bascule);   // coupe nette, comme les avis
-    }
+    (R.bascules || []).forEach((b, i) => {                       // coupe nette à chaque décimale, comme les avis
+      tl.set(`#note${i + 1}`, { opacity: 0 }, 0); tl.set(`#note${i}`, { opacity: 1 }, 0);
+      tl.set(`#note${i}`, { opacity: 0 }, b.t); tl.set(`#note${i + 1}`, { opacity: 1 }, b.t);
+    });
     sort("#res", R.sortie);
     // P8 · la fin
     const Fn = m.fin;
@@ -1302,6 +1375,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     POINT = { x: r.left - rr0.left + r.width / 2, y: r.top - rr0.top + r.height / 2, r: r.width / 2 };
     tl.seek(0); rendu(0);
     window.__timelines["main"] = tl;
+    // instrument de vitesse (outils/vitesse.py) : caméra du monde et positions des calques DOM, à un instant donné
+    window.__VN = { cam: (t) => { camera(t); return { x: C.x, y: C.y, z: C.z }; }, comptoir: (t) => comptoirPos(t), tel: (t) => telDecalage(t) };
   }
 
   const img = document.getElementById("planche");
