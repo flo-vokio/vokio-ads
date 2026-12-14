@@ -6,7 +6,7 @@ Calculé par `outils/fabriquer.py` depuis la grille de BRIEF-METIERS.md (durées
 |---|---|---|---|
 | 0.00 | accroche « 4,7 étoiles. 30 avis. » (déjà écrite) | 1.45 s | ≥ 1,6 s, lisible image 0 |
 | 1.40 | panoramique vers la voisine | 0,6 s | mouvement 0,4-0,8 s |
-| 1.85 | « L’auto-école d’en face : 4,5 et 171 avis. » | 2.60 s | 0,25 s/mot + 0,6 = 2,1 |
+| 1.85 | « L’auto-école d’à côté : 4,5 et 171 avis. » | 2.60 s | 0,25 s/mot + 0,6 = 2,1 |
 | 2.82 | la vitrine du voisin vit (le caisson clignote une fois) |  | aucune image figée > 1,5 s |
 | 3.22 | « Devinez qui on choisit. » (3e ligne, sans attente) | 1.60 s | 1,6 s |
 | 5.12 | retour vers la boutique | 0,6 s | mouvement 0,4-0,8 s |

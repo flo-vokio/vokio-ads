@@ -294,7 +294,7 @@ VIE_NOUVEAUX = {
     "restaurant": lambda poser, vi, m: [poser(inter(), vi + 0.45 * k, "inter", pan=0.2 * (k - 1), plus=-2) for k in range(3)],
     "auto-ecole": lambda poser, vi, m: (poser(inter(), vi, "inter", plus=-1), poser(bip(), vi + 0.02, "bip", plus=-8)),
     "salle-de-sport": lambda poser, vi, m: [poser(inter(), vi + 0.32 * k, "inter", pan=0.2 * (k - 1), plus=-1) for k in range(3)],
-    "toiletteur": lambda poser, vi, m: poser(medaille(), m["sortie"]["porte"] + 0.1, "vie", pan=0.3, plus=-4),
+    "toiletteur": lambda poser, vi, m: None,   # 16/12 : plus de médaille (aucun collier à l'image)
     "opticien": lambda poser, vi, m: ([poser(inter(), vi + 0.35 * k, "inter", pan=0.2 * (k - 1), plus=-1) for k in range(3)],
                                       ),   # 15/12 : plus de bruit d'étui (aucun étui à l'écran)
 }
