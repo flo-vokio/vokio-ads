@@ -1,6 +1,6 @@
 # Optique Lumen (opticien) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien.mp4` · 27.63 s · 829 images · MD5 c15aa6ed1d211670c6842be49f9e24e8
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien.mp4` · 27.63 s · 829 images · MD5 20be39734023782765f3fb28a1393e36
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/opticien-planche.png` · minutage prévu : `minutage-opticien.md` · minutage exécuté : `films/opticien/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -54,7 +54,7 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 4,9 », « 4,7 » ; « 5,0 »/« 4,8 » d'un bloc, « 64 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Marc ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
 6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.20 s.
-7. Faits : 4,9 / 38 avis ; L’opticien d’en face 4,7 / 279 avis ; SMS mot pour mot (« Bonjour Marc, merci pour votre visite. Votre avis compte beaucoup pour Optique Lumen : https://vokio.fr/a/w2Jy5 ») ; envoi à 18:15 (saisie 2 h avant, avant 20 h) ; compteur 38 → 64, note 4,9 → 4,9 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
+7. Faits : 4,9 / 38 avis ; L’opticien d’en face 4,7 / 279 avis ; SMS mot pour mot (« Bonjour Marc, merci pour votre visite. Votre avis compte beaucoup pour Optique Lumen : https://vokio.fr/a/w2Jy5 ») ; envoi à 19:50 (saisie 2 h avant, avant 20 h) ; compteur 38 → 64, note 4,9 → 4,9 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/opticien/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
 ## Auto-audit (BRIEF-METIERS-2)
@@ -62,13 +62,13 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 - objets dessinés par un agent de dessin, regardés seuls en grand sur ses captures, puis revus par moi à 9 instants (façade, panoramique, voisin, événement, intérieur avant/après la vie, retour dans la rue, résultat)
 - rythme : mêmes durées et mêmes courbes douces que la série ; tableau des vitesses ci-dessus
 - voisin d'allure différente, du même métier ; aucune personne, aucun animal dessinés ; chaque lumière a sa source
+- pans éteints dans le noir (voile 66-86 %) ; saisie 17:50, SMS 19:50
 - vie : les trois pans de montures s'éteignent l'un après l'autre (trois clics) ; dehors, la colonne « SOLAIRES » s'éteint ; étui qui se ferme sur « À la remise des lunettes »
 - note 4,9 inchangée, compteur 38 → 64
 
 ## Note : 7,5/10
 
 Ce qui reste faible :
-- pans éteints encore lisibles en gris (les suspensions restent allumées)
+- après extinction, le miroir garde un léger gris
 - reflet du miroir schématique
-- la saisie a lieu en journée selon le brief (16:15 → 18:15), le film reste « de nuit » : seules l'heure du SMS et l'iPhone la disent
 - durée 27,63 s : un peu au-dessus de la cible 25-27 s (+0,63 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.

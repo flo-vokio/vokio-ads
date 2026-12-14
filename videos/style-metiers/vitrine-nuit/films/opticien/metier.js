@@ -163,6 +163,12 @@
           c.fillStyle = `rgba(255,255,255,${0.06 + 0.3 * e})`; c.fillRect(x0 + 4, ys, w - 8, 1);
           c.fillStyle = "rgba(0,0,0,0.10)"; c.fillRect(x0 + 4, ys + 2.5, w - 8, 5);
         }
+        // pan éteint : il tombe dans l'ombre (les suspensions n'éclairent plus guère que le bas du mur)
+        if (e < 0.99) {
+          const go = c.createLinearGradient(0, 927, 0, 1340);
+          go.addColorStop(0, `rgba(6,5,4,${0.86 * (1 - e)})`); go.addColorStop(1, `rgba(6,5,4,${0.66 * (1 - e)})`);
+          c.fillStyle = go; c.fillRect(x0, 927, w, 413);
+        }
         // les deux réglettes LED verticales du pan (vraies sources), sur les chants des montants
         [x0 + 1, x1 - 6].forEach(x => {
           c.fillStyle = css(ecl("#FFF6E8", 0.1 + 0.9 * e)); c.fillRect(x, 930, 5, 408);
@@ -240,7 +246,7 @@
       // ── le miroir sur pied : glace ovale cerclée de laiton, tournée de trois quarts vers le mur de montures qu'elle
       //    renvoie (verre clair, rangées de montures floues) : quand les pans s'éteignent, la glace s'éteint avec eux ──
       plan(MIR.Z, () => {
-        const X = MIR.X, k = 0.07 + 0.5 * p1 + 0.15 * B[0], yc = 1206, ry = 62, rx = 46, ref = 0.06 + 0.1 * p1 + 0.7 * (0.6 * B[0] + 0.4 * B[1]);
+        const X = MIR.X, k = 0.07 + 0.5 * p1 + 0.15 * B[0], yc = 1206, ry = 62, rx = 46, ref = 0.025 + 0.025 * p1 + 0.75 * (0.6 * B[0] + 0.4 * B[1]);
         c.fillStyle = css(ecl("#1A1A1E", 0.6)); c.beginPath(); c.ellipse(X, 1532, 48, 8, 0, 0, Math.PI * 2); c.fill();
         const gt = c.createLinearGradient(X - 6, 0, X + 6, 0);
         gt.addColorStop(0, css(ecl("#7A7E86", k))); gt.addColorStop(0.4, css(ecl("#E4E6EA", k * 1.3))); gt.addColorStop(1, css(ecl("#5A5E66", k)));
@@ -255,7 +261,7 @@
         c.save(); c.beginPath(); c.ellipse(X, yc, rx - 5, ry - 5, 0, 0, Math.PI * 2); c.clip();
         // le reflet : laque claire des pans, rangées de montures (floues, de biais), montant de chêne
         c.fillStyle = css(ecl("#D6D0C4", ref)); c.fillRect(X - rx, yc - ry, 2 * rx, 2 * ry);
-        c.fillStyle = css(ecl("#9C7A52", 0.06 + 0.3 * p1 + 0.3 * B[0])); c.fillRect(X + 14, yc - ry, 12, 2 * ry);
+        c.fillStyle = css(ecl("#9C7A52", 0.03 + 0.05 * p1 + 0.4 * B[0])); c.fillRect(X + 14, yc - ry, 12, 2 * ry);
         for (let r = 0; r < 6; r++) for (let j = 0; j < 4; j++) {
           const n = 200 + r * 4 + j, mo = MONTURES[Math.floor(V.h(n, 61) * MONTURES.length)];
           c.strokeStyle = css(ecl(mo.mat === "cristal" ? "#B8B2A6" : mo.coul, Math.max(0.05, ref)), 0.7); c.lineWidth = 1.8;
