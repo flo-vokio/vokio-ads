@@ -1,6 +1,6 @@
 # Auto-école Belvédère (auto-ecole) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole.mp4` · 27.63 s · 829 images · MD5 5f0c21eccd5ef01690182affd1b6cd41
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole.mp4` · 27.63 s · 829 images · MD5 f5089707887e9fbe222757fc75038354
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole-planche.png` · minutage prévu : `minutage-auto-ecole.md` · minutage exécuté : `films/auto-ecole/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -54,7 +54,7 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 4,7 », « 4,5 » ; « 5,0 »/« 4,8 » d'un bloc, « 58 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Lucas ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
 6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.30 s.
-7. Faits : 4,7 / 30 avis ; L’auto-école d’en face 4,5 / 171 avis ; SMS mot pour mot (« Bonjour Lucas, merci pour votre visite. Votre avis compte beaucoup pour Auto-école Belvédère : https://vokio.fr/a/b8Ln4 ») ; envoi à 17:10 (saisie 2 h avant, avant 20 h) ; compteur 30 → 58, note 4,7 → 4,8 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
+7. Faits : 4,7 / 30 avis ; L’auto-école d’en face 4,5 / 171 avis ; SMS mot pour mot (« Bonjour Lucas, merci pour votre visite. Votre avis compte beaucoup pour Auto-école Belvédère : https://vokio.fr/a/b8Ln4 ») ; envoi à 19:30 (saisie 2 h avant, avant 20 h) ; compteur 30 → 58, note 4,7 → 4,8 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/auto-ecole/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
 ## Auto-audit (BRIEF-METIERS-2)
@@ -62,13 +62,13 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 - objets dessinés par un agent de dessin, regardés seuls en grand sur ses captures, puis revus par moi à 9 instants (façade, panoramique, voisin, événement, intérieur avant/après la vie, retour dans la rue, résultat)
 - rythme : mêmes durées et mêmes courbes douces que la série ; tableau des vitesses ci-dessus
 - voisin d'allure différente, du même métier ; aucune personne, aucun animal dessinés ; chaque lumière a sa source
-- vie : l'écran du code passe en veille ; dehors, feux et clignotant de la voiture-école (portière, tic-tac)
-- la voiture-école est garée devant le trumeau et la porte, jamais dans l'axe de la caméra
+- vie : l'écran du code passe en veille ; dehors, phares et clignotant de la voiture-école (portière, tic-tac)
+- la voiture-école est garée de face devant la porte, entière à l'événement, hors de l'axe de la caméra (109 px à la sortie), la vitrine du voisin reste dégagée
+- saisie 17:30, SMS 19:30 (nuit en décembre)
 
 ## Note : 7/10
 
 Ce qui reste faible :
-- la voiture n'est entière que pendant le panoramique ; sur le plan du voisin, elle cache le bas de sa vitrine
-- avant de la voiture un peu carré
-- la saisie a lieu en journée selon le brief (15:10 → 17:10), le film reste « de nuit » : seules l'heure du SMS et l'iPhone la disent
+- voiture-école vue de face (convention : sa longueur n'est pas représentée)
+- au recul de sortie, son rétroviseur passe une fraction de seconde au bord droit du cadre
 - durée 27,63 s : un peu au-dessus de la cible 25-27 s (+0,63 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
