@@ -137,18 +137,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="27.74" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.79" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.74" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.79" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.74" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.79" data-track-index="1">
     <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.74" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.79" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -158,7 +158,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div class="carte" id="form"><img id="planche" src="" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.74" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.79" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r">Réputation</span></span></p>
@@ -168,7 +168,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone de la cliente, deux heures plus tard -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.74" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.79" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -419,7 +419,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     });
     (OBJ[MET] || PL.objets)(t, Lm);
     if (PL && PL.plafond) PL.plafond(t, Lm);
-    else if (GAR) reglettes(Lm.l1); else { suspension(SUSP1, p1); suspension(SUSP2, p2); }
+    else if (GAR) { reglettes(Lm.l1); suspension(SUSP1, p1); }   // garage : une suspension d'atelier, la source du point solaire de la fin
+    else { suspension(SUSP1, p1); suspension(SUSP2, p2); }
   }
 
   // ===== le mur du fond, par métier (dans le plan Z 1860) =====

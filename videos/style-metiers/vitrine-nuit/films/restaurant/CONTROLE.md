@@ -1,6 +1,6 @@
 # Le Tilleul (restaurant) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.73 s · 832 images · MD5 2dd9ffbf0664eb8e16164d3857c88f2a
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.77 s · 833 images · MD5 225a8b1250255c223942f0589e646c2a
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant-planche.png` · minutage prévu : `minutage-restaurant.md` · minutage exécuté : `films/restaurant/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -8,18 +8,18 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant-plan
 | Texte | De | À | Lisible | Règle | |
 |---|---|---|---|---|---|
 | accroche | 0.00 | 1.77 | 1.77 s | 1.6 s | OK |
-| voisine (2 lignes) | 2.43 | 5.33 | 2.90 s |  | OK |
-| Devinez qui on choisit. | 3.80 | 5.37 | 1.57 s | 1.6 s | OK |
-| phrase 3 (2 lignes) | 7.50 | 9.83 | 2.33 s | ≤ 2,4 s | OK |
-| phrase 4 (2 lignes) | 10.50 | 12.20 | 1.70 s | 1.6 s | OK |
-| C’est noté (ligne verte) | 12.93 | 14.23 | 1.30 s | 1.2 s | OK |
-| phrase 5 (2 lignes) | 15.40 | 17.30 | 1.90 s |  | OK |
-| résultat : chiffre final + en 2 mois. | 22.20 | 23.80 | 1.60 s | 1.6 s | OK |
-| fin : wordmark, Réputation, prix, adresse | 25.20 | 27.73 | 2.53 s | 2.5 s | OK |
+| voisine (2 lignes) | 2.43 | 5.40 | 2.97 s |  | OK |
+| Devinez qui on choisit. | 3.80 | 5.43 | 1.63 s | 1.6 s | OK |
+| phrase 3 (2 lignes) | 7.53 | 9.87 | 2.33 s | ≤ 2,4 s | OK |
+| phrase 4 (2 lignes) | 10.57 | 12.23 | 1.67 s | 1.6 s | OK |
+| C’est noté (ligne verte) | 13.00 | 14.30 | 1.30 s | 1.2 s | OK |
+| phrase 5 (2 lignes) | 15.47 | 17.37 | 1.90 s |  | OK |
+| résultat : chiffre final + en 2 mois. | 22.27 | 23.87 | 1.60 s | 1.6 s | OK |
+| fin : wordmark, Réputation, prix, adresse | 25.27 | 27.77 | 2.50 s | 2.5 s | OK |
 
-**SMS** : la bulle arrive (notification) à 16.47 s, entière à 16.83 s ; le doigt touche le lien à 18.17 s, soit **1.7 s après l'arrivée** (1.33 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
+**SMS** : la bulle arrive (notification) à 16.5 s, entière à 16.67 s ; le doigt touche le lien à 18.23 s, soit **1.73 s après l'arrivée** (1.57 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
 
-**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.23 s (à 13.00 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
+**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.20 s (à 13.07 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
 
 ## Vitesses des mouvements (BRIEF-METIERS-2 § A, `outils/vitesse.py`)
 
@@ -28,16 +28,16 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 | Mouvement | Durée | Vitesse max (px/i) | Zoom max (%/i) | Départ (px/i) | v1 : durée · vitesse max | Plafond |
 |---|---|---|---|---|---|---|
 | panoramique vers le voisin | 0.60 s | 107 | 0.1 | 19 | — | OK |
-| retour vers la boutique | 0.60 s | 106 | 0.3 | 26 | — | OK |
-| poussée à travers la vitrine | 1.15 s | 170 | 17.0 | 17 | — | OK |
-| montée de la tablette | 0.60 s | 131 | 0.0 | 100 | — | OK |
-| recadrage « C’est noté » | 0.60 s | 22 | 2.4 | 6 | — | OK |
-| sortie de la tablette | 0.60 s | 152 | 0.0 | 32 | — | OK |
-| SORTIE de la boutique (recul jusqu'à la rue) | 1.10 s | 175 | 16.4 | 12 | — | OK |
-| montée de l'iPhone | 0.70 s | 108 | 0.0 | 70 | — | OK |
+| retour vers la boutique | 0.60 s | 106 | 0.3 | 35 | — | OK |
+| poussée à travers la vitrine | 1.15 s | 181 | 18.0 | 13 | — | OK |
+| montée de la tablette | 0.60 s | 130 | 0.0 | 92 | — | OK |
+| recadrage « C’est noté » | 0.60 s | 22 | 2.4 | 4 | — | OK |
+| sortie de la tablette | 0.60 s | 152 | 0.0 | 45 | — | OK |
+| SORTIE de la boutique (recul jusqu'à la rue) | 1.10 s | 186 | 17.4 | 9 | — | OK |
+| montée de l'iPhone | 0.70 s | 108 | 0.0 | 76 | — | OK |
 | approche de la bulle | 1.40 s | 2 | 0.3 | 0 | — | OK |
-| descente de l'iPhone | 0.60 s | 126 | 0.0 | 37 | — | OK |
-| poussée finale dans l'ampoule | 0.57 s | 190 | 16.1 | 29 | — | OK |
+| descente de l'iPhone | 0.60 s | 126 | 0.0 | 26 | — | OK |
+| poussée finale dans l'ampoule | 0.57 s | 177 | 15.4 | 22 | — | OK |
 
 ## Contrôles
 
@@ -53,7 +53,7 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 3. Au plus trois éléments ; aucune étiquette ; la seule interface est la vraie saisie et le vrai Messages d'iOS.
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 4,2 », « 4,6 » ; « 5,0 »/« 4,8 » d'un bloc, « 255 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Camille ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
-6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.23 s.
+6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.20 s.
 7. Faits : 4,2 / 207 avis ; Le restaurant d’à côté 4,6 / None avis ; SMS mot pour mot (« Bonjour Camille, merci pour votre visite. Votre avis compte beaucoup pour Le Tilleul : https://vokio.fr/a/c7Mv1 ») ; envoi à 10:00 (saisie 2 h avant, avant 20 h) ; compteur 207 → 255, note 4,2 → 4,4 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/restaurant/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
@@ -62,6 +62,7 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 - objets dessinés par un agent de dessin, regardés seuls en grand sur ses captures, puis revus par moi à 9 instants (façade, panoramique, voisin, événement, intérieur avant/après la vie, retour dans la rue, résultat)
 - rythme : mêmes durées et mêmes courbes douces que la série ; tableau des vitesses ci-dessus
 - voisin d'allure différente, du même métier ; aucune personne, aucun animal dessinés ; chaque lumière a sa source
+- parquet de bistrot sombre (le damier est retiré) ; « Devinez où l’on réserve. » tenue 0,05 s de plus (ligne plus longue)
 - la NOTE porte le film : accroche 4,2, deux bascules pendant la montée (4,3 au 221e avis, 4,4 au 255e), compteur 1,9 s plus linéaire (aucune valeur sautée)
 - addition à 21:40 : « C’est noté : le SMS partira demain à 10:00. » (état fabriqué comme pour Réputation n° 4), « Le lendemain, à 10 h : »
 - vie : les lampes de table s'éteignent une à une (8,4 / 8,8 / 9,3 s), trois clics ; dehors, le néon « OUVERT » grésille et s'éteint
@@ -69,7 +70,6 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 ## Note : 7,5/10
 
 Ce qui reste faible :
-- sol en damier encore présent dans la moitié basse
 - chaises retournées sombres, lues sans plus
 - bouteilles du voisin un peu régulières
-- durée 27,73 s : un peu au-dessus de la cible 25-27 s (+0,73 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
+- durée 27,77 s : un peu au-dessus de la cible 25-27 s (+0,77 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
