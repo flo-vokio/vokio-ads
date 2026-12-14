@@ -15,8 +15,8 @@
   {
    "texte": "voisine (2 lignes)",
    "de": 2.37,
-   "a": 5.2,
-   "lisible_s": 2.83,
+   "a": 5.23,
+   "lisible_s": 2.87,
    "regle_s": null,
    "ok": true
   },
@@ -55,8 +55,8 @@
   {
    "texte": "phrase 5 (2 lignes)",
    "de": 15.7,
-   "a": 18.1,
-   "lisible_s": 2.4,
+   "a": 18.07,
+   "lisible_s": 2.37,
    "regle_s": null,
    "ok": true
   },

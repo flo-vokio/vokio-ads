@@ -1,6 +1,6 @@
 # Auto-école Belvédère (auto-ecole) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole.mp4` · 27.70 s · 831 images · MD5 96f7087c470a1e80dcf21ea289913f8e
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole.mp4` · 27.70 s · 831 images · MD5 64dbfbf9582193711d5e06bc5932c933
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole-planche.png` · minutage prévu : `minutage-auto-ecole.md` · minutage exécuté : `films/auto-ecole/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -8,12 +8,12 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/auto-ecole-plan
 | Texte | De | À | Lisible | Règle | |
 |---|---|---|---|---|---|
 | accroche | 0.00 | 1.60 | 1.60 s | 1.6 s | OK |
-| voisine (2 lignes) | 2.37 | 5.20 | 2.83 s |  | OK |
+| voisine (2 lignes) | 2.37 | 5.23 | 2.87 s |  | OK |
 | Devinez qui on choisit. | 3.63 | 5.23 | 1.60 s | 1.6 s | OK |
 | phrase 3 (2 lignes) | 7.53 | 9.73 | 2.20 s | ≤ 2,4 s | OK |
 | phrase 4 (2 lignes) | 10.40 | 12.03 | 1.63 s | 1.6 s | OK |
 | C’est noté (ligne verte) | 12.80 | 14.00 | 1.20 s | 1.2 s | OK |
-| phrase 5 (2 lignes) | 15.70 | 18.10 | 2.40 s |  | OK |
+| phrase 5 (2 lignes) | 15.70 | 18.07 | 2.37 s |  | OK |
 | résultat : chiffre final + en 2 mois. | 22.13 | 23.77 | 1.63 s | 1.6 s | OK |
 | fin : wordmark, Réputation, prix, adresse | 25.00 | 27.70 | 2.70 s | 2.5 s | OK |
 
@@ -27,7 +27,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 62 | 0.8 · 0.1 | 0 | 16 · 0.1 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 62 | 0.3 · 0.1 | 0 | 16 · 0.1 | 0 | OK |
 | retour vers la boutique | 0.60 s | 0.60 s | 62 | 0.2 · 0.1 | 0 | 13 · 0.1 | 0 | OK |
 | poussée à travers la vitrine | 1.50 s | 1.50 s | 22 | 12.8 · 3.3 | 22 | 1 · 0.8 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.80 s | 98 | 0.6 · 0.1 | 0 | 4 · 0.1 | 0 | OK |
@@ -35,14 +35,14 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.4 · 0.0 | 0 | 18 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 14 | 2.8 · 1.4 | 0 | 1 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 106 | 0.3 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.4 · 0.0 | 0 | 41 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 31 | 15.1 · 7.0 | 13 | 4 · 0.8 | 0 | OK |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.3 · 0.0 | 0 | 41 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 15.1 · 7.0 | 13 | 4 · 0.8 | 0 | OK |
 | carte de fin | 2.50 s | 2.20 s | 1 | 0.1 · 0.0 | 0 | 1 · 0.0 | 0 | OK |
 
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS Peak: -1.4 dBFS  .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.4 dBFS .
 - Zones Reels/TikTok : `films/auto-ecole/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/auto-ecole/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
@@ -54,7 +54,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 4,7 », « 4,5 » ; « 5,0 »/« 4,8 » d'un bloc, « 58 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Lucas ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
 6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.13 s.
-7. Faits : 4,7 / 30 avis ; L’auto-école d’en face 4,5 / 171 avis ; SMS mot pour mot (« Bonjour Lucas, merci pour votre visite. Votre avis compte beaucoup pour Auto-école Belvédère : https://vokio.fr/a/b8Ln4 ») ; envoi à 19:30 (saisie 2 h avant, avant 20 h) ; compteur 30 → 58, note 4,7 → 4,8 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
+7. Faits : 4,7 / 30 avis ; L’auto-école d’à côté 4,5 / 171 avis ; SMS mot pour mot (« Bonjour Lucas, merci pour votre visite. Votre avis compte beaucoup pour Auto-école Belvédère : https://vokio.fr/a/b8Ln4 ») ; envoi à 19:30 (saisie 2 h avant, avant 20 h) ; compteur 30 → 58, note 4,7 → 4,8 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/auto-ecole/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
 ## Auto-audit (BRIEF-METIERS-2)

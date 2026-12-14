@@ -308,7 +308,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
         // SORTIE (15/12) : recul droit (vitrines claires jusqu'à 1400 : la caméra repasse le verre clair à y ≈ 1290), qui
         // redescend un peu : l'enseigne reste au-dessus de « Deux heures plus tard… » ; le reste du recul se fait sous l'iPhone
         - 170 * seg(t, so.recul, so.recul_fin, (q) => plat(q, 0.25))   // fin à y 1120 : la vitrine de près, l'enseigne au-dessus du cadre
-        - 160 * seg(t, MZ.tel.tel + 0.35, MZ.tel.sortie - 0.2, sine)
+        - 160 * seg(t, MZ.tel.legende_sortie + 0.4, MZ.tel.sortie - 0.2, sine)   // 16/12 : après la sortie de la phrase 5 (l'enseigne ne passe plus derrière)
         // fin : la caméra monte d'abord (l'enseigne sort du cadre par le haut avant d'être plus large que lui), puis
         // redescend sur l'ampoule
         + 190 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine) - 150 * seg(t, f.pousse + 0.4 * (f.pousse_fin - f.pousse), f.pousse_fin, sine)
@@ -321,7 +321,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
         // coiffure : lente poussée (≈ 3 %) pendant « Vos clientes sont ravies… » : l'intérieur ne reste jamais figé
         + Cs * seg(t, r.pousse_fin, m.interieur.sortie, sine) - Cs * seg(t, MZ.comptoir.entre, MZ.comptoir.entre + 0.8, sine)   // rendu sous la tablette
         + dolly(t, so.recul, so.recul_fin, 1600, 1100, ZSORTIE, (q) => plat(q, 0.25))      // SORTIE : 1,1 s, distance au fond 500 → 1 100, en plateau
-        + (Z0 - 20 - ZSORTIE) * seg(t, MZ.tel.tel + 0.35, MZ.tel.sortie - 0.2, sine)  // le reste du recul, caché par l'iPhone
+        + (Z0 - 20 - ZSORTIE) * seg(t, MZ.tel.legende_sortie + 0.4, MZ.tel.sortie - 0.2, sine)  // le reste du recul, caché par l'iPhone
         - 40 * seg(t, so.recul_fin, m.tel.net, sine) + 40 * seg(t, m.tel.net, m.tel.net + 0.5, sine)
         + 30 * seg(t, m.tel.net + 0.5, f.pousse, sine)
         + dolly(t, f.pousse, f.pousse_fin, 1600, 10 + Z0, 1010);                      // poussée finale vers l'ampoule (même courbe que l'entrée)
@@ -961,7 +961,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const AFFICHE = { onglerie: ["TARIFS", 6], institut: ["TARIFS DES SOINS", 7], coiffure: ["TARIFS", 7], barbier: ["TARIFS", 5], garage: ["TAUX HORAIRE", 4] };
   const HORAIRES = { garage: ["LUN – VEN", "8 h – 12 h", "14 h – 19 h 30"], institut: ["MAR – SAM", "9 h 30 – 19 h"] };
   const ADRESSE = { onglerie: ["8", "RUE", "DES ACACIAS"], institut: ["3", "RUE", "DU PUITS"], coiffure: ["17", "RUE DE LA", "RÉPUBLIQUE"],
-                    barbier: ["5", "RUE", "DES ÉCOLES"], garage: ["42", "AVENUE", "DES PLATANES"] };
+                    barbier: ["5", "RUE", "DES ÉCOLES"], garage: ["42", "AVENUE", "DES PLATANES"],
+                    restaurant: ["11", "PLACE", "DU MARCHÉ"], "auto-ecole": ["26", "BOULEVARD", "DU STADE"], "salle-de-sport": ["9", "RUE", "DES LILAS"],
+                    toiletteur: ["14", "RUE", "DES CERISIERS"], opticien: ["21", "RUE", "DE LA PAIX"] };
   // texte ajusté à sa largeur (jamais de lettres hors de la feuille ou de la plaque)
   function texteAjuste(txt, x, y, larg, corps, police = "Geist") {
     let c = corps; ctx.font = `${c}px "${police}"`;
@@ -992,7 +994,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     ctx.fillRect(872, 1006, 56, 1);
     ctx.restore();
     // adresse propre à chaque film : numéro émaillé au-dessus de la porte (dans la zone sûre), plaque de rue sur le mur
-    const [num, rue1, rue2] = (PL && PL.adresse) || ADRESSE[MET] || ["12", "RUE", "DES ACACIAS"];
+    const [num, rue1, rue2] = ADRESSE[MET] || (PL && PL.adresse) || ["12", "RUE", "DES ACACIAS"];
     const jo = Lm.jour || 0, kN = Math.max(0.4 + 0.5 * e, jo);
     ctx.fillStyle = lum("#1E3A78", kN); rr(852, 805, 56, 34, 4); ctx.fill();
     ctx.strokeStyle = `rgba(240,240,240,${0.5 + 0.4 * kN})`; ctx.lineWidth = 2; ctx.strokeRect(856, 809, 48, 26);
@@ -1013,7 +1015,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     ctx.fillStyle = lum("#F2EEE6", k); ctx.fillRect(ax, ay, 84, 116);
     ctx.fillStyle = `rgba(255,255,255,${0.10 * k})`; ctx.fillRect(ax - 3, ay - 3, 18, 7); ctx.fillRect(ax + 69, ay - 3, 18, 7);   // scotch
     ctx.save(); ctx.fillStyle = lum("#2A2A2E", k * 1.1); ctx.textAlign = "center"; ctx.font = '9px "Geist"'; ctx.letterSpacing = "1px";
-    texteAjuste(titre, ax + 42, ay + 16, 64, 9); ctx.restore();
+    texteAjuste(titre, ax + 42, ay + 16, 56, 9);   // ≥ 14 px de marge de chaque côté ctx.restore();
     ctx.fillStyle = lum("#8A8680", k); for (let i = 0; i < n; i++) { ctx.fillRect(ax + 9, ay + 28 + i * 12, 44 - 8 * (i % 3), 2); ctx.fillRect(ax + 62, ay + 28 + i * 12, 14, 2); }
   }
   // barbier : le poteau tournant à l'angle de la vitrine (tube de verre éclairé de l'intérieur, bandes qui montent)
@@ -1415,6 +1417,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.to("#tel", { y: 1450, duration: T.descend, ease: "sine.inOut" }, T.sortie);
     tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel - 0.3);   // effacée avant que l'iPhone ne la croise
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.sortie + T.descend);
+    if (FI.matin) {   // 16/12 : sur la façade du matin (fond gris moyen), la mention passe en blanc cassé
+      tl.set("#mention", { color: "#6F695F" }, 0);
+      tl.to("#mention", { color: "#F4F1EA", duration: 0.25, ease: "sine.inOut" }, m.sortie.recul_fin - 0.2);   // clair sur le verre gris du jour
+      tl.to("#mention", { color: "#6F695F", duration: 0.4, ease: "sine.inOut" }, T.sortie - 0.5);
+    }
     // P7 · le résultat : 13 → 41 avis, en 2 mois
     const R = m.resultat;
     entre("#res .l:nth-child(-n+2)", R.legende); entre("#res .l.it", R.mois);
