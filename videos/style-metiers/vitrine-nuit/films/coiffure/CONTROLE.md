@@ -1,6 +1,6 @@
 # Capucine Coiffure (coiffure) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure.mp4` · 27.50 s · 825 images · MD5 4e6d24f0e445592b1103f4eef91e35a6
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure.mp4` · 27.50 s · 825 images · MD5 f98c1068cb27f148404a56522c8cc7d5
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure-planche.png` · minutage prévu : `minutage-coiffure.md` · minutage exécuté : `films/coiffure/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -19,7 +19,7 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/coiffure-planch
 
 **SMS** : la bulle arrive (notification) à 16.33 s, entière à 16.7 s ; le doigt touche le lien à 18.03 s, soit **1.7 s après l'arrivée** (1.33 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
 
-**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.23 s (à 3.90 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
+**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.13 s (à 12.67 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
 
 ## Vitesses MESURÉES SUR LES IMAGES DU MP4 (`outils/vitesse_mp4.py`, 15/12)
 
@@ -27,16 +27,16 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.1 · 0.0 | 0 | 27 · 0.1 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.1 | 0 | 0 · 0.1 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 25 | 11.7 · 2.5 | 15 | 4 · 1.2 | 0 | OK |
-| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.5 · 0.1 | 0 | 3 · 0.2 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 105 | 0.1 · 0.0 | 0 | 27 · 0.0 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 25 | 11.8 · 2.6 | 15 | 4 · 1.2 | 0 | OK |
+| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.4 · 0.1 | 0 | 3 · 0.2 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.5 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
-| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 2.0 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
-| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 18 | 4.3 · 2.5 | 10 | 1 · 0.0 | 0 | AU-DESSUS |
+| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 1.7 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
+| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 18 | 4.3 · 2.5 | 10 | 1 · 0.1 | 0 | AU-DESSUS |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 103 | 0.4 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.0 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 45 | 9.3 · 5.7 | 14 | 17 · 2.1 | 1 | OK |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.8 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 45 | 9.2 · 5.6 | 14 | 17 · 1.9 | 1 | OK |
 | carte de fin | 2.50 s | 2.23 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
@@ -53,7 +53,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 3. Au plus trois éléments ; aucune étiquette ; la seule interface est la vraie saisie et le vrai Messages d'iOS.
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 4,8 », « 4,6 » ; « 5,0 »/« 4,8 » d'un bloc, « 79 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Sarah ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
-6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.23 s.
+6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.13 s.
 7. Faits : 4,8 / 44 avis ; Le salon d’en face 4,6 / 318 avis ; SMS mot pour mot (« Bonjour Sarah, merci pour votre visite. Votre avis compte beaucoup pour Capucine Coiffure : https://vokio.fr/a/p2Hx6 ») ; envoi à 19:40 (saisie 2 h avant, avant 20 h) ; compteur 44 → 79, note 4,8 → 4,9 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/coiffure/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
@@ -62,7 +62,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 | Point de l'audit | Correction | Vérifié |
 |---|---|---|
 | C1 SMS figé 2,2 s | toucher 1,6-1,8 s après la bulle (remarque de Florian), lente poussée ×1,00 → ×1,08 vers la bulle, surlignage du lien 2 images avant le disque | toucher 1.7 s après la bulle ; écran figé 0.00 s |
-| C2 intérieur figé 2,6 s | phrase tenue ≤ 2,4 s ; la vie du métier, visible, à mi-phrase | phrase 3 : 2.20 s ; plus longue image figée : 1.23 s |
+| C2 intérieur figé 2,6 s | phrase tenue ≤ 2,4 s ; la vie du métier, visible, à mi-phrase | phrase 3 : 2.20 s ; plus longue image figée : 1.13 s |
 | C3 durée 28,1-28,5 s | temps morts retirés (voisin, poussée, iPhone, compteur, fin) | 27.50 s |
 | C4 voisin : attente puis texte déjà lu | « Devinez » 0,75 s après la voisine ; le caisson du voisin clignote une fois pendant la lecture ; le bloc sort AVANT le retour vers notre boutique | `images/transitions-*.png` |
 | C5 compteur : attente puis course | la montée part dès que la ligne apparaît ; contre-audit : 1,8 s, courbe moitié linéaire moitié sinus (moins plate aux bouts), < 1 avis par image | chiffres qui changent pendant 1.70 s, aucune valeur sautée |
