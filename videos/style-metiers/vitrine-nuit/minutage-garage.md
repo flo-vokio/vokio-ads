@@ -1,4 +1,4 @@
-# Minutage · Garage Ferrand (garage) · 26,89 s
+# Minutage · Garage Ferrand (garage) · 27,81 s
 
 Calculé par `outils/fabriquer.py` depuis la grille de BRIEF-METIERS.md (durées lisibles PRÉVUES ; mesures réelles sur le MP4 dans CONTROLE.md).
 
@@ -11,26 +11,26 @@ Calculé par `outils/fabriquer.py` depuis la grille de BRIEF-METIERS.md (durées
 | 3.37 | « Devinez qui on choisit. » (3e ligne, sans attente) | 1.60 s | 1,6 s |
 | 5.27 | retour vers la boutique | 0,6 s | mouvement 0,4-0,8 s |
 | 5.92 | événement du métier devant la vitrine |  | l'image change |
-| 6.22 | poussée à travers la vitrine | 0,8 s | mouvement ≤ 0,8 s |
-| 6.84 | « Vos clients sont ravis. / Ils oublient de le dire. » | 2.40 s | ≤ 2,4 s |
-| 8.26 | la vie du métier, visible (lampe qui s'éteint, fauteuil qui pivote, serviette, bougie, pont) |  | aucune image figée > 1,5 s |
-| 9.97 | la tablette monte (opaque) | 0,4 s | mouvement 0,4-0,8 s |
-| 9.97 | « À la remise des clés, son numéro. » | 1.64 s | 1,6 s, effacée avant le recadrage |
-| 10.46 | frappe du numéro (14 caractères, 0,06 s) |  |  |
-| 11.36 | frappe de « Karim » |  |  |
-| 11.91 | « Demander un avis » |  |  |
-| 12.25 | « C’est noté : le SMS partira aujourd’hui à 19:50. » (recadré ×1,25, ≈ 34 px) | 1,3 s | ≥ 1,2 s, ≥ 32 px |
-| 13.85 | recul jusqu'à la rue (porte, clochette) | 0,7 s | mouvement 0,4-0,8 s |
-| 14.35 | « Deux heures plus tard, de retour chez lui : » | 2.15 s | 0,25 s/mot + 0,6 |
-| 15.20 | l'iPhone monte | 0,55 s |  |
-| 15.65 | la bulle du SMS arrive (notification) |  |  |
-| 15.95 | lente poussée de la caméra vers la bulle (×1,00 → ×1,08) jusqu'au toucher |  | jamais d'écran figé |
-| 17.35 | toucher sur le lien | 1.70 s après la bulle | 1,6-1,8 s |
-| 18.00 | un appui sur la 5e étoile, cascade 0,2 s, tenue 0,6 s |  |  |
-| 19.05 | l'iPhone redescend | scène iPhone 4.25 s | 5 à 6 s |
-| 19.25 | « 4,8 étoiles. / 30 avis » |  |  |
-| 19.50 | compteur 30 → 52 (1,8 s, moitié linéaire, moitié sinus : les chiffres changent pendant ≈ 1,65 s) |  | 1,5 à 2 s, sans attente |
-| 20.32 | la note passe à 4,9 quand le compteur affiche 40 |  | pendant la montée |
-| 20.95 | « en 2 mois. » se révèle, entier quand le chiffre final tombe | 1.70 s | 1,6 s |
-| 23.21 | poussée dans l'ampoule, la lumière remplit le cadre | 0,7 s |  |
-| 23.81 | wordmark entier, puis son point ; Réputation, prix, adresse | 2,5 s | fin ≥ 2,5 s |
+| 6.22 | poussée à travers la vitrine (travelling régulier, sinus) | 1.0 s | mouvement 0,6-1,0 s |
+| 6.97 | « Vos clients sont ravis. / Ils oublient de le dire. » | 2.40 s | ≤ 2,4 s |
+| 8.39 | la vie du métier, visible (lampe qui s'éteint, fauteuil qui pivote, serviette, bougie, pont) |  | aucune image figée > 1,5 s |
+| 10.10 | la tablette monte (opaque, sinus) | 0.6 s | mouvement 0,6-1,0 s |
+| 10.10 | « À la remise des clés, son numéro. » | 1.64 s | 1,6 s, effacée avant le recadrage |
+| 10.81 | frappe du numéro (14 caractères, 0,06 s) |  |  |
+| 11.71 | frappe de « Karim » |  |  |
+| 12.26 | « Demander un avis » |  |  |
+| 12.60 | « C’est noté : le SMS partira aujourd’hui à 19:50. » (recadrage ×1,32 en 0,6 s, parti quand la carte grandit) | 1,3 s | ≥ 1,2 s, ≥ 32 px |
+| 14.28 | SORTIE : recul jusqu'à la rue (porte, clochette ; travelling régulier, sinus) | 1.1 s | sortie 0,9-1,2 s, départ lent |
+| 14.98 | « Deux heures plus tard, de retour chez lui : » | 2.15 s | 0,25 s/mot + 0,6 |
+| 16.03 | l'iPhone monte (sinus) | 0.7 s | mouvement 0,6-1,0 s |
+| 16.63 | la bulle du SMS arrive (notification) |  |  |
+| 16.93 | lente poussée de la caméra vers la bulle (×1,00 → ×1,08) jusqu'au toucher |  | jamais d'écran figé |
+| 18.33 | toucher sur le lien | 1.70 s après la bulle | 1,6-1,8 s |
+| 18.98 | un appui sur la 5e étoile, cascade 0,2 s, tenue 0,6 s |  |  |
+| 20.03 | l'iPhone redescend | scène iPhone 4.40 s | 5 à 6 s |
+| 20.23 | « 4,8 étoiles. / 30 avis » |  |  |
+| 20.48 | compteur 30 → 52 (1,8 s, moitié linéaire, moitié sinus : les chiffres changent pendant ≈ 1,65 s) |  | 1,5 à 2 s, sans attente |
+| 21.29 | la note passe à 4,9 quand le compteur affiche 40 |  | pendant la montée |
+| 21.93 | « en 2 mois. » se révèle, entier quand le chiffre final tombe | 1.60 s | 1,6 s |
+| 24.09 | poussée dans l'ampoule, la lumière remplit le cadre (travelling régulier, sinus) | 1.0 s | mouvement 0,6-1,0 s |
+| 24.76 | wordmark entier, puis son point ; Réputation, prix, adresse | 2,5 s | fin ≥ 2,5 s |

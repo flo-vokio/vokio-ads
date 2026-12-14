@@ -141,12 +141,12 @@ def net(im):
     return im.crop((B, B, im.width - B, im.height - B))
 
 
-def main(prenom="Inès", heure="19:30", nom_sortie="saisie-planche-ines.png"):
+def main(prenom="Inès", heure="19:30", nom_sortie="saisie-planche-ines.png", quand="aujourd’hui"):
     """Planche de la saisie pour un prénom et une heure d'envoi (série par métier, 12/12 soir)."""
     global BANC
     BANC = SORTIE / "banc" / nom_sortie.replace(".png", "")
     BANC.mkdir(parents=True, exist_ok=True)
-    NOTE_ = f"C’est noté : le SMS partira aujourd’hui à {heure}."
+    NOTE_ = f"C’est noté : le SMS partira {quand} à {heure}."   # « demain à 10:00 » : envoi reporté (restaurant, 21:40)
     # 0 réf. Claire active · 1-4 Inès active lettre à lettre · 5 réf. Claire inactive · 6 Inès inactive
     # 7 réf. note 12:42 · 8 note 19:30
     ines = [prenom[:k] for k in range(1, len(prenom) + 1)]
@@ -200,7 +200,9 @@ def main(prenom="Inès", heure="19:30", nom_sortie="saisie-planche-ines.png"):
 
 if __name__ == "__main__":
     # saisie_ines.py [prénom heure nom_de_sortie]   (sans argument : Inès, 19:30, la planche de l'onglerie)
-    if len(sys.argv) == 4:
+    if len(sys.argv) == 5:
+        main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])
+    elif len(sys.argv) == 4:
         main(sys.argv[1], sys.argv[2], sys.argv[3])
     else:
         main()

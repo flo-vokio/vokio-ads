@@ -196,6 +196,62 @@ def moteur_voiture():
     return passe_bas(s, 900)
 
 
+# ---- BRIEF-METIERS-2 (14/12) : sons des cinq nouveaux métiers (synthèse, à graine fixe, aucun appel payant) ----
+def couverts():
+    """Couverts reposés dans une assiette : trois tintements métalliques brefs, inharmoniques."""
+    s = np.zeros(int(0.7 * SR)); rng = np.random.default_rng(21)
+    for k, d in enumerate((0.0, 0.11, 0.27)):
+        n = int(0.25 * SR); t = np.arange(n) / SR
+        c = sum(a * np.sin(2 * np.pi * f * (1 + 0.03 * k) * t) for f, a in ((3150, 1.0), (4870, 0.6), (6900, 0.3))) * np.exp(-t / 0.045)
+        c += 0.3 * rng.standard_normal(n) * np.exp(-t / 0.004)
+        i = int(d * SR); s[i:i + n] += (0.9 - 0.2 * k) * c[:len(s) - i]
+    return s
+
+
+def clignotant(n=4, periode=0.42):
+    """Relais de clignotant : tic (allumage) et tac plus sourd (extinction), n cycles."""
+    s = np.zeros(int((n * periode + 0.2) * SR)); m = int(0.03 * SR); t = np.arange(m) / SR
+    r = np.random.default_rng(22).standard_normal(m)
+    tic = np.convolve(r * np.exp(-t / 0.002), np.ones(3) / 3, "same") + 0.4 * np.sin(2 * np.pi * 1800 * t) * np.exp(-t / 0.004)
+    tac = passe_bas(r * np.exp(-t / 0.003), 1500) * 0.7
+    for k in range(n):
+        i = int(k * periode * SR); s[i:i + m] += tic; j = int((k * periode + periode / 2) * SR); s[j:j + m] += tac
+    return s
+
+
+def portiere():
+    """Portière de voiture qui se ferme : choc grave + cliquetis de la serrure."""
+    n = int(0.35 * SR); t = np.arange(n) / SR
+    choc = (np.sin(2 * np.pi * 62 * t) + 0.5 * np.sin(2 * np.pi * 124 * t)) * np.exp(-t / 0.06)
+    cl = np.random.default_rng(23).standard_normal(n) * np.exp(-np.maximum(t - 0.02, 0) / 0.004) * (t > 0.02) * 0.4
+    return passe_bas(choc + cl, 3000)
+
+
+def haltere():
+    """Haltère reposé sur son rack : choc sourd puis tintement de fonte."""
+    n = int(0.6 * SR); t = np.arange(n) / SR
+    choc = np.sin(2 * np.pi * 80 * t) * np.exp(-t / 0.05)
+    fonte = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((610, 0.5), (1430, 0.35), (2270, 0.2))) * np.exp(-t / 0.16)
+    return choc + 0.6 * fonte
+
+
+def medaille():
+    """Médaille de collier qui tinte contre l'anneau (deux petits chocs aigus)."""
+    s = np.zeros(int(0.4 * SR))
+    for d, g in ((0.0, 1.0), (0.09, 0.55)):
+        n = int(0.2 * SR); t = np.arange(n) / SR
+        c = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((5200, 1.0), (7600, 0.5))) * np.exp(-t / 0.03)
+        i = int(d * SR); s[i:i + n] += g * c
+    return s
+
+
+def etui():
+    """Étui à lunettes qui se referme : claquement du ressort, amorti par le feutre."""
+    n = int(0.12 * SR); t = np.arange(n) / SR
+    r = np.random.default_rng(24).standard_normal(n)
+    return passe_bas(r * np.exp(-t / 0.006), 2200) + 0.5 * np.sin(2 * np.pi * 220 * t) * np.exp(-t / 0.02)
+
+
 def rideau():
     """Rideau métallique qui descend (garage) : cliquetis des lames, 0,7 s."""
     n = int(0.8 * SR); t = np.arange(n) / SR
@@ -211,9 +267,37 @@ def instants_compteur(R):
     d0, d1, a, b = R["compte"], R["compte_fin"], R["de"], R["a"]
     ts = np.linspace(d0, d1, 4000)
     p = (ts - d0) / (d1 - d0)
-    e = 0.5 * p + 0.25 * (1 - np.cos(np.pi * p))
+    w = R.get("w", 0.5)
+    e = w * p + (1 - w) * (1 - np.cos(np.pi * p)) / 2
     n = np.round(a + (b - a) * e)
     return [float(ts[i]) for i in range(1, len(ts)) if n[i] != n[i - 1]]
+
+
+# instants des nouveaux métiers (retour.evt = e, interieur.vie = vi ; s = minutage de la sortie) ; à régler sur les dessins
+EVT_NOUVEAUX = {
+    # le néon « OUVERT » grésille et s'éteint (5,92-6,07) ; couverts rangés juste avant, au loin
+    "restaurant": lambda poser, e, m: (poser(couverts(), e - 0.3, "metier", plus=-4), poser(inter() * 0.5, e, "inter", plus=-6),
+                                       poser(inter(), e + 0.12, "inter", plus=-2)),
+    # portière, puis les feux et le clignotant de la voiture-école garée devant (1,6 Hz), étouffé une fois dedans
+    "auto-ecole": lambda poser, e, m: (poser(portiere(), e - 0.37, "loquet", pan=0.4), poser(clignotant(3, 0.625), e, "metier", pan=0.4, plus=-4)),
+    # la console du tapis du milieu passe en veille : double bip
+    "salle-de-sport": lambda poser, e, m: (poser(bip(), e, "bip", plus=-3), poser(bip(), e + 0.14, "bip", plus=-3)),
+    # la lampe au-dessus de la table s'éteint ; le séchoir tourne, étouffé derrière la vitre, jusqu'à interieur.vie
+    "toiletteur": lambda poser, e, m: (poser(inter(), e, "inter", plus=-2),
+                                       poser(passe_bas(moteur_continu(m["interieur"]["vie"] - m["retour"]["pousse"] + 0.9, 210,
+                                             ((1, 0.35), (2, 0.25), (4, 0.12)), m["interieur"]["vie"] - m["retour"]["pousse"]), 2800),
+                                             m["retour"]["pousse"], "vie", plus=-8)),
+    # la colonne lumineuse de la vitrine s'éteint (relais)
+    "opticien": lambda poser, e, m: poser(inter(), e, "inter", plus=-2),
+}
+VIE_NOUVEAUX = {
+    "restaurant": lambda poser, vi, m: [poser(inter(), vi + 0.45 * k, "inter", pan=0.2 * (k - 1), plus=-2) for k in range(3)],
+    "auto-ecole": lambda poser, vi, m: (poser(inter(), vi, "inter", plus=-1), poser(bip(), vi + 0.02, "bip", plus=-8)),
+    "salle-de-sport": lambda poser, vi, m: [poser(inter(), vi + 0.32 * k, "inter", pan=0.2 * (k - 1), plus=-1) for k in range(3)],
+    "toiletteur": lambda poser, vi, m: poser(medaille(), m["sortie"]["porte"] + 0.1, "vie", pan=0.3, plus=-4),
+    "opticien": lambda poser, vi, m: ([poser(inter(), vi + 0.35 * k, "inter", pan=0.2 * (k - 1), plus=-1) for k in range(3)],
+                                      poser(etui(), m["comptoir"]["legende"], "metier", plus=-3)),
+}
 
 
 def fabriquer():
@@ -258,6 +342,8 @@ def fabriquer():
         poser(moteur_continu(e + 0.8, 118, ((1, 0.6), (2, 0.4), (3, 0.3), (4, 0.15)), e), 0.0, "metier", plus=-8)       # la tondeuse s'arrête
     elif MET == "garage":
         poser(cle_chocs(), e - 0.3, "metier", plus=-4)                   # clé à chocs dans l'atelier
+    elif MET in EVT_NOUVEAUX:
+        EVT_NOUVEAUX[MET](poser, e, m)
     poser(glisse, r["vitre"], "vitre")
     poser(glisse, s["vitre"], "vitre", plus=-2)                        # la traversée de sortie a aussi son souffle
     # le détail de sortie, à l'intérieur (interieur.vie)
@@ -267,7 +353,7 @@ def fabriquer():
      "coiffure": lambda: (poser(inter(), vi, "inter", pan=-0.2, plus=-1), poser(inter(), vi + 0.4, "inter", pan=0.2, plus=-1),
                           poser(grincement(), vi + 0.1, "vie", plus=-2)),   # les deux réglettes du miroir s'éteignent, le fauteuil grince
      "barbier": lambda: poser(glisse[: int(0.45 * SR)], vi, "vie", plus=2),   # la serviette glisse du dossier
-     "garage": lambda: poser(hydraulique(), vi, "vie", plus=2)}[MET]()    # le pont redescend
+     "garage": lambda: poser(hydraulique(), vi, "vie", plus=2)}.get(MET, lambda: VIE_NOUVEAUX[MET](poser, vi, m))()    # le pont redescend
     # le comptoir : la vraie saisie (touches), le bouton
     poser(glisse, c["entre"], "souffle", pan=0.2, plus=-3)        # la tablette entre
     for n in range(14):

@@ -27,8 +27,9 @@ def instants(metier=None):
             continue
         for k, v in d.items():
             if isinstance(v, list):
-                out += [(f"{plan}.{k}{i}", x) for i, x in enumerate(v)]
-            elif isinstance(v, (int, float)) and k not in ("pas", "pas_prenom", "cascade", "de", "a") and 0 < v < m["duree"]:
+                out += [(f"{plan}.{k}{i}", x["t"] if isinstance(x, dict) else x) for i, x in enumerate(v)
+                        if isinstance(x, (int, float)) or (isinstance(x, dict) and "t" in x)]
+            elif isinstance(v, (int, float)) and k not in ("pas", "pas_prenom", "cascade", "de", "a", "monte", "descend", "zoom_d", "w", "n_bascule") and 0 < v < m["duree"]:
                 out.append((f"{plan}.{k}", float(v)))
     vus, res = set(), []
     for nom, t in sorted(out, key=lambda x: x[1]):

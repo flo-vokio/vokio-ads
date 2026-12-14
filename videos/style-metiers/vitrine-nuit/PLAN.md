@@ -89,3 +89,16 @@ cadre, comme la série).
 - Saisie : planche `assets/captures/saisie-planche-ines.png` fabriquée par `outils/saisie_ines.py` (vraies captures,
   bande du prénom et ligne de confirmation rendues par le banc CSS de l'app, étalonnage 99 dB = identique au pixel).
 - Prix et adresse : « Dès 19,99 € par mois », « vokio.fr/avis » (minuscules : /AVIS répond 404).
+
+## Série 2 (BRIEF-METIERS-2, 14/12/2026) : recettes
+
+- **Ajouter un métier** : une fiche `metiers/<code>.json` (textes, SMS ≤ 160 caractères, chiffres ; `vavis` vide pour un
+  voisin sans nombre d'avis, `devinez` pour une autre 3e ligne, `quand: "demain"` pour un envoi reporté), une planche de
+  saisie (`/root/.pwtest/bin/python outils/saisie_ines.py <Prénom> <HH:MM> saisie-planche-<code>.png [aujourd’hui|demain]`),
+  un module de dessin `composition/metiers/<code>.js` (API et repères dans `composition/metiers/_modele.js`), ses sons
+  dans `outils/son.py` (`EVT_NOUVEAUX`, `VIE_NOUVEAUX`), puis `bash outils/produire.sh <code>`.
+- **Vitesses** : `/root/.pwtest/bin/python outils/vitesse.py <code> [--json …]` mesure chaque mouvement (px par image
+  d'un repère fixe, zoom en % par image, départ) ; plafond commun 193 px/i (panoramique de la v1, jugé bon) ; tableau
+  avant/après dans chaque CONTROLE.md (`VN_ICI=<archive>` pour mesurer une ancienne version).
+- **Courbes** : caméra en sinus, travellings avant/arrière en distance géométrique (`dolly()`) ; sortie de boutique 1,1 s,
+  poussées 1,0 s, tablette 0,6 s, iPhone 0,7 / 0,6 s, recadrage « C’est noté » 0,6 s.
