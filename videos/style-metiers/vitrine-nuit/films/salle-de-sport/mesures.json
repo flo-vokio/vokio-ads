@@ -55,8 +55,8 @@
   {
    "texte": "phrase 5 (2 lignes)",
    "de": 15.43,
-   "a": 17.6,
-   "lisible_s": 2.17,
+   "a": 17.57,
+   "lisible_s": 2.13,
    "regle_s": null,
    "ok": true
   },
@@ -87,7 +87,7 @@
   "ok": true,
   "ecran_fige_avant_toucher_s": 0.0
  },
- "plus_long_fige_s": 1.2,
- "plus_long_fige_a_s": 3.93,
+ "plus_long_fige_s": 1.13,
+ "plus_long_fige_a_s": 12.67,
  "cest_note_hauteur_px": 33
 }
