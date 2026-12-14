@@ -3,13 +3,13 @@
   "mouvement": "panoramique vers le voisin",
   "debut": 1.4,
   "duree": 0.6,
-  "v_max": 105.4,
-  "zoom_max": 0.34,
+  "v_max": 102.4,
+  "zoom_max": 0.58,
   "depart_v": 27.1,
-  "depart_zoom": 0.05,
+  "depart_zoom": 0.04,
   "images_uniformes": 0,
   "duree_qui_bouge": 0.6,
-  "zoom_median": 0.04,
+  "zoom_median": 0.05,
   "images_zoom_sup_3_5": 0
  },
  {
@@ -17,12 +17,12 @@
   "debut": 5.12,
   "duree": 0.6,
   "v_max": 104.8,
-  "zoom_max": 0.24,
+  "zoom_max": 0.29,
   "depart_v": 0.4,
-  "depart_zoom": 0.03,
+  "depart_zoom": 0.02,
   "images_uniformes": 0,
   "duree_qui_bouge": 0.6,
-  "zoom_median": 0.05,
+  "zoom_median": 0.03,
   "images_zoom_sup_3_5": 0
  },
  {
@@ -30,38 +30,38 @@
   "debut": 6.07,
   "duree": 1.3,
   "v_max": 32.9,
-  "zoom_max": 9.96,
+  "zoom_max": 9.97,
   "depart_v": 4.0,
-  "depart_zoom": 1.2,
+  "depart_zoom": 1.19,
   "images_uniformes": 0,
   "duree_qui_bouge": 1.3,
   "zoom_median": 2.97,
-  "images_zoom_sup_3_5": 17
+  "images_zoom_sup_3_5": 18
  },
  {
   "mouvement": "montée de la tablette",
   "debut": 9.55,
   "duree": 0.8,
   "v_max": 98.4,
-  "zoom_max": 1.09,
-  "depart_v": 0.5,
+  "zoom_max": 1.13,
+  "depart_v": 0.6,
   "depart_zoom": 0.13,
   "images_uniformes": 0,
   "duree_qui_bouge": 0.83,
-  "zoom_median": 0.04,
+  "zoom_median": 0.06,
   "images_zoom_sup_3_5": 0
  },
  {
   "mouvement": "recadrage « C’est noté »",
   "debut": 12.03,
   "duree": 0.6,
-  "v_max": 12.1,
-  "zoom_max": 2.6,
-  "depart_v": 2.9,
-  "depart_zoom": 0.54,
+  "v_max": 12.3,
+  "zoom_max": 2.63,
+  "depart_v": 3.2,
+  "depart_zoom": 0.53,
   "images_uniformes": 0,
   "duree_qui_bouge": 0.6,
-  "zoom_median": 1.54,
+  "zoom_median": 1.56,
   "images_zoom_sup_3_5": 0
  },
  {
@@ -69,7 +69,7 @@
   "debut": 13.78,
   "duree": 0.7,
   "v_max": 119.5,
-  "zoom_max": 0.52,
+  "zoom_max": 0.5,
   "depart_v": 13.1,
   "depart_zoom": 0.01,
   "images_uniformes": 0,
@@ -87,7 +87,7 @@
   "depart_zoom": 0.0,
   "images_uniformes": 0,
   "duree_qui_bouge": 1.1,
-  "zoom_median": 0.71,
+  "zoom_median": 0.7,
   "images_zoom_sup_3_5": 2
  },
  {
@@ -95,7 +95,7 @@
   "debut": 15.73,
   "duree": 0.7,
   "v_max": 108.1,
-  "zoom_max": 0.31,
+  "zoom_max": 0.38,
   "depart_v": 0.0,
   "depart_zoom": 0.0,
   "images_uniformes": 0,
@@ -108,12 +108,12 @@
   "debut": 19.73,
   "duree": 0.6,
   "v_max": 126.0,
-  "zoom_max": 0.64,
+  "zoom_max": 0.88,
   "depart_v": 34.7,
   "depart_zoom": 0.01,
   "images_uniformes": 0,
   "duree_qui_bouge": 0.6,
-  "zoom_median": 0.04,
+  "zoom_median": 0.03,
   "images_zoom_sup_3_5": 0
  },
  {
@@ -123,10 +123,10 @@
   "v_max": 32.9,
   "zoom_max": 7.97,
   "depart_v": 17.0,
-  "depart_zoom": 1.8,
+  "depart_zoom": 1.79,
   "images_uniformes": 0,
   "duree_qui_bouge": 0.57,
-  "zoom_median": 5.27,
+  "zoom_median": 5.28,
   "images_zoom_sup_3_5": 13
  },
  {
@@ -139,7 +139,7 @@
   "depart_zoom": 0.01,
   "images_uniformes": 0,
   "duree_qui_bouge": 2.27,
-  "zoom_median": 0.01,
+  "zoom_median": 0.02,
   "images_zoom_sup_3_5": 0
  }
 ]
