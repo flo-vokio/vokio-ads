@@ -1,6 +1,6 @@
 # Le Tilleul (restaurant) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.87 s · 836 images · MD5 cf767822094eaad9058729a0f441d17a
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.87 s · 836 images · MD5 c51bcf526eb05db6e66c7f18babc6601
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant-planche.png` · minutage prévu : `minutage-restaurant.md` · minutage exécuté : `films/restaurant/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -14,7 +14,7 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant-plan
 | phrase 4 (2 lignes) | 10.20 | 11.90 | 1.70 s | 1.6 s | OK |
 | C’est noté (ligne verte) | 12.63 | 13.83 | 1.20 s | 1.2 s | OK |
 | phrase 5 (2 lignes) | 15.47 | 17.37 | 1.90 s |  | OK |
-| résultat : chiffre final + en 2 mois. | 22.33 | 23.97 | 1.63 s | 1.6 s | OK |
+| résultat : chiffre final + en 2 mois. | 22.30 | 23.97 | 1.67 s | 1.6 s | OK |
 | fin : wordmark, Réputation, prix, adresse | 25.17 | 27.87 | 2.70 s | 2.5 s | OK |
 
 **SMS** : la bulle arrive (notification) à 16.37 s, entière à 16.73 s ; le doigt touche le lien à 18.07 s, soit **1.7 s après l'arrivée** (1.33 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
@@ -27,8 +27,8 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.3 · 0.1 | 0 | 24 · 0.1 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 25 · 0.0 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.2 · 0.1 | 0 | 24 · 0.1 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.1 | 0 | 25 · 0.0 | 0 | OK |
 | poussée à travers la vitrine | 1.30 s | 1.30 s | 18 | 9.3 · 2.6 | 16 | 5 · 1.5 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 0.8 · 0.1 | 0 | 0 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.5 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
@@ -36,7 +36,7 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 13 | 2.9 · 1.3 | 0 | 1 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.2 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
 | descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.2 · 0.0 | 0 | 36 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 7.8 · 4.9 | 12 | 9 · 1.6 | 0 | OK |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 7.5 · 5.0 | 11 | 9 · 1.5 | 0 | OK |
 | carte de fin | 2.50 s | 2.13 s | 1 | 0.1 · 0.0 | 0 | 1 · 0.0 | 0 | OK |
 
 ## Contrôles
