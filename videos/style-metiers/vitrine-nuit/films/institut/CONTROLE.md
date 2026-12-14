@@ -1,6 +1,6 @@
 # Institut Soline (institut) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/institut.mp4` · 27.53 s · 826 images · MD5 1fc7926142bd2249eaa53739ee528dcb
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/institut.mp4` · 27.53 s · 826 images · MD5 b509bbc4596ee49d3a4ef36955ac1a7e
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/institut-planche.png` · minutage prévu : `minutage-institut.md` · minutage exécuté : `films/institut/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -28,15 +28,15 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
 | panoramique vers le voisin | 0.60 s | 0.60 s | 103 | 0.1 · 0.0 | 0 | 27 · 0.0 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 34 · 0.0 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 11 · 0.0 | 0 | OK |
 | poussée à travers la vitrine | 1.30 s | 1.30 s | 16 | 10.5 · 3.0 | 17 | 4 · 1.2 | 0 | OK |
-| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.1 · 0.0 | 0 | 3 · 0.1 | 0 | OK |
+| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.1 · 0.1 | 0 | 3 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.3 · 0.0 | 0 | 15 · 0.0 | 0 | sortie/entrée de cadre |
-| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 18 | 3.9 · 1.8 | 3 | 1 · 0.0 | 0 | OK |
-| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 102 | 0.4 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.2 · 0.0 | 0 | 36 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 45 | 7.2 · 4.9 | 12 | 18 · 2.4 | 0 | OK |
+| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 18 | 3.9 · 1.8 | 4 | 1 · 0.0 | 0 | AU-DESSUS |
+| montée de l'iPhone (entrée de cadre) | 0.70 s | 0.67 s | 102 | 0.4 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.7 · 0.0 | 0 | 36 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 45 | 8.8 · 4.9 | 13 | 18 · 2.4 | 0 | OK |
 | carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles

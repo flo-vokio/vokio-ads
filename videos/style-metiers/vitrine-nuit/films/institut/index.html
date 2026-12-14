@@ -32,7 +32,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
 /* textes : Instrument Serif clair, gros, dans la zone sûre (x 100-940, y 270-1248) ; ombre portée très douce pour
    détacher la lettre d'une lumière proche (une ombre, pas une lueur) */
-.txt{position:absolute;left:100px;right:140px;color:#F3F1EC;text-shadow:0 2px 18px rgba(5,5,10,.55)}
+.txt{position:absolute;left:150px;right:150px;color:#F3F1EC;text-shadow:0 2px 18px rgba(5,5,10,.55)}
 #acc{top:282px;font-size:172px;line-height:.95;letter-spacing:-.03em}
 #acc .l{display:block}
 #res{top:282px;font-size:124px;line-height:.95;letter-spacing:-.03em}
@@ -145,7 +145,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <section id="s-mention" class="scene clip" data-start="0" data-duration="27.54" data-track-index="1">
-    <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
+    <p id="mention">Établissements fictifs</p>
   </section>
 
   <section id="s-textes" class="scene clip" data-start="0" data-duration="27.54" data-track-index="2">
@@ -1009,10 +1009,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     ctx.strokeStyle = `rgba(240,240,240,${0.5 + 0.4 * kN})`; ctx.lineWidth = 2; ctx.strokeRect(856, 810, 48, 22);
     ctx.fillStyle = lum("#C8CCD2", 0.5); [858, 902].forEach(x => { ctx.beginPath(); ctx.arc(x, 821, 1.6, 0, Math.PI * 2); ctx.fill(); });   // vis
     ctx.save(); ctx.fillStyle = `rgba(244,244,244,${0.6 + 0.4 * kN})`; ctx.textAlign = "center"; texteAjuste(num, 880, 829, 34, 19); ctx.restore();
-    ctx.fillStyle = lum("#1B3A7A", Math.max(0.55, jo)); rr(790, 556, 150, 58, 5); ctx.fill();
-    ctx.strokeStyle = "rgba(236,236,236,0.62)"; ctx.lineWidth = 2; rr(795, 561, 140, 48, 3); ctx.stroke();
-    ctx.save(); ctx.fillStyle = "rgba(240,240,240,0.82)"; ctx.textAlign = "center"; texteAjuste(rue1, 865, 578, 124, 12);
-    texteAjuste(rue2, 865, 598, 128, 17); ctx.restore();
+    ctx.fillStyle = lum("#1B3A7A", Math.max(0.55, jo)); rr(776, 556, 150, 58, 5); ctx.fill();   // 18/12 : dans x 776-926 (rognage iPhone)
+    ctx.strokeStyle = "rgba(236,236,236,0.62)"; ctx.lineWidth = 2; rr(781, 561, 140, 48, 3); ctx.stroke();
+    ctx.save(); ctx.fillStyle = "rgba(240,240,240,0.82)"; ctx.textAlign = "center"; texteAjuste(rue1, 851, 578, 124, 12);
+    texteAjuste(rue2, 851, 598, 128, 17); ctx.restore();
   }
 
   // l'affichage des prix est collé contre la vitre, DEVANT le verre sablé (dessiné après lui, dans menuiseries)
@@ -1293,7 +1293,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (t >= c.entre && t < c.sortie) y = 1500 * (1 - sine(inv(c.entre, c.entre + c.monte, t)));
     else if (t >= c.sortie) y = 1750 * plat(inv(c.sortie, c.sortie + c.descend, t));   // zoomée (haut à y ≈ 295) : à 1 750 elle a quitté le cadre
     const k = 1 + 0.32 * sine(inv(c.zoom, c.zoom + c.zoom_d, t));   // ≈ 34 px ; le reste de la carte sort du cadre, la ligne reste dans la zone
-    return [t < c.entre ? 1500 : y, k, -40 * sine(inv(c.zoom, c.zoom + c.zoom_d, t))];
+    return [t < c.entre ? 1500 : y, k, 0];   // 18/12 : plus de décalage : la ligne « C’est noté » reste dans x 150-921 (rognage iPhone)
   }
   const tab = document.getElementById("tablette");
   const c_entre = () => MZ.comptoir.entre;
