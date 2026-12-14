@@ -2,15 +2,14 @@
    Copié par outils/fabriquer.py dans films/toiletteur/metier.js ; API décrite dans _modele.js.
 
    Un vrai salon de toilettage canin, le soir, le chien vient de repartir (aucun animal, aucun personnage n'est dessiné) :
-   - au fond à gauche, la baignoire de toilettage surélevée en inox : dosseret, mitigeur et douchette, flacons de
-     shampoing et serviettes pliées sur le rebord, rampe d'accès à tasseaux de caoutchouc ;
+   - au fond à gauche, la baignoire de toilettage surélevée en inox : cuve profonde sur pieds, rebord roulé, porte
+     latérale, grille au fond, col de cygne et douchette sur flexible, flacons et serviettes sur la tablette ;
    - au centre, la table de toilettage (tapis caoutchouc, ciseaux élévateurs) et sa potence : bras en L, boucle de
      maintien vide ; au-dessus, la lampe émaillée de la table (vraie source) ;
-   - à droite, le séchoir sur pied (souffleur) : pied à roulettes, moteur, flexible annelé, buse tenue par un bras ;
+   - à droite, le séchoir sur pied (souffleur) : gros corps bas sur roulettes, gaine annelée, buse plate sur bras articulé ;
    - mur carrelé de faïence blanche, patères et laisses au-dessus de la baignoire, gamelle inox au sol.
    Événements : retour.evt (vu de la rue) : la lampe de la table s'éteint (la séance est finie) ;
-   interieur.vie : le séchoir s'arrête (voyant qui s'éteint, ruban qui cesse de flotter et retombe, flexible qui
-   s'affaisse) et la boucle de la potence, que le souffle écartait, revient en se balançant puis s'immobilise.
+   interieur.vie : le séchoir s'arrête (voyant qui s'éteint, gaine qui s'affaisse) et la boucle de la potence, que le souffle écartait, revient en se balançant puis s'immobilise.
    Le voisin, Patte & Poil : boutique-salon aux murs vert sauge, étagères de chêne, accessoires, panier en osier. */
 (function () {
   const V = new Proxy({}, { get: (_, k) => window.VN[k] });   // window.VN n'existe qu'une fois la composition lancée
@@ -22,8 +21,6 @@
   const TAB = { x0: 420, x1: 720, y: 1330, z0: 1590, z1: 1700 };    // plateau de la table de toilettage
   const POT = { x: 444, z: 1692, haut: 1052, bout: 566 };           // potence : mât à l'angle arrière gauche, bras en L
   const SX = 788, SZ = 1720;                 // séchoir sur pied : axe du corps, profondeur
-  const BAIN = { x0: 110, x1: 450, rebord: 1250, z: 1770 };          // baignoire surélevée (façade avant)
-  const RUBAN = "#E8B23A";                   // ruban de tissu noué à la buse
   const lum = (c, k) => V.css(V.eclaire(c, k));
 
   // ---------- inox brossé : dégradé + fines rayures à graine fixe ----------
@@ -59,76 +56,94 @@
   }
 
   // ---------- la baignoire de toilettage surélevée ----------
+  // une vraie cuve inox, longue et profonde, sur quatre pieds (rebord à 93 cm) : dosseret et joue gauche
+  // anti-éclaboussures, rebord roulé, porte latérale à charnières pour les grands chiens, grille au fond (vue de la
+  // rue, par la vitrine claire), robinet col de cygne d'où pend la douchette sur son flexible
+  const B = { x0: 52, x1: 402, z0: 1664, z1: 1846, haut: 1230, fond: 1384, bas: 1394 };
   function baignoire(t, Lm) {
-    const k = 0.10 + 0.42 * Lm.p1 + 0.14 * Lm.tab;
-    // dosseret inox contre le mur, mitigeur, flexible et douchette posée dans son support
-    V.plan(1845, () => {
+    const k = 0.10 + 0.42 * Lm.p1 + 0.16 * Lm.tab, ch = (kk) => lum("#C8CCD2", kk);
+    const ix0 = B.x0 + 12, ix1 = B.x1 - 12, iz0 = B.z0 + 12, iz1 = B.z1 - 10;
+    // dosseret (contre la faïence) et sa tablette : serviettes pliées à gauche, flacons de shampoing à pompe à droite
+    V.plan(B.z1 + 6, () => {
       const c = V.ctx;
-      inox(c, BAIN.x0, 1150, BAIN.x1 - BAIN.x0, 102, k, 31);
-      c.fillStyle = lum("#D6DADE", k * 1.1); V.rr(BAIN.x0 - 3, 1144, BAIN.x1 - BAIN.x0 + 6, 9, 4); c.fill();
-      c.fillStyle = `rgba(255,240,220,${0.10 + 0.10 * Lm.p1})`; c.fillRect(BAIN.x0, 1145, BAIN.x1 - BAIN.x0, 2);
-      // mitigeur chromé : corps, levier, bec
-      const ch = (kk) => lum("#C8CCD2", kk);
-      c.fillStyle = ch(0.25 + 0.5 * Lm.p1); V.rr(262, 1186, 52, 18, 8); c.fill();
-      c.fillStyle = ch(0.3 + 0.6 * Lm.p1); V.rr(282, 1168, 10, 20, 3); c.fill(); V.rr(270, 1164, 40, 7, 3); c.fill();
-      c.fillStyle = "rgba(255,255,255,0.28)"; c.fillRect(266, 1189, 44, 2);
-      // flexible métallique : du mitigeur, il plonge dans la cuve puis remonte à la douchette
-      c.strokeStyle = ch(0.22 + 0.4 * Lm.p1); c.lineWidth = 5; c.lineCap = "round";
-      c.beginPath(); c.moveTo(290, 1204); c.bezierCurveTo(292, 1258, 372, 1258, 384, 1206); c.stroke();
+      inox(c, B.x0, 1112, B.x1 - B.x0, B.haut - 1112, k * 0.95, 31);
+      c.fillStyle = lum("#D6DADE", k * 1.1); V.rr(B.x0 - 3, 1106, B.x1 - B.x0 + 6, 9, 4); c.fill();
+      c.fillStyle = `rgba(255,240,220,${0.10 + 0.10 * Lm.p1})`; c.fillRect(B.x0, 1107, B.x1 - B.x0, 2);
+      c.fillStyle = ch(0.25 + 0.45 * Lm.p1); c.fillRect(B.x0 + 6, 1162, 100, 5); c.fillRect(B.x1 - 78, 1162, 74, 5);
+      const kk = 0.10 + 0.5 * Lm.p1 + 0.15 * Lm.tab;
+      [["#ECE8E0", 0], ["#9EC2CA", 1], ["#ECE8E0", 2]].forEach(([col, i]) => {
+        const y = 1148 - i * 14, x = B.x0 + 12 + (i % 2) * 4;
+        c.fillStyle = lum(col, kk); V.rr(x, y, 84, 14, 6); c.fill();
+        c.fillStyle = lum(col, kk * 0.72); c.fillRect(x + 3, y + 8, 78, 2);
+      });
+      [[B.x1 - 64, "#E9E6DF", 50, 0.95], [B.x1 - 40, "#5C9A6A", 44, 0.8], [B.x1 - 16, "#A86A2A", 48, 0.75]].forEach(([x, col, hh, tr]) => {
+        c.fillStyle = lum(col, kk * tr); V.rr(x - 9, 1162 - hh, 18, hh, 4); c.fill();
+        c.fillStyle = lum("#F4F1EA", kk * 0.9); c.fillRect(x - 7, 1162 - hh * 0.62, 14, hh * 0.3);
+        c.fillStyle = `rgba(255,255,255,${(0.18 * kk).toFixed(3)})`; c.fillRect(x - 6, 1162 - hh + 5, 2, hh - 10);
+        c.fillStyle = lum("#161618", 1); c.fillRect(x - 3, 1162 - hh - 11, 6, 11); V.rr(x - 3, 1162 - hh - 14, 14, 4, 2); c.fill();
+      });
+    });
+    // joue gauche (anti-éclaboussures)
+    V.poly([[B.x0 + 2, 1112, B.z0 + 30], [B.x0 + 2, 1112, B.z1], [B.x0 + 2, B.haut, B.z1], [B.x0 + 2, B.haut, B.z0 + 30]], lum("#A9AEB3", k * 0.7));
+    // l'intérieur de la cuve (vu d'en haut, de la rue) : paroi du fond, joues, fond, grille amovible
+    V.plan(iz1, () => { const c = V.ctx, g = c.createLinearGradient(0, B.haut, 0, B.fond);
+      g.addColorStop(0, lum("#C4C8CC", k * 0.9)); g.addColorStop(1, lum("#6A6F74", k * 0.6)); c.fillStyle = g; c.fillRect(ix0, B.haut, ix1 - ix0, B.fond - B.haut); });
+    V.poly([[ix0, B.haut, iz0], [ix0, B.haut, iz1], [ix0, B.fond, iz1], [ix0, B.fond, iz0]], lum("#8E9398", k * 0.75));
+    V.poly([[ix1, B.haut, iz0], [ix1, B.haut, iz1], [ix1, B.fond, iz1], [ix1, B.fond, iz0]], lum("#7E8388", k * 0.6));
+    V.poly([[ix0, B.fond, iz0], [ix1, B.fond, iz0], [ix1, B.fond, iz1], [ix0, B.fond, iz1]], lum("#5E6368", k * 0.55));
+    const gx0 = ix0 + 22, gx1 = ix1 - 22, gz0 = iz0 + 16, gz1 = iz1 - 14, gy = B.fond - 5;
+    V.poly([[gx0, gy + 2, gz0], [gx1, gy + 2, gz0], [gx1, gy + 2, gz1], [gx0, gy + 2, gz1]], lum("#2A2C30", 0.5));
+    for (let x = gx0; x <= gx1; x += 13) V.poly([[x, gy, gz0], [x + 5, gy, gz0], [x + 5, gy, gz1], [x, gy, gz1]], lum("#BFC4C9", k * 0.85));
+    [gz0, gz1 - 5].forEach(z => V.poly([[gx0, gy - 0.5, z], [gx1 + 5, gy - 0.5, z], [gx1 + 5, gy - 0.5, z + 5], [gx0, gy - 0.5, z + 5]], lum("#BFC4C9", k * 0.85)));
+    // rebord roulé tout autour
+    const rb = lum("#DCE0E4", k * 1.15);
+    V.poly([[B.x0, B.haut, B.z0], [B.x1, B.haut, B.z0], [B.x1, B.haut, iz0], [B.x0, B.haut, iz0]], rb);
+    V.poly([[B.x0, B.haut, iz1], [B.x1, B.haut, iz1], [B.x1, B.haut, B.z1], [B.x0, B.haut, B.z1]], rb);
+    V.poly([[B.x0, B.haut, iz0], [ix0, B.haut, iz0], [ix0, B.haut, iz1], [B.x0, B.haut, iz1]], rb);
+    V.poly([[ix1, B.haut, iz0], [B.x1, B.haut, iz0], [B.x1, B.haut, iz1], [ix1, B.haut, iz1]], rb);
+    // robinet col de cygne sur le rebord arrière, mitigeur à levier, flexible et douchette qui pendent dans la cuve
+    V.plan(iz1 + 4, () => {
+      const c = V.ctx, X = 214, kc = 0.3 + 0.6 * Lm.p1 + 0.15 * Lm.tab;
+      c.fillStyle = ch(kc); c.beginPath(); c.ellipse(X, B.haut - 2, 14, 4, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = ch(kc); c.lineWidth = 9; c.lineCap = "round";
+      c.beginPath(); c.moveTo(X, B.haut - 4); c.lineTo(X, 1086); c.arc(X + 34, 1086, 34, Math.PI, 0); c.lineTo(X + 68, 1104); c.stroke();
+      c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 2; c.beginPath(); c.moveTo(X - 2, B.haut - 8); c.lineTo(X - 2, 1088); c.arc(X + 34, 1086, 36, Math.PI, 1.5 * Math.PI); c.stroke();
+      c.fillStyle = ch(kc); V.rr(X - 8, 1170, 16, 22, 4); c.fill(); V.rr(X + 6, 1166, 30, 6, 3); c.fill();      // mitigeur à levier
+      // flexible métallique : du bec, il pend en boucle ; la douchette, tête en bas, pend au-dessus de la cuve
+      c.strokeStyle = ch(0.22 + 0.45 * Lm.p1); c.lineWidth = 4.5;
+      c.beginPath(); c.moveTo(X + 68, 1108); c.bezierCurveTo(X + 70, 1190, X + 112, 1196, X + 112, 1150); c.stroke();
       c.strokeStyle = "rgba(0,0,0,0.25)"; c.lineWidth = 1.2; c.setLineDash([2, 3]);
-      c.beginPath(); c.moveTo(290, 1204); c.bezierCurveTo(292, 1258, 372, 1258, 384, 1206); c.stroke(); c.setLineDash([]);
-      // support mural et douchette (tête ronde, manche)
-      c.fillStyle = ch(0.25 + 0.4 * Lm.p1); c.fillRect(378, 1186, 18, 8);
-      c.save(); c.translate(388, 1186); c.rotate(-0.12);
-      c.fillStyle = ch(0.3 + 0.5 * Lm.p1); V.rr(-5, 0, 10, 26, 4); c.fill();
-      c.beginPath(); c.ellipse(0, -8, 15, 10, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = lum("#2A2C30", 0.6); c.beginPath(); c.ellipse(0, -8, 10, 6, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "rgba(255,255,255,0.3)"; c.fillRect(-10, -15, 12, 2);
-      c.restore();
+      c.beginPath(); c.moveTo(X + 68, 1108); c.bezierCurveTo(X + 70, 1190, X + 112, 1196, X + 112, 1150); c.stroke(); c.setLineDash([]);
+      c.fillStyle = ch(kc); V.rr(X + 107, 1120, 10, 32, 4); c.fill();
+      c.beginPath(); c.ellipse(X + 112, 1116, 16, 9, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = lum("#2A2C30", 0.6); c.beginPath(); c.ellipse(X + 112, 1113, 10, 4, 0, 0, Math.PI * 2); c.fill();
     });
-    // sur le rebord : serviettes pliées empilées (à gauche), flacons de shampoing à pompe (à droite)
-    V.plan(1800, () => {
-      const c = V.ctx, kk = 0.10 + 0.5 * Lm.p1 + 0.15 * Lm.tab;
-      [["#ECE8E0", 0], ["#9EC2CA", 1], ["#ECE8E0", 2], ["#E3D9C6", 3]].forEach(([col, i]) => {
-        const y = 1234 - i * 15, x = 128 + (i % 2) * 4;
-        c.fillStyle = lum(col, kk); V.rr(x, y, 84, 15, 6); c.fill();
-        c.fillStyle = lum(col, kk * 0.72); c.fillRect(x + 3, y + 9, 78, 2);
-        c.fillStyle = `rgba(255,240,220,${(0.10 * kk).toFixed(3)})`; c.fillRect(x + 4, y + 2, 72, 1.5);
-      });
-      [[338, "#E9E6DF", 64, 0.95], [368, "#5C9A6A", 56, 0.8], [398, "#A86A2A", 60, 0.75]].forEach(([x, col, hh, tr]) => {
-        c.fillStyle = lum(col, kk * tr); V.rr(x - 11, 1250 - hh, 22, hh, 5); c.fill();
-        c.fillStyle = lum("#F4F1EA", kk * 0.9); c.fillRect(x - 9, 1250 - hh * 0.62, 18, hh * 0.3);   // étiquette
-        c.fillStyle = lum("#8A8680", kk); c.fillRect(x - 6, 1250 - hh * 0.55, 12, 2); c.fillRect(x - 6, 1250 - hh * 0.48, 9, 1.5);
-        c.fillStyle = `rgba(255,255,255,${(0.18 * kk).toFixed(3)})`; c.fillRect(x - 8, 1250 - hh + 6, 2.5, hh - 12);
-        c.fillStyle = lum("#161618", 1); c.fillRect(x - 3.5, 1250 - hh - 14, 7, 14); V.rr(x - 3.5, 1250 - hh - 17, 17, 5, 2); c.fill();   // pompe
-      });
+    // pieds carrés réglables et traverses (arrière, puis avant)
+    [B.z1 - 14, B.z0 + 10].forEach((z, n) => V.plan(z, () => { const c = V.ctx;
+      c.fillStyle = lum("#7E8388", k * (n ? 0.85 : 0.6));
+      [B.x0 + 6, B.x1 - 20].forEach(x => { c.fillRect(x, B.bas, 14, 1532 - B.bas); });
+      c.fillRect(B.x0 + 18, 1494, B.x1 - B.x0 - 36, 7);
+      c.fillStyle = lum("#202124", 0.6); [B.x0 + 3, B.x1 - 23].forEach(x => c.fillRect(x, 1530, 20, 10)); }));
+    V.poly([[B.x0 - 10, 1540, B.z0], [B.x1 + 10, 1540, B.z0], [B.x1 + 10, 1540, B.z1], [B.x0 - 10, 1540, B.z1]], "rgba(0,0,0,0.35)");
+    // flanc droit de la cuve
+    V.poly([[B.x1, B.haut, B.z0], [B.x1, B.haut, B.z1], [B.x1, B.bas, B.z1], [B.x1, B.bas, B.z0]], lum("#8A8F94", k * 0.72));
+    V.poly([[B.x1 + 0.5, B.haut, B.z0], [B.x1 + 0.5, B.haut, B.z1], [B.x1 + 0.5, B.haut + 8, B.z1], [B.x1 + 0.5, B.haut + 8, B.z0]], lum("#DCE0E4", k));
+    // la façade : inox brossé, rebord roulé, porte latérale à charnières, vanne de vidange
+    V.plan(B.z0, () => {
+      const c = V.ctx, x0 = B.x0, x1 = B.x1, y0 = B.haut;
+      inox(c, x0, y0, x1 - x0, B.bas - y0, k * 0.95, 47);
+      c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(x0, B.bas - 12, x1 - x0, 12);
+      c.fillStyle = lum("#DCE0E4", k * 1.15); V.rr(x0 - 6, y0 - 6, x1 - x0 + 12, 15, 7); c.fill();
+      c.fillStyle = `rgba(255,240,220,${0.14 + 0.14 * Lm.p1})`; c.fillRect(x0 - 2, y0 - 4, x1 - x0 + 4, 2.5);
+      // porte : découpée dans la façade depuis le rebord, joint, deux charnières à gauche, loquet à levier à droite
+      const dx0 = x0 + 150, dx1 = x0 + 300, dy1 = B.bas - 26;
+      c.strokeStyle = "rgba(0,0,0,0.5)"; c.lineWidth = 3; c.beginPath(); c.moveTo(dx0, y0 + 10); c.lineTo(dx0, dy1); c.lineTo(dx1, dy1); c.lineTo(dx1, y0 + 10); c.stroke();
+      c.strokeStyle = `rgba(255,255,255,${0.08 + 0.08 * Lm.p1})`; c.lineWidth = 1.5; c.beginPath(); c.moveTo(dx0 + 3, y0 + 12); c.lineTo(dx0 + 3, dy1 - 3); c.lineTo(dx1 - 3, dy1 - 3); c.stroke();
+      c.fillStyle = ch(0.3 + 0.5 * Lm.p1); [y0 + 30, dy1 - 40].forEach(y => { V.rr(dx0 - 5, y, 10, 22, 2); c.fill(); });
+      c.fillStyle = lum("#2A2C30", 0.5); V.rr(dx1 - 22, y0 + 56, 10, 30, 4); c.fill();
+      c.fillStyle = ch(0.3 + 0.5 * Lm.p1); V.rr(dx1 - 36, y0 + 64, 26, 7, 3); c.fill();
+      c.beginPath(); c.arc(x0 + 30, B.bas - 30, 7, 0, Math.PI * 2); c.fill(); c.fillRect(x0 + 29, B.bas - 38, 24, 5);   // vidange
     });
-    // la cuve : façade inox à rebord roulé, porte coulissante, vidange, pieds carrés réglables
-    V.plan(BAIN.z, () => {
-      const c = V.ctx, x0 = BAIN.x0, x1 = BAIN.x1, y0 = BAIN.rebord;
-      c.fillStyle = "rgba(0,0,0,0.45)"; c.beginPath(); c.ellipse((x0 + x1) / 2, 1540, (x1 - x0) / 2 + 20, 10, 0, 0, Math.PI * 2); c.fill();
-      [x0 + 10, x1 - 24].forEach(x => { c.fillStyle = lum("#6E7378", k * 0.8); c.fillRect(x, 1420, 14, 116); c.fillStyle = lum("#202124", 0.6); c.fillRect(x - 3, 1532, 20, 8); });
-      c.fillStyle = lum("#6E7378", k * 0.8); c.fillRect(x0 + 20, 1490, x1 - x0 - 40, 8);
-      inox(c, x0, y0, x1 - x0, 172, k * 0.95, 47);
-      c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(x0, y0 + 160, x1 - x0, 12);
-      // rebord roulé, lumière de bord
-      c.fillStyle = lum("#D4D8DC", k * 1.15); V.rr(x0 - 6, y0 - 8, x1 - x0 + 12, 15, 7); c.fill();
-      c.fillStyle = `rgba(255,240,220,${0.14 + 0.14 * Lm.p1})`; c.fillRect(x0 - 2, y0 - 6, x1 - x0 + 4, 2.5);
-      // porte coulissante (pour les grands chiens) : joint, poignée
-      c.strokeStyle = "rgba(0,0,0,0.42)"; c.lineWidth = 2.5; V.rr(x0 + 26, y0 + 22, 150, 128, 6); c.stroke();
-      c.fillStyle = `rgba(255,255,255,${0.06 + 0.06 * Lm.p1})`; c.fillRect(x0 + 28, y0 + 24, 146, 2);
-      c.fillStyle = lum("#2A2C30", 0.5); V.rr(x0 + 150, y0 + 70, 10, 34, 4); c.fill();
-      // vanne de vidange
-      c.fillStyle = lum("#C8CCD2", 0.25 + 0.4 * Lm.p1); c.beginPath(); c.arc(x1 - 46, y0 + 140, 7, 0, Math.PI * 2); c.fill(); c.fillRect(x1 - 47, y0 + 132, 26, 5);
-    });
-    // la rampe d'accès : planche à tasseaux de caoutchouc, du rebord jusqu'au sol, joues inox
-    const rx0 = 346, rx1 = 404, zt = 1766, zb = 1585, yt = 1258, yb = 1538;
-    const R = (u, x) => [x, yt + (yb - yt) * u, zt + (zb - zt) * u];
-    const kR = 0.08 + 0.30 * Lm.p1 + 0.08 * Lm.tab;
-    V.poly([R(0, rx0), R(0, rx1), R(1, rx1), R(1, rx0)], lum("#26272A", kR));
-    for (let i = 1; i < 8; i++) { const u = i / 8; V.poly([R(u, rx0 + 6), R(u, rx1 - 6), R(u + 0.02, rx1 - 6), R(u + 0.02, rx0 + 6)], lum("#2E3033", kR)); }
-    [[rx0 - 5, rx0], [rx1, rx1 + 5]].forEach(([a, b]) => V.poly([[a, yt - 7, zt], [b, yt - 7, zt], [b, yb - 7, zb], [a, yb - 7, zb]], lum("#9EA3A8", kR * 1.3)));
-    V.poly([R(0, rx0 - 5), R(0, rx1 + 5), [rx1 + 5, yt + 8, zt], [rx0 - 5, yt + 8, zt]], lum("#9EA3A8", kR * 1.2));   // crochet d'accroche au rebord
   }
 
   // ---------- le séchoir sur pied (souffleur) ----------
@@ -206,33 +221,8 @@
       c.moveTo(bx + px * 13, by + py * 13); c.lineTo(mx + px * 5, my + py * 5); c.lineTo(mx + px * 5 + 3, my + py * 5 - 12); c.lineTo(bx + px * 13 + 2, by + py * 13 - 6); c.closePath(); c.fill();
       c.strokeStyle = `rgba(255,240,220,${0.12 + 0.14 * Lm.p1})`; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx + px * 13 + 2, by + py * 13 - 6); c.lineTo(mx + px * 5 + 3, my + py * 5 - 12); c.stroke();
       c.fillStyle = lum("#08080A", 1); c.beginPath(); c.ellipse(mx, my - 4, 2.5, 11, Math.atan2(dy, dx), 0, Math.PI * 2); c.fill();
-      // le ruban noué à la bouche : il flotte dans le souffle, puis retombe quand le moteur s'arrête
-      ruban(c, t, Lm, mx, my - 2, dx / n, dy / n, s);
     });
   }
-  function ruban(c, t, Lm, mx, my, ux, uy, s) {
-    const L = 92, N = 24, gauche = [], droite = [];
-    const d = Math.max(0, t - V.MZ.interieur.vie);
-    for (let i = 0; i <= N; i++) {
-      const u = i / N;
-      // dans le souffle : le long de l'axe de la buse, ondulation qui court vers le bout
-      const w = Math.sin(2 * Math.PI * (1.4 * u - 5.5 * t)) * (2 + 9 * u) + Math.sin(2 * Math.PI * (2.3 * u - 8.7 * t) + 1.3) * 3 * u;
-      const ax = mx + ux * L * u - uy * w, ay = my + uy * L * u + ux * w;
-      // au repos : il pend sous la bouche, à peine courbé (et finit de se balancer)
-      const bal = 7 * Math.exp(-2.2 * d) * Math.sin(2 * Math.PI * 1.1 * d) * u;
-      const bx = mx - 3 * u + bal, by = my + 4 + L * 0.92 * u;
-      const x = bx + (ax - bx) * s, y = by + (ay - by) * s;
-      // largeur : le tissu vrille dans le souffle (vu tantôt de face, tantôt par la tranche)
-      const lw = 1.6 + 4.6 * Math.abs(Math.cos(2 * Math.PI * (0.8 * u - 2.6 * t * s) + 0.4)) * (0.35 + 0.65 * s) + 3.2 * (1 - s);
-      const tx = s * ux + (1 - s) * 0, ty = s * uy + (1 - s) * 1, nx = -ty, ny = tx;
-      gauche.push([x + nx * lw, y + ny * lw]); droite.push([x - nx * lw, y - ny * lw]);
-    }
-    c.fillStyle = lum(RUBAN, 0.25 + 0.55 * Lm.p1 + 0.3 * Lm.tab);
-    c.beginPath(); gauche.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
-    for (let i = droite.length - 1; i >= 0; i--) c.lineTo(...droite[i]); c.closePath(); c.fill();
-    c.fillStyle = lum(RUBAN, 0.3 + 0.5 * Lm.p1); c.beginPath(); c.arc(mx, my, 3.5, 0, Math.PI * 2); c.fill();   // le nœud
-  }
-
   // ---------- la table de toilettage et sa potence ----------
   function angleBoucle(t, Lm) {
     // le souffle du séchoir écarte la boucle vers la gauche (≈ 20°) et la fait vibrer ; moteur coupé, elle revient en
@@ -319,6 +309,8 @@
   }
 
   window.VN_METIERS["toiletteur"] = {
+    // vitrine claire, brise-vue sablé bas (1400-1540) : la table de toilettage se voit de la rue
+    G: { x0: 0, x1: 1080, vit: [70, 760], porte: [790, 1010], haut: 840, depoli: 1400, bas: 1540 },
     murCouleur: "#3A4644",                   // peinture vert-de-gris au-dessus de la faïence
     enseigne: { fond: "#14222A", capitales: false },
     store: "#2E6670",                        // toile bleu canard
@@ -350,7 +342,7 @@
       // patères en chêne au-dessus de la baignoire, laisses suspendues (cuir, nylon), mousquetons
       c.fillStyle = lum("#8A6440", k); V.rr(140, 940, 270, 18, 3); c.fill();
       c.fillStyle = `rgba(255,236,210,${0.08 + 0.1 * Lm.p1})`; c.fillRect(142, 941, 266, 2);
-      [[176, "#6A3E22", 112], [238, "#9A2226", 92], [302, "#1F2C48", 118], [366, "#B08050", 98]].forEach(([x, col, len], i) => {
+      [[176, "#6A3E22", 80], [238, "#9A2226", 64], [302, "#1F2C48", 86], [366, "#B08050", 70]].forEach(([x, col, len], i) => {
         const y0 = 948;
         c.fillStyle = lum("#1A1A1D", 0.7); c.fillRect(x - 3, y0, 6, 14); c.fillRect(x - 3, y0 + 10, 12, 5);
         c.strokeStyle = lum(col, 0.15 + 0.6 * Lm.p1); c.lineWidth = 4.5; c.lineCap = "round";
@@ -383,7 +375,15 @@
       const c = V.ctx; if (V.C.z >= 995) return;
       c.save(); c.beginPath();
       [[1230, 2010], [2040, 2230]].forEach(([x0, x1]) => { const [a0, b0] = V.P(x0, 840, 1000), [a1, b1] = V.P(x1, 1540, 1000); c.rect(a0, b0, a1 - a0, b1 - b0); });
-      c.clip(); V.plan(1700, () => fondVoisin(t)); suspensionsVoisin(); c.restore();
+      c.clip(); V.plan(1700, () => fondVoisin(t));
+      // au sol, devant les étagères : un grand coussin-panier rond (velours rouille, bord rembourré), une étiquette de prix
+      V.plan(1470, () => { const c = V.ctx, X = 1640, kk = 0.55;
+        c.fillStyle = "rgba(0,0,0,0.35)"; c.beginPath(); c.ellipse(X, 1540, 128, 10, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = lum("#9A4E2E", kk); V.rr(X - 120, 1476, 240, 64, 30); c.fill();
+        c.fillStyle = lum("#B8653E", kk); V.rr(X - 112, 1468, 224, 26, 13); c.fill();
+        c.fillStyle = lum("#6E3420", kk); c.beginPath(); c.ellipse(X, 1478, 86, 7, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = lum("#F2EEE6", kk); c.fillRect(X + 70, 1494, 26, 16); c.fillStyle = lum("#2A2A2E", kk); c.fillRect(X + 74, 1500, 18, 2); });
+      suspensionsVoisin(); c.restore();
     },
   };
   // les trois suspensions du voisin (mêmes que dans interieurLys), redessinées devant son mur
@@ -399,7 +399,7 @@
       // Patte & Poil : étagères de chêne (paniers en osier, jouets, colliers roulés, shampoings), panneau d'accessoires
       const c = V.ctx, k = 0.62;
       // étagères à gauche
-      c.fillStyle = lum("#A88456", k * 0.85); c.fillRect(1288, 860, 10, 300); c.fillRect(1590, 860, 10, 300);
+      c.fillStyle = lum("#A88456", k * 0.85); c.fillRect(1288, 860, 10, 680); c.fillRect(1590, 860, 10, 680);
       [930, 1010, 1090].forEach(y => { c.fillStyle = lum("#B89262", k); c.fillRect(1288, y, 312, 9); c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(1298, y + 9, 292, 4); });
       // paniers en osier (haut)
       [[1310, 120], [1450, 128]].forEach(([x, w]) => {
@@ -417,11 +417,23 @@
       for (let i = 0; i < 9; i++) { const x = 1302 + i * 32, hh = 46 + (i % 3) * 6;
         c.fillStyle = lum(["#E9E2D6", "#B8D6CC", "#F0C8B8"][i % 3], k); V.rr(x, 1090 - hh, 22, hh, 4); c.fill();
         c.fillStyle = lum("#2A2A2E", k); c.fillRect(x + 7, 1090 - hh - 8, 8, 8); }
+      // étagères basses : sacs de croquettes en papier kraft, plaids pliés, boîtes de friandises
+      [1210, 1330, 1450].forEach(y => { c.fillStyle = lum("#B89262", k); c.fillRect(1288, y, 312, 9); c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(1298, y + 9, 292, 4); });
+      for (let i = 0; i < 4; i++) { const x = 1304 + i * 72;
+        c.fillStyle = lum(["#B8945E", "#A8844E"][i % 2], k); c.beginPath(); c.moveTo(x, 1210); c.lineTo(x + 4, 1132); c.lineTo(x + 56, 1132); c.lineTo(x + 60, 1210); c.closePath(); c.fill();
+        c.fillStyle = "rgba(0,0,0,0.2)"; c.fillRect(x + 4, 1132, 52, 6);
+        c.fillStyle = lum(["#2E6670", "#C8402E", "#3A6A3A", "#2E6670"][i], k); c.fillRect(x + 12, 1160, 36, 22); }
+      ["#D8C8B0", "#8A2E2E", "#2E4A6A", "#D8C8B0", "#6A7A4A"].forEach((col, i) => { c.fillStyle = lum(col, k);
+        V.rr(1302 + (i % 3) * 96, 1330 - 22 * (1 + Math.floor(i / 3)), 88, 20, 6); c.fill(); });
+      for (let i = 0; i < 6; i++) { c.fillStyle = lum(["#E9E2D6", "#E2B33C", "#B8D6CC"][i % 3], k); V.rr(1302 + i * 48, 1404, 40, 46, 4); c.fill();
+        c.fillStyle = "rgba(0,0,0,0.18)"; c.fillRect(1302 + i * 48, 1414, 40, 3); }
       // panneau perforé blanc à droite : harnais et laisses de couleur sur crochets
       c.fillStyle = lum("#E8E4DA", k); c.fillRect(1660, 870, 230, 290);
       c.fillStyle = "rgba(0,0,0,0.18)"; for (let y = 884; y < 1160; y += 16) for (let x = 1672; x < 1890; x += 16) c.fillRect(x, y, 2.5, 2.5);
       // à droite, sur un cube de présentation en chêne : un grand panier en osier rond et son coussin écossais
-      c.fillStyle = lum("#B89262", k); c.fillRect(1912, 1128, 170, 40); c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(1912, 1136, 170, 3);
+      c.fillStyle = lum("#B89262", k); c.fillRect(1912, 1128, 170, 412); c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(1912, 1136, 170, 3);
+      c.fillStyle = "rgba(0,0,0,0.22)"; c.fillRect(1996, 1150, 2, 380); c.fillRect(1912, 1530, 170, 10);
+      c.fillStyle = lum("#2A2A2E", k); c.fillRect(1984, 1320, 4, 30); c.fillRect(2006, 1320, 4, 30);
       c.fillStyle = lum("#9A7444", k); c.beginPath(); c.moveTo(1916, 1070); c.quadraticCurveTo(1922, 1130, 1946, 1130); c.lineTo(2052, 1130); c.quadraticCurveTo(2076, 1130, 2080, 1070); c.closePath(); c.fill();
       c.strokeStyle = lum("#6E5230", k); c.lineWidth = 1.5; for (let x = 1924; x < 2076; x += 8) { c.beginPath(); c.moveTo(x, 1074); c.lineTo(x + 3, 1128); c.stroke(); }
       for (let y = 1084; y < 1128; y += 11) { c.beginPath(); c.moveTo(1922, y); c.lineTo(2074, y); c.stroke(); }
