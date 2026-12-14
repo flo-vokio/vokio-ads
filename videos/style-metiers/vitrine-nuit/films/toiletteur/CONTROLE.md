@@ -1,6 +1,6 @@
 # Toilettage Pompon (toiletteur) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur.mp4` · 27.63 s · 829 images · MD5 de62e25277e7a7a6c6744dd24a904f12
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur.mp4` · 27.63 s · 829 images · MD5 3b30d187ce1ae60f27fd7d90a34e936d
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur-planche.png` · minutage prévu : `minutage-toiletteur.md` · minutage exécuté : `films/toiletteur/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -8,7 +8,7 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/toiletteur-plan
 | Texte | De | À | Lisible | Règle | |
 |---|---|---|---|---|---|
 | accroche | 0.00 | 1.77 | 1.77 s | 1.6 s | OK |
-| voisine (2 lignes) | 2.50 | 5.33 | 2.83 s |  | OK |
+| voisine (2 lignes) | 2.50 | 5.37 | 2.87 s |  | OK |
 | Devinez qui on choisit. | 3.77 | 5.37 | 1.60 s | 1.6 s | OK |
 | phrase 3 (2 lignes) | 7.50 | 9.90 | 2.40 s | ≤ 2,4 s | OK |
 | phrase 4 (2 lignes) | 10.57 | 12.20 | 1.63 s | 1.6 s | OK |
@@ -54,7 +54,7 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 4. Typographie : ’ partout, espace fine avant « : », « 19,99 € » insécable, chiffres « 4,7 », « 4,6 » ; « 5,0 »/« 4,8 » d'un bloc, « 81 avis » lisible sans « l ».
 5. Aucun texte coupé au repos ; jamais « Julie » (prénom vide pendant la frappe, puis « Nadia ») ; enseigne jamais tronquée (la caméra entre et sort dans son axe).
 6. Mouvements : panoramiques 0,6 s, poussée 0,8 s, recul 0,7 s, tablette 0,4 s, iPhone 0,55 s ; aucun linéaire ; plus longue image figée mesurée : 1.20 s.
-7. Faits : 4,7 / 52 avis ; Le toiletteur d’à côté 4,6 / 154 avis ; SMS mot pour mot (« Bonjour Nadia, merci pour votre visite. Votre avis compte beaucoup pour Toilettage Pompon : https://vokio.fr/a/h6Qe2 ») ; envoi à 13:30 (saisie 2 h avant, avant 20 h) ; compteur 52 → 81, note 4,7 → 4,8 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
+7. Faits : 4,7 / 52 avis ; Le toiletteur d’à côté 4,6 / 154 avis ; SMS mot pour mot (« Bonjour Nadia, merci pour votre visite. Votre avis compte beaucoup pour Toilettage Pompon : https://vokio.fr/a/h6Qe2 ») ; envoi à 19:45 (saisie 2 h avant, avant 20 h) ; compteur 52 → 81, note 4,7 → 4,8 (nouveaux avis à 5 étoiles) ; « Dès 19,99 € par mois », « vokio.fr/avis ».
 8. Son : un son par geste (journal `films/toiletteur/son/journal-sons.json`), aucun appel payant, musique « lit-1 » sans saut, fondu final ; aucune coupure.
 
 ## Auto-audit (BRIEF-METIERS-2)
@@ -62,12 +62,11 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 - objets dessinés par un agent de dessin, regardés seuls en grand sur ses captures, puis revus par moi à 9 instants (façade, panoramique, voisin, événement, intérieur avant/après la vie, retour dans la rue, résultat)
 - rythme : mêmes durées et mêmes courbes douces que la série ; tableau des vitesses ci-dessus
 - voisin d'allure différente, du même métier ; aucune personne, aucun animal dessinés ; chaque lumière a sa source
+- séchoir sur pied lisible : gros corps bas sur roulettes, gaine annelée, buse plate sur bras articulé ; saisie 17:45, SMS 19:45
 - vie : le séchoir s'arrête (voyant, ruban qui retombe, son qui se tait), la boucle de la potence se balance puis s'immobilise ; dehors, la lampe de la table s'éteint
 
 ## Note : 7/10
 
 Ce qui reste faible :
-- en petit, le séchoir peut se lire comme un pied à perfusion
 - extinction de la lampe modeste vue de la rue (≈ 50 px)
-- la saisie a lieu en journée selon le brief (11:30 → 13:30), le film reste « de nuit » : seules l'heure du SMS et l'iPhone la disent
 - durée 27,63 s : un peu au-dessus de la cible 25-27 s (+0,63 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
