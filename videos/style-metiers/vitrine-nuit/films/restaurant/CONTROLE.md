@@ -1,6 +1,6 @@
 # Le Tilleul (restaurant) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.87 s · 836 images · MD5 c51bcf526eb05db6e66c7f18babc6601
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant.mp4` · 27.87 s · 836 images · MD5 54facf87ee2bd9f99a058de6ea009ea8
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/restaurant-planche.png` · minutage prévu : `minutage-restaurant.md` · minutage exécuté : `films/restaurant/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -27,15 +27,15 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.2 · 0.1 | 0 | 24 · 0.1 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.1 | 0 | 25 · 0.0 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.3 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 25 · 0.0 | 0 | OK |
 | poussée à travers la vitrine | 1.30 s | 1.30 s | 18 | 9.3 · 2.6 | 16 | 5 · 1.5 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 0.8 · 0.1 | 0 | 0 · 0.1 | 0 | OK |
-| recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.5 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
+| recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 0.1 · 0.0 | 0 | 15 · 0.0 | 0 | sortie/entrée de cadre |
-| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 13 | 2.9 · 1.3 | 0 | 1 · 0.0 | 0 | OK |
+| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 13 | 2.9 · 1.4 | 0 | 1 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.2 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.2 · 0.0 | 0 | 36 · 0.0 | 0 | sortie/entrée de cadre |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.4 · 0.0 | 0 | 36 · 0.0 | 0 | sortie/entrée de cadre |
 | poussée finale dans l'ampoule | 0.57 s | 0.57 s | 18 | 7.5 · 5.0 | 11 | 9 · 1.5 | 0 | OK |
 | carte de fin | 2.50 s | 2.13 s | 1 | 0.1 · 0.0 | 0 | 1 · 0.0 | 0 | OK |
 
