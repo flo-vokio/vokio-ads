@@ -1,6 +1,6 @@
 # Studio Olympe (salle-de-sport) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/salle-de-sport.mp4` · 27.63 s · 829 images · MD5 9b22218d4af685364be2d9fb4b762b9c
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/salle-de-sport.mp4` · 27.63 s · 829 images · MD5 afff8b222776b9689f79f1738d0c0217
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/salle-de-sport-planche.png` · minutage prévu : `minutage-salle-de-sport.md` · minutage exécuté : `films/salle-de-sport/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -13,13 +13,13 @@ Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/salle-de-sport-
 | phrase 3 (2 lignes) | 7.50 | 9.87 | 2.37 s | ≤ 2,4 s | OK |
 | phrase 4 (2 lignes) | 10.57 | 12.20 | 1.63 s | 1.6 s | OK |
 | C’est noté (ligne verte) | 12.97 | 14.27 | 1.30 s | 1.2 s | OK |
-| phrase 5 (2 lignes) | 15.43 | 17.60 | 2.17 s |  | OK |
+| phrase 5 (2 lignes) | 15.43 | 17.57 | 2.13 s |  | OK |
 | résultat : chiffre final + en 2 mois. | 22.07 | 23.73 | 1.67 s | 1.6 s | OK |
 | fin : wordmark, Réputation, prix, adresse | 25.13 | 27.63 | 2.50 s | 2.5 s | OK |
 
 **SMS** : la bulle arrive (notification) à 16.47 s, entière à 16.63 s ; le doigt touche le lien à 18.2 s, soit **1.73 s après l'arrivée** (1.57 s de lecture de la bulle entière) : OK (règle de Florian : 1,6 à 1,8 s).
 
-**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.20 s (à 4.10 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
+**Images figées** (écart moyen image à image < 0,15 niveau, mesuré sur tout le film hors carte de fin) : la plus longue dure 1.20 s (à 13.03 s). **Écran du SMS figé avant le toucher** : 0.00 s (la caméra s'approche de la bulle). **« C’est noté »** : lettres de 33 px (des ascendantes aux descendantes) après recadrage ×1,32.
 
 ## Vitesses des mouvements (BRIEF-METIERS-2 § A, `outils/vitesse.py`)
 
@@ -42,7 +42,7 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.4 dBFS .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.5 dBFS .
 - Zones Reels/TikTok : `films/salle-de-sport/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/salle-de-sport/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
@@ -62,12 +62,12 @@ Plafond commun : **193 px par image** (déplacement maximal d'un repère fixe du
 - objets dessinés par un agent de dessin, regardés seuls en grand sur ses captures, puis revus par moi à 9 instants (façade, panoramique, voisin, événement, intérieur avant/après la vie, retour dans la rue, résultat)
 - rythme : mêmes durées et mêmes courbes douces que la série ; tableau des vitesses ci-dessus
 - voisin d'allure différente, du même métier ; aucune personne, aucun animal dessinés ; chaque lumière a sa source
+- le point solaire de la fin naît de la suspension industrielle de l'entrée, allumée au résultat
 - baie sans verre sablé ; vie : trois rangées de néons s'éteignent du fond vers la vitrine (trois claquements) ; dehors, un tapis passe en veille (double bip)
 - note 5,0 inchangée, compteur 11 → 37
 
 ## Note : 7/10
 
 Ce qui reste faible :
-- à la fin, le point solaire naît d'une suspension absente de cette salle (comme le garage)
 - vélos du voisin peu lisibles derrière son verre sablé
 - durée 27,63 s : un peu au-dessus de la cible 25-27 s (+0,63 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
