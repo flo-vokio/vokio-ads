@@ -1,97 +1,97 @@
 /* minutage calculé par outils/fabriquer.py (grille de rythme de BRIEF-METIERS.md) */
 window.MINUTAGE = /*JSON*/{
  "accroche": {
-  "sortie": 1.6
+  "sortie": 1.45
  },
  "voisine": {
-  "pan": 1.55,
-  "pan_fin": 2.15,
-  "l1": 2.0,
-  "devinez": 3.37,
-  "sortie": 5.27,
-  "vie": 2.97
+  "pan": 1.4,
+  "pan_fin": 2.0,
+  "l1": 1.85,
+  "devinez": 3.22,
+  "sortie": 5.12,
+  "vie": 2.82
  },
  "retour": {
-  "pan": 5.32,
-  "pan_fin": 5.92,
-  "evt": 5.97,
-  "pousse": 6.27,
-  "pousse_fin": 7.27,
-  "vitre": 7.02,
+  "pan": 5.17,
+  "pan_fin": 5.77,
+  "evt": 5.82,
+  "pousse": 6.12,
+  "pousse_fin": 7.12,
+  "vitre": 6.87,
   "descente_fin": 7.42
  },
  "interieur": {
-  "legende": 7.02,
-  "vie": 8.44,
-  "sortie": 9.74
+  "legende": 6.87,
+  "vie": 8.29,
+  "sortie": 9.39
  },
  "comptoir": {
-  "monte": 0.6,
-  "descend": 0.6,
-  "entre": 10.1,
-  "legende": 10.1,
-  "numero": 10.7,
+  "monte": 0.8,
+  "descend": 0.7,
+  "entre": 9.55,
+  "legende": 9.75,
+  "numero": 10.35,
   "pas": 0.06,
-  "prenom": 11.6,
+  "prenom": 11.25,
   "pas_prenom": 0.07,
   "n_prenom": 7,
-  "pleine": 12.14,
-  "presse": 12.29,
-  "grandit": 12.41,
-  "note": 12.63,
-  "legende_sortie": 12.14,
-  "zoom": 12.41,
+  "pleine": 11.79,
+  "presse": 11.94,
+  "grandit": 12.06,
+  "note": 12.28,
+  "legende_sortie": 11.79,
+  "zoom": 12.06,
   "zoom_d": 0.6,
-  "sortie": 14.26
+  "sortie": 13.81
  },
  "sortie": {
   "recul": 14.31,
   "recul_fin": 15.41,
   "porte": 14.31,
   "clochette": 14.36,
-  "vitre": 14.61,
-  "loquet": 14.92,
+  "vitre": 14.71,
+  "loquet": 15.02,
   "legende": 15.01,
   "rideau": 15.36,
-  "plafonnier": 15.71,
-  "enseigne": 15.81
+  "plafonnier": 15.21,
+  "enseigne": 15.36
  },
  "tel": {
   "monte": 0.7,
   "descend": 0.6,
-  "flou": 15.86,
-  "tel": 15.91,
-  "bulle": 16.51,
+  "flou": 15.71,
+  "tel": 15.76,
+  "bulle": 16.36,
   "legende_sortie": 17.23,
-  "toucher": 18.21,
-  "page": 18.51,
-  "etoile5": 18.86,
+  "toucher": 18.06,
+  "page": 18.36,
+  "etoile5": 18.71,
   "cascade": 0.05,
-  "publier": 19.66,
-  "sortie": 19.91,
-  "net": 20.06,
-  "approche": 16.81
+  "publier": 19.51,
+  "sortie": 19.76,
+  "net": 19.91,
+  "approche": 16.66
  },
  "resultat": {
-  "allume": 19.81,
-  "legende": 20.11,
-  "compte": 20.36,
-  "compte_fin": 22.26,
+  "allume": 19.66,
+  "legende": 19.96,
+  "compte": 20.21,
+  "compte_fin": 22.11,
   "de": 207,
   "a": 255,
-  "mois": 21.91,
-  "lampe2": 20.76,
-  "sortie": 23.71,
-  "bascule": 20.95,
+  "mois": 21.76,
+  "lampe2": 20.61,
+  "sortie": 23.81,
+  "bascule": 20.79,
   "n_bascule": 221,
   "bascules": [
    {
-    "t": 20.95,
+    "t": 20.79,
     "note": "4,3",
     "n": 221
    },
    {
-    "t": 22.25,
+    "t": 22.09,
     "note": "4,4",
     "n": 255
    }
@@ -99,14 +99,14 @@ window.MINUTAGE = /*JSON*/{
   "w": 0.776
  },
  "fin": {
-  "pousse": 24.07,
-  "pousse_fin": 25.07,
-  "eclat": 24.39,
-  "mot": 24.74,
-  "ivoire": 25.04,
-  "sous": 24.84,
-  "prix": 24.94,
-  "site": 25.04
+  "pousse": 24.17,
+  "pousse_fin": 25.17,
+  "eclat": 24.49,
+  "mot": 24.84,
+  "ivoire": 25.14,
+  "sous": 24.94,
+  "prix": 25.04,
+  "site": 25.14
  },
- "duree": 27.79
+ "duree": 27.89
 }/*FIN*/;

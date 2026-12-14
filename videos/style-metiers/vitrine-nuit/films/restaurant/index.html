@@ -36,8 +36,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 #acc{top:282px;font-size:172px;line-height:.95;letter-spacing:-.03em}
 #acc .l{display:block}
 #res{top:282px;font-size:124px;line-height:.95;letter-spacing:-.03em}
-#noteW{position:relative;display:inline-block}
-#noteW .nt:not(:first-child){position:absolute;left:0;top:0}
+#noteW{display:inline-grid;justify-items:start}
+#noteW .nt{grid-area:1/1}
 #res .l{display:block}
 #res .it{font-style:italic;font-size:92px;letter-spacing:-.015em;margin-top:.1em}
 .situ{top:285px;font-size:82px;line-height:1.08;letter-spacing:-.014em}
@@ -137,18 +137,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="27.79" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.89" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.79" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.89" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.79" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.89" data-track-index="1">
     <p id="mention">Établissements fictifs · captures réelles de app.vokio.fr</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.79" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.89" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -158,7 +158,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div class="carte" id="form"><img id="planche" src="" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.79" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.89" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r">Réputation</span></span></p>
@@ -168,7 +168,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone de la cliente, deux heures plus tard -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.79" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.89" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -232,7 +232,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const h = (i, g = 0) => { let x = (Math.imul(i | 0, 0x9E3779B1) ^ Math.imul((g | 0) + 0x7F4A7C15, 0x85EBCA77)) >>> 0;
     x ^= x >>> 16; x = Math.imul(x, 0x7FEB352D) >>> 0; x ^= x >>> 15; x = Math.imul(x, 0x846CA68B) >>> 0; x ^= x >>> 16;
     return (x >>> 0) / 4294967296; };
-  const seg = (t, a, b, ease = cubic) => ease(inv(a, b, t));     // 0 → 1 entre a et b
+  const seg = (t, a, b, ease = cubic) => ease(inv(a, b, t));
+  // 15/12 : « plateau » : vitesse qui monte et descend en demi-cosinus (fraction r à chaque bout), constante au milieu ;
+  // à durée égale, pic 1,43 × la moyenne (r 0,3) au lieu de 1,57 × en sinus
+  const plat = (p, r = 0.3) => { p = cl(p); const A = 1 - r, F = (q) => (q - (r / Math.PI) * Math.sin(Math.PI * q / r)) / 2;
+    if (p < r) return F(p) / A; if (p > 1 - r) return 1 - F(1 - p) / A; return (r / 2 + (p - r)) / A; };     // 0 → 1 entre a et b
   const marche = (t, a, d) => lisse(a, a + d, t);                 // interrupteur adouci
 
   // ---------- couleurs en lumière linéaire ----------
@@ -293,30 +297,40 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // vitesse moyenne au lieu de 3 × en cubique et 5 × en quintique) ; les travellings avant/arrière interpolent la
     // DISTANCE au plan visé en géométrique (dolly) : le grossissement ressenti est régulier, sans coup près de la cible
     const Cs = MET === "coiffure" ? 14 : 0;
+    // 15/12 : recul de la caméra dans la rue propre à un film (auto-école : plan plus large, la voiture-école garée le long
+    // du trottoir y tient entière) ; tous les travellings partent et reviennent à cette distance
+    const Z0 = FI.z_rue || 0;
     C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine) - 1180 * seg(t, r.pan, r.pan_fin, sine)
         + (500 - 540) * seg(t, f.pousse + 0.5 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);   // vers l'ampoule, une fois dedans
-    C.y = 960 + 40 * seg(t, r.pousse, r.vitre, sine) + 290 * seg(t, r.vitre, r.descente_fin, sine)
-        - 330 * seg(t, so.recul, so.recul_fin, sine)
+    // entrée (15/12) : vitrines claires jusqu'à 1400, plus besoin de passer haut : une seule descente douce de 330,
+    // étalée sur toute la poussée et un peu au-delà
+    C.y = 960 + 330 * seg(t, r.pousse, r.descente_fin, sine)
+        // SORTIE (15/12) : recul droit (vitrines claires jusqu'à 1400 : la caméra repasse le verre clair à y ≈ 1290), qui
+        // redescend un peu : l'enseigne reste au-dessus de « Deux heures plus tard… » ; le reste du recul se fait sous l'iPhone
+        - 170 * seg(t, so.recul, so.recul_fin, (q) => plat(q, 0.25))   // fin à y 1120 : la vitrine de près, l'enseigne au-dessus du cadre
+        - 160 * seg(t, MZ.tel.tel + 0.35, MZ.tel.sortie - 0.2, sine)
         // fin : la caméra monte d'abord (l'enseigne sort du cadre par le haut avant d'être plus large que lui), puis
         // redescend sur l'ampoule
         + 190 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine) - 150 * seg(t, f.pousse + 0.4 * (f.pousse_fin - f.pousse), f.pousse_fin, sine)
         // le résultat : cadre un peu plus haut, « en 2 mois. » ne touche pas les appliques de l'enseigne
         - 50 * seg(t, MZ.tel.net - 0.1, MZ.tel.net + 0.4, sine) + 50 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine);
-    C.z = 40 * seg(t, 0, m.voisine.pan, sine) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine)
+    C.z = Z0 + 40 * seg(t, 0, m.voisine.pan, sine) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine)
         + 10 * seg(t, m.voisine.pan_fin, r.pan, sine) - 35 * seg(t, r.pan, r.pan_fin, sine)
-        + dolly(t, r.pousse, r.pousse_fin, 1600, 0, 1080)                       // entrée : distance au mur du fond 1600 → 520
+        + dolly(t, r.pousse, r.pousse_fin, 1600, Z0, 1080)                       // entrée : distance au mur du fond 1600 → 520
         + 20 * seg(t, r.pousse_fin, so.recul, sine)
         // coiffure : lente poussée (≈ 3 %) pendant « Vos clientes sont ravies… » : l'intérieur ne reste jamais figé
-        + Cs * seg(t, r.pousse_fin, m.interieur.sortie, sine)
-        + dolly(t, so.recul, so.recul_fin, 1600, 1100 + Cs, -20)               // SORTIE : 1,1 s, distance 500 → 1 620
+        + Cs * seg(t, r.pousse_fin, m.interieur.sortie, sine) - Cs * seg(t, MZ.comptoir.entre, MZ.comptoir.entre + 0.8, sine)   // rendu sous la tablette
+        + dolly(t, so.recul, so.recul_fin, 1600, 1100, ZSORTIE, (q) => plat(q, 0.25))      // SORTIE : 1,1 s, distance au fond 500 → 1 100, en plateau
+        + (Z0 - 20 - ZSORTIE) * seg(t, MZ.tel.tel + 0.35, MZ.tel.sortie - 0.2, sine)  // le reste du recul, caché par l'iPhone
         - 40 * seg(t, so.recul_fin, m.tel.net, sine) + 40 * seg(t, m.tel.net, m.tel.net + 0.5, sine)
         + 30 * seg(t, m.tel.net + 0.5, f.pousse, sine)
-        + dolly(t, f.pousse, f.pousse_fin, 1600, 10, 1010);                      // poussée finale vers l'ampoule (même courbe que l'entrée)
+        + dolly(t, f.pousse, f.pousse_fin, 1600, 10 + Z0, 1010);                      // poussée finale vers l'ampoule (même courbe que l'entrée)
   }
   // travelling (dolly) de z0 à z1 vers le plan Zr : distance interpolée en géométrique, temps en sinus ; renvoie l'apport
   // (0 au départ, z1 − z0 à l'arrivée)
-  function dolly(t, a, b, Zr, z0, z1) {
-    const u = sine(inv(a, b, t)), d0 = Zr - z0;
+  const ZSORTIE = 650;                  // fin du recul visible (la façade proche ; la rue entière revient sous l'iPhone)
+  function dolly(t, a, b, Zr, z0, z1, ease = sine) {
+    const u = ease(inv(a, b, t)), d0 = Zr - z0;
     return d0 - d0 * Math.pow((Zr - z1) / d0, u);
   }
   const P = (X, Y, Z) => { const s = FOC / Math.max(1, Z - C.z); return [(540 + s * (X - C.x)) * BK, (960 + s * (Y - C.y)) * BK, s * BK]; };
@@ -336,8 +350,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const rr = (x, y, w, hh, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, hh, r); };
 
   // ---------- état des lumières (interrupteurs adoucis : une ampoule met ~0,1 s) ----------
+  let JOUR_ = 0;                        // part de jour de l'image en cours (le matin du restaurant)
   function lumieres(t) {
     const m = MZ, a = m.resultat.allume, fin = 1 - marche(t, m.fin.eclat - 0.1, 0.15), evt = m.retour.evt;
+    // 15/12 : « Le lendemain, à 10 h : » (restaurant, FI.matin) se pose sur la façade du MATIN : jour 0 → 1 après le
+    // recul, de nouveau la nuit sous l'iPhone (le résultat est un autre soir)
+    const jour = FI.matin ? marche(t, m.sortie.recul_fin - 0.15, 0.6) * (1 - marche(t, m.tel.sortie - 0.5, 0.4)) : 0;
+    JOUR_ = jour;
     const ouvert = cl(1 - marche(t, m.sortie.plafonnier, 0.08) + marche(t, a, 0.4));
     let l1 = 0, l2 = 0;
     // onglerie : la lampe LED bipe et s'éteint (séance finie) ; un deuxième poste s'allume au résultat
@@ -349,9 +368,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // coiffure (contre-audit) : fin de journée, les deux réglettes du miroir s'éteignent l'une après l'autre à mi-phrase
     let r1 = 1, r2 = 1;
     if (MET === "coiffure") { r1 = cl(1 - marche(t, m.interieur.vie, 0.08) + marche(t, a, 0.4)); r2 = cl(1 - marche(t, m.interieur.vie + 0.4, 0.08) + marche(t, a, 0.4)); }
-    return Object.assign({ r1, r2,
+    return Object.assign({ r1, r2, jour,
       p1: ouvert * (MET === "institut" ? 0.7 : 1), p2: marche(t, m.resultat.lampe2, 0.1), l1, l2, ouvert,
-      ens: cl(1 - marche(t, m.sortie.enseigne, 0.1) + marche(t, a, 0.4)),
+      ens: cl(1 - marche(t, m.sortie.enseigne, 0.1) + marche(t, a, 0.4)) * (1 - jour),
       vie: marche(t, m.interieur.vie, 0.5),
       // garage : le rideau métallique descend à la fermeture, remonte un autre soir (sous le flou de l'iPhone)
       rideau: GAR ? cl(marche(t, m.sortie.rideau, 0.6) - marche(t, a - 0.7, 0.5)) : 0,
@@ -364,12 +383,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const SOLR = 1560, SOLB = 1540, PLAF = 700;
   // garage : une baie d'atelier ouverte (sans verre) et la porte vitrée de l'accueil
   const G = PL && PL.G ? PL.G : GAR ? { x0: 0, x1: 1080, vit: [80, 760], porte: [790, 1010], haut: 860, depoli: 1080, bas: 1540 }
-          : MET === "barbier" ? { x0: 0, x1: 1080, vit: [70, 640], porte: [790, 1010], haut: 840, depoli: 1080, bas: 1540 }
-                : { x0: 0, x1: 1080, vit: [70, 760], porte: [790, 1010], haut: 840, depoli: 1080, bas: 1540 };
+          : MET === "barbier" ? { x0: 0, x1: 1080, vit: [70, 640], porte: [790, 1010], haut: 840, depoli: 1400, bas: 1540 }
+                : { x0: 0, x1: 1080, vit: [70, 760], porte: [790, 1010], haut: 840, depoli: 1400, bas: 1540 };
+  // 15/12 : vitrines claires, brise-vue sablé bas (1400-1540) : l'intérieur se voit de la rue, et la caméra ressort par le
+  // verre clair sans monter (aucune image grise, aucun mouvement vertical ajouté)
   // le voisin, différent par métier : boutique à dépoli (onglerie, spa), salon et barbier au dépoli bas (on voit les
   // fauteuils alignés), garage à porte sectionnelle ouverte sur son atelier
   const VT = FI.lumiere_voisin, VB = MET === "barbier", VG = VT === "neons", VS = MET === "coiffure";
-  const L2 = { x0: 1180, x1: 2260, vit: [VB ? 1330 : 1230, 2010], porte: [2040, 2230], haut: VG ? 860 : 840, depoli: (VS || VB) ? 1260 : 1080, bas: 1540 };
+  const L2 = { x0: 1180, x1: 2260, vit: [VB ? 1330 : 1230, 2010], porte: [2040, 2230], haut: VG ? 860 : 840, depoli: 1400, bas: 1540 };   // 15/12 : voisins à vitrine claire, bande sablée basse
   const SUSP1 = [500, 1000, 1350], SUSP2 = [150, 1000, 1350], LAMPE1 = [520, 1306, 1360], LAMPE2 = [170, 1306, 1360];
   const LAMPADAIRE = [1130, 262, 930];
   const NUANCES = ["#7B1C2E", "#A3263A", "#C8323F", "#D9576A", "#E48A93", "#EDB2B0", "#D9A08C", "#C98E7E", "#B47562",
@@ -800,6 +821,24 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       if (PL && PL.voisin) PL.voisin(t);                              // module de métier : le fond du voisin (plan 1700)
     });
     poly([[1220, PLAF, 1000], [2220, PLAF, 1000], [2220, PLAF, 1700], [1220, PLAF, 1700]], css(eclaire(fond, 0.42)));
+    // 15/12 : la vitrine du voisin est claire jusqu'en bas (bande sablée 1400-1540) : son sol et ses meubles bas se voient
+    poly([[1220, SOLB, 1000], [2220, SOLB, 1000], [2220, SOLB, 1700], [1220, SOLB, 1700]], css(eclaire(V === "neons" ? "#3A3B40" : "#2E2722", 0.45)));
+    if (MET === "onglerie") [1450, 1860].forEach((x, i) => plan(1420, () => {      // deux tables de manucure, lampe et coussin
+      ctx.fillStyle = css(eclaire("#E8E2D8", 0.62)); ctx.fillRect(x - 120, 1300, 240, 14);
+      ctx.fillStyle = css(eclaire("#5A4A3C", 0.5)); ctx.fillRect(x - 110, 1314, 10, 226); ctx.fillRect(x + 100, 1314, 10, 226);
+      ctx.fillStyle = css(eclaire("#C9B8E8", 0.6)); rr(x - 40, 1270, 80, 30, 14); ctx.fill();
+      ctx.fillStyle = css(eclaire("#D8D2EA", 0.7)); rr(x + 50, 1260, 52, 40, 18); ctx.fill(); halo(x + 76, 1290, 70, VIOLET, 0.4, 0.5);
+      ctx.fillStyle = css(eclaire("#3A2E36", 0.5)); rr(x - 60, 1360, 120, 90, 10); ctx.fill(); }));
+    if (MET === "institut") plan(1450, () => {                                      // table de soin et tabouret, drap clair
+      ctx.fillStyle = css(eclaire("#E6DCCB", 0.6)); rr(1440, 1300, 420, 40, 8); ctx.fill();
+      ctx.fillStyle = css(eclaire("#6A5A48", 0.5)); ctx.fillRect(1470, 1340, 14, 200); ctx.fillRect(1816, 1340, 14, 200);
+      ctx.fillStyle = css(eclaire("#C8B89E", 0.55)); rr(1480, 1290, 120, 14, 6); ctx.fill();
+      ctx.fillStyle = css(eclaire("#4A3C30", 0.5)); rr(1920, 1400, 70, 14, 6); ctx.fill(); ctx.fillRect(1950, 1414, 10, 126); });
+    if (V === "neons") plan(1400, () => {                                          // garage : servante d'atelier rouge
+      ctx.fillStyle = css(eclaire("#8A2A22", 0.55)); rr(1380, 1300, 160, 220, 6); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.3)"; for (let k = 1; k < 5; k++) ctx.fillRect(1384, 1300 + k * 42, 152, 3);
+      ctx.fillStyle = css(eclaire("#B8BCC4", 0.5)); for (let k = 0; k < 5; k++) ctx.fillRect(1440, 1318 + k * 42, 40, 5);
+      ctx.fillStyle = "#141416"; [1395, 1525].forEach(x => { ctx.beginPath(); ctx.arc(x, 1530, 10, 0, Math.PI * 2); ctx.fill(); }); });
     if (MET === "institut") [1300, 1960].forEach(x => plan(1080, () => {   // spa : grandes plantes en pot derrière la vitre
       ctx.fillStyle = css(eclaire("#3A3028", 0.5)); rr(x - 40, 1380, 80, 160, 10); ctx.fill();
       for (let k = 0; k < 7; k++) { const a = -1.3 + k * 0.43;
@@ -868,9 +907,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = motifCrepi; ctx.fillRect(-1600, -1600, 5600, 3160);
       // joints de pierre au-dessus des devantures
       ctx.fillStyle = "rgba(0,0,0,0.22)"; for (let y = -1600; y < 660; y += 64) ctx.fillRect(-1600, y, 5600, 2);
+      if (Lm.jour > 0) {   // pierre au jour : lumière douce du ciel, plus claire en haut
+        const gj = ctx.createLinearGradient(0, 0, 0, 1560); gj.addColorStop(0, `rgba(214,208,196,${0.78 * Lm.jour})`); gj.addColorStop(1, `rgba(176,170,160,${0.72 * Lm.jour})`);
+        ctx.fillStyle = gj; ctx.fillRect(-1600, -1600, 5600, 3160);
+        ctx.fillStyle = `rgba(0,0,0,${0.10 * Lm.jour})`; for (let y = -1600; y < 660; y += 64) ctx.fillRect(-1600, y, 5600, 2);
+      }
       // lumières reçues : appliques de l'enseigne, lampadaire, caisson de la voisine, sol éclairé
       halo(300, 690, 300, SOL, 0.20 * Lm.ens, 0.6, 0.9); halo(780, 690, 300, SOL, 0.20 * Lm.ens, 0.6, 0.9);
-      halo(1130, 330, 820, RUE, 0.11, 0.7, 1.4);
+      halo(1130, 330, 820, RUE, 0.11 * (1 - JOUR_), 0.7, 1.4);
       halo(1720, 745, 760, NEUTRE, 0.10, 0.7, 0.8);
       halo(415, 1540, 520, GAR ? NEON : SOL, (GAR ? 0.10 * Lm.l1 * (1 - Lm.rideau) : 0.06 * Lm.p1), 0.6, 0.5);
       if (MET === "barbier") halo(715, 980, 280, [255, 236, 220], 0.18 * Lm.ens, 0.6, 1.2);   // le poteau éclaire le mur
@@ -915,16 +959,30 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   // contre la vitre, numéro de rue, plaque de rue émaillée ; tout est éclairé par les appliques (Lm.ens) ou le lampadaire
   const STORE = { onglerie: "#5A2230", institut: "#6A5A44", coiffure: "#2A3448", barbier: "#1E4A3A", garage: "#2A3A5A" };
   const AFFICHE = { onglerie: ["TARIFS", 6], institut: ["TARIFS DES SOINS", 7], coiffure: ["TARIFS", 7], barbier: ["TARIFS", 5], garage: ["TAUX HORAIRE", 4] };
-  const HORAIRES = { garage: ["LUN – VEN", "8 h – 12 h", "14 h – 18 h 30"], institut: ["MAR – SAM", "9 h 30 – 19 h"] };
+  const HORAIRES = { garage: ["LUN – VEN", "8 h – 12 h", "14 h – 19 h 30"], institut: ["MAR – SAM", "9 h 30 – 19 h"] };
+  const ADRESSE = { onglerie: ["8", "RUE", "DES ACACIAS"], institut: ["3", "RUE", "DU PUITS"], coiffure: ["17", "RUE DE LA", "RÉPUBLIQUE"],
+                    barbier: ["5", "RUE", "DES ÉCOLES"], garage: ["42", "AVENUE", "DES PLATANES"] };
+  // texte ajusté à sa largeur (jamais de lettres hors de la feuille ou de la plaque)
+  function texteAjuste(txt, x, y, larg, corps, police = "Geist") {
+    let c = corps; ctx.font = `${c}px "${police}"`;
+    while (ctx.measureText(txt).width > larg && c > 6) { c -= 0.5; ctx.font = `${c}px "${police}"`; }
+    ctx.fillText(txt, x, y);
+  }
   function detailsReels(t, Lm) {
     const e = Lm.ens, lum = (c, k) => css(eclaire(c, k));
     // store banne replié : coffre en alu laqué, lisière de toile, sous l'enseigne (pas sur une porte de garage)
     if (!GAR) {
       const toile = (PL && PL.store) || STORE[MET] || "#3A3A44";
-      ctx.fillStyle = lum("#24252A", 0.35 + 0.5 * e); rr(G.vit[0] - 6, 808, G.vit[1] - G.vit[0] + 12, 24, 5); ctx.fill();
-      ctx.fillStyle = `rgba(255,236,210,${0.05 + 0.14 * e})`; ctx.fillRect(G.vit[0] - 2, 810, G.vit[1] - G.vit[0] + 4, 2);   // lumière de bord (appliques)
-      ctx.fillStyle = lum(toile, 0.25 + 0.5 * e); ctx.fillRect(G.vit[0] + 4, 830, G.vit[1] - G.vit[0] - 8, 7);
-      ctx.fillStyle = "rgba(0,0,0,0.35)"; for (let x = G.vit[0] + 4; x < G.vit[1] - 4; x += 36) ctx.fillRect(x, 830, 2, 7);
+      // coffre arrondi (alu laqué), toile enroulée qui dépasse, lambrequin festonné, deux bras repliés aux extrémités
+      const x0 = G.vit[0] - 8, x1 = G.vit[1] + 8, w = x1 - x0;
+      ctx.fillStyle = lum("#2A2B30", 0.4 + 0.5 * e); rr(x0, 806, w, 30, 13); ctx.fill();
+      ctx.fillStyle = `rgba(255,236,210,${0.08 + 0.2 * e})`; ctx.fillRect(x0 + 8, 808, w - 16, 3);   // lumière de bord (appliques)
+      ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(x0 + 6, 830, w - 12, 3);
+      ctx.fillStyle = lum(toile, 0.3 + 0.55 * e); ctx.fillRect(x0 + 10, 836, w - 20, 9);
+      for (let x = x0 + 10; x < x1 - 30; x += 34) { ctx.beginPath(); ctx.moveTo(x, 845); ctx.lineTo(x + 34, 845); ctx.quadraticCurveTo(x + 17, 862, x, 845); ctx.fill(); }
+      ctx.fillStyle = "rgba(0,0,0,0.28)"; for (let x = x0 + 10; x < x1 - 10; x += 34) ctx.fillRect(x, 836, 2, 9);
+      ctx.strokeStyle = lum("#3A3B40", 0.35 + 0.5 * e); ctx.lineWidth = 5; ctx.lineCap = "round";
+      [x0 + 4, x1 - 4].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 832); ctx.lineTo(x, 870); ctx.stroke(); });
     }
     // horaires : lettrage vinyle blanc sur le verre de la porte (lu à l'envers de l'intérieur, à l'endroit de la rue)
     const hor = (PL && PL.horaires) || HORAIRES[MET] || ["MAR – SAM", "9 h – 19 h"];
@@ -933,15 +991,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     ctx.letterSpacing = "0px"; ctx.font = '12px "Geist"'; hor.forEach((l, i) => ctx.fillText(l, 900, 1022 + 17 * i));
     ctx.fillRect(872, 1006, 56, 1);
     ctx.restore();
-    // numéro de rue : plaque émaillée bleue à côté de la porte
-    ctx.fillStyle = lum("#1E3A78", 0.35 + 0.45 * e); rr(1016, 880, 30, 26, 3); ctx.fill();
-    ctx.strokeStyle = `rgba(240,240,240,${0.35 + 0.4 * e})`; ctx.lineWidth = 1.5; ctx.strokeRect(1019, 883, 24, 20);
-    ctx.save(); ctx.fillStyle = `rgba(240,240,240,${0.45 + 0.45 * e})`; ctx.font = '15px "Geist"'; ctx.textAlign = "center"; ctx.fillText("12", 1031, 899); ctx.restore();
-    // plaque de rue émaillée (bleu, liseré blanc), sur le trumeau entre les deux boutiques, éclairée par le lampadaire
-    ctx.fillStyle = lum("#1B3A7A", 0.55); rr(880, 586, 150, 58, 5); ctx.fill();
-    ctx.strokeStyle = "rgba(236,236,236,0.62)"; ctx.lineWidth = 2; rr(885, 591, 140, 48, 3); ctx.stroke();
-    ctx.save(); ctx.fillStyle = "rgba(240,240,240,0.78)"; ctx.textAlign = "center"; ctx.font = '12px "Geist"'; ctx.fillText("RUE", 955, 608);
-    ctx.font = '17px "Geist"'; ctx.letterSpacing = "1px"; ctx.fillText("DES ACACIAS", 955, 628); ctx.restore();
+    // adresse propre à chaque film : numéro émaillé au-dessus de la porte (dans la zone sûre), plaque de rue sur le mur
+    const [num, rue1, rue2] = (PL && PL.adresse) || ADRESSE[MET] || ["12", "RUE", "DES ACACIAS"];
+    const jo = Lm.jour || 0, kN = Math.max(0.4 + 0.5 * e, jo);
+    ctx.fillStyle = lum("#1E3A78", kN); rr(852, 805, 56, 34, 4); ctx.fill();
+    ctx.strokeStyle = `rgba(240,240,240,${0.5 + 0.4 * kN})`; ctx.lineWidth = 2; ctx.strokeRect(856, 809, 48, 26);
+    ctx.save(); ctx.fillStyle = `rgba(244,244,244,${0.6 + 0.4 * kN})`; ctx.textAlign = "center"; texteAjuste(num, 880, 831, 40, 22); ctx.restore();
+    ctx.fillStyle = lum("#1B3A7A", Math.max(0.55, jo)); rr(790, 556, 150, 58, 5); ctx.fill();
+    ctx.strokeStyle = "rgba(236,236,236,0.62)"; ctx.lineWidth = 2; rr(795, 561, 140, 48, 3); ctx.stroke();
+    ctx.save(); ctx.fillStyle = "rgba(240,240,240,0.82)"; ctx.textAlign = "center"; texteAjuste(rue1, 865, 578, 124, 12);
+    texteAjuste(rue2, 865, 598, 128, 17); ctx.restore();
   }
 
   // l'affichage des prix est collé contre la vitre, DEVANT le verre sablé (dessiné après lui, dans menuiseries)
@@ -954,7 +1013,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     ctx.fillStyle = lum("#F2EEE6", k); ctx.fillRect(ax, ay, 84, 116);
     ctx.fillStyle = `rgba(255,255,255,${0.10 * k})`; ctx.fillRect(ax - 3, ay - 3, 18, 7); ctx.fillRect(ax + 69, ay - 3, 18, 7);   // scotch
     ctx.save(); ctx.fillStyle = lum("#2A2A2E", k * 1.1); ctx.textAlign = "center"; ctx.font = '9px "Geist"'; ctx.letterSpacing = "1px";
-    ctx.fillText(titre, ax + 42, ay + 16); ctx.restore();
+    texteAjuste(titre, ax + 42, ay + 16, 64, 9); ctx.restore();
     ctx.fillStyle = lum("#8A8680", k); for (let i = 0; i < n; i++) { ctx.fillRect(ax + 9, ay + 28 + i * 12, 44 - 8 * (i % 3), 2); ctx.fillRect(ax + 62, ay + 28 + i * 12, 14, 2); }
   }
   // barbier : le poteau tournant à l'angle de la vitrine (tube de verre éclairé de l'intérieur, bandes qui montent)
@@ -978,6 +1037,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function menuiseries(t, Lm) {
     // passage NET à travers le verre (un fondu enchaîné laissait voir l'intérieur en surimpression, « fantôme »)
     const voile = C.z < 990 ? 1 : 0;
+    // le matin : le ciel se reflète dans les vitres (dessiné après les verres sablés, plus bas)
     // dépoli de Garance (vitrine + porte) : les lueurs suivent les sources (parallaxe vraie)
     // dépoli de notre boutique : une tache diffuse par source réelle (suspensions, et la source du métier)
     const SRC = {
@@ -989,6 +1049,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     }[MET] || (PL && PL.sources ? PL.sources(Lm) : []);
     const srcG = [[...SUSP1, CHAUD, 330, (MET === "institut" ? 0.35 : 0.55) * Lm.p1], [...SUSP2, CHAUD, 300, 0.5 * Lm.p2], ...SRC];
     if (!GAR) depoli(G.vit[0], G.vit[1], G.depoli, G.bas, srcG, "#1D1B21", voile);
+    if (voile > 0 && JOUR_ > 0) plan(1000, () => {
+      [[G.vit, G.haut], [G.porte, G.haut], [L2.vit, L2.haut], [L2.porte, L2.haut]].forEach(([[a, b], hh]) => {
+        const g = ctx.createLinearGradient(a, hh, b, G.bas);
+        g.addColorStop(0, `rgba(222,230,238,${0.55 * JOUR_})`); g.addColorStop(0.5, `rgba(196,204,212,${0.26 * JOUR_})`); g.addColorStop(1, `rgba(160,160,158,${0.32 * JOUR_})`);
+        ctx.fillStyle = g; ctx.fillRect(a, hh, b - a, G.bas - hh);
+        ctx.save(); ctx.beginPath(); ctx.rect(a, hh, b - a, G.bas - hh); ctx.clip();   // deux reflets obliques du ciel sur le verre
+        ctx.fillStyle = `rgba(255,255,255,${0.16 * JOUR_})`;
+        [[a + 0.15 * (b - a), 120], [a + 0.55 * (b - a), 60]].forEach(([x, w]) => { ctx.beginPath(); ctx.moveTo(x, hh); ctx.lineTo(x + w, hh); ctx.lineTo(x + w - 260, G.bas); ctx.lineTo(x - 260, G.bas); ctx.closePath(); ctx.fill(); });
+        ctx.restore(); });
+    });
     if (voile > 0) plan(1000, () => afficheVitre(Lm));
     // le voisin : lumière d'ambiance de boutique, deux postes inégaux, suspensions décalées (jamais symétrique)
     const V = FI.lumiere_voisin, cV = V === "chaud" ? [255, 190, 130] : V === "neons" ? NEON : NEUTRE;
@@ -1066,12 +1136,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
   // ---------- la rue : trottoir, flaques de lumière, lampadaire ----------
   function rue(t, Lm) {
-    poly([[-1600, SOLR, 1000], [4000, SOLR, 1000], [4000, SOLR, 200], [-1600, SOLR, 200]], "#0D0D12");
+    poly([[-1600, SOLR, 1000], [4000, SOLR, 1000], [4000, SOLR, 200], [-1600, SOLR, 200]], JOUR_ > 0 ? `rgb(${Math.round(lerp(13, 132, JOUR_))},${Math.round(lerp(13, 128, JOUR_))},${Math.round(lerp(18, 124, JOUR_))})` : "#0D0D12");
     // bordure du trottoir
     poly([[-1600, SOLR, 700], [4000, SOLR, 700], [4000, SOLR, 690], [-1600, SOLR, 690]], "#17161C");
     // flaques : lampadaire, vitrines (la lumière qui sort par le verre tombe sur le trottoir)
     const flaque = (X, Z, r, c, a) => { const [x, y, s] = P(X, SOLR, Z); halo(x, y, r * s, c, a, 0.6, 0.30); };
-    flaque(1130, 900, 520, RUE, 0.20);
+    flaque(1130, 900, 520, RUE, 0.20 * (1 - JOUR_));
     if (GAR) flaque(420, 900, 640, NEON, 0.16 * Lm.l1 * (1 - Lm.rideau));
     else flaque(415, 930, 520, SOL, 0.09 * Lm.p1 + 0.03);
     if (MET === "onglerie") { flaque(500, 930, 340, VIOLET, 0.06 * Lm.l1); flaque(170, 930, 300, VIOLET, 0.05 * Lm.l2); }
@@ -1082,7 +1152,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   }
 
   function monde(t, Lm) {
-    ctx.fillStyle = css(NUIT); ctx.fillRect(0, 0, W * BK, H * BK);
+    const jo = Lm.jour || 0;
+    ctx.fillStyle = jo > 0 ? `rgb(${Math.round(lerp(NUIT[0], 168, jo))},${Math.round(lerp(NUIT[1], 172, jo))},${Math.round(lerp(NUIT[2], 178, jo))})` : css(NUIT);
+    ctx.fillRect(0, 0, W * BK, H * BK);
     // intérieurs (vus par les vitrines, puis de dedans)
     // chaque intérieur n'est visible que par SES ouvertures (vitrine et porte) tant que la caméra est dehors
     const parOuvertures = (o, fn) => {
@@ -1095,6 +1167,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (C.z < 995) { rue(t, Lm); facades(t, Lm); }
     menuiseries(t, Lm);
     if (C.z < 995 && PL && PL.rue) PL.rue(t, Lm);                     // module de métier : devant la façade (Z 940-990), devant ses vitres
+    if (Lm.jour > 0) { ctx.fillStyle = `rgba(226,228,230,${0.20 * Lm.jour})`; ctx.fillRect(0, 0, W * BK, H * BK); }   // le matin : les noirs se lèvent
     if (C.z < 995) lampadaireDevant(t);
   }
   // le fût du lampadaire est DEVANT la façade (Z 930) : redessiné après elle
@@ -1106,7 +1179,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = "#0A0A0D"; ctx.beginPath(); ctx.moveTo(X - 34, 232); ctx.lineTo(X + 34, 232); ctx.lineTo(X + 24, 262); ctx.lineTo(X - 24, 262); ctx.closePath(); ctx.fill();
       ctx.fillStyle = css(eclaire("#FFF1D6", 1)); ctx.fillRect(X - 22, 262, 44, 8);
       ctx.fillStyle = "#0A0A0D"; ctx.fillRect(X - 6, 270, 12, 32);
-      halo(X, 268, 60, RUE, 0.9, 0.4, 0.6); halo(X, 300, 360, RUE, 0.12, 0.7);
+      halo(X, 268, 60, RUE, 0.9 * (1 - JOUR_), 0.4, 0.6); halo(X, 300, 360, RUE, 0.12 * (1 - JOUR_), 0.7);
     });
   }
 
@@ -1153,8 +1226,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (e1 > 0) {
       ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = css(CHAUD, 0.55 * e1); ctx.fillRect(0, 0, W, H); ctx.restore();
       ctx.save(); ctx.globalAlpha = e2; ctx.fillStyle = css(IVOIRE); ctx.fillRect(0, 0, W, H);
-      const g = ctx.createRadialGradient(540, 640, 0, 540, 640, 800);
-      g.addColorStop(0, "rgba(239,164,36,.30)"); g.addColorStop(.34, "rgba(248,214,155,.26)"); g.addColorStop(.62, "rgba(245,198,119,.12)"); g.addColorStop(1, "rgba(251,249,242,0)");
+      // 15/12 : la lueur solaire respire sous la carte de fin (jamais plus de 1,5 s d'image immobile)
+      const sf = t > m.fin.mot ? 1 + 0.28 * Math.sin(2 * Math.PI * (t - m.fin.mot) / 2.4) : 1, yf = 640 - 40 * lisse(m.fin.mot, D, t);
+      const g = ctx.createRadialGradient(540, yf, 0, 540, yf, 800 * (0.96 + 0.04 * sf));
+      g.addColorStop(0, `rgba(239,164,36,${(0.30 * sf).toFixed(3)})`); g.addColorStop(.34, `rgba(248,214,155,${(0.26 * sf).toFixed(3)})`); g.addColorStop(.62, `rgba(245,198,119,${(0.12 * sf).toFixed(3)})`); g.addColorStop(1, "rgba(251,249,242,0)");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
     }
     if (POINT && t >= m.fin.eclat + 0.3 && t < m.fin.ivoire + 0.05) {
@@ -1176,7 +1251,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     let y = 1500;
     // montée et descente en sinus (BRIEF-METIERS-2 § A) : départ et arrivée lents, jamais un départ sec
     if (t >= c.entre && t < c.sortie) y = 1500 * (1 - sine(inv(c.entre, c.entre + c.monte, t)));
-    else if (t >= c.sortie) y = 1750 * sine(inv(c.sortie, c.sortie + c.descend, t));   // zoomée (haut à y ≈ 295) : à 1 750 elle a quitté le cadre
+    else if (t >= c.sortie) y = 1750 * plat(inv(c.sortie, c.sortie + c.descend, t));   // zoomée (haut à y ≈ 295) : à 1 750 elle a quitté le cadre
     const k = 1 + 0.32 * sine(inv(c.zoom, c.zoom + c.zoom_d, t));   // ≈ 34 px ; le reste de la carte sort du cadre, la ligne reste dans la zone
     return [t < c.entre ? 1500 : y, k, -40 * sine(inv(c.zoom, c.zoom + c.zoom_d, t))];
   }
@@ -1352,11 +1427,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     (R.bascules || []).forEach((b, i) => {                       // coupe nette à chaque décimale, comme les avis
       tl.set(`#note${i + 1}`, { opacity: 0 }, 0); tl.set(`#note${i}`, { opacity: 1 }, 0);
       tl.set(`#note${i}`, { opacity: 0 }, b.t); tl.set(`#note${i + 1}`, { opacity: 1 }, b.t);
+      if (FI.note_vedette) {   // la nouvelle note s'allume en solaire et grossit un instant, puis reprend sa couleur
+        const el = document.getElementById(`note${i + 1}`), coul = getComputedStyle(el).color;
+        tl.fromTo(el, { color: "#EFA424", scale: 1.18, transformOrigin: "100% 80%" }, { color: coul, scale: 1, duration: 0.8, ease: "sine.out", immediateRender: false }, b.t);
+      }
     });
     sort("#res", R.sortie);
     // P8 · la fin
     const Fn = m.fin;
     tl.set("#fin", { opacity: 0 }, 0); tl.set("#fin", { opacity: 1 }, Fn.mot - 0.01);
+    tl.set("#fin", { scale: 1, transformOrigin: "50% 38%" }, 0);
+    tl.to("#fin", { scale: 1.06, duration: D - Fn.mot, ease: "sine.inOut" }, Fn.mot);   // 15/12 : la carte respire (≤ 1,5 s immobile)
     // le mot apparaît d'un bloc, ENTIER ; le point solaire (l'ampoule) ne se pose qu'après sur le « ı »
     tl.set("#mot-pt", { opacity: 0, scale: 1 }, 0); tl.set("#mot-pt", { opacity: 1 }, Fn.ivoire);
     tl.to("#mot-pt", { scale: 1.18, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, Fn.ivoire + 0.4);

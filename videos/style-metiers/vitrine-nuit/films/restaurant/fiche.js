@@ -31,5 +31,7 @@ window.FICHE = {
  "merci": "merci pour votre visite",
  "metier": "restaurant",
  "planche": "saisie-planche-restaurant.png",
- "sms": "Bonjour Camille, merci pour votre visite. Votre avis compte beaucoup pour Le Tilleul : https://vokio.fr/a/c7Mv1"
+ "sms": "Bonjour Camille, merci pour votre visite. Votre avis compte beaucoup pour Le Tilleul : https://vokio.fr/a/c7Mv1",
+ "matin": true,
+ "note_vedette": true
 };
