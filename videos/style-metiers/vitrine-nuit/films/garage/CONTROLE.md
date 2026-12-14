@@ -1,6 +1,6 @@
 # Garage Ferrand (garage) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/garage.mp4` · 27.63 s · 829 images · MD5 c38dcb3935dd52aea42640d461ad5d8e
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/garage.mp4` · 27.63 s · 829 images · MD5 705e23138eb018586704684fcdc281a6
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/garage-planche.png` · minutage prévu : `minutage-garage.md` · minutage exécuté : `films/garage/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -27,22 +27,22 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 106 | 0.2 · 0.0 | 0 | 24 · 0.0 | 0 | OK |
-| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.2 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 67 | 12.2 · 2.9 | 18 | 4 · 1.2 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 106 | 0.9 · 0.1 | 0 | 24 · 0.0 | 0 | OK |
+| retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.8 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 53 | 12.3 · 2.9 | 18 | 4 · 1.2 | 0 | OK |
 | montée de la tablette | 0.80 s | 0.83 s | 98 | 1.1 · 0.0 | 0 | 4 · 0.0 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.6 · 1.6 | 0 | 3 · 0.5 | 0 | OK |
 | sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 1.5 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
-| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 27 | 3.3 · 2.5 | 0 | 1 · 0.0 | 0 | OK |
+| SORTIE : recul de la caméra | 1.10 s | 1.10 s | 28 | 3.4 · 2.5 | 0 | 1 · 0.0 | 0 | OK |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 108 | 0.4 · 0.0 | 0 | 0 · 0.0 | 4 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.3 · 0.0 | 0 | 24 · 0.0 | 0 | sortie/entrée de cadre |
-| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 49 | 7.2 · 5.9 | 13 | 13 · 1.3 | 0 | OK |
-| carte de fin | 2.50 s | 2.13 s | 1 | 0.1 · 0.0 | 0 | 1 · 0.0 | 0 | OK |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.4 · 0.0 | 0 | 24 · 0.0 | 0 | sortie/entrée de cadre |
+| poussée finale dans l'ampoule | 0.57 s | 0.57 s | 49 | 7.3 · 5.7 | 14 | 13 · 1.3 | 0 | OK |
+| carte de fin | 2.50 s | 2.17 s | 1 | 0.1 · 0.0 | 0 | 1 · 0.0 | 0 | OK |
 
 ## Contrôles
 
 - Images vides isolées (`flashs.py`) : aucun.
-- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS Peak: -1.4 dBFS  .
+- Sonie / crête (ebur128, MP4 livré) :  I: -14.2 LUFS  Peak: -1.4 dBFS .
 - Zones Reels/TikTok : `films/garage/images/zones.png` (8 instants, zone tracée) ; textes, tablette, SMS dans x 100-940, y 270-1248.
 - Transitions image par image (±2 images autour de CHAQUE instant du minutage) : `films/garage/images/transitions-*.png`, regardées une à une : aucun fragment de texte figé, aucune image vide, aucune surimpression ; la traversée de la vitre garde 2 à 3 images de verre sablé (passage net, sans fondu).
 
