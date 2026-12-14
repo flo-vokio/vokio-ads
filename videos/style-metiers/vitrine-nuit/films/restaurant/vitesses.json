@@ -1,0 +1,101 @@
+[
+ {
+  "mouvement": "panoramique vers le voisin",
+  "debut": 1.55,
+  "duree": 0.6,
+  "v_max": 106.8,
+  "zoom_max": 0.14,
+  "depart": 18.7,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "retour vers la boutique",
+  "debut": 5.27,
+  "duree": 0.6,
+  "v_max": 105.5,
+  "zoom_max": 0.31,
+  "depart": 26.1,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "poussée à travers la vitrine",
+  "debut": 6.22,
+  "duree": 1.15,
+  "v_max": 170.2,
+  "zoom_max": 17.02,
+  "depart": 17.3,
+  "traversee_images": 8
+ },
+ {
+  "mouvement": "montée de la tablette",
+  "debut": 10.05,
+  "duree": 0.6,
+  "v_max": 130.7,
+  "zoom_max": 0.0,
+  "depart": 100.1,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "recadrage « C’est noté »",
+  "debut": 12.36,
+  "duree": 0.6,
+  "v_max": 21.5,
+  "zoom_max": 2.42,
+  "depart": 6.3,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "sortie de la tablette",
+  "debut": 14.21,
+  "duree": 0.6,
+  "v_max": 152.4,
+  "zoom_max": 0.0,
+  "depart": 31.7,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "SORTIE de la boutique (recul jusqu'à la rue)",
+  "debut": 14.26,
+  "duree": 1.1,
+  "v_max": 175.1,
+  "zoom_max": 16.43,
+  "depart": 12.5,
+  "traversee_images": 8
+ },
+ {
+  "mouvement": "montée de l'iPhone",
+  "debut": 15.86,
+  "duree": 0.7,
+  "v_max": 108.3,
+  "zoom_max": 0.0,
+  "depart": 70.1,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "approche de la bulle",
+  "debut": 16.76,
+  "duree": 1.4,
+  "v_max": 1.9,
+  "zoom_max": 0.29,
+  "depart": 0.2,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "descente de l'iPhone",
+  "debut": 19.86,
+  "duree": 0.6,
+  "v_max": 126.2,
+  "zoom_max": 0.0,
+  "depart": 36.9,
+  "traversee_images": 0
+ },
+ {
+  "mouvement": "poussée finale dans l'ampoule",
+  "debut": 24.02,
+  "duree": 0.57,
+  "v_max": 190.1,
+  "zoom_max": 16.07,
+  "depart": 29.1,
+  "traversee_images": 1
+ }
+]
