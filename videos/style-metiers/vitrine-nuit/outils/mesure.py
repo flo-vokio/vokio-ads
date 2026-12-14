@@ -116,7 +116,7 @@ def main(metier, film):
         while b < len(sc) - 1 and sc[b + 1] >= 0.9:
             b += 1
         d = (b - a + 1) / FPS
-        ok = (regle is None or d >= regle - 0.05) and not (nom.startswith("phrase 3") and d > 2.45)   # phrase 3 : au plus 2,4 s
+        ok = (regle is None or d >= regle - 1e-6)   # 14/12 : plus aucune tolérance sous le seuil and not (nom.startswith("phrase 3") and d > 2.45)   # phrase 3 : au plus 2,4 s
         out.append({"texte": nom, "de": round(a / FPS, 2), "a": round((b + 1) / FPS, 2), "lisible_s": round(d, 2),
                     "regle_s": regle if not nom.startswith("phrase 3") else "≤ 2,4", "ok": ok})
     # arrivée de la bulle = instant de la notification (minutage, même instant que le son) ; on vérifie sur l'image que la

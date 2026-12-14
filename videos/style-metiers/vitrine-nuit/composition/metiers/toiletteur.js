@@ -21,7 +21,7 @@
   const VERT = [110, 255, 150];              // voyant du séchoir
   const TAB = { x0: 420, x1: 720, y: 1330, z0: 1590, z1: 1700 };    // plateau de la table de toilettage
   const POT = { x: 444, z: 1692, haut: 1052, bout: 566 };           // potence : mât à l'angle arrière gauche, bras en L
-  const SX = 775, SZ = 1720;                 // séchoir sur pied : axe du mât, profondeur
+  const SX = 788, SZ = 1720;                 // séchoir sur pied : axe du corps, profondeur
   const BAIN = { x0: 110, x1: 450, rebord: 1250, z: 1770 };          // baignoire surélevée (façade avant)
   const RUBAN = "#E8B23A";                   // ruban de tissu noué à la buse
   const lum = (c, k) => V.css(V.eclaire(c, k));
@@ -132,67 +132,82 @@
   }
 
   // ---------- le séchoir sur pied (souffleur) ----------
-  // buse : tenue au bout du bras, orientée vers la table (le souffle va vers la gauche, sur la boucle de la potence)
-  const BUSE = { dos: [734, 1070], bouche: [688, 1092] };
+  // un gros corps moteur posé bas sur son pied à roulettes (à hauteur de table), une gaine souple annelée épaisse qui
+  // monte en courbe jusqu'à une buse plate, tenue au-dessus de la table par un bras articulé fixé sur le corps ;
+  // la buse souffle vers la gauche, sur la boucle de la potence
+  const BUSE = { dos: [708, 1080], bouche: [652, 1104] };
   function sechoir(t, Lm) {
     const s = Lm.sech, k = 0.10 + 0.45 * Lm.p1 + 0.22 * Lm.tab;
     const vib = 0.6 * s * Math.sin(t * 97) * Math.sin(t * 13.1);   // le moteur fait trembler la buse (≈ 0,5 unité)
     V.plan(SZ, () => {
-      const c = V.ctx, X = SX, chrome = (kk) => lum("#B4B9C0", kk);
-      // pied à cinq branches et roulettes
-      c.fillStyle = "rgba(0,0,0,0.45)"; c.beginPath(); c.ellipse(X, 1538, 92, 8, 0, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = lum("#1E1F22", 0.7); c.lineWidth = 9; c.lineCap = "round";
-      [[-78, 1528], [78, 1528], [-34, 1534], [40, 1535]].forEach(([dx, y]) => { c.beginPath(); c.moveTo(X, 1510); c.lineTo(X + dx, y - 6); c.stroke(); });
-      c.fillStyle = lum("#0E0E10", 1); [[-78, 1528], [78, 1528], [-34, 1534], [40, 1535]].forEach(([dx, y]) => { c.beginPath(); c.arc(X + dx, y, 7, 0, Math.PI * 2); c.fill(); });
-      c.fillStyle = lum("#2A2B2E", 0.6); V.rr(X - 12, 1498, 24, 16, 5); c.fill();
-      // mât chromé, bagues de serrage
-      const gm = c.createLinearGradient(X - 6, 0, X + 6, 0);
+      const c = V.ctx, X = SX, chrome = (kk) => lum("#B4B9C0", kk), noir = lum("#1A1A1D", 0.75);
+      // pied en étoile à roulettes, colonne courte et épaisse
+      c.fillStyle = "rgba(0,0,0,0.5)"; c.beginPath(); c.ellipse(X, 1538, 110, 9, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = lum("#1E1F22", 0.7); c.lineWidth = 12; c.lineCap = "round";
+      const pieds = [[-92, 1527], [92, 1527], [-42, 1533], [46, 1534]];
+      pieds.forEach(([dx, y]) => { c.beginPath(); c.moveTo(X, 1506); c.lineTo(X + dx, y - 8); c.stroke(); });
+      c.fillStyle = lum("#0E0E10", 1); pieds.forEach(([dx, y]) => { c.beginPath(); c.arc(X + dx, y, 9, 0, Math.PI * 2); c.fill(); });
+      const gm = c.createLinearGradient(X - 13, 0, X + 13, 0);
       gm.addColorStop(0, chrome(0.15 + 0.25 * Lm.p1)); gm.addColorStop(0.4, chrome(0.35 + 0.55 * Lm.p1)); gm.addColorStop(1, chrome(0.12 + 0.2 * Lm.p1));
-      c.fillStyle = gm; c.fillRect(X - 5.5, 1004, 11, 496);
-      c.fillStyle = lum("#1A1A1D", 0.7); V.rr(X - 10, 1350, 20, 14, 4); c.fill(); V.rr(X - 9, 1170, 18, 12, 4); c.fill();
-      // bras : rotule en haut du mât, bras horizontal, pince de la buse
-      c.fillStyle = lum("#1A1A1D", 0.7); c.beginPath(); c.arc(X, 1004, 9, 0, Math.PI * 2); c.fill();
-      c.fillStyle = chrome(0.2 + 0.5 * Lm.p1); c.fillRect(738, 999, X - 738, 9);
-      c.fillStyle = "rgba(255,255,255,0.18)"; c.fillRect(738, 1000, X - 738, 1.5);
-      c.fillStyle = lum("#1A1A1D", 0.7); V.rr(730, 996, 16, 16, 4); c.fill(); c.fillRect(735, 1010, 6, 48);
-      // moteur : carter laqué bleu canard, poignée, grille d'aspiration ronde, bouton de vitesse, voyant
-      const yM = 1236;
-      c.strokeStyle = lum("#1A1A1D", 0.8); c.lineWidth = 5; c.beginPath(); c.arc(X, yM - 2, 20, Math.PI, 2 * Math.PI); c.stroke();
-      const gc = c.createLinearGradient(X - 46, 0, X + 42, 0);
-      gc.addColorStop(0, lum("#1F4A56", k * 0.8)); gc.addColorStop(0.35, lum("#2F6E7E", k * 1.15)); gc.addColorStop(1, lum("#173840", k * 0.7));
-      c.fillStyle = gc; V.rr(X - 46, yM, 88, 100, 14); c.fill();
-      c.fillStyle = `rgba(255,240,220,${0.10 + 0.14 * Lm.p1})`; V.rr(X - 40, yM + 3, 76, 3, 1.5); c.fill();
-      c.fillStyle = lum("#121214", 0.9); c.beginPath(); c.arc(X + 6, yM + 56, 28, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = lum("#3A3C40", 0.5 + 0.3 * Lm.p1); c.lineWidth = 2;
-      for (let r = 8; r <= 24; r += 5.5) { c.beginPath(); c.arc(X + 6, yM + 56, r, 0, Math.PI * 2); c.stroke(); }
-      c.fillStyle = lum("#0E0E10", 1); c.beginPath(); c.arc(X - 30, yM + 20, 7, 0, Math.PI * 2); c.fill();
-      c.fillStyle = lum("#C8CCD2", 0.5); c.fillRect(X - 31, yM + 14, 2, 6);
-      // voyant : vert allumé tant que le moteur tourne (vraie source, minuscule)
-      const v = s * Lm.ouvert;
+      c.fillStyle = gm; c.fillRect(X - 12, 1436, 24, 72);
+      c.fillStyle = lum("#2A2B2E", 0.6); V.rr(X - 20, 1496, 40, 16, 5); c.fill();
+      // le corps : carter laqué bleu canard, gros et arrondi, poignée, bandeau de commande
+      const y0 = 1262, y1 = 1442, x0 = X - 72, x1 = X + 72;
+      c.strokeStyle = noir; c.lineWidth = 8; c.beginPath(); c.moveTo(X - 26, y0 + 2); c.quadraticCurveTo(X, y0 - 34, X + 26, y0 + 2); c.stroke();
+      const gc = c.createLinearGradient(x0, 0, x1, 0);
+      gc.addColorStop(0, lum("#1F4A56", k * 0.8)); gc.addColorStop(0.32, lum("#327585", k * 1.2)); gc.addColorStop(0.7, lum("#23535F", k)); gc.addColorStop(1, lum("#163640", k * 0.7));
+      c.fillStyle = gc; V.rr(x0, y0, x1 - x0, y1 - y0, 30); c.fill();
+      c.fillStyle = `rgba(255,240,220,${0.10 + 0.16 * Lm.p1})`; V.rr(x0 + 16, y0 + 4, x1 - x0 - 32, 4, 2); c.fill();   // lumière de bord
+      c.fillStyle = "rgba(0,0,0,0.30)"; V.rr(x0, y1 - 22, x1 - x0, 22, 10); c.fill();                                  // embase plus sombre
+      // grille d'aspiration ronde (turbine derrière) : couronnes et rayons
+      const gx = X + 14, gy = 1356, R = 54;
+      c.fillStyle = lum("#101012", 0.9); c.beginPath(); c.arc(gx, gy, R, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = lum("#4A4C50", 0.45 + 0.3 * Lm.p1); c.lineWidth = 2.5;
+      for (let r = 12; r < R; r += 8) { c.beginPath(); c.arc(gx, gy, r, 0, Math.PI * 2); c.stroke(); }
+      for (let a = 0; a < 8; a++) { c.beginPath(); c.moveTo(gx + 10 * Math.cos(a * Math.PI / 4), gy + 10 * Math.sin(a * Math.PI / 4)); c.lineTo(gx + (R - 3) * Math.cos(a * Math.PI / 4), gy + (R - 3) * Math.sin(a * Math.PI / 4)); c.stroke(); }
+      c.fillStyle = lum("#2A2C30", 0.6); c.beginPath(); c.arc(gx, gy, 9, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = `rgba(255,240,220,${0.08 + 0.12 * Lm.p1})`; c.lineWidth = 2; c.beginPath(); c.arc(gx, gy, R, Math.PI * 1.05, Math.PI * 1.6); c.stroke();
+      // bouton de vitesse et voyant, à gauche de la grille
+      c.fillStyle = lum("#0E0E10", 1); c.beginPath(); c.arc(x0 + 26, y0 + 22, 10, 0, Math.PI * 2); c.fill();
+      c.fillStyle = lum("#C8CCD2", 0.5); c.fillRect(x0 + 25, y0 + 13, 2.5, 8);
+      const v = s * Lm.ouvert;   // voyant vert : allumé tant que le moteur tourne (vraie source, minuscule)
       c.fillStyle = v > 0.05 ? `rgba(140,255,170,${(0.55 + 0.45 * v).toFixed(3)})` : lum("#1C3A24", 0.7);
-      c.beginPath(); c.arc(X - 30, yM + 40, 4, 0, Math.PI * 2); c.fill();
-      if (v > 0.05) { V.halo(X - 30, yM + 40, 22, VERT, 0.7 * v, 0.4); V.halo(X - 30, yM + 40, 60, VERT, 0.10 * v, 0.6); }
-      // sortie d'air (manchon) sur le flanc gauche
-      c.fillStyle = lum("#141416", 0.9); V.rr(X - 58, yM + 24, 16, 30, 4); c.fill();
-      // flexible annelé : du manchon, il pend en boucle puis remonte à la buse ; moteur arrêté, il s'affaisse
-      const ch = 1 - s, o = [X - 56, yM + 40], b = [BUSE.dos[0] + 4, BUSE.dos[1] + 4 + vib];
-      const c1 = [X - 92 - 6 * ch, yM + 110 + 26 * ch], c2 = [b[0] - 70 - 8 * ch, b[1] + 150 + 34 * ch];
+      c.beginPath(); c.arc(x0 + 26, y0 + 48, 5, 0, Math.PI * 2); c.fill();
+      if (v > 0.05) { V.halo(x0 + 26, y0 + 48, 26, VERT, 0.7 * v, 0.4); V.halo(x0 + 26, y0 + 48, 70, VERT, 0.10 * v, 0.6); }
+      // bras articulé : platine sur le corps, deux segments noirs, rotules chromées à molette, pince de la buse
+      const J0 = [x1 - 22, y0 + 6], J1 = [X + 66, 1126], J2 = [BUSE.dos[0] + 6, BUSE.dos[1] - 10 + vib];
+      c.fillStyle = noir; V.rr(J0[0] - 14, J0[1] - 6, 28, 18, 4); c.fill();
+      c.strokeStyle = lum("#232427", 0.5 + 0.3 * Lm.p1); c.lineWidth = 13; c.lineCap = "round";
+      c.beginPath(); c.moveTo(...J0); c.lineTo(...J1); c.lineTo(...J2); c.stroke();
+      c.strokeStyle = `rgba(255,240,220,${0.08 + 0.12 * Lm.p1})`; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(J0[0] - 5, J0[1]); c.lineTo(J1[0] - 5, J1[1]); c.lineTo(J2[0], J2[1] - 6); c.stroke();
+      [J1, J2].forEach(([x, y]) => { c.fillStyle = chrome(0.3 + 0.5 * Lm.p1); c.beginPath(); c.arc(x, y, 10, 0, Math.PI * 2); c.fill();
+        c.fillStyle = noir; c.beginPath(); c.arc(x, y, 4.5, 0, Math.PI * 2); c.fill(); });
+      // gaine souple annelée, épaisse : du manchon sur le dessus du corps, elle monte en courbe jusqu'au dos de la buse ;
+      // moteur arrêté, elle s'affaisse un peu
+      const ch = 1 - s, o = [x0 + 40, y0 - 4], b = [BUSE.dos[0] + 6, BUSE.dos[1] + 2 + vib];
+      c.fillStyle = noir; V.rr(o[0] - 18, o[1] - 6, 36, 16, 5); c.fill();
+      const c1 = [o[0] - 30 - 8 * ch, o[1] - 90 + 18 * ch], c2 = [b[0] + 70, b[1] + 40 + 16 * ch];
       const pt = (u) => { const a = 1 - u; return [a * a * a * o[0] + 3 * a * a * u * c1[0] + 3 * a * u * u * c2[0] + u * u * u * b[0],
                                                      a * a * a * o[1] + 3 * a * a * u * c1[1] + 3 * a * u * u * c2[1] + u * u * u * b[1]]; };
-      c.lineCap = "round"; c.lineJoin = "round";
-      c.strokeStyle = lum("#4A4C50", k * 0.9); c.lineWidth = 17; c.beginPath(); c.moveTo(...o); c.bezierCurveTo(...c1, ...c2, ...b); c.stroke();
-      c.strokeStyle = `rgba(255,240,220,${0.06 + 0.10 * Lm.p1})`; c.lineWidth = 3; c.beginPath(); c.moveTo(o[0] - 4, o[1] - 5); c.bezierCurveTo(c1[0] - 6, c1[1] - 6, c2[0] - 6, c2[1] - 6, b[0] - 5, b[1] - 6); c.stroke();
-      c.strokeStyle = "rgba(0,0,0,0.38)"; c.lineWidth = 2;
-      for (let i = 1; i < 34; i++) { const u = i / 34, [x, y] = pt(u), [x2, y2] = pt(Math.min(1, u + 0.01)), dx = x2 - x, dy = y2 - y, n = Math.hypot(dx, dy) || 1;
-        c.beginPath(); c.moveTo(x - 8 * dy / n, y + 8 * dx / n); c.lineTo(x + 8 * dy / n, y - 8 * dx / n); c.stroke(); }
-      // la buse : tube conique noir, embout aplati
-      const [bx, by] = BUSE.dos, [mx, my0] = BUSE.bouche, my = my0 + vib, dx = mx - bx, dy = my - by, n = Math.hypot(dx, dy), px = -dy / n, py = dx / n;
+      c.lineCap = "butt"; c.lineJoin = "round";
+      c.strokeStyle = lum("#46484C", k * 0.95); c.lineWidth = 26; c.beginPath(); c.moveTo(...o); c.bezierCurveTo(...c1, ...c2, ...b); c.stroke();
+      c.strokeStyle = `rgba(255,240,220,${0.06 + 0.12 * Lm.p1})`; c.lineWidth = 3; c.beginPath(); c.moveTo(o[0] - 8, o[1]); c.bezierCurveTo(c1[0] - 9, c1[1] - 4, c2[0] - 4, c2[1] - 9, b[0], b[1] - 9); c.stroke();
+      c.strokeStyle = "rgba(0,0,0,0.42)"; c.lineWidth = 2.5;
+      for (let i = 1; i < 30; i++) { const u = i / 30, [x, y] = pt(u), [x2, y2] = pt(Math.min(1, u + 0.01)), dx = x2 - x, dy = y2 - y, n = Math.hypot(dx, dy) || 1;
+        c.beginPath(); c.moveTo(x - 13 * dy / n, y + 13 * dx / n); c.lineTo(x + 13 * dy / n, y - 13 * dx / n); c.stroke(); }
+      // la buse plate : manchon rond au dos, s'aplatit en bec large, fente de sortie
+      const [bx, by0] = BUSE.dos, by = by0 + vib, [mx, my0] = BUSE.bouche, my = my0 + vib, dx = mx - bx, dy = my - by, n = Math.hypot(dx, dy), px = -dy / n, py = dx / n;
       c.fillStyle = lum("#18191C", 0.6 + 0.3 * Lm.p1); c.beginPath();
-      c.moveTo(bx + px * 12, by + vib + py * 12); c.lineTo(mx + px * 8, my + py * 8); c.lineTo(mx - px * 8, my - py * 8); c.lineTo(bx - px * 12, by + vib - py * 12); c.closePath(); c.fill();
-      c.strokeStyle = `rgba(255,240,220,${0.10 + 0.12 * Lm.p1})`; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx + px * 11, by + vib + py * 11); c.lineTo(mx + px * 7, my + py * 7); c.stroke();
-      c.fillStyle = lum("#0C0C0E", 1); c.beginPath(); c.ellipse(mx, my, 3.5, 9, Math.atan2(dy, dx), 0, Math.PI * 2); c.fill();
+      c.moveTo(bx + px * 13, by + py * 13); c.lineTo(mx + px * 5, my + py * 5); c.lineTo(mx - px * 5, my - py * 5); c.lineTo(bx - px * 13, by - py * 13); c.closePath(); c.fill();
+      c.fillStyle = lum("#2C2E32", 0.5 + 0.3 * Lm.p1); c.beginPath(); c.ellipse(bx, by, 7, 14, Math.atan2(dy, dx), 0, Math.PI * 2); c.fill();
+      // vu de trois quarts, le bec plat s'élargit (flanc éclairé)
+      c.fillStyle = lum("#2A2C30", 0.5 + 0.3 * Lm.p1); c.beginPath();
+      c.moveTo(bx + px * 13, by + py * 13); c.lineTo(mx + px * 5, my + py * 5); c.lineTo(mx + px * 5 + 3, my + py * 5 - 12); c.lineTo(bx + px * 13 + 2, by + py * 13 - 6); c.closePath(); c.fill();
+      c.strokeStyle = `rgba(255,240,220,${0.12 + 0.14 * Lm.p1})`; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx + px * 13 + 2, by + py * 13 - 6); c.lineTo(mx + px * 5 + 3, my + py * 5 - 12); c.stroke();
+      c.fillStyle = lum("#08080A", 1); c.beginPath(); c.ellipse(mx, my - 4, 2.5, 11, Math.atan2(dy, dx), 0, Math.PI * 2); c.fill();
       // le ruban noué à la bouche : il flotte dans le souffle, puis retombe quand le moteur s'arrête
-      ruban(c, t, Lm, mx, my, dx / n, dy / n, s);
+      ruban(c, t, Lm, mx, my - 2, dx / n, dy / n, s);
     });
   }
   function ruban(c, t, Lm, mx, my, ux, uy, s) {

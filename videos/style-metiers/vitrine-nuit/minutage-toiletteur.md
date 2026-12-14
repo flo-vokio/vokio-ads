@@ -19,7 +19,7 @@ Calculé par `outils/fabriquer.py` depuis la grille de BRIEF-METIERS.md (durées
 | 10.81 | frappe du numéro (14 caractères, 0,06 s) |  |  |
 | 11.71 | frappe de « Nadia » |  |  |
 | 12.26 | « Demander un avis » |  |  |
-| 12.60 | « C’est noté : le SMS partira aujourd’hui à 13:30. » (recadrage ×1,32 en 0,6 s, parti quand la carte grandit) | 1,3 s | ≥ 1,2 s, ≥ 32 px |
+| 12.60 | « C’est noté : le SMS partira aujourd’hui à 19:45. » (recadrage ×1,32 en 0,6 s, parti quand la carte grandit) | 1,3 s | ≥ 1,2 s, ≥ 32 px |
 | 14.28 | SORTIE : recul jusqu'à la rue (porte, clochette ; travelling régulier, sinus) | 1.1 s | sortie 0,9-1,2 s, départ lent |
 | 14.98 | « Deux heures plus tard, le chien sent encore bon : » | 2.15 s | 0,25 s/mot + 0,6 |
 | 15.88 | l'iPhone monte (sinus) | 0.7 s | mouvement 0,6-1,0 s |

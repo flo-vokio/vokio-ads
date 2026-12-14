@@ -239,7 +239,9 @@
       const moy = rangs.reduce((s, v) => s + v, 0) / 4;
       const A = t < a ? 1 - V.marche(t, evt, 0.03) : V.marche(t, a + 0.8, 0.03);
       const B = t < a ? 1 - V.marche(t, ferme, 0.03) : V.marche(t, a + 0.95, 0.03);
-      return { rangs, moy, cA: A, cB: B, cC: 0, p1: 0.6 * moy, p2: 0 };
+      // la suspension de l'entrée (V.SUSP1) : éteinte le soir de l'histoire, allumée l'autre soir, après les néons ; c'est
+      // son ampoule qui devient le point solaire de la fin
+      return { rangs, moy, cA: A, cB: B, cC: 0, p1: 0.6 * moy, p2: 0, lampe: V.marche(t, a + 0.45, 0.1) };
     },
     sources(Lm) { return []; },
 
@@ -318,6 +320,21 @@
 
     plafond(t, Lm) {
       RANGS.forEach((Z, k) => V.plan(Z, () => reglette(Lm.rangs[k], false)));
+      // suspension industrielle au-dessus de l'entrée, EXACTEMENT en V.SUSP1 : abat-jour dôme en tôle noire, ampoule
+      // nue de 8,5 (même place et même taille que le point qui en naît à la fin)
+      const [X, Y, Z] = V.SUSP1, on = Lm.lampe || 0, ctx = V.ctx, css = V.css, eclaire = V.eclaire;
+      V.plan(Z, () => {
+        ctx.fillStyle = "#0B0B0D"; ctx.fillRect(X - 1.2, V.PLAF, 2.4, Y - 46 - V.PLAF);
+        ctx.fillStyle = css(eclaire("#2A2C30", 0.3 + 0.4 * on)); ctx.fillRect(X - 5, Y - 48, 10, 8);
+        const g = ctx.createLinearGradient(X - 34, 0, X + 34, 0);
+        g.addColorStop(0, css(eclaire("#1A1B1E", 0.4 + 0.3 * on))); g.addColorStop(0.45, css(eclaire("#3E4146", 0.35 + 0.45 * on))); g.addColorStop(1, css(eclaire("#16171A", 0.4 + 0.3 * on)));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(X - 7, Y - 41); ctx.lineTo(X + 7, Y - 41);
+        ctx.bezierCurveTo(X + 26, Y - 34, X + 34, Y - 18, X + 34, Y - 5); ctx.lineTo(X - 34, Y - 5);
+        ctx.bezierCurveTo(X - 34, Y - 18, X - 26, Y - 34, X - 7, Y - 41); ctx.fill();
+        ctx.fillStyle = `rgba(230,236,255,${0.10 + 0.08 * Lm.moy})`; ctx.fillRect(X - 30, Y - 7, 60, 2);   // bord roulé
+        ctx.fillStyle = css(eclaire("#FFF3DA", 0.15 + 0.85 * on)); ctx.beginPath(); ctx.arc(X, Y - 2, 8.5, 0, Math.PI * 2); ctx.fill();
+        if (on > 0.01) { V.halo(X, Y + 4, 34, V.CHAUD, 0.9 * on, 0.45); V.halo(X, Y + 40, 190, V.CHAUD, 0.22 * on, 0.7, 0.8); }
+      });
     },
 
     facade(t, Lm) {

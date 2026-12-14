@@ -208,14 +208,24 @@
     },
 
     objets(t, Lm) {
-      const p1 = Lm.p1, c0 = 0.04 + 0.03 * p1;
-      // sol : carreaux de ciment noir et blanc cassé en damier, éclairés par la suspension
-      for (let i = 0; i < 30; i++) for (let j = 0; j < 26; j++) {
-        const x = 40 + i * 34, z = 1000 + j * 33, cx = x + 17 - 500, cz = z + 16 - 1420;
-        if (z + 33 < V.C.z + 40) continue;
-        const k = c0 + p1 * 0.16 * Math.exp(-(cx * cx + cz * cz) / (2 * 240 * 240)) + 0.10 * Lm.tl1 * Math.exp(-((x + 17 - 470) ** 2 + (z + 16 - 1400) ** 2) / (2 * 130 * 130));
-        V.poly([[x, V.SOLB, z], [x + 32.5, V.SOLB, z], [x + 32.5, V.SOLB, z + 31.5], [x, V.SOLB, z + 31.5]], lum((i + j) % 2 ? "#6A6258" : "#24201E", k));
+      const p1 = Lm.p1, c0 = 0.035 + 0.025 * p1;
+      // sol : parquet de chêne sombre à l'anglaise (lames dans la profondeur, joints décalés), ciré ; seule la
+      // suspension et la lampe de l'addition le touchent, le reste reste dans l'ombre (tiers bas calme)
+      const pool = (x, z) => c0 + p1 * 0.10 * Math.exp(-((x - 500) ** 2 + (z - 1420) ** 2) / (2 * 230 * 230))
+        + 0.06 * Lm.tl1 * Math.exp(-((x - 470) ** 2 + (z - 1420) ** 2) / (2 * 120 * 120));
+      for (let i = 0; i < 34; i++) {
+        const x = 40 + i * 29.5, dec = V.h(i, 71) * 190;
+        for (let z = 1000 - dec, n = 0; z < 1860; z += 190, n++) {
+          const z0 = Math.max(1000, z), z1 = Math.min(1860, z + 188.5);
+          if (z1 < V.C.z + 40 || z1 <= z0) continue;
+          const v = V.h(i * 13 + n, 72), teinte = v < 0.33 ? "#3E2A1C" : v < 0.66 ? "#4A3322" : "#553B27";
+          const k = pool(x + 15, (z0 + z1) / 2) * (0.85 + 0.3 * V.h(i * 13 + n, 73));
+          V.poly([[x, V.SOLB, z0], [x + 28.5, V.SOLB, z0], [x + 28.5, V.SOLB, z1], [x, V.SOLB, z1]], lum(teinte, k));
+        }
       }
+      // reflet de cire : la lampe de l'addition et la suspension se reflètent faiblement, étirés vers la caméra
+      { const [x, y, sc] = V.P(470, V.SOLB, 1470); V.halo(x, y, 150 * sc, CH, 0.07 * Lm.tl1, 0.6, 0.35); }
+      { const [x, y, sc] = V.P(500, V.SOLB, 1500); V.halo(x, y, 220 * sc, [255, 196, 120], 0.035 * p1, 0.7, 0.3); }
       // table débarrassée (plateau de marbre, pied fonte) et ses deux chaises retournées
       const k3 = 0.08 + 0.30 * p1;
       V.poly([[T3.x0, DESSUS, T3.z0], [T3.x1, DESSUS, T3.z0], [T3.x1, DESSUS, T3.z1], [T3.x0, DESSUS, T3.z1]], lum("#CFC8BC", k3));

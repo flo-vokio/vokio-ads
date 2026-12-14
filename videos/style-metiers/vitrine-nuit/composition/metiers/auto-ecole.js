@@ -5,12 +5,12 @@
    - la façade : enseigne bleu nuit, vitrine claire au-dessus d'une bande sablée (on voit la salle de code), l'affiche
      du forfait collée contre la vitre (« PERMIS B 1 290 € », « Code seul 199 € »), vinyle « CODE · CONDUITE · PERMIS B · AAC »,
      agrément préfectoral en vinyle sur la porte sous les horaires, feuille des tarifs (affichage obligatoire) ;
-   - devant, la VOITURE-ÉCOLE garée le long de la façade (plan Z 955, x 780-1716, nez vers la gauche, côté conducteur
-     vers la rue) : carrosserie blanche, vitres, roues, rétroviseur, lettrage « Belvédère » sur la portière, panneau de
-     toit « AUTO-ÉCOLE » lumineux (vraie source : lumière sur le toit, la façade et le trottoir) ;
-   - l'événement vu de la rue (retour.evt) : les feux de croisement s'allument (la lumière rase la vitrine et tombe sur
-     le trottoir) et le clignotant gauche bat à 1,6 Hz (optique avant, répétiteur du rétroviseur, reflet orange sur la
-     porte vitrée et le trottoir) ; tout s'éteint quand la caméra est dedans (invisible) ;
+   - devant la porte, la VOITURE-ÉCOLE garée de face (face avant dans le plan Z 955, x 649-1055 rétroviseurs compris) :
+     carrosserie blanche, pare-brise, optiques, calandre, plaque fictive, rétroviseurs, panneau de toit « AUTO-ÉCOLE »
+     lumineux (vraie source : lumière sur le toit, le capot, la porte vitrée et le trottoir) ;
+   - l'événement vu de la rue (retour.evt) : les deux phares s'allument face à nous (lumière sur le trottoir) et le
+     clignotant gauche de la voiture (à droite pour nous) bat à 1,6 Hz (angle de l'optique, répétiteur du rétroviseur,
+     reflet orange au sol) ; tout s'éteint quand la caméra est dedans (invisible) ;
    - l'intérieur : salle de code, grand écran mural (une question du code, puis « 38/40 »), affiche des panneaux,
      horloge, deux rangées de chaises à tablette, vues de dos ;
    - la vie (interieur.vie) : l'écran du code passe en veille (l'image et sa lumière bleue disparaissent, le voyant
@@ -24,144 +24,93 @@
 
   const ECRAN = [186, 210, 255], PHARE = [255, 244, 228], ORANGE = [255, 148, 36], ROUGE = [255, 46, 36],
         TOIT = [196, 216, 255], RUE = [233, 220, 196];
-  const VX = 780, VZ = 955, SOL = 1560;                       // la voiture : nez en x 780, plan Z 955 (derrière le lampadaire, Z 930)
+  const VX = 852, VZ = 955, SOL = 1560;                       // la voiture : axe en x 852, face avant dans le plan Z 955 (lampadaire : x 1130, Z 930)
   const col = (hx, k) => V.css(V.eclaire(hx, k));
-  const roues = [197, 807], RR = 74, ARC = 86;               // centres des roues (depuis le nez), rayon du pneu, de l'arche
 
-  // ---------- la voiture-école (profil gauche, repère local : u depuis le nez vers l'arrière, y négatif = hauteur) ----------
-  function caisse(x) {
-    x.beginPath();
-    x.moveTo(14, -44);
-    x.bezierCurveTo(2, -60, 0, -100, 2, -128);                // bouclier avant
-    x.bezierCurveTo(4, -150, 10, -168, 26, -178);
-    x.bezierCurveTo(90, -196, 180, -212, 268, -224);          // capot
-    x.lineTo(284, -228);
-    x.bezierCurveTo(332, -262, 392, -306, 452, -316);         // pare-brise, montant avant
-    x.bezierCurveTo(560, -324, 730, -322, 822, -312);         // pavillon
-    x.bezierCurveTo(862, -308, 884, -298, 894, -280);         // becquet
-    x.bezierCurveTo(908, -236, 924, -192, 932, -150);         // hayon
-    x.lineTo(936, -100);
-    x.bezierCurveTo(936, -70, 932, -50, 922, -42);            // bouclier arrière
-    x.lineTo(886, -40);
-    x.arc(roues[1], -74, ARC, 0.406, Math.PI - 0.406, true);  // passage de roue arrière
-    x.lineTo(276, -40);
-    x.arc(roues[0], -74, ARC, 0.406, Math.PI - 0.406, true);  // passage de roue avant
-    x.closePath();
-  }
-  function vitres(x) {
-    x.beginPath();
-    x.moveTo(306, -236);
-    x.bezierCurveTo(344, -264, 392, -298, 446, -305);
-    x.bezierCurveTo(550, -313, 690, -312, 770, -304);
-    x.bezierCurveTo(792, -300, 804, -282, 808, -254);
-    x.lineTo(306, -236);
-    x.closePath();
-  }
-  function roue(x, u, k) {
-    x.fillStyle = "#0E0E10"; x.beginPath(); x.arc(u, -74, RR, 0, Math.PI * 2); x.fill();
-    // flanc du pneu : un peu de lumière du lampadaire sur le haut
-    x.strokeStyle = `rgba(233,220,196,${0.10 + 0.10 * k})`; x.lineWidth = 3; x.beginPath(); x.arc(u, -74, RR - 4, -2.5, -0.6); x.stroke();
-    // jante alliage cinq branches
-    const g = x.createLinearGradient(u, -124, u, -24);
-    g.addColorStop(0, col("#C4C9D0", 0.30 + 0.35 * k)); g.addColorStop(1, col("#5A5F66", 0.25 + 0.2 * k));
-    x.fillStyle = g; x.beginPath(); x.arc(u, -74, 50, 0, Math.PI * 2); x.fill();
-    x.fillStyle = "#1A1B1F";                                  // jours entre les branches (le disque de frein, sombre)
-    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + Math.PI / 5 + i * 2 * Math.PI / 5;
-      x.beginPath(); x.moveTo(u + 16 * Math.cos(a - 0.30), -74 + 16 * Math.sin(a - 0.30)); x.lineTo(u + 44 * Math.cos(a - 0.42), -74 + 44 * Math.sin(a - 0.42));
-      x.arc(u, -74, 44, a - 0.42, a + 0.42); x.lineTo(u + 16 * Math.cos(a + 0.30), -74 + 16 * Math.sin(a + 0.30)); x.closePath(); x.fill(); }
-    x.strokeStyle = col("#3A3D42", 0.5); x.lineWidth = 2; x.beginPath(); x.arc(u, -74, 50, 0, Math.PI * 2); x.stroke();
-    x.fillStyle = col("#9EA3AA", 0.3 + 0.3 * k); x.beginPath(); x.arc(u, -74, 11, 0, Math.PI * 2); x.fill();
-    x.fillStyle = "#26272B"; for (let i = 0; i < 5; i++) { const a = i * 2 * Math.PI / 5; x.beginPath(); x.arc(u + 6.5 * Math.cos(a), -74 + 6.5 * Math.sin(a), 1.6, 0, Math.PI * 2); x.fill(); }
-  }
+  // ---------- la voiture-école, garée de face devant la porte (repère local : u depuis l'axe de la voiture, y négatif = hauteur) ----------
+  // vue de face : 370 de carrosserie + rétroviseurs (x 649-1055), entière dans le cadre quand la caméra est sur la boutique,
+  // loin de l'axe x 540 où la caméra entre et ressort, et loin de la vitrine du voisin (x ≥ 1214)
+  const B = 185;                                             // demi-largeur de la carrosserie
   function voiture(t, Lm) {
     const toit = Lm.toit, ph = Lm.phares, cg = Lm.clig;
     V.plan(VZ, () => {
       const x = V.ctx;
       x.save(); x.translate(VX, SOL);
-      // ombre au sol, sous la caisse (le lampadaire est juste devant, au-dessus)
-      x.fillStyle = "rgba(3,3,6,0.85)"; x.beginPath(); x.ellipse(468, 2, 480, 9, 0, 0, Math.PI * 2); x.fill();
-      x.fillStyle = "#050507"; x.fillRect(110, -44, 790, 44);  // dessous de caisse (on voit l'ombre entre les roues)
-      // intérieur des passages de roue
-      roues.forEach(u => { x.fillStyle = "#060608"; x.beginPath(); x.arc(u, -74, ARC, Math.PI, 0); x.lineTo(u + ARC, 0); x.lineTo(u - ARC, 0); x.closePath(); x.fill(); });
-      roues.forEach(u => roue(x, u, 0.6));
-      // la carrosserie : blanc, éclairé d'en haut (lampadaire), flanc plus sombre vers le bas
-      caisse(x);
-      const g = x.createLinearGradient(0, -350, 0, -40);
-      g.addColorStop(0, col("#E6E8EA", 0.62)); g.addColorStop(0.36, col("#E2E4E6", 0.50)); g.addColorStop(0.40, col("#E2E4E6", 0.40));
-      g.addColorStop(0.62, col("#DADDE0", 0.27)); g.addColorStop(1, col("#C8CBCF", 0.12));
-      x.fillStyle = g; x.fill();
-      x.save(); caisse(x); x.clip();
-      // lumière du lampadaire (x 1130, au-dessus de la portière avant) et du panneau de toit, sur la tôle
-      V.halo(1130 - VX, -300, 520, RUE, 0.20, 0.7, 0.7);
-      V.halo(535, -328, 260, TOIT, 0.30 * toit, 0.6, 0.5);
-      // ligne de caisse (nervure) : un fil de lumière et son ombre
-      x.fillStyle = "rgba(255,248,236,0.13)"; x.beginPath(); x.moveTo(40, -168); x.bezierCurveTo(300, -176, 600, -180, 900, -186); x.lineTo(900, -183); x.bezierCurveTo(600, -177, 300, -173, 40, -165); x.closePath(); x.fill();
-      x.fillStyle = "rgba(0,0,0,0.10)"; x.fillRect(0, -164, 940, 10);
-      // bas de caisse et boucliers en plastique gris foncé
-      x.fillStyle = col("#2A2C30", 0.6); x.fillRect(0, -64, 940, 24);
-      x.fillStyle = "rgba(255,255,255,0.05)"; x.fillRect(0, -64, 940, 2);
+      // ombre au sol et pneus (on voit leur bande de roulement sous la caisse)
+      x.fillStyle = "rgba(3,3,6,0.85)"; x.beginPath(); x.ellipse(0, 2, B + 26, 10, 0, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#050507"; x.fillRect(-B + 30, -40, 2 * B - 60, 40);
+      [-1, 1].forEach(sg => { const u = sg * (B - 26);
+        x.fillStyle = "#0E0E10"; V.rr(u - 21, -92, 42, 92, 10); x.fill();
+        x.fillStyle = "rgba(233,220,196,0.07)"; for (let i = 0; i < 5; i++) x.fillRect(u - 17, -80 + i * 16, 34, 2); });
+      // la carrosserie de face : boucliers et ailes (surfaces verticales, plus sombres sur les flancs qui tournent)
+      const corps = () => { x.beginPath(); x.moveTo(-B + 4, -40); x.lineTo(-B - 2, -120); x.bezierCurveTo(-B - 4, -150, -B, -168, -B + 8, -178);
+        x.lineTo(B - 8, -178); x.bezierCurveTo(B, -168, B + 4, -150, B + 2, -120); x.lineTo(B - 4, -40);
+        x.bezierCurveTo(B - 40, -34, -B + 40, -34, -B + 4, -40); x.closePath(); };
+      corps();
+      const gh = x.createLinearGradient(-B, 0, B, 0);
+      gh.addColorStop(0, col("#D4D7DA", 0.20)); gh.addColorStop(0.18, col("#E2E4E6", 0.36)); gh.addColorStop(0.82, col("#E2E4E6", 0.40)); gh.addColorStop(1, col("#D4D7DA", 0.26));
+      x.fillStyle = gh; x.fill();
+      x.save(); corps(); x.clip();
+      const gv = x.createLinearGradient(0, -178, 0, -40); gv.addColorStop(0, "rgba(0,0,0,0)"); gv.addColorStop(1, "rgba(0,0,0,0.35)");
+      x.fillStyle = gv; x.fillRect(-B - 10, -180, 2 * B + 20, 140);
+      x.fillStyle = col("#2A2C30", 0.55); x.fillRect(-B - 10, -58, 2 * B + 20, 18);           // jupe en plastique noir
       x.restore();
-      // vitres teintées : reflet du ciel en haut, du lampadaire en bande oblique
-      vitres(x);
-      const gv = x.createLinearGradient(0, -335, 0, -234);
-      gv.addColorStop(0, "#2A3038"); gv.addColorStop(0.5, "#161A20"); gv.addColorStop(1, "#0E1014");
-      x.fillStyle = gv; x.fill();
-      x.save(); vitres(x); x.clip();
-      x.fillStyle = "rgba(233,220,196,0.10)"; x.beginPath(); x.moveTo(350, -320); x.lineTo(400, -320); x.lineTo(340, -230); x.lineTo(290, -230); x.closePath(); x.fill();
-      x.fillStyle = "rgba(233,220,196,0.06)"; x.beginPath(); x.moveTo(640, -320); x.lineTo(720, -320); x.lineTo(660, -230); x.lineTo(580, -230); x.closePath(); x.fill();
-      if (toit > 0.01) { x.fillStyle = `rgba(196,216,255,${0.10 * toit})`; x.fillRect(430, -314, 230, 6); }
+      // capot (surface presque horizontale : il prend la lumière du lampadaire, et du panneau de toit)
+      const capot = () => { x.beginPath(); x.moveTo(-B + 8, -178); x.lineTo(-162, -218); x.lineTo(162, -218); x.lineTo(B - 8, -178); x.closePath(); };
+      capot(); const gc = x.createLinearGradient(0, -218, 0, -178); gc.addColorStop(0, col("#E6E8EA", 0.62)); gc.addColorStop(1, col("#E2E4E6", 0.48));
+      x.fillStyle = gc; x.fill();
+      x.save(); capot(); x.clip(); V.halo(0, -220, 200, TOIT, 0.16 * toit, 0.6, 0.4); x.restore();
+      x.strokeStyle = "rgba(0,0,0,0.14)"; x.lineWidth = 2; x.beginPath(); x.moveTo(-64, -180); x.lineTo(-52, -216); x.moveTo(64, -180); x.lineTo(52, -216); x.stroke();
+      // montants, pare-brise, pavillon
+      x.fillStyle = col("#D8DBDE", 0.34); x.beginPath(); x.moveTo(-162, -218); x.lineTo(-118, -306); x.lineTo(118, -306); x.lineTo(162, -218); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(-150, -222); x.lineTo(-112, -299); x.lineTo(112, -299); x.lineTo(150, -222); x.closePath();
+      const gw = x.createLinearGradient(0, -299, 0, -222); gw.addColorStop(0, "#2A3038"); gw.addColorStop(0.5, "#151920"); gw.addColorStop(1, "#0C0E12");
+      x.fillStyle = gw; x.fill();
+      x.save(); x.clip();
+      x.fillStyle = "rgba(233,220,196,0.10)"; x.beginPath(); x.moveTo(40, -300); x.lineTo(90, -300); x.lineTo(40, -222); x.lineTo(-10, -222); x.closePath(); x.fill();   // le lampadaire dans le pare-brise
+      x.fillStyle = "rgba(233,220,196,0.05)"; x.beginPath(); x.moveTo(-90, -300); x.lineTo(-60, -300); x.lineTo(-110, -222); x.lineTo(-140, -222); x.closePath(); x.fill();
+      if (toit > 0.01) { x.fillStyle = `rgba(196,216,255,${0.12 * toit})`; x.fillRect(-112, -300, 224, 7); }
+      x.fillStyle = "#08090B"; V.rr(-16, -296, 32, 11, 3); x.fill();                          // rétroviseur intérieur
       x.restore();
-      // montants noirs (B), séparation de la custode, joints de vitres
-      x.fillStyle = "#0A0B0D"; x.fillRect(552, -314, 20, 80);
-      x.strokeStyle = "#0A0B0D"; x.lineWidth = 4; vitres(x); x.stroke();
-      // découpes des portières, poignées
-      x.strokeStyle = "rgba(0,0,0,0.42)"; x.lineWidth = 2;
-      x.beginPath(); x.moveTo(302, -234); x.bezierCurveTo(292, -170, 288, -110, 300, -48); x.stroke();
-      x.beginPath(); x.moveTo(562, -234); x.lineTo(560, -46); x.stroke();
-      x.beginPath(); x.moveTo(810, -252); x.bezierCurveTo(800, -170, 760, -150, 748, -120); x.bezierCurveTo(740, -96, 730, -70, 726, -48); x.stroke();
-      [[492, -208], [716, -210]].forEach(([u, y]) => { x.fillStyle = col("#D8DBDE", 0.38); V.rr(u, y, 40, 9, 4.5); x.fill();
-        x.fillStyle = "rgba(0,0,0,0.35)"; x.fillRect(u + 3, y + 7, 34, 2); });
-      x.strokeStyle = "rgba(0,0,0,0.3)"; x.lineWidth = 1.5; x.beginPath(); x.arc(858, -196, 13, 0, Math.PI * 2); x.stroke();   // trappe à carburant
-      // lettrage vinyle sur la portière avant : le nom de l'auto-école (le nôtre, pas celui du voisin)
-      x.save(); x.textAlign = "center"; x.fillStyle = col("#1E3A78", 0.55);
-      x.font = '11px "Geist"'; x.letterSpacing = "3px"; x.fillText("AUTO-ÉCOLE", 662, -150);
-      x.letterSpacing = "0px"; x.font = 'italic 40px "Instrument Serif"'; x.fillText("Belvédère", 662, -116);
-      x.fillStyle = col("#C8323F", 0.5); x.fillRect(604, -104, 116, 3); x.restore();
-      // rétroviseur (coque blanche, embase noire, répétiteur orange en dessous)
-      x.fillStyle = "#0B0C0E"; x.beginPath(); x.moveTo(304, -234); x.lineTo(330, -236); x.lineTo(322, -248); x.lineTo(306, -248); x.closePath(); x.fill();
-      x.fillStyle = col("#E2E4E6", 0.5); V.rr(282, -272, 50, 28, 11); x.fill();
-      x.fillStyle = "rgba(0,0,0,0.25)"; V.rr(282, -254, 50, 10, 5); x.fill();
-      x.fillStyle = cg > 0.02 ? `rgba(255,170,60,${0.55 + 0.45 * cg})` : col("#7A4A1A", 0.5); V.rr(288, -248, 38, 5, 2.5); x.fill();
-      // optique avant : bloc phare étiré sur l'aile, clignotant ambre à la pointe
-      x.beginPath(); x.moveTo(6, -140); x.lineTo(22, -168); x.lineTo(112, -188); x.lineTo(128, -178); x.lineTo(92, -160); x.lineTo(22, -136); x.closePath();
-      x.fillStyle = col("#9AA2AC", 0.30); x.fill(); x.strokeStyle = "#0C0D10"; x.lineWidth = 2; x.stroke();
-      x.fillStyle = ph > 0.02 ? `rgba(255,250,238,${0.6 + 0.4 * ph})` : col("#C8CED6", 0.35); V.rr(46, -172, 40, 13, 6); x.fill();   // le projecteur
-      x.fillStyle = cg > 0.02 ? `rgba(255,165,50,${0.6 + 0.4 * cg})` : col("#B07A30", 0.35);
-      x.beginPath(); x.moveTo(8, -141); x.lineTo(20, -164); x.lineTo(34, -166); x.lineTo(26, -139); x.closePath(); x.fill();
-      // calandre et antibrouillard
-      x.fillStyle = "#121316"; V.rr(4, -122, 22, 44, 6); x.fill(); x.fillStyle = "#1A1B1F"; V.rr(18, -84, 30, 12, 6); x.fill();
-      // feu arrière (rouge), allumé avec les feux
-      x.beginPath(); x.moveTo(894, -278); x.lineTo(918, -234); x.lineTo(930, -176); x.lineTo(914, -182); x.lineTo(892, -246); x.closePath();
-      x.fillStyle = ph > 0.02 ? `rgba(255,60,48,${0.55 + 0.4 * ph})` : col("#6A1418", 0.6); x.fill();
-      // antenne requin
-      x.fillStyle = "#121316"; x.beginPath(); x.moveTo(752, -318); x.quadraticCurveTo(778, -338, 792, -316); x.closePath(); x.fill();
-
-      // le panneau de toit « AUTO-ÉCOLE » : boîtier en plastique bleu éclairé de l'intérieur, posé sur deux patins
-      x.fillStyle = "#0C0D10"; x.fillRect(452, -328, 22, 7); x.fillRect(598, -328, 22, 7);
-      x.beginPath(); x.moveTo(432, -326); x.lineTo(640, -326); x.lineTo(628, -380); x.lineTo(444, -380); x.closePath();
+      x.fillStyle = col("#E6E8EA", 0.58); x.beginPath(); x.moveTo(-118, -306); x.lineTo(-110, -322); x.lineTo(110, -322); x.lineTo(118, -306); x.closePath(); x.fill();
+      // rétroviseurs : coque blanche, bras noir, répétiteur orange sur la tranche extérieure
+      [-1, 1].forEach(sg => { const u0 = sg > 0 ? 166 : -196;
+        x.fillStyle = "#0B0C0E"; x.fillRect(sg > 0 ? 150 : -166, -240, 16, 8);
+        x.fillStyle = col("#E2E4E6", 0.42); V.rr(u0, -256, 30, 24, 8); x.fill();
+        x.fillStyle = "rgba(0,0,0,0.25)"; V.rr(u0, -240, 30, 8, 4); x.fill();
+        const on = sg > 0 ? cg : 0;                                                            // clignotant gauche de la voiture = à droite pour nous
+        x.fillStyle = on > 0.02 ? `rgba(255,170,60,${0.55 + 0.45 * on})` : col("#7A4A1A", 0.5); x.fillRect(sg > 0 ? u0 + 22 : u0 + 2, -252, 6, 14); });
+      // calandre haute, optiques (projecteur, feu de jour, clignotant à l'angle)
+      x.fillStyle = "#121316"; V.rr(-70, -172, 140, 14, 6); x.fill();
+      [-1, 1].forEach(sg => {
+        x.beginPath(); x.moveTo(sg * (B - 6), -174); x.lineTo(sg * 84, -170); x.lineTo(sg * 90, -152); x.lineTo(sg * (B - 2), -146); x.closePath();
+        x.fillStyle = col("#9AA2AC", 0.30); x.fill(); x.strokeStyle = "#0C0D10"; x.lineWidth = 2; x.stroke();
+        x.fillStyle = ph > 0.02 ? `rgba(255,250,238,${0.6 + 0.4 * ph})` : col("#C8CED6", 0.35); x.beginPath(); x.arc(sg * 124, -160, 10, 0, Math.PI * 2); x.fill();
+        x.fillStyle = ph > 0.02 ? `rgba(255,250,240,${0.5 + 0.5 * ph})` : col("#B8BEC6", 0.3); x.fillRect(sg > 0 ? 90 : -104, -156, 14, 3);
+        const on = sg > 0 ? cg : 0;
+        x.fillStyle = on > 0.02 ? `rgba(255,165,50,${0.6 + 0.4 * on})` : col("#B07A30", 0.35);
+        x.beginPath(); x.moveTo(sg * (B - 6), -174); x.lineTo(sg * (B - 26), -173); x.lineTo(sg * (B - 24), -148); x.lineTo(sg * (B - 2), -146); x.closePath(); x.fill(); });
+      // prise d'air basse à lamelles, antibrouillards, plaque (numéro fictif)
+      x.fillStyle = "#101114"; x.beginPath(); x.moveTo(-122, -116); x.lineTo(122, -116); x.lineTo(106, -58); x.lineTo(-106, -58); x.closePath(); x.fill();
+      x.fillStyle = "rgba(255,255,255,0.05)"; for (let i = 0; i < 5; i++) x.fillRect(-112 + i * 2, -108 + i * 11, 224 - i * 4, 2);
+      [-1, 1].forEach(sg => { x.fillStyle = "#1A1B1F"; x.beginPath(); x.arc(sg * 152, -74, 10, 0, Math.PI * 2); x.fill(); x.fillStyle = col("#B8BEC6", 0.3); x.beginPath(); x.arc(sg * 152, -74, 5, 0, Math.PI * 2); x.fill(); });
+      x.fillStyle = col("#F2F2EE", 0.42); x.fillRect(-62, -106, 124, 26);
+      x.fillStyle = col("#1E3A9A", 0.42); x.fillRect(-62, -106, 11, 26); x.fillRect(51, -106, 11, 26);
+      texte(x, "AE-427-BV", 0, -87, '700 15px "Inter"', col("#18181C", 0.6));
+      // le panneau de toit « AUTO-ÉCOLE » : face avant du boîtier, plastique bleu éclairé de l'intérieur, sur deux patins
+      x.fillStyle = "#0C0D10"; x.fillRect(-70, -328, 18, 6); x.fillRect(52, -328, 18, 6);
+      x.beginPath(); x.moveTo(-106, -326); x.lineTo(106, -326); x.lineTo(95, -380); x.lineTo(-95, -380); x.closePath();
       const gp = x.createLinearGradient(0, -380, 0, -326);
       gp.addColorStop(0, col("#3A6CD8", 0.30 + 0.70 * toit)); gp.addColorStop(1, col("#1E4AA8", 0.25 + 0.60 * toit));
       x.fillStyle = gp; x.fill(); x.strokeStyle = "#0E1220"; x.lineWidth = 2; x.stroke();
-      x.fillStyle = col("#E8EEF8", 0.25 + 0.75 * toit); x.fillRect(432, -330, 208, 4);
-      x.save(); x.textAlign = "center"; x.fillStyle = toit > 0.02 ? `rgba(255,255,255,${0.35 + 0.65 * toit})` : col("#DDE4F0", 0.3);
-      x.font = '700 27px "Inter"'; x.letterSpacing = "1px"; x.fillText("AUTO-ÉCOLE", 536, -343); x.restore();
-      x.fillStyle = `rgba(255,255,255,${0.12 + 0.12 * toit})`; x.fillRect(446, -378, 180, 2);
-
+      x.fillStyle = col("#E8EEF8", 0.25 + 0.75 * toit); x.fillRect(-106, -330, 212, 4);
+      x.fillStyle = `rgba(255,255,255,${0.12 + 0.12 * toit})`; x.fillRect(-92, -378, 184, 2);
+      texte(x, "AUTO-ÉCOLE", 0, -343, '700 27px "Inter"', toit > 0.02 ? `rgba(255,255,255,${0.35 + 0.65 * toit})` : col("#DDE4F0", 0.3), 1);
       // les lumières (additives), une source dessinée chacune
-      V.halo(536, -354, 120, TOIT, 0.30 * toit, 0.5, 0.45);
-      V.halo(536, -336, 340, TOIT, 0.12 * toit, 0.7, 0.5);
-      if (ph > 0.01) { V.halo(66, -166, 54, PHARE, 0.9 * ph, 0.4, 0.6); V.halo(30, -160, 200, PHARE, 0.30 * ph, 0.6, 0.5); V.halo(914, -230, 40, ROUGE, 0.6 * ph, 0.45, 1.3); }
-      if (cg > 0.01) { V.halo(20, -152, 46, ORANGE, 0.95 * cg, 0.4); V.halo(20, -150, 150, ORANGE, 0.28 * cg, 0.6, 0.7); V.halo(307, -246, 34, ORANGE, 0.75 * cg, 0.4, 0.6); }
+      V.halo(0, -354, 130, TOIT, 0.30 * toit, 0.5, 0.45);
+      V.halo(0, -336, 330, TOIT, 0.12 * toit, 0.7, 0.5);
+      if (ph > 0.01) [-1, 1].forEach(sg => { V.halo(sg * 124, -160, 46, PHARE, 0.95 * ph, 0.4); V.halo(sg * 124, -158, 190, PHARE, 0.30 * ph, 0.6, 0.6); });
+      if (cg > 0.01) { V.halo(B - 14, -160, 42, ORANGE, 0.95 * cg, 0.4); V.halo(B - 14, -158, 140, ORANGE, 0.30 * cg, 0.6, 0.7); V.halo(192, -246, 26, ORANGE, 0.75 * cg, 0.4, 0.8); }
       x.restore();
     });
   }
@@ -329,10 +278,8 @@
       // agrément préfectoral (numéro fictif), en vinyle sous les horaires de la porte
       texte(x, "AGRÉMENT PRÉFECTORAL", 900, 1098, '9px "Geist"', `rgba(240,236,228,${0.40 + 0.22 * e})`, 2);
       texte(x, "N° E 13 013 0427 0", 900, 1113, '11px "Geist"', `rgba(240,236,228,${0.42 + 0.22 * e})`, 1);
-      // la lumière du panneau de toit et des phares sur la façade (le trumeau, le bas de la vitrine, la porte vitrée)
-      V.halo(1316, 1190, 300, TOIT, 0.07 * Lm.toit, 0.7, 0.7);
-      V.halo(560, 1470, 330, PHARE, 0.16 * Lm.phares, 0.6, 0.35);
-      V.halo(800, 1420, 120, ORANGE, 0.16 * Lm.clig, 0.6, 0.8);
+      // la lumière du panneau de toit sur la façade derrière la voiture (la porte vitrée, le trumeau)
+      V.halo(VX, 1170, 280, TOIT, 0.08 * Lm.toit, 0.7, 0.7);
     },
 
     // le voisin : vinyle sur le haut de sa vitre (dessiné avant la façade : les cadres et le sablé passent devant).
@@ -353,9 +300,10 @@
     // devant la façade : la voiture-école et ce que ses feux posent sur le trottoir
     rue(t, Lm) {
       const flaque = (X, Z, r, c, a, sy = 0.28) => { if (a <= 0.002) return; const [x, y, s] = V.P(X, SOL, Z); V.halo(x, y, r * s, c, a, 0.6, sy); };
-      flaque(VX + 536, 940, 520, TOIT, 0.07 * Lm.toit);
-      flaque(560, 948, 360, PHARE, 0.30 * Lm.phares, 0.2); flaque(380, 948, 560, PHARE, 0.12 * Lm.phares, 0.2);
-      flaque(VX - 10, 945, 170, ORANGE, 0.16 * Lm.clig, 0.25);
+      flaque(VX, 945, 420, TOIT, 0.07 * Lm.toit);
+      // les phares éclairent le trottoir devant la voiture, vers la rue (vers nous)
+      flaque(VX, 880, 300, PHARE, 0.30 * Lm.phares, 0.3); flaque(VX, 780, 460, PHARE, 0.12 * Lm.phares, 0.3);
+      flaque(VX + 170, 900, 150, ORANGE, 0.16 * Lm.clig, 0.3);
       voiture(t, Lm);
     },
   };

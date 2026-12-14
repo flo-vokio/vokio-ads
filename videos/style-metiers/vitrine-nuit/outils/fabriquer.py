@@ -76,7 +76,7 @@ def minutage(f):
     plein1 = l1 + DEC_L2 + REV + 0.05
     dev = plein1 + 0.75
     plein_dev = dev + REV + 0.05
-    sortie_bloc = plein_dev + T(mots(f.get("devinez", "Devinez qui on choisit.")))
+    sortie_bloc = plein_dev + T(mots(f.get("devinez", "Devinez qui on choisit."))) + (0.05 if f.get("devinez") else 0.0)   # ligne plus longue : révélée plus tard
     M["voisine"] = {"pan": r(pan), "pan_fin": r(pan_fin), "l1": r(l1), "devinez": r(dev), "sortie": r(sortie_bloc),
                     "vie": r(plein1 + 0.35)}
     note(pan, "panoramique vers la voisine", "0,6 s", "mouvement 0,4-0,8 s")

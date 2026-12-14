@@ -388,6 +388,8 @@ def fabriquer():
     for k, tc in enumerate(instants_compteur(R)):
         poser(B.tic(), tc, "compte", pan=0.08 if k % 2 else -0.08)
     poser(inter(), R["lampe2"], "inter", pan=0.1)
+    if MET == "salle-de-sport":
+        poser(inter(), R["allume"] + 0.45, "inter", pan=-0.1)          # la suspension de l'entrée s'allume (source du point de la fin)
     if MET == "onglerie":
         poser(bip(), R["lampe2"] + 0.15, "bip", pan=0.1, plus=-3)
     # la fin : la lumière monte, le point se pose

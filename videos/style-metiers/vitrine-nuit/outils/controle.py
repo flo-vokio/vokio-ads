@@ -33,11 +33,11 @@ OBJETS = {
     "opticien": "trois pans de murs de montures (laque, chêne clair, étagères de verre, montures variées lisibles : verres, pont, branches) éclairés par réglettes, qui s'éteignent par pans ; miroir ovale sur pied ; tourniquet de solaires qui finit de tourner ; colonne lumineuse « SOLAIRES » en vitrine ; « tiers payant · mutuelles » sur la porte.",}
 HEURE_JOUR = "la saisie a lieu en journée selon le brief ({}), le film reste « de nuit » : seules l'heure du SMS et l'iPhone la disent"
 FAIBLE = {
-    "restaurant": ["sol en damier encore présent dans la moitié basse", "chaises retournées sombres, lues sans plus", "bouteilles du voisin un peu régulières"],
-    "auto-ecole": ["la voiture n'est entière que pendant le panoramique ; sur le plan du voisin, elle cache le bas de sa vitrine", "avant de la voiture un peu carré", HEURE_JOUR.format("15:10 → 17:10")],
-    "salle-de-sport": ["à la fin, le point solaire naît d'une suspension absente de cette salle (comme le garage)", "vélos du voisin peu lisibles derrière son verre sablé"],
-    "toiletteur": ["en petit, le séchoir peut se lire comme un pied à perfusion", "extinction de la lampe modeste vue de la rue (≈ 50 px)", HEURE_JOUR.format("11:30 → 13:30")],
-    "opticien": ["pans éteints encore lisibles en gris (les suspensions restent allumées)", "reflet du miroir schématique", HEURE_JOUR.format("16:15 → 18:15")],
+    "restaurant": ["chaises retournées sombres, lues sans plus", "bouteilles du voisin un peu régulières"],
+    "auto-ecole": ["voiture-école vue de face (convention : sa longueur n'est pas représentée)", "au recul de sortie, son rétroviseur passe une fraction de seconde au bord droit du cadre"],
+    "salle-de-sport": ["vélos du voisin peu lisibles derrière son verre sablé"],
+    "toiletteur": ["extinction de la lampe modeste vue de la rue (≈ 50 px)"],
+    "opticien": ["après extinction, le miroir garde un léger gris", "reflet du miroir schématique"],
     "onglerie": ["la traversée du dépoli garde 2 à 3 images de verre sombre (plus d'éclair ivoire)", "dessin en aplats (pas de textures)"],
     "institut": ["le drap de la table reste un aplat clair un peu raide", "rideau de cabine schématique (rayures)"],
     "coiffure": ["la console est un meuble simple (deux pieds, plateau)", "le pivot du fauteuil reste discret : la vie visible, ce sont les réglettes qui s'éteignent"],
@@ -49,15 +49,16 @@ AUTO_COMMUN = ["objets dessinés par un agent de dessin, regardés seuls en gran
                "rythme : mêmes durées et mêmes courbes douces que la série ; tableau des vitesses ci-dessus",
                "voisin d'allure différente, du même métier ; aucune personne, aucun animal dessinés ; chaque lumière a sa source"]
 AUTO = {
-    "restaurant": AUTO_COMMUN + ["la NOTE porte le film : accroche 4,2, deux bascules pendant la montée (4,3 au 221e avis, 4,4 au 255e), compteur 1,9 s plus linéaire (aucune valeur sautée)",
+    "restaurant": AUTO_COMMUN + ["parquet de bistrot sombre (le damier est retiré) ; « Devinez où l’on réserve. » tenue 0,05 s de plus (ligne plus longue)", "la NOTE porte le film : accroche 4,2, deux bascules pendant la montée (4,3 au 221e avis, 4,4 au 255e), compteur 1,9 s plus linéaire (aucune valeur sautée)",
                                  "addition à 21:40 : « C’est noté : le SMS partira demain à 10:00. » (état fabriqué comme pour Réputation n° 4), « Le lendemain, à 10 h : »",
                                  "vie : les lampes de table s'éteignent une à une (8,4 / 8,8 / 9,3 s), trois clics ; dehors, le néon « OUVERT » grésille et s'éteint"],
-    "auto-ecole": AUTO_COMMUN + ["vie : l'écran du code passe en veille ; dehors, feux et clignotant de la voiture-école (portière, tic-tac)",
-                                 "la voiture-école est garée devant le trumeau et la porte, jamais dans l'axe de la caméra"],
-    "salle-de-sport": AUTO_COMMUN + ["baie sans verre sablé ; vie : trois rangées de néons s'éteignent du fond vers la vitrine (trois claquements) ; dehors, un tapis passe en veille (double bip)",
+    "auto-ecole": AUTO_COMMUN + ["vie : l'écran du code passe en veille ; dehors, phares et clignotant de la voiture-école (portière, tic-tac)",
+                                 "la voiture-école est garée de face devant la porte, entière à l'événement, hors de l'axe de la caméra (109 px à la sortie), la vitrine du voisin reste dégagée",
+                                 "saisie 17:30, SMS 19:30 (nuit en décembre)"],
+    "salle-de-sport": AUTO_COMMUN + ["le point solaire de la fin naît de la suspension industrielle de l'entrée, allumée au résultat", "baie sans verre sablé ; vie : trois rangées de néons s'éteignent du fond vers la vitrine (trois claquements) ; dehors, un tapis passe en veille (double bip)",
                                      "note 5,0 inchangée, compteur 11 → 37"],
-    "toiletteur": AUTO_COMMUN + ["vie : le séchoir s'arrête (voyant, ruban qui retombe, son qui se tait), la boucle de la potence se balance puis s'immobilise ; dehors, la lampe de la table s'éteint"],
-    "opticien": AUTO_COMMUN + ["vie : les trois pans de montures s'éteignent l'un après l'autre (trois clics) ; dehors, la colonne « SOLAIRES » s'éteint ; étui qui se ferme sur « À la remise des lunettes »",
+    "toiletteur": AUTO_COMMUN + ["séchoir sur pied lisible : gros corps bas sur roulettes, gaine annelée, buse plate sur bras articulé ; saisie 17:45, SMS 19:45", "vie : le séchoir s'arrête (voyant, ruban qui retombe, son qui se tait), la boucle de la potence se balance puis s'immobilise ; dehors, la lampe de la table s'éteint"],
+    "opticien": AUTO_COMMUN + ["pans éteints dans le noir (voile 66-86 %) ; saisie 17:50, SMS 19:50", "vie : les trois pans de montures s'éteignent l'un après l'autre (trois clics) ; dehors, la colonne « SOLAIRES » s'éteint ; étui qui se ferme sur « À la remise des lunettes »",
                                "note 4,9 inchangée, compteur 38 → 64"],
 }
 NOTE = {"onglerie": "7,5/10", "institut": "7,5/10", "coiffure": "7/10", "barbier": "7,5/10", "garage": "7/10",
