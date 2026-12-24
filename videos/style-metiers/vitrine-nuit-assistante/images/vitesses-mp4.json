@@ -1,0 +1,200 @@
+[
+ {
+  "mouvement": "accroche : lente poussée",
+  "debut": 0.0,
+  "duree": 1.65,
+  "v_max": 0.8,
+  "zoom_max": 0.02,
+  "depart_v": 0.0,
+  "depart_zoom": 0.0,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 1.47
+ },
+ {
+  "mouvement": "panoramique vers le voisin",
+  "debut": 1.65,
+  "duree": 0.6,
+  "v_max": 104.9,
+  "zoom_max": 0.07,
+  "depart_v": 0.0,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.6
+ },
+ {
+  "mouvement": "retour vers notre garage",
+  "debut": 5.12,
+  "duree": 0.6,
+  "v_max": 104.9,
+  "zoom_max": 0.12,
+  "depart_v": 0.5,
+  "depart_zoom": 0.03,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.6
+ },
+ {
+  "mouvement": "poussée : porte puis comptoir (un seul travelling)",
+  "debut": 6.27,
+  "duree": 3.92,
+  "v_max": 202.9,
+  "zoom_max": 8.98,
+  "depart_v": 5.9,
+  "depart_zoom": 0.07,
+  "images_uniformes": 1,
+  "duree_qui_bouge": 3.93
+ },
+ {
+  "mouvement": "  dont le passage de la porte (± 0,4 s)",
+  "debut": 7.67,
+  "duree": 0.8,
+  "v_max": 17.4,
+  "zoom_max": 1.2,
+  "depart_v": 2.8,
+  "depart_zoom": 0.9,
+  "images_uniformes": 1,
+  "duree_qui_bouge": 0.8
+ },
+ {
+  "mouvement": "entrée dans l'écran de la tablette",
+  "debut": 10.19,
+  "duree": 1.0,
+  "v_max": 53.8,
+  "zoom_max": 7.01,
+  "depart_v": 4.1,
+  "depart_zoom": 0.85,
+  "images_uniformes": 3,
+  "duree_qui_bouge": 1.0
+ },
+ {
+  "mouvement": "pose du rendez-vous + lente approche",
+  "debut": 11.19,
+  "duree": 2.52,
+  "v_max": 0.5,
+  "zoom_max": 0.35,
+  "depart_v": 0.1,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 2.43
+ },
+ {
+  "mouvement": "recadrage sur le bloc",
+  "debut": 13.71,
+  "duree": 0.9,
+  "v_max": 29.3,
+  "zoom_max": 2.82,
+  "depart_v": 3.1,
+  "depart_zoom": 0.12,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.9
+ },
+ {
+  "mouvement": "SORTIE : de l'écran à la rue (un seul travelling)",
+  "debut": 15.81,
+  "duree": 1.7,
+  "v_max": 61.3,
+  "zoom_max": 7.54,
+  "depart_v": 5.1,
+  "depart_zoom": 0.04,
+  "images_uniformes": 2,
+  "duree_qui_bouge": 1.7
+ },
+ {
+  "mouvement": "  dont la traversée de la boutique (porte ± 0,5 s)",
+  "debut": 16.54,
+  "duree": 0.97,
+  "v_max": 29.8,
+  "zoom_max": 7.54,
+  "depart_v": 16.2,
+  "depart_zoom": 7.42,
+  "images_uniformes": 2,
+  "duree_qui_bouge": 0.97
+ },
+ {
+  "mouvement": "montée de l'iPhone (entrée de cadre)",
+  "debut": 19.28,
+  "duree": 0.7,
+  "v_max": 108.0,
+  "zoom_max": 0.33,
+  "depart_v": 0.0,
+  "depart_zoom": 0.03,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.7
+ },
+ {
+  "mouvement": "SMS : lente approche ×1,03",
+  "debut": 20.28,
+  "duree": 1.1,
+  "v_max": 0.3,
+  "zoom_max": 0.03,
+  "depart_v": 0.0,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 1.1
+ },
+ {
+  "mouvement": "SMS : recadrage ×1,20",
+  "debut": 21.38,
+  "duree": 0.8,
+  "v_max": 2.6,
+  "zoom_max": 0.78,
+  "depart_v": 0.2,
+  "depart_zoom": 0.04,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.8
+ },
+ {
+  "mouvement": "SMS : dérive ×1,23",
+  "debut": 22.18,
+  "duree": 0.8,
+  "v_max": 0.4,
+  "zoom_max": 0.04,
+  "depart_v": 0.0,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.77
+ },
+ {
+  "mouvement": "descente de l'iPhone (sortie de cadre)",
+  "debut": 22.98,
+  "duree": 0.8,
+  "v_max": 126.4,
+  "zoom_max": 0.12,
+  "depart_v": 18.6,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.6
+ },
+ {
+  "mouvement": "le matin : rideau qui se lève",
+  "debut": 24.73,
+  "duree": 0.9,
+  "v_max": 0.3,
+  "zoom_max": 0.01,
+  "depart_v": 0.0,
+  "depart_zoom": 0.0,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.9
+ },
+ {
+  "mouvement": "poussée finale dans l'ampoule",
+  "debut": 26.35,
+  "duree": 0.57,
+  "v_max": 125.8,
+  "zoom_max": 10.46,
+  "depart_v": 9.9,
+  "depart_zoom": 0.74,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.6
+ },
+ {
+  "mouvement": "carte de fin",
+  "debut": 27.52,
+  "duree": 2.35,
+  "v_max": 0.6,
+  "zoom_max": 0.07,
+  "depart_v": 0.4,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 2.1
+ }
+]

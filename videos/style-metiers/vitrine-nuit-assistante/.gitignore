@@ -1,0 +1,7 @@
+# sons reconstruits par outils/son.py (5 Mo chacun)
+son/*.wav
+# copies des polices et de GSAP (identiques à ../vitrine-nuit/assets/)
+film/assets/fonts/
+film/assets/gsap.min.js
+__pycache__/
+outils/__pycache__/
