@@ -67,93 +67,80 @@ def main():
     note = lambda t, quoi, lis="", regle="": L.append((r(t), quoi, lis, regle))
     plein = lambda t: t + DEC_L2 + REV + 0.05
 
-    # P0 · l'accroche, déjà écrite à l'image 0
+    # v10 (audit v9 : « si ça fait trop IA, simplifier ») : plus de voisin ; l'APPEL dès l'image 0 : l'iPhone du client
+    # appelle le Garage du Rond-Point à 19:40, devant le rideau baissé ; « 19:40. Le garage est fermé. » en même temps
     acc = tenue(mots(*f["accroche"])) - 0.15
+    dec = 1.85                                         # la tonalité (1,5 s, la cadence française) puis le décroché
     M["accroche"] = {"sortie": r(acc)}
-    note(0, "accroche « %s %s » (déjà écrite), garage fermé, rideau baissé" % tuple(f["accroche"]), f"{acc:.2f} s", "≥ 1,6 s, lisible image 0")
-    # P1 · le voisin : la tonalité, la messagerie, le client raccroche
-    pan = acc - 0.05; pan_fin = pan + 0.6
-    l1 = pan + 0.45; p1 = plein(l1)
-    dev = p1 + 0.75; pdev = dev + REV + 0.05
-    sortie = pdev + T(mots(f["raccroche"]))
-    M["voisine"] = {"pan": r(pan), "pan_fin": r(pan_fin), "l1": r(l1), "devinez": r(dev), "sortie": r(sortie),
-                    "vie": r(p1 + 0.35), "tonalite": r(pan + 0.05), "bip": r(l1 + 0.5), "raccroche": r(dev + 0.12)}
-    note(pan, "panoramique vers le voisin ; tonalité d'appel (440 Hz, 1 s)", "0,6 s", "mouvement 0,4-0,8 s")
-    note(l1, "« %s %s »" % tuple(f["voisin_l"]), f"{sortie - p1 + 0.25:.2f} s (bloc)", "0,25 s/mot + 0,6")
-    note(l1 + 0.5, "bip de la messagerie", "", "le son dit la même chose que le texte")
-    note(dev, "« %s » (3e ligne) ; déclic du raccroché" % f["raccroche"], f"{sortie - pdev + 0.25:.2f} s", "≥ 1,2 s")
-    # P2 · v9 (audit v8) : retour vers notre garage, et l'APPEL se voit : l'iPhone du client monte (écran d'appel
-    # d'iOS, « Garage du Rond-Point », « appel… »), tonalité, déclic, la durée tourne ; la vraie démo répond
-    # (accueil, la demande du client, la proposition du créneau : extraits réels de appel-garage.mp3)
-    rp = sortie + 0.05; rp_fin = rp + 0.6
-    a_tel = rp + 0.2; ton2 = a_tel + 0.1; dec = ton2 + 0.95
-    voix_fin = dec + f["voix_duree"]
-    c2 = dec - 0.05; pc2 = plein(c2); c2s = pc2 + T(mots(*f["decroche"]))
+    M["voisine"] = {"pan": 999, "pan_fin": 999.5, "l1": 999, "devinez": 999, "sortie": 999, "vie": 999, "tonalite": 999, "bip": 999, "raccroche": 999}
+    note(0, "l'iPhone du client appelle (« Garage du Rond-Point », « appel… ») devant le rideau baissé ; « %s %s » ; tonalité" % tuple(f["accroche"]), f"{acc:.2f} s", "lisible image 0")
+    c2 = acc + SORT; pc2 = plein(c2); c2s = pc2 + T(mots(*f["decroche"]))     # la phrase d'ouverture est sortie
     a_sortie = c2s + 0.15
-    M["appel"] = {"tel": r(a_tel), "monte": 0.7, "decroche": r(dec), "sortie": r(a_sortie), "descend": 0.8}
-    note(rp, "retour vers notre garage ; l'iPhone du client monte : écran d'appel d'iOS « Garage du Rond-Point », « appel… »", "0,6 s / 0,7 s", "mouvement 0,4-0,8 s")
-    note(ton2, "tonalité d'appel", "0,85 s", "")
-    note(dec, "déclic : la durée de l'appel tourne ; la VRAIE démo : accueil, demande du client, créneau proposé (%.2f s)" % f["voix_duree"], "", "extraits réels uniquement")
-    note(c2, "« %s %s »" % tuple(f["decroche"]), f"{c2s - pc2 + 0.25:.2f} s", "0,25 s/mot + 0,6")
-    note(a_sortie, "l'iPhone redescend (l'appel continue au son)", "0,8 s", "")
-    # la poussée : un travelling de la rue au comptoir qui freine (courbe freine(), verre passé à mi-course)
+    M["appel"] = {"tel": -1.0, "monte": 0.7, "haut0": r(dec - 0.25), "haut1": r(dec + 0.35), "decroche": dec, "sortie": r(a_sortie), "descend": 0.8,
+                  "tonalite": 0.05}
+    note(dec, "déclic : la durée tourne ; l'iPhone remonte de 400 px (0,6 s) ; « %s %s »" % tuple(f["decroche"]), f"{c2s - pc2 + 0.25:.2f} s", "0,25 s/mot + 0,6")
+    note(a_sortie, "l'iPhone redescend (l'appel continue au son, sous-titré)", "0,8 s", "")
+    # la poussée vers la porte puis le comptoir (un seul travelling qui freine), puis dans l'écran de la tablette
     pousse = a_sortie + 0.3; DP = 1.1; pousse_fin = pousse + DP
     D = f["pousse_duree"]
-    vitre = pousse + D * dolly_u(1600, 0, 1130, 990, courbe=freine)
-    entre = pousse + D
-    M["retour"] = {"pan": r(rp), "pan_fin": r(rp_fin), "tonalite": r(ton2), "decroche": r(dec), "legende": r(c2), "legende_sortie": r(c2s),
-                   "pousse": r(pousse), "pousse_fin": r(pousse_fin), "vitre": r(vitre), "descente_fin": r(pousse_fin), "evt": r(dec),
-                   "voix_fin": r(voix_fin)}
-    note(pousse, "poussée vers la porte de l'accueil, puis à travers, qui freine jusqu'au comptoir (un seul travelling)", f"{D:.1f} s", "sans arrêt")
-    # P3 · le travelling entre dans l'écran de la tablette jusqu'au cadrage serré ; le rendez-vous se pose quand la
-    # voix a proposé le créneau, avec la phrase ; lente approche ×1,06
-    MONTE = 1.3
-    pose = max(entre + MONTE + 0.2, voix_fin + 0.1)
-    leg = pose; pleg = plein(leg); leg_s = pleg + T(mots(*f["agenda"]))
-    sortie_c = leg_s + 0.3                 # la sortie part quand la phrase s'efface (le bloc reste lisible jusque-là)
-    M["interieur"] = {"legende": r(c2), "sortie": r(c2s), "vie": r(pousse_fin + 0.3)}
+    vitre = pousse + D * dolly_u(1600, 60, 1130, 990, courbe=freine)
+    entre = pousse + D; MONTE = 1.6
+    M["retour"] = {"pan": 999, "pan_fin": 999.5, "tonalite": 0.05, "decroche": dec, "legende": r(c2), "legende_sortie": r(c2s),
+                   "pousse": r(pousse), "pousse_fin": r(pousse_fin), "vitre": r(vitre), "descente_fin": r(pousse_fin), "evt": dec}
+    note(pousse, "poussée vers la porte, à travers, jusqu'au comptoir (un seul travelling qui freine)", f"{D:.1f} s", "")
+    note(entre, "travelling dans l'écran de la tablette jusqu'au cadrage serré", f"{MONTE:.1f} s", "")
+    # le dialogue réel, sous-titré : chaque réplique part 0,05 s après son sous-titre
+    voix = [0.70 + 0.02 + 1.93, 0.70 + 0.02 + 1.12, 1.78, 0.80]           # accueil, client, assistante, assistante
+    st, t0, dl = [], c2s + SORT + 0.5, []
+    t0 = max(t0, dec + voix[0] + 0.1)
+    for k, lignes in enumerate(f["dialogue"]):
+        p = plein(t0); fin_s = p + T(mots(*lignes)); st.append({"t": r(t0), "sortie": r(fin_s)})
+        dl.append(r(t0 + 0.05))
+        note(t0, "sous-titre « %s %s » (réplique réelle)" % tuple(lignes), f"{fin_s - p + 0.25:.2f} s", "0,25 s/mot + 0,6")
+        t0 = fin_s + SORT
+    M["dialogue"] = st
+    f["voix_departs"] = [dec] + dl
+    voix_fin = dl[-1] + voix[3]
+    M["retour"]["voix_fin"] = r(voix_fin)
+    # le rendez-vous se pose quand l'assistante a dit « je vous note ça » ; la phrase de l'agenda suit le sous-titre
+    pose = max(entre + MONTE + 0.2, voix_fin + 0.05)
+    # v10 (« retirer plutôt qu'ajouter ») : plus de phrase « Le rendez-vous est dans l'agenda » : la réplique réelle
+    # « Parfait, je vous note ça. » et le bloc qui monte dans l'agenda disent la même chose ; la sortie part avec elle
+    leg = 999; pleg = 999; leg_s = 999
+    sortie_c = st[-1]["sortie"] + 0.3
+    M["interieur"] = {"legende": r(c2), "sortie": r(c2s), "vie": 999}
     M["comptoir"] = {"monte": MONTE, "descend": 0.9, "entre": r(entre), "legende": r(leg), "pose": r(pose), "legende_sortie": r(leg_s),
                      "zoom": r(sortie_c), "zoom_d": 0.0, "sortie": r(sortie_c), "note": r(pose),
                      "bloc": json.loads((ICI / "film" / "assets" / "captures" / "agenda-bloc.json").read_text())}
-    note(entre, "travelling dans l'écran de la tablette, jusqu'au cadrage serré (texte du bloc 32 px, heures dans x 150-930)", f"{MONTE:.1f} s", "mouvement 0,6-1,3 s")
-    note(pose, "le rendez-vous se pose (« Karim · 08:00 · Diagnostic freinage »), avec « %s %s »" % tuple(f["agenda"]), f"{leg_s - pleg + 0.25:.2f} s", "après la proposition du créneau")
-    # P4 · sortie : de l'écran à la rue d'un seul travelling
+    note(pose, "le bloc « Karim · 08:00 · Diagnostic freinage » monte et se pose (0,3 s)", "", "")
+    # sortie : de l'écran à la rue d'un seul travelling ; l'iPhone remonte, la bulle déjà là
     DS = 1.7
     recul = sortie_c; recul_fin = recul + DS
-    d4 = recul_fin - 0.05; pd4 = plein(d4); d4s = pd4 + T(mots(*f["confirme"])) + 0.1
-    M["sortie"] = {"recul": r(recul), "recul_fin": r(recul_fin), "legende": r(d4), "porte": 999, "clochette": 999, "loquet": 999,
-                   "vitre": r(recul + DS * dolly_u(1545, 1479, 650, 990, 0.3)), "plafonnier": r(recul_fin), "enseigne": 999, "rideau": 999}
-    note(recul, "SORTIE : de l'écran à la rue par la porte, un seul travelling (plateau)", f"{DS:.1f} s", "")
-    note(d4, "« %s » (monde flou)" % f["confirme"][0], f"{d4s - pd4 + 0.25:.2f} s", "0,25 s/mot + 0,6")
-    # P5 · l'iPhone : le SMS ; IMMOBILE pendant la lecture (consigne du 24/12 : ≥ 3,5 s, aucun recadrage)
-    flou = recul_fin; tel = d4s - 0.15; bulle = tel + 0.6
-    tsortie = bulle + f["sms_tenue"]
-    M["tel"] = {"monte": 0.7, "descend": 0.8, "flou": r(flou), "tel": r(tel), "bulle": r(bulle), "approche": r(bulle + 0.3),
-                "recadre": 999, "recadre_d": 0.8, "legende_sortie": r(d4s), "sortie": r(tsortie), "net": r(tsortie + 0.15),
+    M["sortie"] = {"recul": r(recul), "recul_fin": r(recul_fin), "legende": 999, "porte": 999, "clochette": 999, "loquet": 999,
+                   "vitre": r(recul + DS * dolly_u(1545, 1482.5, 650, 990, 0.3)), "plafonnier": r(recul_fin), "enseigne": 999, "rideau": 999}
+    note(recul, "SORTIE : de l'écran à la rue par la porte (plateau)", f"{DS:.1f} s", "")
+    flou = recul_fin - 0.5; tel = recul_fin - 0.2; bulle = tel
+    tsortie = tel + 0.7 + f["sms_tenue"]
+    M["tel"] = {"monte": 0.7, "descend": 0.8, "flou": r(flou), "tel": r(tel), "bulle": r(bulle), "approche": r(tel + 0.7),
+                "recadre": 999, "recadre_d": 0.8, "legende_sortie": r(tel), "sortie": r(tsortie), "net": r(tsortie + 0.15),
                 "toucher": 999, "page": 999, "etoile5": 999, "publier": 999, "cascade": 0.05}
-    note(tel, "l'iPhone remonte, écran Messages", "0,7 s", "mouvement 0,6-1,0 s")
-    note(bulle, "le SMS arrive (notification) ; téléphone immobile pendant la lecture", f"{tsortie - bulle:.2f} s", "≥ 3,5 s immobile")
-    note(tsortie, "l'iPhone redescend", "0,8 s", "")
-    # P6 · le lendemain, 08:00 : la scène remontée de 200 px (la voiture dans la zone sûre)
+    note(tel, "l'iPhone remonte, le SMS déjà affiché (jamais d'écran vide)", "0,7 s", "")
+    note(tel + 0.7, "lecture : très lente poussée continue vers « Diagnostic freinage, le vendredi 18 décembre à 08:00 »", f"{f['sms_tenue']:.1f} s", "4,5 à 5 s")
     legr = tsortie + 0.8 + 0.05; plegr = plein(legr); res_s = plegr + T(mots(*f["matin"]))
     M["resultat"] = {"allume": r(tsortie), "legende": r(legr), "sortie": r(res_s), "phares": r(legr + 0.25), "verrou": r(legr + 0.6),
                      "rideau": r(legr + 0.9), "rideau_fin": r(legr + 1.8), "reglettes": r(legr + 1.75), "lampe2": r(legr + 1.95),
                      "de": 0, "a": 0, "compte": 999, "compte_fin": 999, "mois": 999}
-    note(legr, "« %s %s » ; la voiture du client garée devant" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "0,25 s/mot + 0,6")
-    note(legr + 0.25, "ses feux s'éteignent ; puis le verrouillage (deux clignotements)", "", "l'image change")
-    note(legr + 0.9, "le rideau métallique se lève (0,9 s), les réglettes s'allument", "", "aucune image figée > 1,5 s")
-    # P7 · la fin
-    fp = res_s + 0.3
-    mot = fp + 0.67
+    note(legr, "« %s %s » ; la voiture du client devant le rideau qui se lève" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "")
+    fp = res_s + 0.3; mot = fp + 0.67
     M["fin"] = {"pousse": r(fp), "pousse_fin": r(fp + 1.0), "eclat": r(fp + 0.32), "mot": r(mot), "ivoire": r(fp + 0.97),
                 "sous": r(mot + 0.1), "prix": r(mot + 0.2), "site": r(mot + 0.3)}
-    note(fp, "poussée dans l'ampoule de l'atelier, éclat de lumière opaque (aucun fondu enchaîné)", "1,0 s", "")
-    note(mot, "wordmark, « %s », « %s », « %s »" % (f["sous"], f["prix"], f["site"]), f"{f['fin_tenue']:.2f} s", "fin ≥ 2,9 s lisibles")
+    note(mot, "wordmark, « %s », « %s », « %s »" % (f["sous"], f["prix"], f["site"]), f"{f['fin_tenue']:.2f} s", "≥ 2,9 s lisibles")
     M["duree"] = r(mot + f["fin_tenue"])
     js = ("/* minutage UNIQUE (secondes) calculé par outils/minutage.py : lu par index.html ET par outils/son.py */\n"
           "window.MINUTAGE = /*JSON*/" + json.dumps(M, ensure_ascii=False, indent=1) + "/*FIN*/;\n")
     (ICI / "film" / "minutage.js").write_text(js)
     (ICI / "film" / "fiche.js").write_text("window.FICHE = " + json.dumps(f, ensure_ascii=False, indent=1) + ";\n")
+    (ICI / "fiche.json").write_text(json.dumps(f, ensure_ascii=False, indent=1) + "\n")
     md = [f"# Minutage · {f['nom']} · assistante · {M['duree']:.2f} s", "",
           "Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles sur le MP4 dans CONTROLE.md).", "",
           "| Instant (s) | Ce qui entre | Durée lisible prévue | Règle |", "|---|---|---|---|"]

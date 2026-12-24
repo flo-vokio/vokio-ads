@@ -101,3 +101,18 @@ ASSISTANTE ») ; son : `outils/son.py` ; contrôles : `outils/mesure.py`, `outil
 Corrections point par point et mesures : CONTROLE.md § 1. Règle des heures : format de l'app (HH:MM) partout à
 l'écran, sauf le vinyle des horaires de la porte. Répliques de la voix : `fiche.json` (`voix_extraits`, `voix_pauses`),
 toutes tirées de `/opt/vokio-site/assets/appel-garage.mp3` (aucune voix générée).
+
+## 7. v10 (24/12, après l'audit de la v9 : « si ça fait trop IA, simplifier » : on retire)
+
+Le film passe à 27,3 s et à quatre temps :
+1. **Image 0** : l'iPhone du client appelle « Garage du Rond-Point » à 19:40, devant le rideau baissé ;
+   « 19:40. Le garage est fermé. » ; la tonalité. Au déclic, la durée tourne : « À sa place, Vokio décroche. »
+2. **L'appel, sous-titré** pendant le travelling vers la porte puis dans l'écran de la tablette : « J’ai un bruit
+   bizarre au freinage. », « Je peux vous proposer huit heures. », « Parfait, je vous note ça. » (extraits réels, chacun
+   avec son sous-titre) ; le bloc de Karim monte dans l'agenda (défilé jusqu'à la grille).
+3. **Le SMS**, la bulle déjà là, lente poussée continue vers la date et le motif (4,5 s).
+4. **08:00**, la voiture devant le rideau qui se lève ; carte « Vokio décroche. / Dès 59 € par mois, sans engagement ».
+
+Retirés : le voisin et sa messagerie, la phrase « Le rendez-vous est dans l’agenda », la phrase « C’est confirmé. »,
+les deux piles de pneus. Les sections 1 à 6 ci-dessus décrivent les versions précédentes ; les instants à jour sont
+dans `film/minutage.js` et `minutage.md`, les mesures dans CONTROLE.md.

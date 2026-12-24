@@ -50,6 +50,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 .situ{top:285px;font-size:82px;line-height:1.08;letter-spacing:-.014em}
 .situ .l{display:block}
 .situ .it{font-style:italic}
+.situ.dlg{font-size:68px;line-height:1.1}   /* v10 : le dialogue réel, sous-titré (lignes de 23 signes dans x 154-930) */
 
 /* la vraie saisie de app.vokio.fr : une planche de tous les états qu'on fait défiler (jamais d'image à décoder) */
 /* la tablette de caisse sur son pied, posée sur le comptoir (le pied, le comptoir et le TPE sont peints par le canvas,
@@ -159,28 +160,31 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="30.97" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="27.32" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="30.97" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.32" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="30.97" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.32" data-track-index="1">
     <p id="mention">Établissements fictifs</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="30.97" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.32" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
     <p class="txt serif situ" id="encaisse"></p>
     <p class="txt serif situ" id="deuxh"></p>
+    <p class="txt serif situ dlg" id="dlg0"></p>
+    <p class="txt serif situ dlg" id="dlg1"></p>
+    <p class="txt serif situ dlg" id="dlg2"></p>
     <p class="txt serif" id="res"></p>
     <div id="tablette"><div id="t-ecran"><div id="ag"><img id="ag-avant" src="assets/captures/agenda-avant.png" alt=""><img id="ag-apres" src="assets/captures/agenda-apres.png" alt="" style="display:none"><img id="ag-bloc" src="assets/captures/agenda-bloc.png" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="30.97" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.32" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r" id="sous-t"></span></span></p>
@@ -190,7 +194,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone du client, une minute plus tard : le SMS de confirmation -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="30.97" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.32" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -335,27 +339,30 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // (aucun fondu, aucune surimpression) ; la sortie enchaîne l'écran et la rue en un seul mouvement (plateau)
     const cp = m.comptoir, E = cp.entre, M_ = cp.entre + cp.monte, Zm = cp.zoom + cp.zoom_d, S0 = cp.sortie, S1 = so.recul_fin;
     const ss = (a, b) => seg(t, a, b, sine), sp = (a, b) => seg(t, a, b, (q) => plat(q, 0.3));
-    C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine) - 1180 * seg(t, r.pan, r.pan_fin, sine)
+    C.x = 540
         + (XP - 540) * seg(t, r.pousse, r.pousse + 0.7 * (r.pousse_fin - r.pousse), sine)
         + (928.6 - XP) * ss(E, M_)                                              // v9 : droit au cadrage serré (heures à x 150)
         + (XP - 928.6) * sp(S0, S0 + 0.6 * (S1 - S0))
         - (XP - 540) * cache(t)
         + (500 - 540) * seg(t, f.pousse + 0.5 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);   // vers l'ampoule, une fois dedans
     // la caméra passe la porte BAS (y ≈ 1330, au-dessus du soubassement sablé 1400) : le lettrage des horaires reste hors cadre
-    C.y = 960 + 370 * seg(t, r.pousse, r.pousse_fin, sine)
-        + (1154.2 - 1330) * ss(E, M_) + (1330 - 1154.2) * sp(S0, S0 + 0.6 * (S1 - S0))   // haut de la tablette à y 500 : sous les phrases
-        - 370 * cache(t)
+    C.y = 960 + 340 * seg(t, r.pousse, r.pousse_fin, sine)          // v10 : y 1300 dedans (passage de la porte toujours sous les horaires)
+        + (1154.2 - 1300) * ss(E, M_) + (1300 - 1154.2) * sp(S0, S0 + 0.6 * (S1 - S0))   // haut de la tablette à y 500 : sous les phrases
+        - 340 * cache(t)
         + 154 * seg(t, T.net - 0.1, T.net + 0.4, sine)          // v9 : le matin, la scène remonte de 200 px (voiture dans la zone sûre)
         + 190 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine) - 304 * seg(t, f.pousse + 0.4 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);
-    C.z = Z0 + 60 * seg(t, 0, m.voisine.pan, outQ) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine)   // v9 : bouge dès l'image 0
-        + 10 * seg(t, m.voisine.pan_fin, r.pan, sine) - 55 * seg(t, r.pan, r.pan_fin, sine)
-        + dolly(t, r.pousse, E, 1600, Z0, 1130, freine)                         // la porte, puis le comptoir : un seul travelling qui freine
+    // v10 : plus de voisin : l'accroche avance dès l'image 0 (Z 0 → 60) jusqu'au départ de la poussée
+    C.z = Z0 + 60 * seg(t, 0, r.pousse, outQ)
+        + dolly(t, r.pousse, E, 1600, Z0 + 60, 1130, freine)                    // la porte, puis le comptoir : un seul travelling qui freine
         + dolly(t, E, M_, 1545, 1130, 1479.3)                                   // v9 : dans l'écran, jusqu'au cadrage serré (×1,7)
         + dolly(t, M_, S0, 1545, 1479.3, 1482.5)                                // lente approche (×1,05) pendant la pose et la phrase
         + dolly(t, S0, S1, 1545, 1482.5, ZSORTIE, (q) => plat(q, 0.3))          // SORTIE : de l'écran à la rue, d'un trait
         + (Z0 - 20 - ZSORTIE) * cache(t)                                        // le reste du recul, caché par l'iPhone
         + 30 * seg(t, T.net + 0.5, f.pousse, sine)                              // le matin : lente poussée vers le garage
         + dolly(t, f.pousse, f.pousse_fin, 1600, 10 + Z0, 1010);                // poussée finale vers l'ampoule
+    // v10 (contrôle image par image) : pendant l'entrée dans l'écran et la sortie, le haut de la tablette ne monte jamais
+    // au-dessus de y 500 (il passait sous le sous-titre) : la hauteur de caméra suit la distance à la tablette
+    if (t >= E && t <= S1) C.y = Math.min(C.y, 1124 + 460 * (1545 - C.z) / 1000);
   }
   // travelling (dolly) de z0 à z1 vers le plan Zr : distance interpolée en géométrique, temps en sinus ; renvoie l'apport
   // (0 au départ, z1 − z0 à l'arrivée)
@@ -440,7 +447,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const MURS = { onglerie: "#2A2422", institut: "#30271F", coiffure: "#26272B", barbier: "#1F2723", garage: "#2B2E33" };
   function interieur(t, Lm) {
     const p1 = Lm.p1, p2 = Lm.p2;
-    const amb = 0.05 + 0.02 * (p1 + p2) + (GAR ? 0.10 * Lm.l1 : 0);
+    const amb = 0.05 + 0.02 * (p1 + p2) + (GAR ? 0.10 * Lm.l1 + 0.07 * (Lm.ecran || 0) : 0);   // v10 : l'écran éclaire la pièce
     const mur = MURS[MET] || PL.murCouleur;
     plan(1860, () => {
       ctx.fillStyle = css(eclaire(mur, amb + 0.05 * p1)); ctx.fillRect(-300, 560, 1700, 1000);
@@ -490,7 +497,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // une fois la caméra à mi-chemin dans l'écran, le gros plan le remplace (sinon sa lueur floue dépassait sous lui)
     // v9 : rien ne disparaît quand le calque DOM prend le relais (pied, cadre, lumière : un seul modèle, toujours dessiné)
     plan(1860, () => {
-      halo(945, 1120, 360, ECRAN_T, 0.30 * e, 0.6, 0.9);                            // sur le mur du fond
+      halo(945, 1120, 620, ECRAN_T, 0.55 * e, 0.6, 0.9);                            // sur le mur du fond (v10 : porte plus loin)
       // v9 (audit : « l'intérieur ne se lit pas comme un garage ») : le tableau des clés des voitures confiées, au
       // mur derrière le comptoir, éclairé par l'écran de la tablette (seule source allumée)
       const kc = 0.16 + 0.34 * e, lum = (c, k) => css(eclaire(c, k));
@@ -518,15 +525,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       halo(945, 1166, 170, ECRAN_T, 0.40 * e, 0.5, 0.8);                               // la lumière de l'écran
     });
     poly([[860, 1240, 1500], [1030, 1240, 1500], [1030, 1240, 1580], [860, 1240, 1580]], `rgba(235,230,215,${(0.07 * e).toFixed(3)})`);
-    // v9 : une pile de pneus neufs au pied du comptoir (côté atelier), dans la lumière froide de l'écran
-    plan(1480, () => {
-      const kp = 0.10 + 0.30 * e;
-      for (let i = 0; i < 3; i++) { const y = SOLB - 64 * (i + 1);
-        ctx.fillStyle = css(eclaire("#141416", 1)); rr(684, y, 136, 62, 16); ctx.fill();
-        ctx.fillStyle = css(eclaire("#2E3036", kp)); rr(694, y + 6, 116, 6, 3); ctx.fill();              // reflet de la bande de roulement
-        ctx.fillStyle = "rgba(0,0,0,0.35)"; for (let k = 0; k < 7; k++) ctx.fillRect(700 + k * 16, y + 14, 3, 40); }
-      halo(800, SOLB - 120, 170, ECRAN_T, 0.08 * e, 0.5, 0.8);
-    });
   }
   const AG_AVANT = document.getElementById("ag-avant"), AG_APRES = document.getElementById("ag-apres");
 
@@ -604,9 +602,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.fillStyle = css(eclaire("#6A5038", k)); ctx.fillRect(100, 1250, 320, 18);
       ctx.fillStyle = css(eclaire("#3A4048", k * 0.8)); ctx.fillRect(110, 1268, 300, 272);
       ctx.fillStyle = "rgba(0,0,0,0.3)"; for (let i = 0; i < 4; i++) ctx.fillRect(110, 1330 + i * 54, 300, 3);
-      // pile de pneus à droite
-      for (let i = 0; i < 4; i++) { ctx.fillStyle = css(eclaire("#141416", 1)); rr(800, 1540 - 70 * (i + 1), 170, 66, 18); ctx.fill();
-        ctx.fillStyle = css(eclaire("#2A2A2E", 0.4 + 0.3 * Lm.l1)); rr(810, 1550 - 70 * (i + 1), 150, 8, 4); ctx.fill(); }
+      // v10 : plus de pile de pneus (vue derrière le pied de la tablette, elle semblait flotter)
     },
   };
 
@@ -1437,8 +1433,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       HEURE.textContent = enAppel ? FI.heure_appel : FI.heure; HEURE.style.color = enAppel ? "#FFFFFF" : "#000000";
       ETAT.style.filter = enAppel ? "invert(1)" : "none"; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-    const flou = Math.max(lisse(m.tel.flou, m.tel.flou + 0.4, t) * (1 - lisse(m.tel.net, m.tel.net + 0.4, t)),
-      lisse(m.appel.tel - 0.1, m.appel.tel + 0.3, t) * (1 - lisse(m.appel.sortie + 0.1, m.appel.sortie + 0.5, t)));   // v9 : derrière l'appel aussi
+    // v10 : pendant l'appel, la façade reste NETTE derrière l'iPhone (le garage fermé se voit) ; flou seulement sous le SMS
+    const flou = lisse(m.tel.flou, m.tel.flou + 0.4, t) * (1 - lisse(m.tel.net, m.tel.net + 0.4, t));
     const c4 = m.comptoir, flouC = 0;   // v6 : plus de fondu vers un décor flou (il faisait une double exposition)
     const fl2 = Math.max(flou, flouC);
     if (fl2 < 0.999) monde(t, Lm);
@@ -1557,11 +1553,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
   // ---------- position verticale de l'iPhone (la même que la timeline GSAP) ----------
   function telDecalage(t) {
-    // v9 : deux apparitions du même iPhone : l'appel (MZ.appel), puis le SMS (MZ.tel)
+    // v10 : l'appel est là dès l'image 0 (400 px plus bas, sous la phrase d'ouverture), remonte au décroché, puis sort ;
+    // le SMS ensuite (MZ.tel)
     const A = MZ.appel, m = MZ.tel;
-    const une = (d, mt, s, ds) => t < d ? 1450 : t < d + mt ? 1450 * (1 - sine(inv(d, d + mt, t))) : t < s ? 0 : 1450 * sine(inv(s, s + ds, t));
-    return t < (A.sortie + A.descend + m.tel) / 2 ? une(A.tel, A.monte, A.sortie, A.descend) : une(m.tel, m.monte, m.sortie, m.descend);
+    if (t < (A.sortie + A.descend + m.tel) / 2) {
+      if (t < A.haut1) return 400 * (1 - sine(inv(A.haut0, A.haut1, t)));
+      if (t < A.sortie) return 0;
+      return 1450 * sine(inv(A.sortie, A.sortie + A.descend, t));
+    }
+    if (t < m.tel) return 1450;
+    if (t < m.tel + m.monte) return 1450 * (1 - sine(inv(m.tel, m.tel + m.monte, t)));
+    if (t < m.sortie) return 0;
+    return 1450 * sine(inv(m.sortie, m.sortie + m.descend, t));
   }
+
 
 
   // ---------- textes : mots qui montent derrière leur cache ----------
@@ -1576,10 +1581,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   // ---------- VERSION ASSISTANTE : les textes (fiche.json) ----------
   const nb = (txt) => txt.replace(/ :/g, NNBSP + ":");
   document.getElementById("acc").innerHTML = `<span class="l">${mots_(FI.accroche[0])}</span><span class="l it">${mots_(FI.accroche[1])}</span>`;
-  document.getElementById("voisine").innerHTML = `<span class="l">${mots_(nb(FI.voisin_l[0]))}</span><span class="l it">${mots_(FI.voisin_l[1])}</span><span class="l dv">${mots_(FI.raccroche)}</span>`;
+  // v10 : plus de plan du voisin (le bloc reste vide)
+  document.getElementById("voisine").innerHTML = "";
   legende("ravies", FI.decroche[0], FI.decroche[1]);
   legende("encaisse", FI.agenda[0], FI.agenda[1]);
-  legende("deuxh", FI.confirme[0], FI.confirme[1]);
+  legende("deuxh", "", "");
+  FI.dialogue.forEach((l, k) => legende(`dlg${k}`, l[0], l[1]));
   const resEl = document.getElementById("res");
   resEl.style.fontSize = "100px";   // v9 : la scène du matin remontée de 200 px, la phrase reste au-dessus des appliques
   resEl.innerHTML = `<span class="l">${mots_(FI.matin[0])}</span><span class="l it2">${mots_(FI.matin[1])}</span>`;
@@ -1607,7 +1614,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const entre = (sel, t, stag = 0.04) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: stag, immediateRender: false }, t);
     const entreL = (id, t) => { entre(`#${id} .l:first-child`, t); const l2 = document.querySelector(`#${id} .l.it, #${id} .l.it2`); if (l2) entre(`#${id} .l:nth-child(2)`, t + 0.12); };
     const sort = (sel, t, d = 0.35) => tl.to(sel, { y: -50, opacity: 0, duration: d, ease: P3i }, t);
-    ["voisine", "ravies", "encaisse", "deuxh", "res"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
+    ["voisine", "ravies", "encaisse", "deuxh", "res", "dlg0", "dlg1", "dlg2"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
+    // v10 : le dialogue réel sous-titré (une réplique à la fois)
+    m.dialogue.forEach((d, k) => { entreL(`dlg${k}`, d.t); sort(`#dlg${k}`, d.sortie); });
 
     // P0 · l'accroche, entière dès l'image 0
     sort("#acc", m.accroche.sortie);
@@ -1618,28 +1627,29 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // P3 · l'agenda : la phrase entre avec la tablette ; le bloc se pose ; effacée avant le recadrage
     const c = m.comptoir;
     entreL("encaisse", c.legende); sort("#encaisse", c.legende_sortie, 0.25);
-    tl.set("#ag-bloc", { opacity: 0, scale: 0.94, transformOrigin: "0% 50%" }, 0);
-    tl.fromTo("#ag-bloc", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, c.pose);
+    tl.set("#ag-bloc", { opacity: 0, y: 46 }, 0);
+    tl.fromTo("#ag-bloc", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, c.pose);   // v10 : il monte et se pose
     // P4 · il raccroche, c'est confirmé
     entreL("deuxh", m.sortie.legende); sort("#deuxh", m.tel.legende_sortie);
     // P2 · l'appel : l'iPhone du client monte, écran d'appel d'iOS ; « appel… » puis la durée qui tourne (rendu())
     const A = m.appel, T = m.tel;
-    tl.set("#tel", { y: 1450, scale: 1 }, 0);
-    tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: A.monte, ease: "sine.inOut", immediateRender: false }, A.tel);
+    tl.set("#tel", { y: 400, scale: 1 }, 0);
+    tl.fromTo("#tel", { y: 400 }, { y: 0, duration: A.haut1 - A.haut0, ease: "sine.inOut", immediateRender: false }, A.haut0);
     tl.set("#tel", { transformOrigin: "300px 700px" }, 0);
-    tl.to("#tel", { scale: 1.035, duration: A.sortie - A.tel - A.monte, ease: "sine.inOut" }, A.tel + A.monte);   // lente approche pendant l'appel (rien de figé)
+    tl.to("#tel", { scale: 1.035, duration: A.sortie - A.haut1, ease: "sine.inOut" }, A.haut1);   // lente approche pendant l'appel (rien de figé)
     tl.to("#tel", { y: 1450, duration: A.descend, ease: "sine.inOut" }, A.sortie);
     tl.set("#tel", { scale: 1 }, A.sortie + A.descend + 0.05);                 // le SMS : téléphone à l'échelle 1, immobile
     tl.set("#appel", { opacity: 1 }, 0); tl.set("#msg", { opacity: 0 }, 0);
     tl.set("#appel", { opacity: 0 }, A.sortie + A.descend + 0.05); tl.set("#msg", { opacity: 1 }, A.sortie + A.descend + 0.05);
-    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, A.tel - 0.3);
+    tl.set("#mention", { opacity: 0 }, 0);                                    // v10 : l'iPhone est là dès l'image 0 (jamais de position négative dans la timeline : elle se décalerait)
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, A.sortie + A.descend);
     // P5 · le SMS : le téléphone reste IMMOBILE pendant la lecture (consigne du 24/12 : ≥ 3,5 s, aucun recadrage)
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: T.monte, ease: "sine.inOut", immediateRender: false }, T.tel);
-    tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, T.bulle);
-    tl.set("#horo", { opacity: 0 }, 0);
-    tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%", immediateRender: false }, T.bulle);
-    tl.set("#bulle", { opacity: 0 }, 0);
+    // v10 (audit v9) : la bulle est là dès la première image où l'iPhone est visible (jamais d'écran vide ni de fondu),
+    // puis une poussée très douce et continue vers « Diagnostic freinage, le vendredi 18 décembre à 08:00 »
+    tl.set("#horo", { opacity: 1 }, 0); tl.set("#bulle", { opacity: 1, scale: 1 }, 0);
+    tl.set("#tel", { transformOrigin: "300px 700px" }, T.tel - 0.02); tl.set("#tel", { transformOrigin: "350px 530px" }, T.tel - 0.01);
+    tl.to("#tel", { scale: 1.10, duration: T.sortie - T.approche, ease: "power1.inOut" }, T.approche);
     tl.to("#tel", { y: 1450, duration: T.descend, ease: "sine.inOut" }, T.sortie);
     tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel - 0.3);
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.sortie + T.descend);
@@ -1666,7 +1676,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // position du point du « ı » (pour que l'ampoule s'y pose exactement)
     const r = document.getElementById("mot-pt").getBoundingClientRect(), rr0 = document.getElementById("root").getBoundingClientRect();
     POINT = { x: r.left - rr0.left + r.width / 2, y: r.top - rr0.top + r.height / 2, r: r.width / 2 };
-    tl.seek(0); rendu(0);
+    tl.seek(0.001); tl.seek(0); rendu(0);   // v10 : force le rendu de l'état initial (un seek(0) depuis 0 ne rend rien)
     window.__timelines["main"] = tl;
     // instrument de vitesse (outils/vitesse.py) : caméra du monde et positions des calques DOM, à un instant donné
     window.__VN = { cam: (t) => { camera(t); return { x: C.x, y: C.y, z: C.z }; }, comptoir: (t) => comptoirPos(t), tel: (t) => telDecalage(t) };

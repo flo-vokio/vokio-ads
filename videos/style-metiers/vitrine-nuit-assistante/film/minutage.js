@@ -4,84 +4,101 @@ window.MINUTAGE = /*JSON*/{
   "sortie": 1.7
  },
  "voisine": {
-  "pan": 1.65,
-  "pan_fin": 2.25,
-  "l1": 2.1,
-  "devinez": 3.47,
-  "sortie": 5.07,
-  "vie": 3.07,
-  "tonalite": 1.7,
-  "bip": 2.6,
-  "raccroche": 3.59
+  "pan": 999,
+  "pan_fin": 999.5,
+  "l1": 999,
+  "devinez": 999,
+  "sortie": 999,
+  "vie": 999,
+  "tonalite": 999,
+  "bip": 999,
+  "raccroche": 999
  },
  "appel": {
-  "tel": 5.32,
+  "tel": -1.0,
   "monte": 0.7,
-  "decroche": 6.37,
-  "sortie": 8.44,
-  "descend": 0.8
+  "haut0": 1.6,
+  "haut1": 2.2,
+  "decroche": 1.85,
+  "sortie": 4.42,
+  "descend": 0.8,
+  "tonalite": 0.05
  },
  "retour": {
-  "pan": 5.12,
-  "pan_fin": 5.72,
-  "tonalite": 5.42,
-  "decroche": 6.37,
-  "legende": 6.32,
-  "legende_sortie": 8.29,
-  "pousse": 8.74,
-  "pousse_fin": 9.84,
-  "vitre": 10.21,
-  "descente_fin": 9.84,
-  "evt": 6.37,
-  "voix_fin": 12.99
+  "pan": 999,
+  "pan_fin": 999.5,
+  "tonalite": 0.05,
+  "decroche": 1.85,
+  "legende": 2.05,
+  "legende_sortie": 4.27,
+  "pousse": 4.72,
+  "pousse_fin": 5.82,
+  "vitre": 6.07,
+  "descente_fin": 5.82,
+  "evt": 1.85,
+  "voix_fin": 11.61
  },
+ "dialogue": [
+  {
+   "t": 5.12,
+   "sortie": 7.59
+  },
+  {
+   "t": 7.94,
+   "sortie": 10.41
+  },
+  {
+   "t": 10.76,
+   "sortie": 12.98
+  }
+ ],
  "interieur": {
-  "legende": 6.32,
-  "sortie": 8.29,
-  "vie": 10.14
+  "legende": 2.05,
+  "sortie": 4.27,
+  "vie": 999
  },
  "comptoir": {
-  "monte": 1.3,
+  "monte": 1.6,
   "descend": 0.9,
-  "entre": 11.94,
-  "legende": 13.44,
-  "pose": 13.44,
-  "legende_sortie": 15.66,
-  "zoom": 15.96,
+  "entre": 7.72,
+  "legende": 999.0,
+  "pose": 11.66,
+  "legende_sortie": 999.0,
+  "zoom": 13.28,
   "zoom_d": 0.0,
-  "sortie": 15.96,
-  "note": 13.44,
+  "sortie": 13.28,
+  "note": 11.66,
   "bloc": {
    "x": 127.8,
-   "y": 302.8,
+   "y": 38.5,
    "width": 670.2,
    "height": 87.5
   }
  },
  "sortie": {
-  "recul": 15.96,
-  "recul_fin": 17.66,
-  "legende": 17.61,
+  "recul": 13.28,
+  "recul_fin": 14.98,
+  "legende": 999,
   "porte": 999,
   "clochette": 999,
   "loquet": 999,
-  "vitre": 17.19,
-  "plafonnier": 17.66,
+  "vitre": 14.51,
+  "plafonnier": 14.98,
   "enseigne": 999,
   "rideau": 999
  },
  "tel": {
   "monte": 0.7,
   "descend": 0.8,
-  "flou": 17.66,
-  "tel": 19.13,
-  "bulle": 19.73,
-  "approche": 20.03,
+  "flou": 14.48,
+  "tel": 14.78,
+  "bulle": 14.78,
+  "approche": 15.48,
   "recadre": 999,
   "recadre_d": 0.8,
-  "legende_sortie": 19.28,
-  "sortie": 23.63,
-  "net": 23.78,
+  "legende_sortie": 14.78,
+  "sortie": 19.98,
+  "net": 20.13,
   "toucher": 999,
   "page": 999,
   "etoile5": 999,
@@ -89,15 +106,15 @@ window.MINUTAGE = /*JSON*/{
   "cascade": 0.05
  },
  "resultat": {
-  "allume": 23.63,
-  "legende": 24.48,
-  "sortie": 26.7,
-  "phares": 24.73,
-  "verrou": 25.08,
-  "rideau": 25.38,
-  "rideau_fin": 26.28,
-  "reglettes": 26.23,
-  "lampe2": 26.43,
+  "allume": 19.98,
+  "legende": 20.83,
+  "sortie": 23.05,
+  "phares": 21.08,
+  "verrou": 21.43,
+  "rideau": 21.73,
+  "rideau_fin": 22.63,
+  "reglettes": 22.58,
+  "lampe2": 22.78,
   "de": 0,
   "a": 0,
   "compte": 999,
@@ -105,14 +122,14 @@ window.MINUTAGE = /*JSON*/{
   "mois": 999
  },
  "fin": {
-  "pousse": 27.0,
-  "pousse_fin": 28.0,
-  "eclat": 27.32,
-  "mot": 27.67,
-  "ivoire": 27.97,
-  "sous": 27.77,
-  "prix": 27.87,
-  "site": 27.97
+  "pousse": 23.35,
+  "pousse_fin": 24.35,
+  "eclat": 23.67,
+  "mot": 24.02,
+  "ivoire": 24.32,
+  "sous": 24.12,
+  "prix": 24.22,
+  "site": 24.32
  },
- "duree": 30.97
+ "duree": 27.32
 }/*FIN*/;

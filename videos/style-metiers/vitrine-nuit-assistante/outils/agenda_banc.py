@@ -100,12 +100,17 @@ def main():
             for nom, avec in (("avant", False), ("apres", True)):
                 html = (f'<!doctype html><html lang="fr" class="{vars_}" data-theme="light"><head><meta charset="utf-8">'
                         f'<meta name="viewport" content="width=device-width, initial-scale=1">{liens}</head>'
-                        f'<body class="bg-ground"><main class="p-3">{carte(avec)}</main></body></html>')
+                        f'<body class="bg-ground"><main class="p-3" style="min-height:1400px">{carte(avec)}</main></body></html>')
                 pg = ctx.new_page()
                 pg.set_content(html, wait_until="networkidle")
                 pg.evaluate("document.fonts.ready")
                 pg.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important}")
                 pg.wait_for_timeout(300)
+                # v10 : la page est défilée jusqu'à la grille (comme un agenda qu'on a fait glisser) : l'en-tête et le
+                # bouton « Revenir à aujourd'hui » sont hors de l'écran, jamais coupés au bord du cadre
+                pg.evaluate("""() => { const g = document.querySelector('.pt-6'); const r = g.getBoundingClientRect();
+                    window.scrollTo(0, window.scrollY + r.top + 2); }""")
+                pg.wait_for_timeout(100)
                 pg.screenshot(path=str(SORTIE / f"agenda-{nom}.png"))
                 if avec:
                     b = pg.locator("#neuf").bounding_box()

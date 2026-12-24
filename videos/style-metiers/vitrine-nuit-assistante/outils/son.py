@@ -76,26 +76,29 @@ def bips_verrou():
     return VN.passe_bas(s, 5000)
 
 
-def voix(f):
-    """v9 : trois répliques de la VRAIE démo garage (fiche.json voix_extraits : accueil, demande du client, créneau
-    proposé), recollées avec les pauses voix_pauses (fondus de 20 ms à chaque coupe), bande téléphone."""
+def voix(f, duree):
+    """v10 : les répliques de la VRAIE démo garage (fiche.json voix_extraits), chacune posée à son départ (voix_departs,
+    calculés par outils/minutage.py avec les sous-titres) : accueil (2 morceaux), client (2 morceaux), assistante,
+    assistante. Fondus de 20 ms à chaque coupe, bande téléphone. Renvoie la piste entière (mono)."""
     src = labo.lire(f["voix"]).mean(axis=1)
-    morceaux = []
-    for (a, b), pause in zip(f["voix_extraits"], f["voix_pauses"]):
-        morceaux.append(np.zeros(int(pause * SR)))
-        m = src[int(a * SR):int(b * SR)].copy(); k = int(0.02 * SR)
-        m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
-        morceaux.append(m)
-    x = bande_tel(np.concatenate(morceaux), 280, 3600)
-    k = int(0.1 * SR); x[-k:] *= np.linspace(1, 0, k)
-    return x
+    groupes = [f["voix_extraits"][0:2], f["voix_extraits"][2:4], f["voix_extraits"][4:5], f["voix_extraits"][5:6]]
+    out = np.zeros(int(duree * SR))
+    for depart, morceaux in zip(f["voix_departs"], groupes):
+        bouts = []
+        for a, b in morceaux:
+            m = src[int(a * SR):int(b * SR)].copy(); k = int(0.02 * SR)
+            m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
+            bouts += [m, np.zeros(int(0.02 * SR))]
+        g = np.concatenate(bouts); i = int(depart * SR)
+        out[i:i + len(g)] += g[:len(out) - i]
+    return bande_tel(out, 280, 3600)
 
 
 def musique(duree):
-    """La piste « lit-1 » de la série, jouée sans saut ; v9 : fondu final de 0,3 s (le son tient jusqu'à la dernière image)."""
+    """La piste « lit-1 » de la série, jouée sans saut, fondu final de 1 s."""
     x = labo.lire(VN.MUS); n = int(duree * SR)
     assert len(x) >= n, "piste trop courte"
-    out = x[:n].copy(); fd = int(0.3 * SR)
+    out = x[:n].copy(); fd = int(1.0 * SR)          # v10 : fondu final normal (1 s), comme la série
     out[-fd:] *= np.linspace(1, 0, fd)[:, None] ** 1.5
     out[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
     return out
@@ -108,7 +111,7 @@ def fabriquer():
     v, r, c, s, T, R, F = m["voisine"], m["retour"], m["comptoir"], m["sortie"], m["tel"], m["resultat"], m["fin"]
     # la musique s'efface sous la voix (-10 dB, rampes de 0,25 s)
     t = np.arange(len(mus)) / SR
-    d0, d1 = r["decroche"] - 0.1, r["decroche"] + f["voix_duree"] + 0.1
+    d0, d1 = r["decroche"] - 0.1, r["voix_fin"] + 0.1
     creux = 1 - (1 - 10 ** (-10 / 20)) * np.clip((t - d0) / 0.25, 0, 1) * np.clip((d1 - t) / 0.25, 0, 1)
     mus = mus * creux[:, None]
     mono = mus.mean(axis=1)
@@ -139,12 +142,12 @@ def fabriquer():
     A = m["appel"]
     poser(glisse, A["tel"] - 0.05, "tel", plus=-2)
     poser(glisse, A["sortie"], "tel", plus=-4)
-    poser(tonalite(0.85), r["tonalite"], "tonalite")
+    poser(tonalite(1.5), r["tonalite"], "tonalite")                    # v10 : la tonalité dès l'image 0 (cadence française : 1,5 s)
     poser(declic(), r["decroche"] - 0.06, "declic", plus=-2)
-    vx = voix(f)
-    vx = vx / (np.abs(vx).max() + 1e-9)
-    rms_vx = 20 * np.log10(np.sqrt((vx[np.abs(vx) > 0.02] ** 2).mean()) + 1e-9)       # niveau de la parole (silences exclus)
-    labo.placer(piste, vx, r["decroche"], gain_db=niveau(r["decroche"] + 1.0) + 15.0 - rms_vx)   # 15 dB au-dessus de la musique effacée (-10 dB)
+    vx = voix(f, duree)
+    pk = np.abs(vx).max() + 1e-9; vx = vx / pk
+    rms_vx = 20 * np.log10(np.sqrt((vx[np.abs(vx) > 0.02] ** 2).mean()) + 1e-9)
+    labo.placer(piste, vx, 0.0, gain_db=niveau(r["decroche"] + 1.0) + 15.0 - rms_vx)   # 15 dB au-dessus de la musique effacée
     journal.append((round(r["decroche"], 3), "voix"))
     poser(glisse, r["vitre"] + 0.3, "vitre", plus=-6)             # audit : discret, et après « Sarah »
     # P3 · la tablette, le rendez-vous se pose, la tablette redescend

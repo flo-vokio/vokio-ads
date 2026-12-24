@@ -32,8 +32,9 @@ def image(film, t, crop=None, w=None, h=None):
 
 def instants(M):
     v, r, c, so, T, R, F = (M[k] for k in ("voisine", "retour", "comptoir", "sortie", "tel", "resultat", "fin"))
-    return [("accroche", 0.4), ("voisin", v["devinez"] + 0.7), ("appel décroché", r["legende"] + 0.9), ("intérieur", c["entre"] - 0.3),
-            ("agenda", c["pose"] + 1.0), ("confirmé", so["legende"] + 0.9), ("SMS", T["bulle"] + 2.0),
+    D = M["dialogue"]
+    return [("accroche (l'appel)", 0.4), ("décroche", r["legende"] + 0.9), ("sous-titre 1", D[0]["t"] + 1.0), ("sous-titre 2", D[1]["t"] + 1.0),
+            ("bloc posé", c["pose"] + 0.8), ("sous-titre 3", D[2]["t"] + 1.0), ("SMS", T["tel"] + 2.5),
             ("08:00", R["legende"] + 1.2), ("rideau", R["rideau_fin"]), ("fin", M["duree"] - 0.3)]
 
 

@@ -25,10 +25,8 @@ def mouvements(M):
     v, r, c, so, T, R, F = (M[k] for k in ("voisine", "retour", "comptoir", "sortie", "tel", "resultat", "fin"))
     A = M["appel"]
     return [
-        ("accroche : la caméra bouge dès l'image 0", 0.0, v["pan"]),
-        ("panoramique vers le voisin", v["pan"], v["pan_fin"]),
-        ("retour vers notre garage", r["pan"], r["pan_fin"]),
-        ("montée de l'iPhone (l'appel)", A["tel"], A["tel"] + A["monte"]),
+        ("accroche : la caméra bouge dès l'image 0", 0.0, A["haut0"]),
+        ("l'iPhone remonte au décroché", A["haut0"], A["haut1"]),
         ("descente de l'iPhone (l'appel)", A["sortie"], A["sortie"] + A["descend"]),
         ("poussée : porte puis comptoir (un seul travelling)", r["pousse"], c["entre"]),
         ("  dont le passage de la porte (± 0,4 s)", r["vitre"] - 0.4, r["vitre"] + 0.4),
@@ -37,7 +35,7 @@ def mouvements(M):
         ("SORTIE : de l'écran à la rue (un seul travelling)", so["recul"], so["recul_fin"]),
         ("  dont la traversée de la boutique (porte ± 0,5 s)", so["vitre"] - 0.5, so["recul_fin"]),
         ("montée de l'iPhone (le SMS)", T["tel"], T["tel"] + T["monte"]),
-        ("lecture du SMS (téléphone immobile)", T["bulle"] + 0.4, T["sortie"]),
+        ("lecture du SMS (poussée très douce)", T["tel"] + T["monte"], T["sortie"]),
         ("descente de l'iPhone (le SMS)", T["sortie"], T["sortie"] + T["descend"]),
         ("le matin : rideau qui se lève", R["rideau"], R["rideau_fin"]),
         ("poussée finale dans l'ampoule", F["pousse"], min(F["pousse_fin"], F["eclat"] + 0.25)),
