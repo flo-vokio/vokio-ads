@@ -40,6 +40,15 @@ def present(img, zm, genre):
     près (demi-résolution) : la lente approche (×1,08 sur l'iPhone, ×1,025 sur la tablette) déplace les lettres."""
     if genre == "clair":
         return VN.present(img, zm, genre)
+    if genre == "clair_mobile":            # texte clair sur un objet qui s'approche lentement (l'écran d'appel ×1,035)
+        (x0, y0, x1, y1), m = zm
+        ok = img[y0:y1, x0:x1].mean(axis=2) > 185
+        for ax in (0, 1):
+            o = ok.copy()
+            for d in range(1, 9):
+                o |= np.roll(ok, d, axis=ax) | np.roll(ok, -d, axis=ax)
+            ok = o
+        return (ok & m).sum() / max(1, m.sum())
     (x0, y0, x1, y1), m = zm
     z = img[y0:y1, x0:x1]; lum = z.mean(axis=2)
     if (lum > 170).mean() < 0.5:
@@ -59,20 +68,21 @@ def main(film):
     f = json.loads((ICI / "fiche.json").read_text())
     v, r, c, so, T, R, F = (M[k] for k in ("voisine", "retour", "comptoir", "sortie", "tel", "resultat", "fin"))
     # (nom, zone x0 y0 x1 y1 en px 1080 × 1920, genre, instant de référence, règle (s) ou None)
+    A = M["appel"]
     E = [("accroche « 19:40. Le garage est fermé. »", (100, 270, 940, 640), "clair", 0.4, 1.6),
          ("voisin (2 lignes)", (100, 270, 940, 470), "clair", v["devinez"] - 0.1, None),
          ("« Le client raccroche. »", (100, 470, 940, 560), "clair", v["devinez"] + 0.8, 1.2),
+         ("écran d'appel : « Garage du Rond-Point »", (200, 790, 880, 880), "clair_mobile", A["decroche"] + 0.6, 1.2),
          ("« Chez vous, Vokio décroche. »", (100, 270, 940, 480), "clair", r["legende"] + 1.0, tenue(mots(*f["decroche"]))),
          ("« Le rendez-vous est dans l’agenda. »", (100, 270, 940, 480), "clair", c["legende"] + 1.2, tenue(mots(*f["agenda"]))),
-         ("bloc de l'agenda recadré (Karim · 08:00 · Diagnostic freinage)", (150, 290, 760, 470), "sombre", c["zoom"] + c["zoom_d"] + 0.4, 1.2),
-         ("« Il raccroche, c’est confirmé. »", (100, 270, 940, 480), "clair", so["legende"] + 1.1, tenue(mots(*f["confirme"]))),
-         ("SMS : bulle avant le recadrage", (215, 900, 760, 1260), "bulle", T["bulle"] + 0.6, 1.2),
-         ("SMS : bulle recadrée (×1,20)", (150, 820, 820, 1260), "bulle", T["recadre"] + T["recadre_d"] + 0.3, 1.2),
-         ("« 8:00. Il est déjà là. »", (100, 270, 940, 640), "clair", R["legende"] + 1.2, tenue(mots(*f["matin"]))),
-         ("fin : wordmark, décroche., prix, adresse", (100, 280, 980, 1060), "sombre", M["duree"] - 0.3, 2.5)]
+         ("bloc de l'agenda en gros plan (Karim · 08:00 · Diagnostic freinage)", (290, 1050, 760, 1180), "sombre", c["legende"] + 1.2, 1.2),
+         ("« C’est confirmé. »", (100, 270, 940, 400), "clair", so["legende"] + 0.9, tenue(mots(*f["confirme"]))),
+         ("SMS (texte de la bulle, téléphone immobile)", (215, 900, 760, 1260), "bulle", T["bulle"] + 0.6, 3.5),
+         ("« 08:00. Il est déjà là. »", (100, 270, 940, 520), "clair", R["legende"] + 1.2, tenue(mots(*f["matin"]))),
+         ("fin : wordmark, décroche., prix, adresse", (100, 280, 980, 1060), "sombre", M["duree"] - 0.3, 2.9)]
     refs = {}
     for nom, zone, genre, tr, _ in E:
-        refs[nom] = (VN.masque(VN.image(film, tr), zone, genre), genre)
+        refs[nom] = (VN.masque(VN.image(film, tr), zone, "clair" if genre == "clair_mobile" else genre), genre)
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", film, "-vf", f"scale={W}:{H}", "-f", "rawvideo",
                              "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     scores = {nom: [] for nom in refs}

@@ -1,111 +1,98 @@
 # Contrôles · Vitrine de nuit · assistante · garage
 
-Fichier contrôlé : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/garage.mp4`, **version finale (v8,
-24/12/2026)**, md5 `0478c961f96c6fd51ac065ae650539b8` (`images/md5.txt`, calculé APRÈS la livraison : les mesures
-portent sur ce fichier-là). H.264 1080 × 1920, 30 i/s, **897 images = 29,90 s**, AAC 192 k.
+Fichier contrôlé : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/garage.mp4`, **v9 (24/12/2026)**,
+md5 `b5bc10cb34031621e71096beab3bef54` (`images/md5.txt`, calculé après la livraison : les mesures portent sur ce
+fichier). H.264 1080 × 1920, 30 i/s, **929 images = 30,97 s**, AAC 192 k. La v8 est archivée :
+`/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/archives/garage-v8.mp4` (md5 0478c961…).
 
-Toutes les mesures sont faites SUR LE MP4 et relancées par `bash outils/produire.sh` : `outils/mesure.py` (durées
-lisibles, images figées), `outils/vitesse_mp4.py` (corrélation de phase et Fourier-Mellin image par image),
-`outils/planches.py` (vue iPhone, zones, planche contact), `reputation/outils/flashs.py`, ebur128.
+Mesures sur le MP4, relancées par `bash outils/produire.sh` : `outils/mesure.py`, `outils/vitesse_mp4.py`,
+`outils/planches.py`, `reputation/outils/flashs.py`, ebur128.
 
-## 1. Synthèse
+## 1. v9 : les corrections demandées après l'audit de la v8 (6/10), point par point
+
+| # | Demande | Ce qui a changé | Mesure sur le MP4 v9 |
+|---|---|---|---|
+| 1 | Tablette flottante (10,40-10,85 s, 16,60-16,90 s) | Un seul modèle : la tablette du comptoir et son pied restent dessinés à chaque image ; le calque DOM n'est que l'écran projeté au même rectangle (rien ne disparaît, rien ne change de forme) ; un travelling continu de la rue au comptoir, dans l'écran, puis retour à la rue | entrée (11,94-13,24 s) et sortie (15,96-17,66 s) vérifiées image par image en gros plan : pied, socle et lumière toujours présents ; même image avec et sans calque (rectangles confondus) ; travelling d'entrée 7,5 %/i au plus, sortie 8,7 %/i |
+| 2 | Appel invisible sans le son | L'iPhone du client monte (5,32 s) : écran d'appel d'iOS « Garage du Rond-Point », « appel… », puis la durée qui tourne (00:00, 00:01, 00:02) dès le déclic ; « Chez vous, Vokio décroche. » au-dessus | nom lisible 6,00 → 8,53 s (2,53 s) ; durée affichée du déclic (6,37 s) à la sortie |
+| 2 | Deux répliques réelles après l'accueil | Extraits de `appel-garage.mp3` (aucune voix inventée) : accueil « Bonjour, … l’assistante vocale du Garage du Rond-Point ! » (0-0,70 + 1,62-3,55 s), le client « j’ai un… bruit bizarre au freinage » (6,70-7,40 + 9,20-10,32 s), l'assistante « je peux vous proposer huit heures » (60,62-62,40 s) ; le bloc se pose ensuite | voix placée de 6,37 à 12,99 s (−15 à −19 dB, musique −10 dB dessous) ; pose du bloc à 13,44 s |
+| 3 | Voiture sous la zone sûre | Scène du matin remontée de 200 px (caméra +204 px à l'échelle 0,98 : boutique à la même échelle) ; phrase du matin en 100 / 76 px pour rester au-dessus des appliques | carrosserie y 1100 → 1315 (v8 : 1305 → 1522) ; toit, vitres et haut des portières dans la zone ; le bas de caisse et les roues (≈ 55 % des pixels rouges) restent sous y 1248 |
+| 4 | SMS : texte gardé, lecture immobile | Plus aucun recadrage : téléphone à l'échelle 1, immobile du dépôt de la bulle à la sortie | bulle lisible 19,80 → 23,70 s (3,90 s) ; « lecture du SMS » 20,13-23,63 s : 0,0 px/i, 0,00 %/i |
+| 5 | Accroche qui bouge dès l'image 0, moins sombre | Poussée qui démarre à vitesse non nulle (outQ) ; lampadaire et appliques plus forts, rideau un peu plus clair | pixels qui changent entre les images 0 et 6 : 30,7 % ; luminance à 0,3 s : 37,9 (v8 30,4 ; référence 38,2) ; p95 69,8 |
+| 5 | Double exposition vers la carte de fin | L'ivoire couvre d'un coup au sommet de l'éclat (plus de fondu) | images voisines : scène (moyenne 149) puis ivoire (241, écart-type 7,5) : aucune image mélangée |
+| 5 | Carte de fin ≥ 2,9 s, son jusqu'au bout | Tenue allongée ; fondu final de la musique ramené à 0,3 s | carte lisible 28,00 → 30,97 s (2,97 s) ; RMS des 0,5 dernières secondes −28 dB |
+| 5 | L'intérieur doit se lire comme un garage | Tableau des clés des voitures confiées (au mur, à gauche du comptoir) et pile de pneus au pied du comptoir, éclairés par l'écran de la tablette (seule source allumée) ; hors cadre dans le gros plan | `images/vue-iphone.png`, case « intérieur » (11,64 s) |
+| 5 | « raccroche » deux fois | La phrase 4 devient « C’est confirmé. » | lisible 17,97 → 19,40 s (1,43 s) |
+| 5 | Formats d'heure | Règle : l'heure au format de l'app (HH:MM) partout à l'écran (« 19:40. », « 08:00. », l'agenda, le SMS) ; seul le vinyle des horaires de la porte garde l'affichage de boutique (« 8 h – 12 h ») | |
+| 5 | Le matin un peu plus clair | Une pointe de bleu d'aube en haut de l'image le matin | |
+
+## 2. Synthèse des contrôles v9
 
 | Contrôle | Mesure | Règle | |
 |---|---|---|---|
-| Flashs (image isolée) | aucun | 0 | OK |
-| Sonie | −13,8 LUFS intégrés, crête −1,5 dBTP | −14 ± 0,5 ; ≤ −1 | OK |
-| Image figée la plus longue (hors fin) | 0,70 s (4,43 s, plan du voisin) | ≤ 1,5 s | OK |
-| Image figée sur la carte de fin | 0,07 s (la carte respire) | ≤ 1,5 s | OK |
-| Durée | 29,90 s | ≈ 27-30 s | OK (haut de fourchette) |
-| Traversée de la boutique en sortie | 0,97 s, 29,8 px/i, 7,5 %/i | 0,9-1,2 s | OK |
-| SMS mot pour mot | gabarit n8n « Programmer SMS » (rendez-vous, hors démo, filtre GSM) | | OK (vérifié aussi par l'audit) |
-| Prix, adresse | « 59 € par mois, sans engagement » (page garage : « 59 €/mois, sans engagement »), « vokio.fr/garage » | site | OK |
-| « — », « Julie », « Alauzet » | absents | 0 | OK |
-| Cadrage iPhone plein écran | textes x ≥ 154, rien d'essentiel après x 930 (`images/vue-iphone.png`) | x 150-930 | OK |
-| Zone sûre des textes | y 285-640 (`images/zones.png`) | y 270-1248 | OK |
+| Flashs | aucun | 0 | OK |
+| Sonie | −13,8 LUFS, crête −1,4 dBTP | −14 ± 0,5 ; ≤ −1 | OK |
+| Image figée la plus longue (hors fin) | 1,30 s (21,93 s : la lecture du SMS, demandée immobile ; le fond flou dérive) | ≤ 1,5 s | OK |
+| Durée | 30,97 s | jusqu'à ≈ 31 s | OK |
+| Passage de la porte (± 0,4 s) | 5,5 px/i, 1,14 %/i | doux | OK |
+| Traversée de la boutique en sortie | 0,97 s, 29,9 px/i, 8,7 %/i | 0,9-1,2 s | OK |
+| Cadrage plein écran iPhone | textes à x ≥ 154 ; heures de l'agenda au bord, x ≈ 150 | x 150-930 | OK (`images/vue-iphone.png`) |
 
-## 2. Durées lisibles mesurées (≥ 90 % des pixels du texte présents)
+## 3. Durées lisibles mesurées
 
-| Texte | De → à (s) | Lisible | Grille (0,25 s/mot + 0,6) |
+| Texte | De → à (s) | Lisible (s) | Grille (s) |
 |---|---|---|---|
-| « 19:40. / Le garage est fermé. » (dès l'image 0) | 0,00 → 1,87 | 1,87 s | ≥ 1,6 |
-| « Le garage d’à côté : / messagerie. » (bloc) | 2,53 → 5,23 | 2,70 s | 1,85 + 3e ligne |
-| « Le client raccroche. » | 3,87 → 5,23 | 1,37 s | 1,35 |
-| « Chez vous, / Vokio décroche. » | 8,53 → 10,20 | 1,67 s | 1,60 |
-| « Le rendez-vous / est dans l’agenda. » | 11,70 → 13,50 | 1,80 s | 1,85 |
-| bloc recadré « Karim / 08:00 · Diagnostic freinage » (32 px) | 14,57 → 15,97 | 1,40 s | ≥ 1,2 |
-| « Il raccroche, / c’est confirmé. » | 17,93 → 19,57 | 1,63 s | 1,60 |
-| SMS (bulle entière) | 19,97 → 23,10 | 3,13 s | ≈ 3 s |
-| dont recadré ×1,20 | 21,80 → 23,07 | 1,27 s | ≥ 1,2 |
-| « 8:00. / Il est déjà là. » | 24,33 → 26,20 | 1,87 s | 1,85 |
-| fin : wordmark, « décroche. », prix, adresse | 27,37 → 29,90 | 2,53 s | ≥ 2,5 |
+| « 19:40. / Le garage est fermé. » | 0,00 → 1,87 | 1,87 | ≥ 1,6 |
+| « Le garage d’à côté : / messagerie. » (bloc) | 2,53 → 5,23 | 2,70 | |
+| « Le client raccroche. » | 3,87 → 5,23 | 1,37 | 1,35 |
+| écran d'appel « Garage du Rond-Point » | 6,00 → 8,53 | 2,53 | ≥ 1,2 |
+| « Chez vous, / Vokio décroche. » | 6,80 → 8,43 | 1,63 | 1,60 |
+| « Le rendez-vous / est dans l’agenda. » | 13,93 → 15,77 | 1,83 | 1,85 |
+| bloc « Karim / 08:00 · Diagnostic freinage » (32 px) | 13,57 → 16,10 | 2,53 | ≥ 1,2 |
+| « C’est confirmé. » | 17,97 → 19,40 | 1,43 | 1,20 |
+| SMS (téléphone immobile) | 19,80 → 23,70 | 3,90 | ≥ 3,5 |
+| « 08:00. / Il est déjà là. » | 25,00 → 26,87 | 1,87 | 1,85 |
+| carte de fin | 28,00 → 30,97 | 2,97 | ≥ 2,9 |
 
-## 3. Vitesses mesurées sur les images du MP4
+## 4. Vitesses mesurées (px par image pleine résolution, % de grossissement par image)
 
-| Mouvement | Début (s) | Durée | v max (px/i) | zoom max (%/i) | départ |
-|---|---|---|---|---|---|
-| accroche : lente poussée | 0,00 | 1,65 | 0,8 | 0,02 | 0,0 |
-| panoramique vers le voisin | 1,65 | 0,60 | 104,9 | 0,07 | 0,0 |
-| retour vers notre garage | 5,12 | 0,60 | 104,9 | 0,12 | 0,5 |
-| poussée : rue → porte → comptoir (un travelling) | 6,27 | 3,92 | 202,9 * | 8,98 | 5,9 |
-| dont le passage de la porte (± 0,4 s) | 7,67 | 0,80 | 17,4 | 1,20 | 2,8 |
-| travelling dans l'écran de la tablette | 10,19 | 1,00 | 53,8 | 7,01 | 4,1 |
-| pose + approche ×1,07 | 11,19 | 2,52 | 0,5 | 0,35 | |
-| recadrage sur le bloc ×1,6 | 13,71 | 0,90 | 29,3 | 2,82 | 3,1 |
-| SORTIE : écran → rue (un travelling) | 15,81 | 1,70 | 61,3 | 7,54 | 5,1 |
-| dont la traversée de la boutique | 16,54 | 0,97 | 29,8 | 7,54 | |
-| montée de l'iPhone | 19,28 | 0,70 | 108,0 | 0,33 | 0,0 |
-| SMS : approche ×1,03 / recadrage ×1,20 / dérive | 20,28 | 1,1 / 0,8 / 0,8 | 0,3 / 2,6 / 0,4 | 0,03 / 0,78 / 0,04 | |
-| descente de l'iPhone (0,8 s) | 22,98 | 0,80 | 126,4 | 0,12 | 18,6 |
-| le matin : rideau qui se lève | 24,73 | 0,90 | 0,3 | 0,01 | |
-| poussée finale dans l'ampoule | 26,35 | 0,57 | 125,8 | 10,46 | 9,9 |
-| carte de fin | 27,52 | 2,35 | 0,6 | 0,07 | |
+| Mouvement | Début (s) | Durée (s) | v max | zoom max |
+|---|---|---|---|---|
+| accroche (bouge dès l'image 0) | 0,00 | 1,65 | 0,8 | 0,02 |
+| panoramiques vers le voisin et retour | 1,65 / 5,12 | 0,60 | 107-108 | 0,1-0,2 |
+| montée de l'iPhone (appel) | 5,32 | 0,70 | 108,0 | 0,19 |
+| descente de l'iPhone (appel), début de la poussée | 8,44 | 0,80 | 270,2 * | 10,74 * |
+| poussée rue → porte → comptoir | 8,74 | 3,20 | 270,2 * | 10,89 |
+| dont le passage de la porte | 9,81 | 0,80 | 5,5 | 1,14 |
+| travelling dans l'écran | 11,94 | 1,30 | 63,9 | 7,45 |
+| pose + lente approche | 13,24 | 2,72 | 0,3 | 0,11 |
+| sortie écran → rue | 15,96 | 1,70 | 108,6 | 8,66 |
+| montée / descente de l'iPhone (SMS) | 19,13 / 23,63 | 0,70 / 0,80 | 108,1 / 94,1 | 0,27 / 0,05 |
+| lecture du SMS | 20,13 | 3,50 | 0,0 | 0,00 |
+| rideau du matin | 25,38 | 0,90 | 0,3 | 0,03 |
+| poussée finale dans l'ampoule | 27,00 | 0,57 | 44,2 | 11,90 |
 
-Repères (film Réputation garage, même outil) : panoramiques 105 px/i ; poussée à travers la vitrine 60 px/i,
-12,3 %/i ; descente iPhone 126 px/i ; poussée finale 49 px/i, 7,2 %/i.
-\* Le pic de 202,9 px/i (images 199-200, 6,63-6,67 s) est un repliement de la mesure sur les lames rayées du rideau
-métallique (corrélation de phase sur un motif périodique) : les images voisines mesurent 45 et 51 px/i et la
-planche image par image (196-203) montre un glissement régulier vers la porte, sans saut.
-La poussée finale (125,8 px/i, 10,5 %/i) vient de la voiture du premier plan qui sort du cadre par le bas.
-
-## 4. Audit indépendant et corrections
-
-Un agent séparé (sans mes conclusions : le MP4, les règles, les outils) a audité la v2 (**6/10**), puis contre-audité
-la v5 (**6,5/10**). Les auto-évaluations de la série surestimaient : ce sont ses notes qui comptent.
-
-| Relevé de l'audit | Correction (version) |
-|---|---|
-| SMS : 4,7 s sans événement | deux temps, 3,1 s : la bulle arrive (×1,03) puis recadrage doux ×1,20, date soulignée par iOS (v3, v8) |
-| poussée par la porte : à-coup 20,5 %/i puis genou à 14,6 %/i | un seul travelling rue → comptoir qui freine d'un bout à l'autre ; verre passé à mi-course : 1,2 %/i (v7) |
-| deux écrans dans l'accueil | une seule tablette, de face, son écran montre l'agenda ; v3 « entrait » dans l'écran par un calque grossi (contre-audit : double exposition) → v6 : vrai travelling de caméra, le calque DOM est la tablette projetée, même rectangle à chaque image, aucun fondu, aucun comptoir redessiné par-dessus |
-| sortie de l'écran trop rapide puis arrêt avant le recul | un seul travelling écran → rue, plateau, 1,7 s (7,5 %/i au plus) (v6) |
-| rendez-vous posé pendant « Comment puis-je vous aider ? » | voix coupée après « …Garage du Rond-Point ! » (3,55 s) ; le bloc se pose après, avec la phrase (v3) |
-| 1re tonalité inaudible, souffle sur « Sarah » | tonalité +8 dB (40,6 dB contre 31,9 de musique dans la bande 440 Hz, mesure de l'audit) ; souffle −6 dB, décalé (v3) |
-| agenda figé et trop long (6,3 s) | approche ×1,07 puis recadrage ; plan 10,19 → 15,81 s (5,6 s) ; phrase raccourcie (« est dans l’agenda ») (v6) |
-| recadrage trop rapide, « REVENIR À » coupé, « JOUR » et heures hors vue iPhone | ×1,6 en 0,9 s (2,8 %/i) ; « JOUR » et les heures dans x 150-930, l'en-tête sort par le haut (v6, v8) |
-| légende coupée par le cadre de la tablette | la tablette reste sous la phrase (approche sans montée) (v6) |
-| voisin allumé et ouvert qui ne répond pas | fermé lui aussi : même situation, deux issues (v3) |
-| légende sur la bulle ; 4 éléments à la sortie de l'iPhone ; iPhone pas sorti du cadre ; descente trop vive | phrase seule sur le monde flou ; « 8:00. » après la sortie complète (1 950 px en 0,8 s, 126 px/i comme la série) (v3, v6) |
-| textes à x 147 | x 154 (v3) |
-| flash à 26,03 s (v4) | amorçage des tubes en paliers de 3 images au moins (v5) |
+\* Pics isolés de la mesure (2 images) : l'iPhone sort pendant que le flou se lève, et les lames rayées du rideau
+trompent la corrélation de phase (motif périodique). La planche image par image de 8,40 à 9,40 s montre une descente
+et un départ de poussée réguliers. Repères (film Réputation garage) : poussée 12,3 %/i, descente de l'iPhone 126 px/i.
 
 ## 5. Ce qui reste discutable
 
-- **Sans le son, rien ne montre l'appel lui-même** : « Vokio décroche. » est porté par le texte (et par la vraie voix
-  avec le son). Je n'ai pas inventé d'écran « appel en cours » dans l'app (il n'existe pas tel quel).
-- **La voix** est la vraie démo du site, avec le prénom de son assistante (« Sarah ») ; la série Réputation n'avait
-  pas de voix.
-- **L'agenda** est la vraie vue « jour » de l'app rendue par sa CSS compilée avec des données fictives (banc, comme la
-  saisie des films Réputation), pas la capture d'un vrai compte ; « Revenir à aujourd’hui » y figure, comme dans l'app
-  quand on regarde un autre jour.
-- La mention « Établissements fictifs » s'efface sous l'iPhone (≈ 4,5 s), règle de la série.
-- La voiture rouge occupe le premier plan pendant la poussée finale (≈ 0,4 s).
-- 29,9 s : en haut de la fourchette ; le plan de l'agenda (5,6 s) reste le plus long du film.
+- La voiture n'est pas entièrement dans la zone sûre : le haut (toit, vitres, portières) y est, les roues non. La
+  remonter davantage pousserait l'enseigne sous la phrase du matin, ou obligerait à changer l'échelle.
+- On entend la voix du client de la démo, qui est l'enregistrement public du site : c'est un vrai appel, pas un comédien.
+- L'agenda est un banc de la vraie CSS de l'app avec des données fictives, pas la capture d'un vrai compte.
+- La mention « Établissements fictifs » s'efface sous l'iPhone pendant l'appel et le SMS, comme dans la série.
+- Le plan de l'agenda va de 11,94 à 15,96 s (4,0 s).
+
+## 6. Historique des audits
+
+- Audit indépendant de la v2 : 6/10. Contre-audit de la v5 : 6,5/10. Audit de la v8 par un agent neuf : 6/10, non
+  publiable (`AUDIT-v8.md` et `audit-v8/` dans le dossier de livraison). Le texte du SMS est confirmé exact par le
+  coordinateur (nœud « Programmer SMS » du workflow Kc3NIdWpMJToq7sh, branche rendez-vous d'un vrai commerce).
+- La v9 reste à réauditer par un agent neuf (je ne l'ai pas lancé, à la demande du coordinateur).
 
 ## Planches et mesures
 
-- `images/contact.png` (une image par 0,5 s ; copie : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/garage-planche.png`)
-- `images/vue-iphone.png` : recadrage 884 × 1920 (x 98-982) aux 10 instants clés, repères x 150 / x 930 en pointillé
-- `images/zones.png` : zone sûre Reels + TikTok (x 100-940, y 270-1248)
+- `images/contact.png` (une image toutes les 0,5 s ; copie : `…/vitrine-nuit-assistante/garage-planche.png`)
+- `images/vue-iphone.png` (recadrage 884 × 1920, repères x 150 / 930), `images/zones.png` (zone sûre Reels + TikTok)
 - `images/mesures.json`, `images/vitesses-mp4.json`, `images/flashs.txt`, `images/sonie.txt`, `images/md5.txt`
-- Planches de l'audit (hors dépôt) : `/dev/shm/audit-vna/` (v2) et `/dev/shm/audit-vna/v5/` (v5)

@@ -41,6 +41,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 #acc{top:282px;font-size:172px;line-height:.95;letter-spacing:-.03em}
 #acc .l{display:block}
 #acc .it,#res .it2{font-style:italic;font-size:92px;letter-spacing:-.015em;margin-top:.12em}
+#res .it2{font-size:76px}
 #res{top:282px;font-size:124px;line-height:.95;letter-spacing:-.03em}
 #noteW{display:inline-grid;justify-items:start}
 #noteW .nt{grid-area:1/1}
@@ -128,6 +129,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
 /* ── la page d'avis ouverte par le lien, dessinée SANS rien de Google (règle du brief) : page web neutre, nom de
    l'établissement, 5 étoiles qui se remplissent en solaire, champ, bouton Publier ── */
+/* v9 : l'écran d'appel d'iOS du client (appel sortant vers le garage) : nom, « appel… » puis la durée, les six
+   boutons et le bouton rouge ; sobre, aux mesures d'un iPhone 15/16 Pro (points × K) */
+#appel{inset:0;opacity:0;background:linear-gradient(180deg,#43474f 0%,#2a2d33 45%,#17181c 100%);color:#fff;text-align:center}
+#appel > *{position:absolute;left:0;right:0}
+#a-nom{top:calc(132 * var(--k) * 1px);font-size:calc(31 * var(--k) * 1px);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+#a-etat{top:calc(176 * var(--k) * 1px);font-size:calc(17 * var(--k) * 1px);color:rgba(235,235,245,.62);font-variant-numeric:tabular-nums}
+#a-grille{top:calc(470 * var(--k) * 1px);left:calc(42 * var(--k) * 1px);right:calc(42 * var(--k) * 1px);display:grid;grid-template-columns:repeat(3,1fr);row-gap:calc(30 * var(--k) * 1px)}
+#a-grille div{display:flex;flex-direction:column;align-items:center;gap:calc(7 * var(--k) * 1px);font-size:calc(12.5 * var(--k) * 1px);color:#fff}
+#a-grille span{width:calc(74 * var(--k) * 1px);height:calc(74 * var(--k) * 1px);border-radius:50%;background:rgba(255,255,255,.20);display:flex;align-items:center;justify-content:center}
+#a-grille svg{width:calc(30 * var(--k) * 1px);height:calc(30 * var(--k) * 1px)}
+#a-fin{top:calc(726 * var(--k) * 1px);left:50%;right:auto;margin-left:calc(-37 * var(--k) * 1px);width:calc(74 * var(--k) * 1px);height:calc(74 * var(--k) * 1px);border-radius:50%;background:#EB4E3D;display:flex;align-items:center;justify-content:center}
+#a-fin svg{width:calc(34 * var(--k) * 1px);height:calc(34 * var(--k) * 1px)}
 #web{background:#FFFFFF;opacity:0;border-radius:calc(55 * var(--k) * 1px);overflow:hidden;box-shadow:0 0 calc(30 * var(--k) * 1px) rgba(0,0,0,.18)}
 #w-titre{left:calc(24 * var(--k) * 1px);right:calc(24 * var(--k) * 1px);top:calc(74 * var(--k) * 1px);font-size:calc(26 * var(--k) * 1px);
          line-height:1.2;font-weight:600;letter-spacing:-.02em;color:#1C1C1E}
@@ -146,18 +159,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="29.92" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.97" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="29.92" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="30.97" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="29.92" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="30.97" data-track-index="1">
     <p id="mention">Établissements fictifs</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="29.92" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="30.97" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -167,7 +180,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div id="ag"><img id="ag-avant" src="assets/captures/agenda-avant.png" alt=""><img id="ag-apres" src="assets/captures/agenda-apres.png" alt="" style="display:none"><img id="ag-bloc" src="assets/captures/agenda-bloc.png" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="29.92" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="30.97" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r" id="sous-t"></span></span></p>
@@ -177,7 +190,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone du client, une minute plus tard : le SMS de confirmation -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="29.92" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="30.97" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -193,6 +206,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
           <p id="nom">Vokio<span>›</span></p>
           <p id="horo">SMS<br><b>Aujourd’hui</b> 19:41</p>
           <p id="bulle"></p>
+        </div>
+        <div id="appel">
+          <p id="a-nom">Garage du Rond-Point</p>
+          <p id="a-etat">appel…</p>
+          <div id="a-grille"><div><span><svg viewBox="0 0 24 24" fill="#fff"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>silence</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="4" r="1.9"/><circle cx="12" cy="4" r="1.9"/><circle cx="18" cy="4" r="1.9"/><circle cx="6" cy="10" r="1.9"/><circle cx="12" cy="10" r="1.9"/><circle cx="18" cy="10" r="1.9"/><circle cx="6" cy="16" r="1.9"/><circle cx="12" cy="16" r="1.9"/><circle cx="18" cy="16" r="1.9"/><circle cx="12" cy="21.5" r="1.9"/></svg></span>clavier</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h4l5 4V5.5l-5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>haut-parleur</div><div><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>ajouter</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="M16.5 11l5-3.2v8.4l-5-3.2z"/></svg></span>FaceTime</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0z"/></svg></span>contacts</div></div>
+          <span id="a-fin"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3.2 14.6c-.5-.5-.5-1.3 0-1.8C5.6 10.4 8.7 9.2 12 9.2s6.4 1.2 8.8 3.6c.5.5.5 1.3 0 1.8l-1.9 1.9c-.4.4-1.1.5-1.6.1l-2-1.5c-.3-.2-.5-.6-.5-1v-1.7a10 10 0 0 0-5.6 0v1.7c0 .4-.2.8-.5 1l-2 1.5c-.5.4-1.2.3-1.6-.1z"/></svg></span>
         </div>
         <div id="web">
           <p id="w-titre"></p>
@@ -318,24 +337,22 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const ss = (a, b) => seg(t, a, b, sine), sp = (a, b) => seg(t, a, b, (q) => plat(q, 0.3));
     C.x = 540 + 1180 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine) - 1180 * seg(t, r.pan, r.pan_fin, sine)
         + (XP - 540) * seg(t, r.pousse, r.pousse + 0.7 * (r.pousse_fin - r.pousse), sine)
-        + (945 - XP) * ss(E, M_) + (940 - 945) * ss(cp.pose, cp.zoom) + (926.5 - 940) * ss(cp.zoom, Zm)
-        + (XP - 926.5) * sp(S0, S0 + 0.6 * (S1 - S0))
+        + (928.6 - XP) * ss(E, M_)                                              // v9 : droit au cadrage serré (heures à x 150)
+        + (XP - 928.6) * sp(S0, S0 + 0.6 * (S1 - S0))
         - (XP - 540) * cache(t)
         + (500 - 540) * seg(t, f.pousse + 0.5 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);   // vers l'ampoule, une fois dedans
     // la caméra passe la porte BAS (y ≈ 1330, au-dessus du soubassement sablé 1400) : le lettrage des horaires reste hors cadre
     C.y = 960 + 370 * seg(t, r.pousse, r.pousse_fin, sine)
-        + (1166 - 1330) * ss(E, M_) + (1204 - 1166) * ss(cp.zoom, Zm) + (1330 - 1204) * sp(S0, S0 + 0.6 * (S1 - S0))
+        + (1154.2 - 1330) * ss(E, M_) + (1330 - 1154.2) * sp(S0, S0 + 0.6 * (S1 - S0))   // haut de la tablette à y 500 : sous les phrases
         - 370 * cache(t)
-        - 50 * seg(t, T.net - 0.1, T.net + 0.4, sine) + 50 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine)
-        + 190 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine) - 150 * seg(t, f.pousse + 0.4 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);
-    C.z = Z0 + 40 * seg(t, 0, m.voisine.pan, sine) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine)
-        + 10 * seg(t, m.voisine.pan_fin, r.pan, sine) - 35 * seg(t, r.pan, r.pan_fin, sine)
+        + 154 * seg(t, T.net - 0.1, T.net + 0.4, sine)          // v9 : le matin, la scène remonte de 200 px (voiture dans la zone sûre)
+        + 190 * seg(t, f.pousse, f.pousse + 0.4 * (f.pousse_fin - f.pousse), sine) - 304 * seg(t, f.pousse + 0.4 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);
+    C.z = Z0 + 60 * seg(t, 0, m.voisine.pan, outQ) - 15 * seg(t, m.voisine.pan, m.voisine.pan_fin, sine)   // v9 : bouge dès l'image 0
+        + 10 * seg(t, m.voisine.pan_fin, r.pan, sine) - 55 * seg(t, r.pan, r.pan_fin, sine)
         + dolly(t, r.pousse, E, 1600, Z0, 1130, freine)                         // la porte, puis le comptoir : un seul travelling qui freine
-        + dolly(t, E, M_, 1545, 1130, 1433)                                     // dans l'écran (tablette plein cadre à 112 px)
-        + dolly(t, cp.pose, cp.zoom, 1545, 1433, 1440)                          // approche ×1,07 pendant la phrase
-        + dolly(t, cp.zoom, Zm, 1545, 1440, 1479)                               // recadrage sur le bloc (×1,6)
-        + dolly(t, Zm, S0, 1545, 1479, 1481)                                    // dérive pendant la tenue
-        + dolly(t, S0, S1, 1545, 1481, ZSORTIE, (q) => plat(q, 0.3))            // SORTIE : de l'écran à la rue, d'un trait
+        + dolly(t, E, M_, 1545, 1130, 1479.3)                                   // v9 : dans l'écran, jusqu'au cadrage serré (×1,7)
+        + dolly(t, M_, S0, 1545, 1479.3, 1482.5)                                // lente approche (×1,05) pendant la pose et la phrase
+        + dolly(t, S0, S1, 1545, 1482.5, ZSORTIE, (q) => plat(q, 0.3))          // SORTIE : de l'écran à la rue, d'un trait
         + (Z0 - 20 - ZSORTIE) * cache(t)                                        // le reste du recul, caché par l'iPhone
         + 30 * seg(t, T.net + 0.5, f.pousse, sine)                              // le matin : lente poussée vers le garage
         + dolly(t, f.pousse, f.pousse_fin, 1600, 10 + Z0, 1010);                // poussée finale vers l'ampoule
@@ -471,8 +488,26 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // avant puis après la pose du rendez-vous ; c'est dans cet écran que la caméra entre
     const e = Lm.ecran, [x0, y0, x1, y1, Z] = TAB_W, cp = MZ.comptoir;
     // une fois la caméra à mi-chemin dans l'écran, le gros plan le remplace (sinon sa lueur floue dépassait sous lui)
-    if (DOM_TAB) return;                                           // le calque DOM (même rectangle) la dessine en haute définition
-    plan(1860, () => halo(945, 1120, 360, ECRAN_T, 0.30 * e, 0.6, 0.9));            // sur le mur du fond
+    // v9 : rien ne disparaît quand le calque DOM prend le relais (pied, cadre, lumière : un seul modèle, toujours dessiné)
+    plan(1860, () => {
+      halo(945, 1120, 360, ECRAN_T, 0.30 * e, 0.6, 0.9);                            // sur le mur du fond
+      // v9 (audit : « l'intérieur ne se lit pas comme un garage ») : le tableau des clés des voitures confiées, au
+      // mur derrière le comptoir, éclairé par l'écran de la tablette (seule source allumée)
+      const kc = 0.16 + 0.34 * e, lum = (c, k) => css(eclaire(c, k));
+      // à gauche du comptoir (x 660-810) : visible dans le plan large de l'accueil, hors cadre dans le gros plan (jamais sous une phrase)
+      ctx.save(); ctx.translate(-210, 70);
+      ctx.fillStyle = lum("#5A4634", kc); rr(870, 890, 150, 104, 4); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.fillRect(870, 990, 150, 4);
+      const tags = ["#C9B48A", "#B8C8D8", "#C9B48A", "#D8A890", "#C9B48A", "#B8C8D8", "#C9B48A"];
+      for (let r2 = 0; r2 < 2; r2++) for (let c2 = 0; c2 < 6; c2++) {
+        const x = 885 + c2 * 23, y = 905 + r2 * 46, plein = (c2 * 3 + r2 * 5) % 4 !== 0;
+        ctx.fillStyle = lum("#9EA2A8", kc * 1.2); ctx.fillRect(x + 4, y, 3, 6);                    // crochet
+        if (plein) { ctx.fillStyle = lum("#A8ACB2", kc * 1.1); ctx.fillRect(x + 4, y + 6, 3, 10);   // clé
+          ctx.fillStyle = lum(tags[(c2 + r2) % tags.length], kc); ctx.fillRect(x, y + 16, 11, 14); }  // étiquette
+      }
+      ctx.restore();
+      halo(735, 1012, 140, ECRAN_T, 0.10 * e, 0.5, 0.7);
+    });
     plan(Z, () => {
       ctx.fillStyle = css(eclaire("#2A2B30", 0.3 + 0.3 * e)); ctx.fillRect(941, y1, 8, 1240 - y1);   // pied
       ctx.fillStyle = "#0B0B0E"; ctx.beginPath(); ctx.ellipse(945, 1240, 30, 4, 0, 0, Math.PI * 2); ctx.fill();
@@ -483,6 +518,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       halo(945, 1166, 170, ECRAN_T, 0.40 * e, 0.5, 0.8);                               // la lumière de l'écran
     });
     poly([[860, 1240, 1500], [1030, 1240, 1500], [1030, 1240, 1580], [860, 1240, 1580]], `rgba(235,230,215,${(0.07 * e).toFixed(3)})`);
+    // v9 : une pile de pneus neufs au pied du comptoir (côté atelier), dans la lumière froide de l'écran
+    plan(1480, () => {
+      const kp = 0.10 + 0.30 * e;
+      for (let i = 0; i < 3; i++) { const y = SOLB - 64 * (i + 1);
+        ctx.fillStyle = css(eclaire("#141416", 1)); rr(684, y, 136, 62, 16); ctx.fill();
+        ctx.fillStyle = css(eclaire("#2E3036", kp)); rr(694, y + 6, 116, 6, 3); ctx.fill();              // reflet de la bande de roulement
+        ctx.fillStyle = "rgba(0,0,0,0.35)"; for (let k = 0; k < 7; k++) ctx.fillRect(700 + k * 16, y + 14, 3, 40); }
+      halo(800, SOLB - 120, 170, ECRAN_T, 0.08 * e, 0.5, 0.8);
+    });
   }
   const AG_AVANT = document.getElementById("ag-avant"), AG_APRES = document.getElementById("ag-apres");
 
@@ -955,8 +999,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
         ctx.fillStyle = `rgba(0,0,0,${0.10 * Lm.jour})`; for (let y = -1600; y < 660; y += 64) ctx.fillRect(-1600, y, 5600, 2);
       }
       // lumières reçues : appliques de l'enseigne, lampadaire, caisson de la voisine, sol éclairé
-      halo(300, 690, 300, SOL, 0.20 * Lm.ens, 0.6, 0.9); halo(780, 690, 300, SOL, 0.20 * Lm.ens, 0.6, 0.9);
-      halo(1130, 330, 820, RUE, 0.11 * (1 - JOUR_), 0.7, 1.4);
+      halo(300, 690, 340, SOL, 0.36 * Lm.ens, 0.6, 0.9); halo(780, 690, 340, SOL, 0.36 * Lm.ens, 0.6, 0.9);   // v9 : plus de lumière (accroche moins sombre)
+      halo(1130, 330, 980, RUE, 0.26 * (1 - JOUR_), 0.7, 1.4);
       halo(1720, 745, 760, NEUTRE, 0.10, 0.7, 0.8);
       halo(415, 1540, 520, GAR ? NEON : SOL, (GAR ? 0.10 * Lm.l1 * (1 - Lm.rideau) : 0.06 * Lm.p1), 0.6, 0.5);
       if (MET === "barbier") halo(715, 980, 280, [255, 236, 220], 0.18 * Lm.ens, 0.6, 1.2);   // le poteau éclaire le mur
@@ -1154,7 +1198,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       if (GAR) {
         // rideau métallique : son coffre, et les lames qui descendent à la fermeture
         const hb = (G.bas - G.haut) * Lm.rideau;
-        if (hb > 1) { ctx.fillStyle = "#1C1E22"; ctx.fillRect(G.vit[0], G.haut, G.vit[1] - G.vit[0], hb);
+        if (hb > 1) { ctx.fillStyle = "#262930"; ctx.fillRect(G.vit[0], G.haut, G.vit[1] - G.vit[0], hb);
           ctx.fillStyle = "rgba(255,255,255,0.05)"; for (let y = G.haut + 6; y < G.haut + hb; y += 14) ctx.fillRect(G.vit[0], y, G.vit[1] - G.vit[0], 2);
           ctx.fillStyle = "#0E0F12"; ctx.fillRect(G.vit[0], G.haut + hb - 8, G.vit[1] - G.vit[0], 8); }
         ctx.fillStyle = "#15171B"; ctx.fillRect(G.vit[0] - 18, G.haut - 26, G.vit[1] - G.vit[0] + 36, 28);
@@ -1228,7 +1272,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     poly([[-1600, SOLR, 700], [4000, SOLR, 700], [4000, SOLR, 690], [-1600, SOLR, 690]], "#17161C");
     // flaques : lampadaire, vitrines (la lumière qui sort par le verre tombe sur le trottoir)
     const flaque = (X, Z, r, c, a) => { const [x, y, s] = P(X, SOLR, Z); halo(x, y, r * s, c, a, 0.6, 0.30); };
-    flaque(1130, 900, 520, RUE, 0.20 * (1 - JOUR_));
+    flaque(1130, 900, 620, RUE, 0.30 * (1 - JOUR_));
     if (GAR) flaque(420, 900, 640, NEON, 0.16 * Lm.l1 * (1 - Lm.rideau));
     else flaque(415, 930, 520, SOL, 0.09 * Lm.p1 + 0.03);
     if (MET === "onglerie") { flaque(500, 930, 340, VIOLET, 0.06 * Lm.l1); flaque(170, 930, 300, VIOLET, 0.05 * Lm.l2); }
@@ -1261,6 +1305,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (C.z < 975 && Lm.voiture) { neutre(); voitureClient(t, Lm); neutre(); }                     // module de métier : devant la façade (Z 940-990), devant ses vitres
     if (Lm.jour > 0) { ctx.fillStyle = `rgba(226,228,230,${0.20 * Lm.jour})`; ctx.fillRect(0, 0, W * BK, H * BK); }   // le matin : les noirs se lèvent
     if (C.z < 995) lampadaireDevant(t);
+    // v9 : le matin (8:00 en décembre, avant le lever du jour), une pointe de bleu d'aube en haut de l'image
+    const aube = lisse(MZ.tel.sortie - 0.4, MZ.tel.sortie, t) * (1 - lisse(MZ.fin.pousse, MZ.fin.pousse + 0.5, t));
+    if (aube > 0) { neutre(); const g = ctx.createLinearGradient(0, 0, 0, 1000 * BK);
+      g.addColorStop(0, `rgba(70,96,150,${(0.22 * aube).toFixed(3)})`); g.addColorStop(1, "rgba(70,96,150,0)");
+      ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(0, 0, W * BK, 1000 * BK); ctx.restore(); }
   }
   // ---------- VERSION ASSISTANTE : la voiture du client, garée devant le garage le lendemain à 8:00 ----------
   // reprise de la voiture-école de vitrine-nuit/composition/metiers/auto-ecole.js (citadine de profil, 3,4 m, plan
@@ -1382,8 +1431,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const Lm = lumieres(t), m = MZ;
     ctx = ctx0; BK = 1;
     DOM_TAB = comptoirPos(t).vis;
+    { const A = MZ.appel, sec = Math.floor(Math.max(0, t - A.decroche));
+      ETAT_A.textContent = t < A.decroche ? "appel…" : `00:${String(sec).padStart(2, "0")}`;
+      const enAppel = t < A.sortie + A.descend + 0.05;                 // barre d'état claire sur l'écran d'appel sombre
+      HEURE.textContent = enAppel ? FI.heure_appel : FI.heure; HEURE.style.color = enAppel ? "#FFFFFF" : "#000000";
+      ETAT.style.filter = enAppel ? "invert(1)" : "none"; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-    const flou = lisse(m.tel.flou, m.tel.flou + 0.4, t) * (1 - lisse(m.tel.net, m.tel.net + 0.4, t));
+    const flou = Math.max(lisse(m.tel.flou, m.tel.flou + 0.4, t) * (1 - lisse(m.tel.net, m.tel.net + 0.4, t)),
+      lisse(m.appel.tel - 0.1, m.appel.tel + 0.3, t) * (1 - lisse(m.appel.sortie + 0.1, m.appel.sortie + 0.5, t)));   // v9 : derrière l'appel aussi
     const c4 = m.comptoir, flouC = 0;   // v6 : plus de fondu vers un décor flou (il faisait une double exposition)
     const fl2 = Math.max(flou, flouC);
     if (fl2 < 0.999) monde(t, Lm);
@@ -1412,7 +1467,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.35)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
 
     // la fin : la lumière de l'ampoule remplit le cadre, le fond devient ivoire, l'ampoule devient le point solaire
-    const e1 = lisse(m.fin.eclat, m.fin.eclat + 0.25, t), e2 = lisse(m.fin.eclat + 0.1, m.fin.eclat + 0.35, t);
+    const e1 = lisse(m.fin.eclat, m.fin.eclat + 0.25, t), e2 = t >= m.fin.eclat + 0.25 ? 1 : 0;   // v9 : l'ivoire couvre d'un coup, au sommet de l'éclat (aucune image mélangée)
     if (e1 > 0) {
       ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = css(CHAUD, 0.55 * e1); ctx.fillRect(0, 0, W, H); ctx.restore();
       ctx.save(); ctx.globalAlpha = e2; ctx.fillStyle = css(IVOIRE); ctx.fillRect(0, 0, W, H);
@@ -1445,7 +1500,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const [x0, y0] = P(TAB_W[0], TAB_W[1], TAB_W[4]), [x1, y1] = P(TAB_W[2], TAB_W[3], TAB_W[4]);
     return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   }
-  let DOM_TAB = false;                                         // le calque DOM remplace la tablette du monde (même rectangle)
+  let DOM_TAB = false;
+  const ETAT_A = document.getElementById("a-etat"), HEURE = document.getElementById("heure"), ETAT = document.getElementById("etat");                                         // le calque DOM remplace la tablette du monde (même rectangle)
   function comptoirPos(t) {
     const c = MZ.comptoir, R = tabletteRect();
     return { R, vis: t >= c.entre - 0.05 && t <= MZ.sortie.recul_fin && C.z > 1000 && R.w > 260, S: R.w / TAB_N.w, X: R.x, Y: R.y };
@@ -1501,12 +1557,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
   // ---------- position verticale de l'iPhone (la même que la timeline GSAP) ----------
   function telDecalage(t) {
-    const m = MZ.tel;
-    if (t < m.tel) return 1450;
-    if (t < m.tel + m.monte) return 1450 * (1 - sine(inv(m.tel, m.tel + m.monte, t)));
-    if (t < m.sortie) return 0;
-    return 1950 * sine(inv(m.sortie, m.sortie + m.descend, t));
+    // v9 : deux apparitions du même iPhone : l'appel (MZ.appel), puis le SMS (MZ.tel)
+    const A = MZ.appel, m = MZ.tel;
+    const une = (d, mt, s, ds) => t < d ? 1450 : t < d + mt ? 1450 * (1 - sine(inv(d, d + mt, t))) : t < s ? 0 : 1450 * sine(inv(s, s + ds, t));
+    return t < (A.sortie + A.descend + m.tel) / 2 ? une(A.tel, A.monte, A.sortie, A.descend) : une(m.tel, m.monte, m.sortie, m.descend);
   }
+
 
   // ---------- textes : mots qui montent derrière leur cache ----------
   function legende(id, l1, l2) {
@@ -1525,7 +1581,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   legende("encaisse", FI.agenda[0], FI.agenda[1]);
   legende("deuxh", FI.confirme[0], FI.confirme[1]);
   const resEl = document.getElementById("res");
-  resEl.style.fontSize = "172px";
+  resEl.style.fontSize = "100px";   // v9 : la scène du matin remontée de 200 px, la phrase reste au-dessus des appliques
   resEl.innerHTML = `<span class="l">${mots_(FI.matin[0])}</span><span class="l it2">${mots_(FI.matin[1])}</span>`;
   document.getElementById("heure").textContent = FI.heure;
   document.getElementById("horo").innerHTML = `SMS<br><b>Aujourd’hui</b> ${FI.heure}`;
@@ -1566,23 +1622,26 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.fromTo("#ag-bloc", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, c.pose);
     // P4 · il raccroche, c'est confirmé
     entreL("deuxh", m.sortie.legende); sort("#deuxh", m.tel.legende_sortie);
-    // P5 · l'iPhone : le SMS de confirmation (mêmes gestes que les films Réputation, sans toucher : on le lit)
-    const T = m.tel;
+    // P2 · l'appel : l'iPhone du client monte, écran d'appel d'iOS ; « appel… » puis la durée qui tourne (rendu())
+    const A = m.appel, T = m.tel;
+    tl.set("#tel", { y: 1450, scale: 1 }, 0);
+    tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: A.monte, ease: "sine.inOut", immediateRender: false }, A.tel);
+    tl.set("#tel", { transformOrigin: "300px 700px" }, 0);
+    tl.to("#tel", { scale: 1.035, duration: A.sortie - A.tel - A.monte, ease: "sine.inOut" }, A.tel + A.monte);   // lente approche pendant l'appel (rien de figé)
+    tl.to("#tel", { y: 1450, duration: A.descend, ease: "sine.inOut" }, A.sortie);
+    tl.set("#tel", { scale: 1 }, A.sortie + A.descend + 0.05);                 // le SMS : téléphone à l'échelle 1, immobile
+    tl.set("#appel", { opacity: 1 }, 0); tl.set("#msg", { opacity: 0 }, 0);
+    tl.set("#appel", { opacity: 0 }, A.sortie + A.descend + 0.05); tl.set("#msg", { opacity: 1 }, A.sortie + A.descend + 0.05);
+    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, A.tel - 0.3);
+    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, A.sortie + A.descend);
+    // P5 · le SMS : le téléphone reste IMMOBILE pendant la lecture (consigne du 24/12 : ≥ 3,5 s, aucun recadrage)
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: T.monte, ease: "sine.inOut", immediateRender: false }, T.tel);
-    tl.set("#tel", { y: 1450 }, 0);
     tl.fromTo("#horo", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, T.bulle);
     tl.set("#horo", { opacity: 0 }, 0);
     tl.fromTo("#bulle", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.4)", transformOrigin: "0% 100%", immediateRender: false }, T.bulle);
     tl.set("#bulle", { opacity: 0 }, 0);
-    // lente approche de la bulle (×1,00 → ×1,08) pendant toute la lecture : jamais d'écran figé
-    // v3 (audit : 4,7 s sans événement) : deux temps : la bulle arrive, lente approche ×1,03 ; puis recadrage doux sur la
-    // bulle (×1,20 en 0,8 s, la date soulignée par iOS au centre), lente dérive ×1,23 jusqu'à la sortie
-    tl.set("#tel", { scale: 1, transformOrigin: "300px 700px" }, 0);
-    tl.to("#tel", { scale: 1.03, duration: T.recadre - T.approche, ease: "sine.inOut" }, T.approche);
-    tl.to("#tel", { scale: 1.20, duration: T.recadre_d, ease: "sine.inOut" }, T.recadre);
-    tl.to("#tel", { scale: 1.23, duration: T.sortie - T.recadre - T.recadre_d, ease: "sine.inOut" }, T.recadre + T.recadre_d);
-    tl.to("#tel", { y: 1950, duration: T.descend, ease: "sine.inOut" }, T.sortie);   // v3 : agrandi ×1,23, il lui faut 1 950 px pour quitter le cadre
-    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel - 0.3);   // effacée avant que l'iPhone ne la croise
+    tl.to("#tel", { y: 1450, duration: T.descend, ease: "sine.inOut" }, T.sortie);
+    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel - 0.3);
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.sortie + T.descend);
     // P6 · le lendemain, 8:00
     const R = m.resultat;

@@ -77,21 +77,38 @@ def bips_verrou():
 
 
 def voix(f):
-    """Le début de la vraie démo garage (Sarah), bande téléphone, fondu de sortie 0,15 s."""
-    x = labo.lire(f["voix"]).mean(axis=1)[: int(f["voix_fin"] * SR)]
-    x = bande_tel(x, 280, 3600)
-    k = int(0.15 * SR); x[-k:] *= np.linspace(1, 0, k)
+    """v9 : trois répliques de la VRAIE démo garage (fiche.json voix_extraits : accueil, demande du client, créneau
+    proposé), recollées avec les pauses voix_pauses (fondus de 20 ms à chaque coupe), bande téléphone."""
+    src = labo.lire(f["voix"]).mean(axis=1)
+    morceaux = []
+    for (a, b), pause in zip(f["voix_extraits"], f["voix_pauses"]):
+        morceaux.append(np.zeros(int(pause * SR)))
+        m = src[int(a * SR):int(b * SR)].copy(); k = int(0.02 * SR)
+        m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
+        morceaux.append(m)
+    x = bande_tel(np.concatenate(morceaux), 280, 3600)
+    k = int(0.1 * SR); x[-k:] *= np.linspace(1, 0, k)
     return x
+
+
+def musique(duree):
+    """La piste « lit-1 » de la série, jouée sans saut ; v9 : fondu final de 0,3 s (le son tient jusqu'à la dernière image)."""
+    x = labo.lire(VN.MUS); n = int(duree * SR)
+    assert len(x) >= n, "piste trop courte"
+    out = x[:n].copy(); fd = int(0.3 * SR)
+    out[-fd:] *= np.linspace(1, 0, fd)[:, None] ** 1.5
+    out[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
+    return out
 
 
 def fabriquer():
     m, f = minutage(), fiche()
     duree = m["duree"]
-    mus = VN.musique(duree)
+    mus = musique(duree)
     v, r, c, s, T, R, F = m["voisine"], m["retour"], m["comptoir"], m["sortie"], m["tel"], m["resultat"], m["fin"]
     # la musique s'efface sous la voix (-10 dB, rampes de 0,25 s)
     t = np.arange(len(mus)) / SR
-    d0, d1 = r["decroche"] - 0.1, r["decroche"] + f["voix_fin"] + 0.1
+    d0, d1 = r["decroche"] - 0.1, r["decroche"] + f["voix_duree"] + 0.1
     creux = 1 - (1 - 10 ** (-10 / 20)) * np.clip((t - d0) / 0.25, 0, 1) * np.clip((d1 - t) / 0.25, 0, 1)
     mus = mus * creux[:, None]
     mono = mus.mean(axis=1)
@@ -117,8 +134,11 @@ def fabriquer():
     poser(bip_messagerie(), v["bip"], "messagerie")
     poser(declic(), v["raccroche"], "declic", plus=-2)
     poser(VN.inter() * 0.4, v["vie"], "inter", pan=0.3, plus=-6)        # un tube du caisson du voisin clignote une fois
-    # P2 · chez nous : tonalité, le décroché, la voix
+    # P2 · chez nous : l'iPhone de l'appel monte, tonalité, le décroché, la voix ; il redescend
     poser(glisse, r["pan"] - 0.05, "souffle", pan=-0.25)
+    A = m["appel"]
+    poser(glisse, A["tel"] - 0.05, "tel", plus=-2)
+    poser(glisse, A["sortie"], "tel", plus=-4)
     poser(tonalite(0.85), r["tonalite"], "tonalite")
     poser(declic(), r["decroche"] - 0.06, "declic", plus=-2)
     vx = voix(f)

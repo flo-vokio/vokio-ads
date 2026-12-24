@@ -23,22 +23,22 @@ FPS = VN.FPS
 
 def mouvements(M):
     v, r, c, so, T, R, F = (M[k] for k in ("voisine", "retour", "comptoir", "sortie", "tel", "resultat", "fin"))
+    A = M["appel"]
     return [
-        ("accroche : lente poussée", 0.0, v["pan"]),
+        ("accroche : la caméra bouge dès l'image 0", 0.0, v["pan"]),
         ("panoramique vers le voisin", v["pan"], v["pan_fin"]),
         ("retour vers notre garage", r["pan"], r["pan_fin"]),
+        ("montée de l'iPhone (l'appel)", A["tel"], A["tel"] + A["monte"]),
+        ("descente de l'iPhone (l'appel)", A["sortie"], A["sortie"] + A["descend"]),
         ("poussée : porte puis comptoir (un seul travelling)", r["pousse"], c["entre"]),
         ("  dont le passage de la porte (± 0,4 s)", r["vitre"] - 0.4, r["vitre"] + 0.4),
-        ("entrée dans l'écran de la tablette", c["entre"], c["entre"] + c["monte"]),
-        ("pose du rendez-vous + lente approche", c["pose"], c["zoom"]),
-        ("recadrage sur le bloc", c["zoom"], c["zoom"] + c["zoom_d"]),
+        ("travelling dans l'écran de la tablette", c["entre"], c["entre"] + c["monte"]),
+        ("pose + lente approche", c["entre"] + c["monte"], c["sortie"]),
         ("SORTIE : de l'écran à la rue (un seul travelling)", so["recul"], so["recul_fin"]),
         ("  dont la traversée de la boutique (porte ± 0,5 s)", so["vitre"] - 0.5, so["recul_fin"]),
-        ("montée de l'iPhone (entrée de cadre)", T["tel"], T["tel"] + T["monte"]),
-        ("SMS : lente approche ×1,03", T["bulle"] + 0.4, T["recadre"]),
-        ("SMS : recadrage ×1,20", T["recadre"], T["recadre"] + T["recadre_d"]),
-        ("SMS : dérive ×1,23", T["recadre"] + T["recadre_d"], T["sortie"]),
-        ("descente de l'iPhone (sortie de cadre)", T["sortie"], T["sortie"] + T["descend"]),
+        ("montée de l'iPhone (le SMS)", T["tel"], T["tel"] + T["monte"]),
+        ("lecture du SMS (téléphone immobile)", T["bulle"] + 0.4, T["sortie"]),
+        ("descente de l'iPhone (le SMS)", T["sortie"], T["sortie"] + T["descend"]),
         ("le matin : rideau qui se lève", R["rideau"], R["rideau_fin"]),
         ("poussée finale dans l'ampoule", F["pousse"], min(F["pousse_fin"], F["eclat"] + 0.25)),
         ("carte de fin", F["mot"] + 0.5, M["duree"] - 0.05),

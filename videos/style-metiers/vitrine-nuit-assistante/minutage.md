@@ -1,4 +1,4 @@
-# Minutage · Garage du Rond-Point · assistante · 29.92 s
+# Minutage · Garage du Rond-Point · assistante · 30.97 s
 
 Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles sur le MP4 dans CONTROLE.md).
 
@@ -9,21 +9,21 @@ Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles 
 | 2.10 | « Le garage d’à côté : messagerie. » | 2.60 s (bloc) | 0,25 s/mot + 0,6 |
 | 2.60 | bip de la messagerie |  | le son dit la même chose que le texte |
 | 3.47 | « Le client raccroche. » (3e ligne) ; déclic du raccroché | 1.35 s | ≥ 1,2 s |
-| 5.12 | retour vers notre garage ; tonalité d'appel | 0,6 s | mouvement 0,4-0,8 s |
-| 6.12 | déclic : Vokio décroche, la VRAIE voix de la démo garage (« Bonjour, je suis Sarah, l'assistante vocale du Garage du Rond-Point ! », 3.55 s) |  |  |
-| 6.27 | poussée vers la porte vitrée de l'accueil, puis à travers, qui ralentit jusqu'au comptoir (plateau, distance géométrique) | 3.9 s | sans arrêt |
-| 8.07 | « Chez vous, Vokio décroche. » ; dedans, lente approche du comptoir et de l'écran de la tablette | 1.60 s | 0,25 s/mot + 0,6 |
-| 10.19 | travelling dans l'écran de la tablette posée sur le comptoir (le calque DOM = la tablette projetée) : l'agenda de app.vokio.fr, vendredi 18 décembre | 1.0 s | mouvement 0,6-1,0 s |
-| 11.19 | le rendez-vous se pose (« Karim · 08:00 · Diagnostic freinage »), avec « Le rendez-vous est dans l’agenda. » | 1.85 s | 0,25 s/mot + 0,6 ; après la voix |
-| 13.71 | travelling de recadrage sur le bloc (×1,6 en 0.9 s : texte de 19 à 32 px, « JOUR » et les heures dans x 150-930, l'en-tête sort par le haut), tenu | 1,25 s | ≥ 1,2 s, ≥ 32 px |
-| 15.81 | SORTIE : de l'écran à la rue par la porte, un seul travelling (plateau) | 1.7 s | sortie 0,9-1,2 s pour la boutique |
-| 17.46 | « Il raccroche, c’est confirmé. » (monde flou) | 1.60 s | 0,25 s/mot + 0,6 |
-| 19.28 | l'iPhone monte (sinus) pendant que la phrase sort | 0,7 s | mouvement 0,6-1,0 s |
-| 19.88 | le SMS arrive (notification) ; lente approche ×1,00 → ×1,03 | 1,5 s |  |
-| 21.38 | recadrage doux sur la bulle (×1,20 en 0,8 s), la date soulignée par iOS | 1.60 s | jamais figé |
-| 22.98 | l'iPhone redescend | 0,6 s |  |
-| 23.83 | « 8:00. Il est déjà là. » ; la voiture du client garée devant (l'iPhone est sorti) | 1.85 s | 0,25 s/mot + 0,6 |
-| 24.08 | ses feux s'éteignent ; puis le verrouillage (deux clignotements) |  | l'image change |
-| 24.73 | le rideau métallique se lève (0,9 s), les réglettes s'allument |  | aucune image figée > 1,5 s |
-| 26.35 | poussée dans l'ampoule de l'atelier, la lumière remplit le cadre | 1,0 s | mouvement 0,6-1,0 s |
-| 27.02 | wordmark, « décroche. », « 59 € par mois, sans engagement », « vokio.fr/garage » | 2.90 s | fin ≥ 2,5 s |
+| 5.12 | retour vers notre garage ; l'iPhone du client monte : écran d'appel d'iOS « Garage du Rond-Point », « appel… » | 0,6 s / 0,7 s | mouvement 0,4-0,8 s |
+| 5.42 | tonalité d'appel | 0,85 s |  |
+| 6.37 | déclic : la durée de l'appel tourne ; la VRAIE démo : accueil, demande du client, créneau proposé (6.62 s) |  | extraits réels uniquement |
+| 6.32 | « Chez vous, Vokio décroche. » | 1.60 s | 0,25 s/mot + 0,6 |
+| 8.44 | l'iPhone redescend (l'appel continue au son) | 0,8 s |  |
+| 8.74 | poussée vers la porte de l'accueil, puis à travers, qui freine jusqu'au comptoir (un seul travelling) | 3.2 s | sans arrêt |
+| 11.94 | travelling dans l'écran de la tablette, jusqu'au cadrage serré (texte du bloc 32 px, heures dans x 150-930) | 1.3 s | mouvement 0,6-1,3 s |
+| 13.44 | le rendez-vous se pose (« Karim · 08:00 · Diagnostic freinage »), avec « Le rendez-vous est dans l’agenda. » | 1.85 s | après la proposition du créneau |
+| 15.96 | SORTIE : de l'écran à la rue par la porte, un seul travelling (plateau) | 1.7 s |  |
+| 17.61 | « C’est confirmé. » (monde flou) | 1.30 s | 0,25 s/mot + 0,6 |
+| 19.13 | l'iPhone remonte, écran Messages | 0,7 s | mouvement 0,6-1,0 s |
+| 19.73 | le SMS arrive (notification) ; téléphone immobile pendant la lecture | 3.90 s | ≥ 3,5 s immobile |
+| 23.63 | l'iPhone redescend | 0,8 s |  |
+| 24.48 | « 08:00. Il est déjà là. » ; la voiture du client garée devant | 1.85 s | 0,25 s/mot + 0,6 |
+| 24.73 | ses feux s'éteignent ; puis le verrouillage (deux clignotements) |  | l'image change |
+| 25.38 | le rideau métallique se lève (0,9 s), les réglettes s'allument |  | aucune image figée > 1,5 s |
+| 27.00 | poussée dans l'ampoule de l'atelier, éclat de lumière opaque (aucun fondu enchaîné) | 1,0 s |  |
+| 27.67 | wordmark, « décroche. », « 59 € par mois, sans engagement », « vokio.fr/garage » | 3.30 s | fin ≥ 2,9 s lisibles |
