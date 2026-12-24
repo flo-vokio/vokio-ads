@@ -108,8 +108,9 @@ def main():
                 pg.wait_for_timeout(300)
                 # v10 : la page est défilée jusqu'à la grille (comme un agenda qu'on a fait glisser) : l'en-tête et le
                 # bouton « Revenir à aujourd'hui » sont hors de l'écran, jamais coupés au bord du cadre
-                pg.evaluate("""() => { const g = document.querySelector('.pt-6'); const r = g.getBoundingClientRect();
-                    window.scrollTo(0, window.scrollY + r.top + 2); }""")
+                # (v11 : décalage fixe de la page plutôt qu'un défilement : identique avant et après, au pixel)
+                pg.evaluate("""() => { window.scrollTo(0, 0); const g = document.querySelector('.pt-6');
+                    const top = g.getBoundingClientRect().top + 2; document.querySelector('main').style.marginTop = (-top) + 'px'; }""")
                 pg.wait_for_timeout(100)
                 pg.screenshot(path=str(SORTIE / f"agenda-{nom}.png"))
                 if avec:
@@ -119,6 +120,18 @@ def main():
                     print("bloc", {k: round(v * DPR, 1) for k, v in b.items()})
                 pg.close()
             nav.close()
+    # v11 : la position du bloc est relevée SUR LES IMAGES (différence avant / après), pas par le navigateur : la boîte
+    # renvoyée après le défilement était décalée de 23 px (la case de Karim tombait à 07:44 dans le film)
+    import numpy as np
+    from PIL import Image
+    av = np.asarray(Image.open(SORTIE / "agenda-avant.png").convert("RGB")).astype(int)
+    ap = Image.open(SORTIE / "agenda-apres.png").convert("RGB")
+    m = np.abs(av - np.asarray(ap).astype(int)).max(axis=2) > 6
+    ys, xs = np.where(m)
+    x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    ap.crop((x0, y0, x1, y1)).save(SORTIE / "agenda-bloc.png")
+    (SORTIE / "agenda-bloc.json").write_text(json.dumps({"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0}))
+    print("bloc relevé sur les images", {"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0})
     print("ok", SORTIE)
 
 

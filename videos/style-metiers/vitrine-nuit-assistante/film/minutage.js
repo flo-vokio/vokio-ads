@@ -17,11 +17,12 @@ window.MINUTAGE = /*JSON*/{
  "appel": {
   "tel": -1.0,
   "monte": 0.7,
-  "haut0": 1.6,
-  "haut1": 2.2,
+  "haut0": 999,
+  "haut1": 999.6,
   "decroche": 1.85,
   "sortie": 4.42,
   "descend": 0.8,
+  "decal": 280,
   "tonalite": 0.05
  },
  "retour": {
@@ -36,20 +37,20 @@ window.MINUTAGE = /*JSON*/{
   "vitre": 6.07,
   "descente_fin": 5.82,
   "evt": 1.85,
-  "voix_fin": 11.61
+  "voix_fin": 12.01
  },
  "dialogue": [
   {
-   "t": 5.12,
-   "sortie": 7.59
+   "t": 5.52,
+   "sortie": 7.99
   },
   {
-   "t": 7.94,
-   "sortie": 10.41
+   "t": 8.34,
+   "sortie": 10.81
   },
   {
-   "t": 10.76,
-   "sortie": 12.98
+   "t": 11.16,
+   "sortie": 13.38
   }
  ],
  "interieur": {
@@ -62,43 +63,43 @@ window.MINUTAGE = /*JSON*/{
   "descend": 0.9,
   "entre": 7.72,
   "legende": 999.0,
-  "pose": 11.66,
+  "pose": 12.06,
   "legende_sortie": 999.0,
-  "zoom": 13.28,
+  "zoom": 13.68,
   "zoom_d": 0.0,
-  "sortie": 13.28,
-  "note": 11.66,
+  "sortie": 13.68,
+  "note": 12.06,
   "bloc": {
-   "x": 127.8,
-   "y": 38.5,
-   "width": 670.2,
-   "height": 87.5
+   "x": 127,
+   "y": 38,
+   "width": 671,
+   "height": 88
   }
  },
  "sortie": {
-  "recul": 13.28,
-  "recul_fin": 14.98,
+  "recul": 13.68,
+  "recul_fin": 16.58,
   "legende": 999,
   "porte": 999,
   "clochette": 999,
   "loquet": 999,
-  "vitre": 14.51,
-  "plafonnier": 14.98,
+  "vitre": 15.78,
+  "plafonnier": 16.58,
   "enseigne": 999,
   "rideau": 999
  },
  "tel": {
   "monte": 0.7,
   "descend": 0.8,
-  "flou": 14.48,
-  "tel": 14.78,
-  "bulle": 14.78,
-  "approche": 15.48,
+  "flou": 16.38,
+  "tel": 16.88,
+  "bulle": 16.88,
+  "approche": 17.58,
   "recadre": 999,
   "recadre_d": 0.8,
-  "legende_sortie": 14.78,
-  "sortie": 19.98,
-  "net": 20.13,
+  "legende_sortie": 16.88,
+  "sortie": 22.08,
+  "net": 22.23,
   "toucher": 999,
   "page": 999,
   "etoile5": 999,
@@ -106,15 +107,15 @@ window.MINUTAGE = /*JSON*/{
   "cascade": 0.05
  },
  "resultat": {
-  "allume": 19.98,
-  "legende": 20.83,
-  "sortie": 23.05,
-  "phares": 21.08,
-  "verrou": 21.43,
-  "rideau": 21.73,
-  "rideau_fin": 22.63,
-  "reglettes": 22.58,
-  "lampe2": 22.78,
+  "allume": 22.08,
+  "legende": 22.93,
+  "sortie": 25.15,
+  "phares": 23.18,
+  "verrou": 23.53,
+  "rideau": 23.53,
+  "rideau_fin": 24.83,
+  "reglettes": 24.78,
+  "lampe2": 24.98,
   "de": 0,
   "a": 0,
   "compte": 999,
@@ -122,14 +123,14 @@ window.MINUTAGE = /*JSON*/{
   "mois": 999
  },
  "fin": {
-  "pousse": 23.35,
-  "pousse_fin": 24.35,
-  "eclat": 23.67,
-  "mot": 24.02,
-  "ivoire": 24.32,
-  "sous": 24.12,
-  "prix": 24.22,
-  "site": 24.32
+  "pousse": 25.45,
+  "pousse_fin": 26.45,
+  "eclat": 25.77,
+  "mot": 26.12,
+  "ivoire": 26.42,
+  "sous": 26.22,
+  "prix": 26.32,
+  "site": 26.42
  },
- "duree": 27.32
+ "duree": 29.42
 }/*FIN*/;

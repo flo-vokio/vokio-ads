@@ -160,18 +160,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="27.32" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.42" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="27.32" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="29.42" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="27.32" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="29.42" data-track-index="1">
     <p id="mention">Établissements fictifs</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="27.32" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="29.42" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -184,7 +184,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div id="ag"><img id="ag-avant" src="assets/captures/agenda-avant.png" alt=""><img id="ag-apres" src="assets/captures/agenda-apres.png" alt="" style="display:none"><img id="ag-bloc" src="assets/captures/agenda-bloc.png" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="27.32" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="29.42" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r" id="sous-t"></span></span></p>
@@ -194,7 +194,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone du client, une minute plus tard : le SMS de confirmation -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="27.32" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="29.42" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -271,6 +271,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (p < r) return F(p) / A; if (p > 1 - r) return 1 - F(1 - p) / A; return (r / 2 + (p - r)) / A; };     // 0 → 1 entre a et b
   const marche = (t, a, d) => lisse(a, a + d, t);                 // interrupteur adouci
   // v6 : travelling qui freine : départ doux (lissé sur 20 %), puis décélération exponentielle (outils/minutage.py : freine())
+  // v11 : départ et arrivée très doux (rien ne s'arrête sec)
+  const arrive = (q) => { q = cl(q); return q * q * q * (q * (6 * q - 15) + 10); };   // « smootherstep » : vitesse en q²(1-q)², pic 1,9× la moyenne
   const freine = (q) => { q = cl(q); const x = Math.min(1, q / 0.2); return (1 - Math.exp(-3 * q)) / (1 - Math.exp(-3)) * x * x * (3 - 2 * x); };   // k 3 : la porte est passée à mi-course, à 45 % de la vitesse de pointe
 
   // ---------- couleurs en lumière linéaire ----------
@@ -354,7 +356,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // v10 : plus de voisin : l'accroche avance dès l'image 0 (Z 0 → 60) jusqu'au départ de la poussée
     C.z = Z0 + 60 * seg(t, 0, r.pousse, outQ)
         + dolly(t, r.pousse, E, 1600, Z0 + 60, 1130, freine)                    // la porte, puis le comptoir : un seul travelling qui freine
-        + dolly(t, E, M_, 1545, 1130, 1479.3)                                   // v9 : dans l'écran, jusqu'au cadrage serré (×1,7)
+        + dolly(t, E, M_, 1545, 1130, 1479.3, arrive)                           // dans l'écran, jusqu'au cadrage serré ; v11 : arrivée très douce
         + dolly(t, M_, S0, 1545, 1479.3, 1482.5)                                // lente approche (×1,05) pendant la pose et la phrase
         + dolly(t, S0, S1, 1545, 1482.5, ZSORTIE, (q) => plat(q, 0.3))          // SORTIE : de l'écran à la rue, d'un trait
         + (Z0 - 20 - ZSORTIE) * cache(t)                                        // le reste du recul, caché par l'iPhone
@@ -1463,7 +1465,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.35)"); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
 
     // la fin : la lumière de l'ampoule remplit le cadre, le fond devient ivoire, l'ampoule devient le point solaire
-    const e1 = lisse(m.fin.eclat, m.fin.eclat + 0.25, t), e2 = t >= m.fin.eclat + 0.25 ? 1 : 0;   // v9 : l'ivoire couvre d'un coup, au sommet de l'éclat (aucune image mélangée)
+    const e1 = lisse(m.fin.eclat, m.fin.eclat + 0.25, t), e2 = lisse(m.fin.eclat + 0.03, m.fin.eclat + 0.30, t);   // v11 : montée au blanc sur 8 images, comme la référence (rien d'autre n'apparaît avant l'ivoire plein)
     if (e1 > 0) {
       ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = css(CHAUD, 0.55 * e1); ctx.fillRect(0, 0, W, H); ctx.restore();
       ctx.save(); ctx.globalAlpha = e2; ctx.fillStyle = css(IVOIRE); ctx.fillRect(0, 0, W, H);
@@ -1557,9 +1559,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // le SMS ensuite (MZ.tel)
     const A = MZ.appel, m = MZ.tel;
     if (t < (A.sortie + A.descend + m.tel) / 2) {
-      if (t < A.haut1) return 400 * (1 - sine(inv(A.haut0, A.haut1, t)));
-      if (t < A.sortie) return 0;
-      return 1450 * sine(inv(A.sortie, A.sortie + A.descend, t));
+      // v11 : l'iPhone de l'appel reste 280 px plus bas pendant tout l'appel (nom et durée dans la zone sûre, la phrase
+      // et la mention au-dessus), puis sort
+      if (t < A.sortie) return A.decal;
+      return A.decal + (1450 - A.decal) * sine(inv(A.sortie, A.sortie + A.descend, t));
     }
     if (t < m.tel) return 1450;
     if (t < m.tel + m.monte) return 1450 * (1 - sine(inv(m.tel, m.tel + m.monte, t)));
@@ -1586,7 +1589,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   legende("ravies", FI.decroche[0], FI.decroche[1]);
   legende("encaisse", FI.agenda[0], FI.agenda[1]);
   legende("deuxh", "", "");
-  FI.dialogue.forEach((l, k) => legende(`dlg${k}`, l[0], l[1]));
+  FI.dialogue.forEach((l, k) => {
+    legende(`dlg${k}`, l[0], l[1]);
+    // v11 : qui parle se voit sans le son : le client en romain, l'assistante en italique (la 2e ligne de la série)
+    const el = document.getElementById(`dlg${k}`), vk = (FI.dialogue_qui || [])[k] === "vokio";
+    el.querySelectorAll(".l").forEach(x => x.classList.toggle("it", vk));
+  });
   const resEl = document.getElementById("res");
   resEl.style.fontSize = "100px";   // v9 : la scène du matin remontée de 200 px, la phrase reste au-dessus des appliques
   resEl.innerHTML = `<span class="l">${mots_(FI.matin[0])}</span><span class="l it2">${mots_(FI.matin[1])}</span>`;
@@ -1612,7 +1620,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const tl = gsap.timeline({ paused: true, onUpdate: () => rendu(tl.time()) });
     const m = MZ, P3o = "power3.out", P3i = "power3.in";
     const entre = (sel, t, stag = 0.04) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: stag, immediateRender: false }, t);
-    const entreL = (id, t) => { entre(`#${id} .l:first-child`, t); const l2 = document.querySelector(`#${id} .l.it, #${id} .l.it2`); if (l2) entre(`#${id} .l:nth-child(2)`, t + 0.12); };
+    const entreL = (id, t) => { entre(`#${id} .l:first-child`, t); if (document.querySelector(`#${id} .l:nth-child(2)`)) entre(`#${id} .l:nth-child(2)`, t + 0.12); };   // v11 : 2e ligne, qu'elle soit en italique ou non
     const sort = (sel, t, d = 0.35) => tl.to(sel, { y: -50, opacity: 0, duration: d, ease: P3i }, t);
     ["voisine", "ravies", "encaisse", "deuxh", "res", "dlg0", "dlg1", "dlg2"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
     // v10 : le dialogue réel sous-titré (une réplique à la fois)
@@ -1633,15 +1641,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     entreL("deuxh", m.sortie.legende); sort("#deuxh", m.tel.legende_sortie);
     // P2 · l'appel : l'iPhone du client monte, écran d'appel d'iOS ; « appel… » puis la durée qui tourne (rendu())
     const A = m.appel, T = m.tel;
-    tl.set("#tel", { y: 400, scale: 1 }, 0);
-    tl.fromTo("#tel", { y: 400 }, { y: 0, duration: A.haut1 - A.haut0, ease: "sine.inOut", immediateRender: false }, A.haut0);
+    tl.set("#tel", { y: A.decal, scale: 1 }, 0);
     tl.set("#tel", { transformOrigin: "300px 700px" }, 0);
-    tl.to("#tel", { scale: 1.035, duration: A.sortie - A.haut1, ease: "sine.inOut" }, A.haut1);   // lente approche pendant l'appel (rien de figé)
+    tl.to("#tel", { scale: 1.035, duration: A.sortie, ease: "sine.inOut" }, 0);   // lente approche pendant l'appel (rien de figé)
     tl.to("#tel", { y: 1450, duration: A.descend, ease: "sine.inOut" }, A.sortie);
     tl.set("#tel", { scale: 1 }, A.sortie + A.descend + 0.05);                 // le SMS : téléphone à l'échelle 1, immobile
     tl.set("#appel", { opacity: 1 }, 0); tl.set("#msg", { opacity: 0 }, 0);
     tl.set("#appel", { opacity: 0 }, A.sortie + A.descend + 0.05); tl.set("#msg", { opacity: 1 }, A.sortie + A.descend + 0.05);
-    tl.set("#mention", { opacity: 0 }, 0);                                    // v10 : l'iPhone est là dès l'image 0 (jamais de position négative dans la timeline : elle se décalerait)
+    // v11 : la mention est visible dès l'image 0 : au-dessus de l'iPhone (y 596, entre la phrase et les appliques de l'enseigne) pendant
+    // l'appel, puis à sa place habituelle quand l'iPhone est sorti
+    tl.set("#mention", { opacity: 1, top: 596 }, 0);
+    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, A.sortie - 0.1);
+    tl.set("#mention", { top: 1840 }, A.sortie + 0.2);
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, A.sortie + A.descend);
     // P5 · le SMS : le téléphone reste IMMOBILE pendant la lecture (consigne du 24/12 : ≥ 3,5 s, aucun recadrage)
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: T.monte, ease: "sine.inOut", immediateRender: false }, T.tel);

@@ -25,8 +25,7 @@ def mouvements(M):
     v, r, c, so, T, R, F = (M[k] for k in ("voisine", "retour", "comptoir", "sortie", "tel", "resultat", "fin"))
     A = M["appel"]
     return [
-        ("accroche : la caméra bouge dès l'image 0", 0.0, A["haut0"]),
-        ("l'iPhone remonte au décroché", A["haut0"], A["haut1"]),
+        ("accroche et appel : la caméra bouge dès l'image 0", 0.0, A["sortie"]),
         ("descente de l'iPhone (l'appel)", A["sortie"], A["sortie"] + A["descend"]),
         ("poussée : porte puis comptoir (un seul travelling)", r["pousse"], c["entre"]),
         ("  dont le passage de la porte (± 0,4 s)", r["vitre"] - 0.4, r["vitre"] + 0.4),

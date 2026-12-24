@@ -77,8 +77,13 @@ window.FICHE = {
  ],
  "voix_departs": [
   1.85,
-  5.17,
-  7.99,
-  10.81
+  5.57,
+  8.39,
+  11.21
+ ],
+ "dialogue_qui": [
+  "client",
+  "vokio",
+  "vokio"
  ]
 };

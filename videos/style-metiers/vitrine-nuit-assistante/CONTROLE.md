@@ -1,11 +1,27 @@
 # Contrôles · Vitrine de nuit · assistante · garage
 
-Fichier contrôlé : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/garage.mp4`, **v10 (24/12/2026)**,
-md5 `d8d6f6ee4115b0d1215e285f98c2f7fb` (`images/md5.txt`, calculé après la livraison). H.264 1080 × 1920, 30 i/s,
-**819 images = 27,30 s**, AAC 192 k. Archives : `archives/garage-v8.mp4`, `archives/garage-v9.mp4`.
+Fichier contrôlé : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/garage.mp4`, **v11 (24/12/2026)**,
+md5 `8efc760cdba1475f2d346f7a530f9263` (`images/md5.txt`). H.264 1080 × 1920, 30 i/s, **882 images = 29,40 s**.
+Archives : `archives/garage-v8.mp4`, `garage-v9.mp4`, `garage-v10.mp4`.
 
-Mesures sur le MP4, relancées par `bash outils/produire.sh` (`outils/mesure.py`, `outils/vitesse_mp4.py`,
-`outils/planches.py`, `reputation/outils/flashs.py`, ebur128).
+## 0. v11 : audit de la v10 (7/10, « publiable avec trois corrections »), récit inchangé
+
+| Point | Correction | Mesure sur le MP4 v11 |
+|---|---|---|
+| Bloquant 1 : sous-titre sur les horaires du vitrage (5,27-5,43 s) | Le 1er sous-titre attend que le vitrage ait quitté le cadre (départ = passage de la porte − 0,55 s) | dernière image avec les horaires : 163 (5,43 s) ; le sous-titre commence à s'écrire à l'image 166 (5,53 s) ; lisible 6,00 → 8,13 s (2,13 s) |
+| Bloquant 2 : saut sec vers la carte ivoire | Montée au blanc progressive pendant la poussée dans l'ampoule (point solaire du wordmark) : l'ivoire monte sur 8 images, le wordmark n'apparaît qu'ensuite | images 774 → 782 : luminance 44 → 64 → 101 → 144 → 181 → 208 → 226 → 237 → 241, contraste (écart-type) 31 → 6 sans palier |
+| Bloquant 3 : accroche hors zone sûre, mention absente | L'iPhone de l'appel reste 280 px plus bas que l'iPhone du SMS (120 px plus haut que la v10) et ne remonte plus ; la mention est visible dès l'image 0, au-dessus de l'iPhone (y 596, entre la phrase et les appliques), puis reprend sa place quand il sort | texte blanc de l'écran d'appel : y 900 → 1156 (nom), « appel… » / durée ≈ 1175-1205 : dans y 270-1248 ; mention présente à l'image 0 (écart-type de sa zone 17,6 contre ≈ 3 pour le fond) |
+| Approche de la tablette qui s'arrête sec (9,3 s) | Courbe « smootherstep » (vitesse en q²(1−q)²) | décélération de 5,3 %/i à 0,01 %/i sur 14 images (265-279) ; pic 7,3 %/i |
+| Recul depuis la tablette trop vif, iPhone collé | Recul allongé à 2,9 s ; 0,3 s de calme avant la montée de l'iPhone | recul 4,44 %/i au plus (v10 : 7,5) ; fin du recul 16,58 s, iPhone 16,88 s |
+| Rideau en 0,5 s | Rideau en 1,3 s, courbe en plateau | 23,53 → 24,83 s |
+| Case de Karim à ≈ 07:44 | La position du bloc est relevée sur les images du banc (différence avant / après), et l'agenda est décalé de façon fixe (identique au pixel avant et après) | haut de la case sur la ligne 08:00, bas sur 09:00 (`images/vue-iphone.png`, gros plan) |
+| Qui parle, sans le son | Le client en romain, l'assistante en italique (la 2e ligne de la série) | « J’ai un bruit bizarre au freinage. » en romain ; « Je peux vous proposer huit heures. » et « Parfait, je vous note ça. » en italique |
+
+Contrôles généraux v11 : aucun flash ; −13,8 LUFS, crête −1,5 dBTP ; image figée la plus longue 0,33 s ; passage de la
+porte 1,19 %/i ; textes : accroche 1,87 s, appel 3,07 s, « À sa place, Vokio décroche. » 1,90 s, sous-titres 2,13 /
+2,17 / 1,87 s, bloc 1,87 s, SMS 4,63 s, « 08:00. Il est déjà là. » 1,87 s, carte de fin 2,93 s.
+
+Les sections suivantes décrivent la v10 (corrections de l'audit de la v9), toujours valables.
 
 ## 1. v10 : audit de la v9 (6/10), consigne « si ça fait trop IA, simplifier » : on retire
 

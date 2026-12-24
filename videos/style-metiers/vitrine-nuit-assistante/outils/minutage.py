@@ -76,7 +76,7 @@ def main():
     note(0, "l'iPhone du client appelle (« Garage du Rond-Point », « appel… ») devant le rideau baissé ; « %s %s » ; tonalité" % tuple(f["accroche"]), f"{acc:.2f} s", "lisible image 0")
     c2 = acc + SORT; pc2 = plein(c2); c2s = pc2 + T(mots(*f["decroche"]))     # la phrase d'ouverture est sortie
     a_sortie = c2s + 0.15
-    M["appel"] = {"tel": -1.0, "monte": 0.7, "haut0": r(dec - 0.25), "haut1": r(dec + 0.35), "decroche": dec, "sortie": r(a_sortie), "descend": 0.8,
+    M["appel"] = {"tel": -1.0, "monte": 0.7, "haut0": 999, "haut1": 999.6, "decroche": dec, "sortie": r(a_sortie), "descend": 0.8, "decal": 280,
                   "tonalite": 0.05}
     note(dec, "déclic : la durée tourne ; l'iPhone remonte de 400 px (0,6 s) ; « %s %s »" % tuple(f["decroche"]), f"{c2s - pc2 + 0.25:.2f} s", "0,25 s/mot + 0,6")
     note(a_sortie, "l'iPhone redescend (l'appel continue au son, sous-titré)", "0,8 s", "")
@@ -92,7 +92,7 @@ def main():
     # le dialogue réel, sous-titré : chaque réplique part 0,05 s après son sous-titre
     voix = [0.70 + 0.02 + 1.93, 0.70 + 0.02 + 1.12, 1.78, 0.80]           # accueil, client, assistante, assistante
     st, t0, dl = [], c2s + SORT + 0.5, []
-    t0 = max(t0, dec + voix[0] + 0.1)
+    t0 = max(t0, dec + voix[0] + 0.1, vitre - 0.55)      # v11 : le 1er sous-titre attend que le vitrage (horaires) ait quitté le cadre
     for k, lignes in enumerate(f["dialogue"]):
         p = plein(t0); fin_s = p + T(mots(*lignes)); st.append({"t": r(t0), "sortie": r(fin_s)})
         dl.append(r(t0 + 0.05))
@@ -114,12 +114,12 @@ def main():
                      "bloc": json.loads((ICI / "film" / "assets" / "captures" / "agenda-bloc.json").read_text())}
     note(pose, "le bloc « Karim · 08:00 · Diagnostic freinage » monte et se pose (0,3 s)", "", "")
     # sortie : de l'écran à la rue d'un seul travelling ; l'iPhone remonte, la bulle déjà là
-    DS = 1.7
+    DS = 2.9                                            # v11 : recul plus lent (≈ 4,5 %/image au plus, référence 3,3)
     recul = sortie_c; recul_fin = recul + DS
     M["sortie"] = {"recul": r(recul), "recul_fin": r(recul_fin), "legende": 999, "porte": 999, "clochette": 999, "loquet": 999,
                    "vitre": r(recul + DS * dolly_u(1545, 1482.5, 650, 990, 0.3)), "plafonnier": r(recul_fin), "enseigne": 999, "rideau": 999}
     note(recul, "SORTIE : de l'écran à la rue par la porte (plateau)", f"{DS:.1f} s", "")
-    flou = recul_fin - 0.5; tel = recul_fin - 0.2; bulle = tel
+    flou = recul_fin - 0.2; tel = recul_fin + 0.3; bulle = tel     # v11 : 0,3 s de calme avant la montée de l'iPhone
     tsortie = tel + 0.7 + f["sms_tenue"]
     M["tel"] = {"monte": 0.7, "descend": 0.8, "flou": r(flou), "tel": r(tel), "bulle": r(bulle), "approche": r(tel + 0.7),
                 "recadre": 999, "recadre_d": 0.8, "legende_sortie": r(tel), "sortie": r(tsortie), "net": r(tsortie + 0.15),
@@ -128,7 +128,7 @@ def main():
     note(tel + 0.7, "lecture : très lente poussée continue vers « Diagnostic freinage, le vendredi 18 décembre à 08:00 »", f"{f['sms_tenue']:.1f} s", "4,5 à 5 s")
     legr = tsortie + 0.8 + 0.05; plegr = plein(legr); res_s = plegr + T(mots(*f["matin"]))
     M["resultat"] = {"allume": r(tsortie), "legende": r(legr), "sortie": r(res_s), "phares": r(legr + 0.25), "verrou": r(legr + 0.6),
-                     "rideau": r(legr + 0.9), "rideau_fin": r(legr + 1.8), "reglettes": r(legr + 1.75), "lampe2": r(legr + 1.95),
+                     "rideau": r(legr + 0.6), "rideau_fin": r(legr + 1.9), "reglettes": r(legr + 1.85), "lampe2": r(legr + 2.05),   # v11 : rideau 1,3 s
                      "de": 0, "a": 0, "compte": 999, "compte_fin": 999, "mois": 999}
     note(legr, "« %s %s » ; la voiture du client devant le rideau qui se lève" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "")
     fp = res_s + 0.3; mot = fp + 0.67
