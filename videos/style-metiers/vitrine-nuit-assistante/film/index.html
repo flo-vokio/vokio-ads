@@ -825,12 +825,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   }
   // garage : réglettes fluorescentes au plafond de l'atelier (vraies sources, froides)
   function reglettes(on) {
-    [1220, 1440, 1660].forEach(Z => plan(Z, () => {
+    // garage v15 (contrôle du coordinateur) : rangées un peu plus près de la vitrine (1200 / 1330 / 1440 au lieu de
+    // 1220 / 1440 / 1660) et 14 unités plus haut : pendant le 1er sous-titre, aucune barre ne traverse la bande de
+    // texte (y 280-520) ; même échelle, même nombre de réglettes
+    [1200, 1330, 1440].forEach(Z => plan(Z, () => {
       [260, 540, 820].forEach(x => {
-        ctx.fillStyle = "#0C0C0E"; ctx.fillRect(x - 70, PLAF, 2, 156); ctx.fillRect(x + 68, PLAF, 2, 156);   // chaînes
-        ctx.fillStyle = css(eclaire("#2A2C30", 0.5)); ctx.fillRect(x - 90, 854, 180, 10);
-        ctx.fillStyle = css(eclaire("#F2F6FF", 0.15 + 0.85 * on)); ctx.fillRect(x - 84, 862, 168, 6);
-        halo(x, 868, 170, NEON, 0.4 * on, 0.6, 0.5);
+        ctx.fillStyle = "#0C0C0E"; ctx.fillRect(x - 70, PLAF, 2, 142); ctx.fillRect(x + 68, PLAF, 2, 142);   // chaînes
+        ctx.fillStyle = css(eclaire("#2A2C30", 0.5)); ctx.fillRect(x - 90, 840, 180, 10);
+        ctx.fillStyle = css(eclaire("#F2F6FF", 0.15 + 0.85 * on)); ctx.fillRect(x - 84, 848, 168, 6);
+        halo(x, 854, 170, NEON, 0.4 * on, 0.6, 0.5);
       });
     }));
   }
@@ -1777,7 +1780,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.seek(0.001); tl.seek(0); rendu(0);   // v10 : force le rendu de l'état initial (un seek(0) depuis 0 ne rend rien)
     window.__timelines["main"] = tl;
     // instrument de vitesse (outils/vitesse.py) : caméra du monde et positions des calques DOM, à un instant donné
-    window.__VN = { cam: (t) => { camera(t); return { x: C.x, y: C.y, z: C.z }; }, comptoir: (t) => comptoirPos(t), tel: (t) => telDecalage(t) };
+    window.__VN = { cam: (t) => { camera(t); return { x: C.x, y: C.y, z: C.z, k: Z2.k, ox: Z2.ox, oy: Z2.oy }; }, comptoir: (t) => comptoirPos(t), tel: (t) => telDecalage(t) };
   }
 
   // audit série : les captures de l'agenda en data URI (captures.js, écrit par outils/minutage.py) : le canvas, qui les

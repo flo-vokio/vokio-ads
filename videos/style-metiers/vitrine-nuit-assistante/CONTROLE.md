@@ -101,6 +101,24 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Garage v15 (26/12/2026) : les néons ne traversent plus le 1er sous-titre
+
+Contrôle du coordinateur sur la v14 : pendant la poussée (≈ 5,7-6,5 s), les réglettes du plafond passaient sur
+« J'ai un bruit bizarre au freinage. » (image 186 : une barre sur la ligne de base). v14 archivée :
+`archives/garage-v14.mp4`.
+
+- Réglettes : rangées à Z 1200 / 1330 / 1440 (au lieu de 1220 / 1440 / 1660), suspendues 14 unités plus haut (monture
+  Y 840-850, tube 848-854) ; même échelle, même nombre ; minutage inchangé ; piste son de la v14 recollée telle quelle
+  (MD5 audio identique c8ecbc8b…), 882 images.
+- Distance minimale néon / bande de texte (y 280-520), calculée à chaque image sur la caméra de la composition (x 150-930) :
+  « À sa place, Vokio décroche. » 335 px ; sous-titre 1 **50 px** (v14 : 0, chevauchement de 5,62 à 6,25 s) ;
+  sous-titre 2 1 531 px ; sous-titre 3 6 311 px (néons hors cadre). Planches image par image : sous-titre 1 (5,6-6,6 s à
+  30 i/s, v14 contre v15), puis à 10 i/s la phrase « décroche » (2,0-4,7 s), la fin du sous-titre 1, les sous-titres 2 et 3
+  avec le gros plan (8,3-13,8 s) et le recul (13,7-16,6 s).
+- Écart avec la v14 : images identiques sauf 5,23-5,97 s (poussée), 15,80-16,67 s (recul dans la boutique) et
+  24,6-26,0 s (réglettes allumées vues par la porte au matin, toujours visibles) ; ailleurs ≤ 0,47 niveau.
+- Contrôles : aucun flash ; −13,8 LUFS, crête −1,4 dB ; durées lisibles toutes OK ; md5 7b9565f742e61c6298a53859afcdb9bd.
+
 # Série (26/12/2026) : garage v14, institut v4, coiffure v4 après l'audit de la série (6 / 7 / 7,5)
 
 Audit : `AUDIT-serie-v1.md`. Archivées : `archives/garage-v13.mp4`, `archives/institut-v3.mp4`, `archives/coiffure-v3.mp4`.
