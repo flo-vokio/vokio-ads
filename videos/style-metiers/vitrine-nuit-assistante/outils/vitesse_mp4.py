@@ -17,6 +17,8 @@ import numpy as np
 ICI = Path(__file__).resolve().parent.parent
 sys.path.insert(0, "/opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils")
 import vitesse_mp4 as VN  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chemins as C  # noqa: E402  (métier : VNA_METIER)
 
 FPS = VN.FPS
 
@@ -36,14 +38,14 @@ def mouvements(M):
         ("montée de l'iPhone (le SMS)", T["tel"], T["tel"] + T["monte"]),
         ("lecture du SMS (poussée très douce)", T["tel"] + T["monte"], T["sortie"]),
         ("descente de l'iPhone (le SMS)", T["sortie"], T["sortie"] + T["descend"]),
-        ("le matin : rideau qui se lève", R["rideau"], R["rideau_fin"]),
+        ("le lendemain : rideau qui se lève", R["rideau"], R["rideau_fin"]) if C.G else ("le lendemain : la porte bat", so["porte"], so["loquet"] + 0.3),
         ("poussée finale dans l'ampoule", F["pousse"], min(F["pousse_fin"], F["eclat"] + 0.25)),
         ("carte de fin", F["mot"] + 0.5, M["duree"] - 0.05),
     ]
 
 
 def main(film, sortie=None):
-    s = (ICI / "film" / "minutage.js").read_text()
+    s = (C.FILM / "minutage.js").read_text()
     M = json.loads(s[s.index("/*JSON*/") + 8:s.index("/*FIN*/")])
     mv = mouvements(M)
     besoin = set()

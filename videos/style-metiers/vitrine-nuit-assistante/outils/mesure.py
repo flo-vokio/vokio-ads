@@ -22,6 +22,8 @@ import numpy as np
 ICI = Path(__file__).resolve().parent.parent
 sys.path.insert(0, "/opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils")
 import mesure as VN  # noqa: E402  (image, masque, present : lecture seule)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chemins as C  # noqa: E402  (métier : VNA_METIER)
 
 W, H, FPS = 540, 960, 30
 
@@ -63,21 +65,21 @@ def present(img, zm, genre):
 
 
 def main(film):
-    s = (ICI / "film" / "minutage.js").read_text()
+    s = (C.FILM / "minutage.js").read_text()
     M = json.loads(s[s.index("/*JSON*/") + 8:s.index("/*FIN*/")])
-    f = json.loads((ICI / "fiche.json").read_text())
+    f = json.loads(C.FICHE.read_text())
     v, r, c, so, T, R, F = (M[k] for k in ("voisine", "retour", "comptoir", "sortie", "tel", "resultat", "fin"))
     # (nom, zone x0 y0 x1 y1 en px 1080 × 1920, genre, instant de référence, règle (s) ou None)
     A = M["appel"]; DL = M["dialogue"]
-    E = [("accroche « 19:40. Le garage est fermé. »", (100, 270, 940, 640), "clair", 0.4, 1.6),
-         ("écran d'appel : « Garage du Rond-Point »", (200, 790, 880, 880), "clair_mobile", A["decroche"] + 1.0, 1.2),
+    E = [("accroche « %s %s »" % tuple(f["accroche"]), (100, 270, 940, 640), "clair", 0.4, 1.6),
+         ("écran d'appel : « %s »" % f["nom"], (200, 790, 880, 880), "clair_mobile", A["decroche"] + 1.0, 1.2),
          ("« À sa place, Vokio décroche. »", (100, 270, 940, 480), "clair", r["legende"] + 1.0, tenue(mots(*f["decroche"]))),
-         ("sous-titre « J’ai un bruit bizarre au freinage. »", (100, 270, 940, 440), "clair", DL[0]["t"] + 1.0, tenue(mots(*f["dialogue"][0]))),
-         ("sous-titre « Je peux vous proposer huit heures. »", (100, 270, 940, 440), "clair", DL[1]["t"] + 1.0, tenue(mots(*f["dialogue"][1]))),
-         ("sous-titre « Parfait, je vous note ça. »", (100, 270, 940, 440), "clair", DL[2]["t"] + 1.0, tenue(mots(*f["dialogue"][2]))),
-         ("bloc de l'agenda en gros plan (Karim · 08:00 · Diagnostic freinage)", (290, 560, 760, 700), "sombre", c["pose"] + 0.8, 1.2),
+         ("sous-titre 1 « %s »" % " ".join(f["dialogue"][0]), (100, 270, 940, 520), "clair", DL[0]["t"] + 1.0, tenue(mots(*f["dialogue"][0]))),
+         ("sous-titre 2 « %s »" % " ".join(f["dialogue"][1]), (100, 270, 940, 520), "clair", DL[1]["t"] + 1.0, tenue(mots(*f["dialogue"][1]))),
+         ("sous-titre 3 « %s »" % " ".join(f["dialogue"][2]), (100, 270, 940, 520), "clair", DL[2]["t"] + 1.0, tenue(mots(*f["dialogue"][2]))),
+         ("bloc de l'agenda en gros plan (%s)" % f["client"], (290, int(547 + 1.7 * c["bloc"]["y"]), 760, int(547 + 1.7 * c["bloc"]["y"] + min(140, 1.7 * c["bloc"]["height"] - 20))), "sombre", c["pose"] + 0.8, 1.2),
          ("SMS (texte de la bulle)", (190, 860, 800, 1300), "bulle", T["tel"] + 2.5, 4.5),
-         ("« 08:00. Il est déjà là. »", (100, 270, 940, 520), "clair", R["legende"] + 1.2, tenue(mots(*f["matin"]))),
+         ("« %s %s »" % tuple(f["matin"]), (100, 270, 940, 520), "clair", R["legende"] + 1.2, tenue(mots(*f["matin"]))),
          ("fin : wordmark, décroche., prix, adresse", (100, 280, 980, 1060), "sombre", M["duree"] - 0.3, 2.9)]
     refs = {}
     for nom, zone, genre, tr, _ in E:
@@ -124,7 +126,7 @@ def main(film):
     fige_fin, _ = plus_long(diffs, int(F["mot"] * FPS), n)
     res = {"film": film, "images": n, "duree_s": round(n / FPS, 2), "textes": out,
            "plus_long_fige_s": round(fige, 2), "plus_long_fige_a_s": round(fige_t, 2), "plus_long_fige_fin_s": round(fige_fin, 2)}
-    (ICI / "images" / "mesures.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    (C.IMAGES / "mesures.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     print(f"{n} images · {n / FPS:.2f} s")
     for o in out:
         print(f"  {o['texte']:<64} {o['de']:>6.2f} → {o['a']:>6.2f}  lisible {o['lisible_s']:.2f} s"

@@ -116,3 +116,9 @@ Le film passe à 27,3 s et à quatre temps :
 Retirés : le voisin et sa messagerie, la phrase « Le rendez-vous est dans l’agenda », la phrase « C’est confirmé. »,
 les deux piles de pneus. Les sections 1 à 6 ci-dessus décrivent les versions précédentes ; les instants à jour sont
 dans `film/minutage.js` et `minutage.md`, les mesures dans CONTROLE.md.
+
+## 8. Déclinaisons institut et coiffure (26/12)
+
+Même structure que la v11. `VNA_METIER=institut|coiffure` (outils/chemins.py) ; `bash outils/produire.sh <métier>`.
+Fiches `fiche-<métier>.json` (textes, répliques réelles groupées `voix_groupes`, agenda du banc `agenda_banc`, SMS,
+`jour_lendemain`) ; films `film-<métier>/` ; contrôles `images-<métier>/`. Détails et mesures : CONTROLE.md, fin.

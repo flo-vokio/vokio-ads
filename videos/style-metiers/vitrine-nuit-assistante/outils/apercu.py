@@ -24,7 +24,8 @@ with sync_playwright() as p:
     pg.add_init_script("window.__timelines = {}; window.addEventListener(\"unhandledrejection\", e => console.error(\"rejet : \" + (e.reason && e.reason.stack || e.reason)));")
     erreurs = []
     pg.on("pageerror", lambda e: erreurs.append(str(e)))
-    pg.goto((ICI / "film" / "index.html").as_uri())
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import chemins as C
+    pg.goto((C.FILM / "index.html").as_uri())
     pg.on("console", lambda m: m.type == "error" and erreurs.append(m.text))
     try:
         pg.wait_for_function("!!(window.__timelines && window.__timelines.main)", polling=250, timeout=60000)

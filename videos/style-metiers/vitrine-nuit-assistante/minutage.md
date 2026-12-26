@@ -15,6 +15,6 @@ Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles 
 | 12.06 | le bloc « Karim · 08:00 · Diagnostic freinage » monte et se pose (0,3 s) |  |  |
 | 13.68 | SORTIE : de l'écran à la rue par la porte (plateau) | 2.9 s |  |
 | 16.88 | l'iPhone remonte, le SMS déjà affiché (jamais d'écran vide) | 0,7 s |  |
-| 17.58 | lecture : très lente poussée continue vers « Diagnostic freinage, le vendredi 18 décembre à 08:00 » | 4.5 s | 4,5 à 5 s |
+| 17.58 | lecture : très lente poussée continue vers « vendredi 18 décembre à 08:00 » | 4.5 s | 4,5 à 5 s |
 | 22.93 | « 08:00. Il est déjà là. » ; la voiture du client devant le rideau qui se lève | 1.85 s |  |
 | 26.12 | wordmark, « décroche. », « Dès 59 € par mois, sans engagement », « vokio.fr/garage » | 3.30 s | ≥ 2,9 s lisibles |

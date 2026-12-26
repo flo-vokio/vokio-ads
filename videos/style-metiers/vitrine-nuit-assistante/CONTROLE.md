@@ -97,3 +97,65 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 - `images/contact.png` (copie : `…/vitrine-nuit-assistante/garage-planche.png`), `images/vue-iphone.png`, `images/zones.png`
 - `images/mesures.json`, `images/vitesses-mp4.json`, `images/flashs.txt`, `images/sonie.txt`, `images/md5.txt`
+
+
+---
+
+# Déclinaisons (26/12/2026) : institut et coiffure, même structure que la v11 du garage
+
+Même composition (`film/index.html`, recopiée dans `film-<métier>/`), mêmes outils lancés avec `VNA_METIER=<métier>`
+(`bash outils/produire.sh institut|coiffure`). Fiches : `fiche-institut.json`, `fiche-coiffure.json`. Boutiques de la
+série Réputation (même dessin, même échelle) renommées d'après l'enregistrement réel ; rien n'est modifié dans
+`../vitrine-nuit/`. Sans voisin, sans objet ajouté ; le lendemain se passe de jour (10:00 et 16:00 en décembre : la
+façade de jour de la série, déjà utilisée par le film restaurant) ; à la place de la voiture du garage, la cliente
+entre sans être montrée : la porte s'ouvre et se referme, la clochette sonne.
+
+## Institut · `institut.mp4` (md5 `f3e075c9e156d68f58104fe70db56a60`, 852 images = 28,40 s)
+
+- Établissement : **Institut Camélia** (enregistrement `appel-institut-beaute.mp3`) : enseigne, écran d'appel, agenda, SMS.
+- Répliques réelles (dans l'enregistrement → dans le film) : accueil « Bonjour, … l’assistante vocale de l’Institut
+  Camélia ! » (0,00-0,74 + 1,52-3,70 s → 1,85 s) ; la cliente « J’aimerais… réserver pour une prestation… d’épilation »
+  (6,31-6,76 + 7,43-8,92 + 9,24-9,86 s → 5,32 s, romain) ; l'assistante « À seize heures, c’est disponible » (46,60-47,90 s
+  → 8,14 s, italique) ; la cliente « Oui, c’est parfait » (49,55-50,50 s → 10,71 s, romain). Écartés : « samedi dix-neuf
+  septembre » (le mois contredit l'image), le prénom (non dit dans le film).
+- Heures : porte « MAR – SAM 9 h 30 – 19 h » ; appel vendredi 18/12 à 19:20 ; SMS 19:21 ; rendez-vous samedi 19/12 à
+  16:00 (Épilation demi-jambes, 45 min, au bon créneau de la grille) ; le lendemain : « 16:00. Elle est à l’heure. »
+- SMS (gabarit « Programmer SMS », branche rendez-vous, mot pour mot) : « Bonjour Blandine, votre rendez-vous est
+  confirmé : Épilation demi-jambes, le samedi 19 décembre à 16:00, Institut Camélia. Pour annuler, appelez-nous. - Vokio ».
+- Fin : « Vokio / décroche. / Dès 59 € par mois, sans engagement / vokio.fr/institut-beaute » (page institut : « 59 €/mois,
+  sans engagement »).
+- Mesures : aucun flash ; −13,9 LUFS, crête −1,5 dBTP ; image figée la plus longue 0,30 s ; accroche 1,60 s ; écran
+  d'appel 2,87 s ; « À sa place, Vokio décroche. » 1,90 s ; sous-titres 2,13 / 1,90 / 1,40 s ; bloc 1,27 s ; SMS 4,63 s
+  (poussée 0,6 px/i, jamais figé) ; « 16:00. Elle est à l’heure. » 1,87 s ; carte de fin 2,93 s. Texte blanc de l'écran
+  d'appel à y 900-1144 ; mention visible à l'image 0 ; 1er sous-titre après la sortie des horaires du vitrage (contrôle
+  image par image 4,9-5,8 s) ; passage de la porte 0,60 %/i ; travelling dans l'écran 7,3 %/i ; sortie 6,1 %/i ;
+  montée au blanc sur 7 images (luminance moyenne 119 → 243, écart type 32 → 5) ; luminance de l'accroche 51, de la pièce 35.
+
+## Coiffure · `coiffure.mp4` (md5 `86b9d7d308eea0b12dc63d6cad4e1f30`, 893 images = 29,77 s)
+
+- Établissement : **Salon Marchand** (enregistrement `appel-coiffure.mp3`).
+- Répliques réelles : accueil « Bonjour, … l’assistante vocale du Salon Marchand ! » (0,50-1,27 + 2,22-3,97 s →
+  1,85 s) ; la cliente « J’aimerais prendre rendez-vous pour un balayage pour demain » (6,62-9,22 s → 5,57 s, romain) ;
+  l'assistante « Je peux vous proposer neuf heures, dix heures ou onze heures » (21,30-24,85 s → 8,69 s, italique,
+  3 lignes) ; la cliente « Dix heures, c’est bien » (30,62-31,45 s → 11,81 s, romain). Écartés : « samedi dix-neuf
+  septembre », le prénom.
+- Heures : porte « MAR – SAM 9 h – 19 h » ; appel vendredi 18/12 à 19:25 ; SMS 19:26 ; rendez-vous samedi 19/12 à
+  10:00 (Balayage, 2 h) ; le lendemain : « 10:00. Elle est à l’heure. »
+- SMS : « Bonjour Camille, votre rendez-vous est confirmé : Balayage, le samedi 19 décembre à 10:00, Salon Marchand.
+  Pour annuler, appelez-nous. - Vokio ».
+- Fin : « Dès 59 € par mois, sans engagement / vokio.fr/coiffure ».
+- Mesures : aucun flash ; −13,8 LUFS, crête −1,5 dBTP ; image figée la plus longue 0,37 s ; accroche 1,87 s ; écran
+  d'appel 3,07 s ; sous-titres 2,43 / 2,30 / 1,67 s ; bloc 1,60 s ; SMS 4,63 s ; « 10:00. Elle est à l’heure. » 1,87 s ;
+  carte de fin 2,97 s ; passage de la porte 0,55 %/i ; travelling dans l'écran 7,3 %/i ; sortie 5,9 %/i ; montée au blanc
+  sur 7 images (luminance moyenne 113 → 242, écart type 31 → 5).
+
+## Ce qui reste discutable (déclinaisons)
+
+- Le lendemain de jour (10:00, 16:00) : la phrase blanche sur la façade claire tient grâce à une ombre portée renforcée ;
+  la mention passe en blanc cassé de jour.
+- L'institut enchaîne « réserver une épilation » puis « à seize heures, c’est disponible » : la demande de l'heure
+  (« vers seize heures ») est coupée au montage.
+- Coiffure : la proposition tient sur 3 lignes (10 mots, 2,30 s mesurées pour 2,4 s de grille).
+- Les prénoms du SMS et de l'agenda sont ceux de l'appel réel (Blandine, Camille), jamais prononcés dans le film.
+- La composition source `film/index.html` a été généralisée (le garage rend la même image : écart moyen 1,3 à 1,9 niveau
+  avec le MP4 v11, bruit de compression) ; garage.mp4 n'a pas été rendu à nouveau.

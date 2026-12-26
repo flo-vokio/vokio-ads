@@ -5,3 +5,7 @@ film/assets/fonts/
 film/assets/gsap.min.js
 __pycache__/
 outils/__pycache__/
+# déclinaisons (institut, coiffure)
+son-*/*.wav
+film-*/assets/fonts/
+film-*/assets/gsap.min.js

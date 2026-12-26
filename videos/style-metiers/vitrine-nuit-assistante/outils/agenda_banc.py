@@ -14,15 +14,18 @@ Sorties (film/assets/captures/) : agenda-avant.png (sans le nouveau rendez-vous)
 agenda-bloc.png (le bloc seul, pour l'animation de pose) et agenda-bloc.json (sa position dans l'image, en px).
 """
 import json
+import sys
 import re
 import subprocess
 import tempfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chemins as C  # noqa: E402  (métier : VNA_METIER)
 
 ICI = Path(__file__).resolve().parent.parent
-SORTIE = ICI / "film" / "assets" / "captures"
+SORTIE = C.FILM / "assets" / "captures"
 L, HCSS, DPR = 487, 402, 1.75   # écran de la tablette : 852 × 704 px du film = 487 × 402 px CSS à 1,75× (la date tient sur une ligne)
 HOUR_PX, DEBUT, FIN = 52, 8 * 60, 19 * 60 + 30   # AgendaPro : HOUR_PX 52 ; horaires du garage 8 h à 19 h 30
 JOUR = "vendredi 18 décembre"       # frJour : « vendredi 18 décembre », capitale par first-letter:uppercase
@@ -32,6 +35,14 @@ RDV = [(8 * 60, 60, "Karim", "Diagnostic freinage", True),
        (9 * 60 + 15, 75, "Sophie", "Vidange + filtres", False),
        (10 * 60 + 45, 90, "Thomas", "Pneus avant + géométrie", False),
        (14 * 60, 120, "Nadia", "Révision 60 000 km", False)]
+HAUT = None                         # heure placée en haut de l'écran (None : le haut de la grille, comme le garage)
+# déclinaisons : l'agenda du métier vient de sa fiche (fiche-<métier>.json, clé agenda_banc)
+_F = json.loads(C.FICHE.read_text()) if C.FICHE.exists() else {}
+if "agenda_banc" in _F:
+    _A = _F["agenda_banc"]
+    hm = lambda x: int(x.split(":")[0]) * 60 + int(x.split(":")[1])
+    DEBUT, FIN, JOUR, HAUT = hm(_A["debut"]), hm(_A["fin"]), _A["jour"], _A.get("haut")
+    RDV = [(hm(d), dur, nom, quoi, bool(neuf)) for d, dur, nom, quoi, neuf in _A["rdv"]]
 
 fmt = lambda mn: f"{mn // 60:02d}:{mn % 60:02d}"
 
@@ -109,8 +120,12 @@ def main():
                 # v10 : la page est défilée jusqu'à la grille (comme un agenda qu'on a fait glisser) : l'en-tête et le
                 # bouton « Revenir à aujourd'hui » sont hors de l'écran, jamais coupés au bord du cadre
                 # (v11 : décalage fixe de la page plutôt qu'un défilement : identique avant et après, au pixel)
-                pg.evaluate("""() => { window.scrollTo(0, 0); const g = document.querySelector('.pt-6');
-                    const top = g.getBoundingClientRect().top + 2; document.querySelector('main').style.marginTop = (-top) + 'px'; }""")
+                if HAUT:     # l'heure HAUT à la même place que le 08:00 du garage (22 px CSS sous le haut de l'écran)
+                    pg.evaluate("""(h) => { window.scrollTo(0, 0); const lab = [...document.querySelectorAll('.font-mono.text-faint')].find(e => e.textContent.trim() === h);
+                        const r = lab.getBoundingClientRect(); document.querySelector('main').style.marginTop = (-(r.top + r.height / 2 - 22)) + 'px'; }""", HAUT)
+                else:
+                    pg.evaluate("""() => { window.scrollTo(0, 0); const g = document.querySelector('.pt-6');
+                        const top = g.getBoundingClientRect().top + 2; document.querySelector('main').style.marginTop = (-top) + 'px'; }""")
                 pg.wait_for_timeout(100)
                 pg.screenshot(path=str(SORTIE / f"agenda-{nom}.png"))
                 if avec:

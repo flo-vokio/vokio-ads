@@ -1,0 +1,90 @@
+{
+ "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/coiffure.mp4",
+ "images": 893,
+ "duree_s": 29.77,
+ "textes": [
+  {
+   "texte": "accroche « 19:25. Le salon est fermé. »",
+   "de": 0.0,
+   "a": 1.87,
+   "lisible_s": 1.87,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "écran d'appel : « Salon Marchand »",
+   "de": 1.43,
+   "a": 4.5,
+   "lisible_s": 3.07,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "« À sa place, Vokio décroche. »",
+   "de": 2.53,
+   "a": 4.4,
+   "lisible_s": 1.87,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 1 « « J’aimerais prendre rendez-vous pour un balayage pour demain. » »",
+   "de": 6.03,
+   "a": 8.47,
+   "lisible_s": 2.43,
+   "regle_s": 2.4,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 2 « « Je peux vous proposer neuf heures, dix heures ou onze heures. » »",
+   "de": 9.23,
+   "a": 11.53,
+   "lisible_s": 2.3,
+   "regle_s": 2.4,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 3 « « Dix heures, c’est bien. » »",
+   "de": 12.2,
+   "a": 13.87,
+   "lisible_s": 1.67,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "bloc de l'agenda en gros plan (Camille)",
+   "de": 12.8,
+   "a": 14.4,
+   "lisible_s": 1.6,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "SMS (texte de la bulle)",
+   "de": 17.9,
+   "a": 22.53,
+   "lisible_s": 4.63,
+   "regle_s": 4.5,
+   "ok": true
+  },
+  {
+   "texte": "« 10:00. Elle est à l’heure. »",
+   "de": 23.8,
+   "a": 25.67,
+   "lisible_s": 1.87,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "fin : wordmark, décroche., prix, adresse",
+   "de": 26.8,
+   "a": 29.77,
+   "lisible_s": 2.97,
+   "regle_s": 2.9,
+   "ok": true
+  }
+ ],
+ "plus_long_fige_s": 0.37,
+ "plus_long_fige_a_s": 9.37,
+ "plus_long_fige_fin_s": 0.2
+}

@@ -1,0 +1,90 @@
+{
+ "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/institut.mp4",
+ "images": 852,
+ "duree_s": 28.4,
+ "textes": [
+  {
+   "texte": "accroche « 19:20. L’institut est fermé. »",
+   "de": 0.0,
+   "a": 1.6,
+   "lisible_s": 1.6,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "écran d'appel : « Institut Camélia »",
+   "de": 1.37,
+   "a": 4.23,
+   "lisible_s": 2.87,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "« À sa place, Vokio décroche. »",
+   "de": 2.27,
+   "a": 4.17,
+   "lisible_s": 1.9,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 1 « « J’aimerais réserver pour une prestation d’épilation. » »",
+   "de": 5.77,
+   "a": 7.9,
+   "lisible_s": 2.13,
+   "regle_s": 2.1,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 2 « « À seize heures, c’est disponible. » »",
+   "de": 8.57,
+   "a": 10.47,
+   "lisible_s": 1.9,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 3 « « Oui, c’est parfait. » »",
+   "de": 11.13,
+   "a": 12.53,
+   "lisible_s": 1.4,
+   "regle_s": 1.35,
+   "ok": true
+  },
+  {
+   "texte": "bloc de l'agenda en gros plan (Blandine)",
+   "de": 11.8,
+   "a": 13.07,
+   "lisible_s": 1.27,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "SMS (texte de la bulle)",
+   "de": 16.53,
+   "a": 21.17,
+   "lisible_s": 4.63,
+   "regle_s": 4.5,
+   "ok": true
+  },
+  {
+   "texte": "« 16:00. Elle est à l’heure. »",
+   "de": 22.43,
+   "a": 24.3,
+   "lisible_s": 1.87,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "fin : wordmark, décroche., prix, adresse",
+   "de": 25.47,
+   "a": 28.4,
+   "lisible_s": 2.93,
+   "regle_s": 2.9,
+   "ok": true
+  }
+ ],
+ "plus_long_fige_s": 0.3,
+ "plus_long_fige_a_s": 3.83,
+ "plus_long_fige_fin_s": 0.27
+}

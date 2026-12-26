@@ -17,6 +17,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chemins as C  # noqa: E402  (métier : VNA_METIER)
 
 ICI = Path(__file__).resolve().parent.parent
 OUT = Path("/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante")
@@ -35,14 +37,14 @@ def instants(M):
     D = M["dialogue"]
     return [("accroche (l'appel)", 0.4), ("décroche", r["legende"] + 0.9), ("sous-titre 1", D[0]["t"] + 1.0), ("sous-titre 2", D[1]["t"] + 1.0),
             ("bloc posé", c["pose"] + 0.8), ("sous-titre 3", D[2]["t"] + 1.0), ("SMS", T["tel"] + 2.5),
-            ("08:00", R["legende"] + 1.2), ("rideau", R["rideau_fin"]), ("fin", M["duree"] - 0.3)]
+            ("08:00", R["legende"] + 1.2), (("rideau", R["rideau_fin"]) if C.G else ("la porte bat", so["porte"] + 0.4)), ("fin", M["duree"] - 0.3)]
 
 
 def main(film):
-    s = (ICI / "film" / "minutage.js").read_text()
+    s = (C.FILM / "minutage.js").read_text()
     M = json.loads(s[s.index("/*JSON*/") + 8:s.index("/*FIN*/")])
     I = instants(M)
-    d = ICI / "images"; d.mkdir(exist_ok=True)
+    d = C.IMAGES; d.mkdir(exist_ok=True)
     subprocess.run([sys.executable, "/opt/vokio-ads/videos/reputation/outils/planche_zones.py", str(d / "zones.png"), film,
                     ",".join(f"{t:.2f}" for _, t in I)], check=True, capture_output=True)
     # vue iPhone plein écran
@@ -59,14 +61,14 @@ def main(film):
     S.save(d / "vue-iphone.png")
     # planche contact (2 images par seconde)
     n = int(M["duree"] * 2)
-    C = Image.new("RGB", (10 * 184, ((n + 9) // 10) * 330), (10, 11, 20)); D = ImageDraw.Draw(C)
+    CT = Image.new("RGB", (10 * 184, ((n + 9) // 10) * 330), (10, 11, 20)); D = ImageDraw.Draw(CT)
     for k in range(n):
         t = 0.25 + 0.5 * k
         im = image(film, t, None, 180, 320)
-        C.paste(im, ((k % 10) * 184, (k // 10) * 330)); D.text(((k % 10) * 184 + 3, (k // 10) * 330 + 320), f"{t:.2f}", fill=(200, 200, 200))
-    C.save(d / "contact.png")
+        CT.paste(im, ((k % 10) * 184, (k // 10) * 330)); D.text(((k % 10) * 184 + 3, (k // 10) * 330 + 320), f"{t:.2f}", fill=(200, 200, 200))
+    CT.save(d / "contact.png")
     OUT.mkdir(parents=True, exist_ok=True)
-    shutil.copy(d / "contact.png", OUT / "garage-planche.png")
+    shutil.copy(d / "contact.png", C.PLANCHE)
     print("ok", d / "zones.png", d / "vue-iphone.png", d / "contact.png")
 
 

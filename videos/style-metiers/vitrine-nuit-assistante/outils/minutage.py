@@ -10,13 +10,16 @@ la durée MESURÉE égale la grille) ; accroche lisible dès l'image 0 ; panoram
 de boutique 1,1 s ; tablette 0,8 / 0,7 s ; iPhone 0,7 / 0,6 s ; recadrage 0,6 s ; fin ≥ 2,5 s.
 """
 import json
+import sys
 import math
 import re
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chemins as C  # noqa: E402  (métier : VNA_METIER)
 
 ICI = Path(__file__).resolve().parent.parent
 REV, DEC_L2, SORT = 0.45, 0.12, 0.35
-FICHE = json.loads((ICI / "fiche.json").read_text())
+FICHE = json.loads(C.FICHE.read_text())
 
 
 def mots(*lignes):
@@ -62,7 +65,31 @@ def dolly_u(Zr, z0, z1, zc, r=None, courbe=None):
     return (lo + hi) / 2
 
 
+def voix_groupes(f):
+    """Les extraits réels groupés par réplique : accueil, puis une réplique par sous-titre (fiche voix_groupes ; le
+    garage garde son ancienne liste plate voix_extraits)."""
+    if "voix_groupes" in f:
+        return f["voix_groupes"]
+    e = f["voix_extraits"]
+    return [e[0:2], e[2:4], e[4:5], e[5:6]]
+
+
+def prepare_film():
+    """Déclinaisons : film-<métier>/ reçoit la composition source (film/index.html), les polices, GSAP et metier.js."""
+    if C.G:
+        return
+    import shutil
+    (C.FILM / "assets" / "captures").mkdir(parents=True, exist_ok=True)
+    shutil.copy(C.SOURCE, C.FILM / "index.html")
+    src = ICI / ".." / "vitrine-nuit" / "assets"
+    if not (C.FILM / "assets" / "fonts").exists():
+        shutil.copytree(src / "fonts", C.FILM / "assets" / "fonts")
+    shutil.copy(src / "gsap.min.js", C.FILM / "assets" / "gsap.min.js")
+    (C.FILM / "metier.js").write_text("/* métier intégré à index.html */\n")
+
+
 def main():
+    prepare_film()
     f, M, L = FICHE, {}, []
     note = lambda t, quoi, lis="", regle="": L.append((r(t), quoi, lis, regle))
     plein = lambda t: t + DEC_L2 + REV + 0.05
@@ -90,13 +117,14 @@ def main():
     note(pousse, "poussée vers la porte, à travers, jusqu'au comptoir (un seul travelling qui freine)", f"{D:.1f} s", "")
     note(entre, "travelling dans l'écran de la tablette jusqu'au cadrage serré", f"{MONTE:.1f} s", "")
     # le dialogue réel, sous-titré : chaque réplique part 0,05 s après son sous-titre
-    voix = [0.70 + 0.02 + 1.93, 0.70 + 0.02 + 1.12, 1.78, 0.80]           # accueil, client, assistante, assistante
+    # durée de chaque réplique (accueil puis les trois du dialogue), d'après les extraits de la fiche (groupes)
+    voix = [sum(b - a for a, b in g) + 0.02 * (len(g) - 1) for g in voix_groupes(f)]
     st, t0, dl = [], c2s + SORT + 0.5, []
     t0 = max(t0, dec + voix[0] + 0.1, vitre - 0.55)      # v11 : le 1er sous-titre attend que le vitrage (horaires) ait quitté le cadre
     for k, lignes in enumerate(f["dialogue"]):
         p = plein(t0); fin_s = p + T(mots(*lignes)); st.append({"t": r(t0), "sortie": r(fin_s)})
         dl.append(r(t0 + 0.05))
-        note(t0, "sous-titre « %s %s » (réplique réelle)" % tuple(lignes), f"{fin_s - p + 0.25:.2f} s", "0,25 s/mot + 0,6")
+        note(t0, "sous-titre « %s » (réplique réelle)" % " ".join(lignes), f"{fin_s - p + 0.25:.2f} s", "0,25 s/mot + 0,6")
         t0 = fin_s + SORT
     M["dialogue"] = st
     f["voix_departs"] = [dec] + dl
@@ -111,7 +139,7 @@ def main():
     M["interieur"] = {"legende": r(c2), "sortie": r(c2s), "vie": 999}
     M["comptoir"] = {"monte": MONTE, "descend": 0.9, "entre": r(entre), "legende": r(leg), "pose": r(pose), "legende_sortie": r(leg_s),
                      "zoom": r(sortie_c), "zoom_d": 0.0, "sortie": r(sortie_c), "note": r(pose),
-                     "bloc": json.loads((ICI / "film" / "assets" / "captures" / "agenda-bloc.json").read_text())}
+                     "bloc": json.loads((C.FILM / "assets" / "captures" / "agenda-bloc.json").read_text())}
     note(pose, "le bloc « Karim · 08:00 · Diagnostic freinage » monte et se pose (0,3 s)", "", "")
     # sortie : de l'écran à la rue d'un seul travelling ; l'iPhone remonte, la bulle déjà là
     DS = 2.9                                            # v11 : recul plus lent (≈ 4,5 %/image au plus, référence 3,3)
@@ -125,12 +153,22 @@ def main():
                 "recadre": 999, "recadre_d": 0.8, "legende_sortie": r(tel), "sortie": r(tsortie), "net": r(tsortie + 0.15),
                 "toucher": 999, "page": 999, "etoile5": 999, "publier": 999, "cascade": 0.05}
     note(tel, "l'iPhone remonte, le SMS déjà affiché (jamais d'écran vide)", "0,7 s", "")
-    note(tel + 0.7, "lecture : très lente poussée continue vers « Diagnostic freinage, le vendredi 18 décembre à 08:00 »", f"{f['sms_tenue']:.1f} s", "4,5 à 5 s")
+    note(tel + 0.7, "lecture : très lente poussée continue vers « %s »" % f.get("sms_date", "vendredi 18 décembre à 08:00"), f"{f['sms_tenue']:.1f} s", "4,5 à 5 s")
     legr = tsortie + 0.8 + 0.05; plegr = plein(legr); res_s = plegr + T(mots(*f["matin"]))
-    M["resultat"] = {"allume": r(tsortie), "legende": r(legr), "sortie": r(res_s), "phares": r(legr + 0.25), "verrou": r(legr + 0.6),
+    if not C.G:
+        # déclinaisons : le lendemain en plein jour, boutique ouverte (lumières allumées sous l'iPhone) ; la cliente
+        # entre : la porte s'ouvre (le groom la referme), la clochette sonne ; personne n'est dessiné
+        porte = legr + 0.3                              # la porte bat et se referme pendant la phrase (loquet + 0,8 s)
+        M["sortie"].update({"porte": r(porte), "clochette": r(porte + 0.05), "loquet": r(porte + 0.8)})
+        M["resultat"] = {"allume": r(tsortie), "legende": r(legr), "sortie": r(res_s), "phares": 999, "verrou": 999,
+                         "rideau": 999, "rideau_fin": 999.5, "reglettes": 999, "lampe2": r(tsortie - 0.6),
+                         "de": 0, "a": 0, "compte": 999, "compte_fin": 999, "mois": 999}
+        note(legr, "« %s %s » ; en plein jour, la porte s'ouvre, la clochette, la porte se referme" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "")
+    else:
+      M["resultat"] = {"allume": r(tsortie), "legende": r(legr), "sortie": r(res_s), "phares": r(legr + 0.25), "verrou": r(legr + 0.6),
                      "rideau": r(legr + 0.6), "rideau_fin": r(legr + 1.9), "reglettes": r(legr + 1.85), "lampe2": r(legr + 2.05),   # v11 : rideau 1,3 s
                      "de": 0, "a": 0, "compte": 999, "compte_fin": 999, "mois": 999}
-    note(legr, "« %s %s » ; la voiture du client devant le rideau qui se lève" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "")
+      note(legr, "« %s %s » ; la voiture du client devant le rideau qui se lève" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "")
     fp = res_s + 0.3; mot = fp + 0.67
     M["fin"] = {"pousse": r(fp), "pousse_fin": r(fp + 1.0), "eclat": r(fp + 0.32), "mot": r(mot), "ivoire": r(fp + 0.97),
                 "sous": r(mot + 0.1), "prix": r(mot + 0.2), "site": r(mot + 0.3)}
@@ -138,16 +176,16 @@ def main():
     M["duree"] = r(mot + f["fin_tenue"])
     js = ("/* minutage UNIQUE (secondes) calculé par outils/minutage.py : lu par index.html ET par outils/son.py */\n"
           "window.MINUTAGE = /*JSON*/" + json.dumps(M, ensure_ascii=False, indent=1) + "/*FIN*/;\n")
-    (ICI / "film" / "minutage.js").write_text(js)
-    (ICI / "film" / "fiche.js").write_text("window.FICHE = " + json.dumps(f, ensure_ascii=False, indent=1) + ";\n")
-    (ICI / "fiche.json").write_text(json.dumps(f, ensure_ascii=False, indent=1) + "\n")
+    (C.FILM / "minutage.js").write_text(js)
+    (C.FILM / "fiche.js").write_text("window.FICHE = " + json.dumps(f, ensure_ascii=False, indent=1) + ";\n")
+    C.FICHE.write_text(json.dumps(f, ensure_ascii=False, indent=1) + "\n")
     md = [f"# Minutage · {f['nom']} · assistante · {M['duree']:.2f} s", "",
           "Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles sur le MP4 dans CONTROLE.md).", "",
           "| Instant (s) | Ce qui entre | Durée lisible prévue | Règle |", "|---|---|---|---|"]
     md += [f"| {t:.2f} | {q} | {l} | {g} |" for t, q, l, g in L]
-    (ICI / "minutage.md").write_text("\n".join(md) + "\n")
+    (ICI / ("minutage.md" if C.G else f"minutage-{C.METIER}.md")).write_text("\n".join(md) + "\n")
     # la durée du film dans la composition (racine et pistes) suit le minutage
-    h = ICI / "film" / "index.html"
+    h = C.FILM / "index.html"
     h.write_text(re.sub(r'data-duration="[0-9.]+"', f'data-duration="{M["duree"]}"', h.read_text()))
     print(json.dumps({"duree": M["duree"]}))
 

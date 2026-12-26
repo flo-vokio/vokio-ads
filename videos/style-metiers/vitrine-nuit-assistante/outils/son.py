@@ -25,18 +25,20 @@ import numpy as np
 ICI = Path(__file__).resolve().parent.parent
 sys.path.insert(0, "/opt/vokio-ads/videos/style-metiers/vitrine-nuit/outils")
 import son as VN  # noqa: E402  (vitrine-nuit/outils/son.py : synthèses et musique, lecture seule)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chemins as C  # noqa: E402  (métier : VNA_METIER)
 
 labo, B, SR = VN.labo, VN.B, VN.SR
 ECARTS = dict(VN.ECARTS, tonalite=-4.0, messagerie=-3.0, declic=-6.0, clic=-6.0, phare=-8.0, portiere=-4.0, verrou=-7.0)
 
 
 def minutage():
-    s = (ICI / "film" / "minutage.js").read_text()
+    s = (C.FILM / "minutage.js").read_text()
     return json.loads(s[s.index("/*JSON*/") + 8:s.index("/*FIN*/")])
 
 
 def fiche():
-    return json.loads((ICI / "fiche.json").read_text())
+    return json.loads(C.FICHE.read_text())
 
 
 def bande_tel(sig, bas=320.0, haut=3400.0):
@@ -81,7 +83,8 @@ def voix(f, duree):
     calculés par outils/minutage.py avec les sous-titres) : accueil (2 morceaux), client (2 morceaux), assistante,
     assistante. Fondus de 20 ms à chaque coupe, bande téléphone. Renvoie la piste entière (mono)."""
     src = labo.lire(f["voix"]).mean(axis=1)
-    groupes = [f["voix_extraits"][0:2], f["voix_extraits"][2:4], f["voix_extraits"][4:5], f["voix_extraits"][5:6]]
+    e = f.get("voix_extraits", [])
+    groupes = f["voix_groupes"] if "voix_groupes" in f else [e[0:2], e[2:4], e[4:5], e[5:6]]
     out = np.zeros(int(duree * SR))
     for depart, morceaux in zip(f["voix_departs"], groupes):
         bouts = []
@@ -160,15 +163,20 @@ def fabriquer():
     poser(glisse, T["tel"] - 0.05, "tel")
     poser(B.notification(), T["bulle"] + 0.03, "notif")
     poser(glisse, T["sortie"], "tel", plus=-3)
-    # P6 · le lendemain matin : les feux s'éteignent, la portière, le verrouillage, le rideau, les réglettes
-    poser(VN.inter() * 0.6, R["phares"], "phare", pan=-0.3)
-    poser(VN.portiere(), R["phares"] + 0.22, "portiere", pan=-0.25)
-    poser(bips_verrou(), R["verrou"], "verrou", pan=-0.25)
-    poser(VN.rideau(), R["rideau"], "rideau")
-    poser(VN.rideau()[: int(0.5 * SR)] * 0.7, R["rideau"] + 0.45, "rideau", plus=-2)   # le rideau monte en 0,9 s : deux passes de lames
-    for k in range(3):
-        poser(VN.inter(), R["reglettes"] + 0.1 * k, "inter", pan=0.2 * (k - 1), plus=-2)
-    poser(VN.inter(), R["lampe2"], "inter", pan=0.0, plus=-2)
+    if C.G:
+        # P6 · le lendemain matin : les feux s'éteignent, la portière, le verrouillage, le rideau, les réglettes
+        poser(VN.inter() * 0.6, R["phares"], "phare", pan=-0.3)
+        poser(VN.portiere(), R["phares"] + 0.22, "portiere", pan=-0.25)
+        poser(bips_verrou(), R["verrou"], "verrou", pan=-0.25)
+        poser(VN.rideau(), R["rideau"], "rideau")
+        poser(VN.rideau()[: int(0.5 * SR)] * 0.7, R["rideau"] + 0.45, "rideau", plus=-2)   # le rideau monte en 0,9 s : deux passes de lames
+        for k in range(3):
+            poser(VN.inter(), R["reglettes"] + 0.1 * k, "inter", pan=0.2 * (k - 1), plus=-2)
+        poser(VN.inter(), R["lampe2"], "inter", pan=0.0, plus=-2)
+    else:
+        # déclinaisons : la cliente entre (la porte bat, la clochette, le pêne qui retombe) ; personne n'est dessiné
+        poser(VN.clochette(), s["clochette"], "clochette", pan=0.25)
+        poser(VN.loquet(), s["loquet"], "loquet", pan=0.25)
     # P7 · la fin
     lueur = labo.lire(VN.BANQUE_TSE / "lueur-montee.wav")
     poser(lueur, F["pousse"] + 0.25, "lueur")
@@ -185,7 +193,7 @@ def fabriquer():
     amb = np.stack([rr, np.roll(rr, int(0.013 * SR))], 1)
     rue = amb * 10 ** ((niveau(1.0) - 16 - 20 * np.log10(np.sqrt((amb[:SR * 2] ** 2).mean()) + 1e-9)) / 20)
 
-    d = ICI / "son"
+    d = C.SON
     d.mkdir(exist_ok=True)
     labo.ecrire(d / "musique.wav", mus)
     labo.ecrire(d / "bruitages.wav", piste + rue)
@@ -202,7 +210,7 @@ def fabriquer():
 
 
 def livrer(muet, sortie):
-    mix = ICI / "son" / "mix.wav"
+    mix = C.SON / "mix.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", str(mix), "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", sortie], check=True)
     print("livré :", sortie)

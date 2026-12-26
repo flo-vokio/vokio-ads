@@ -212,7 +212,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
           <p id="bulle"></p>
         </div>
         <div id="appel">
-          <p id="a-nom">Garage du Rond-Point</p>
+          <p id="a-nom"></p>
           <p id="a-etat">appel…</p>
           <div id="a-grille"><div><span><svg viewBox="0 0 24 24" fill="#fff"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>silence</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="4" r="1.9"/><circle cx="12" cy="4" r="1.9"/><circle cx="18" cy="4" r="1.9"/><circle cx="6" cy="10" r="1.9"/><circle cx="12" cy="10" r="1.9"/><circle cx="18" cy="10" r="1.9"/><circle cx="6" cy="16" r="1.9"/><circle cx="12" cy="16" r="1.9"/><circle cx="18" cy="16" r="1.9"/><circle cx="12" cy="21.5" r="1.9"/></svg></span>clavier</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9.5v5h4l5 4V5.5l-5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>haut-parleur</div><div><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>ajouter</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="M16.5 11l5-3.2v8.4l-5-3.2z"/></svg></span>FaceTime</div><div><span><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0z"/></svg></span>contacts</div></div>
           <span id="a-fin"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3.2 14.6c-.5-.5-.5-1.3 0-1.8C5.6 10.4 8.7 9.2 12 9.2s6.4 1.2 8.8 3.6c.5.5.5 1.3 0 1.8l-1.9 1.9c-.4.4-1.1.5-1.6.1l-2-1.5c-.3-.2-.5-.6-.5-1v-1.7a10 10 0 0 0-5.6 0v1.7c0 .4-.2.8-.5 1l-2 1.5c-.5.4-1.2.3-1.6-.1z"/></svg></span>
@@ -403,6 +403,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       return d < 0.12 ? 0.6 * marche(t, t0, 0.05) : d < 0.24 ? 0.3 : marche(t, t0 + 0.24, 0.1) * 0.7 + 0.3; };
     const l1 = (tube(R.reglettes) + tube(R.reglettes + 0.1) + tube(R.reglettes + 0.2)) / 3;
     const p1 = marche(t, R.lampe2, 0.1);
+    if (!GAR) {
+      // DÉCLINAISONS (institut, coiffure) : la boutique fermée le soir (tout éteint sauf l'enseigne et l'écran de la
+      // tablette) ; le lendemain, en plein jour (FI.jour_lendemain : 10:00 ou 16:00 en décembre), boutique ouverte,
+      // lumières allumées ; la cliente entre (la porte s'ouvre, la clochette : MZ.sortie.porte / clochette)
+      const jour = FI.jour_lendemain ? lisse(m.tel.sortie - 0.7, m.tel.sortie - 0.1, t) : 0;
+      JOUR_ = jour;
+      return { r1: 1, r2: 1, jour, p1, p2: MET === "institut" ? 0 : p1 * 0.8, l1: MET === "institut" ? p1 : 0, l2: 0, ouvert: p1,
+        ens: fin * (1 - jour), vie: 0, rideau: 0, ecran: 1 - p1, phares: 0, clig: 0, voiture: 0 };
+    }
     return { r1: 1, r2: 1, jour: 0, p1, p2: 0, l1, l2: 0, ouvert: p1, ens: fin, vie: 0,
       rideau: 1 - plat(inv(R.rideau, R.rideau_fin, t), 0.3),
       ecran: 1,                                               // la tablette de l'accueil
@@ -449,7 +458,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   const MURS = { onglerie: "#2A2422", institut: "#30271F", coiffure: "#26272B", barbier: "#1F2723", garage: "#2B2E33" };
   function interieur(t, Lm) {
     const p1 = Lm.p1, p2 = Lm.p2;
-    const amb = 0.05 + 0.02 * (p1 + p2) + (GAR ? 0.10 * Lm.l1 + 0.07 * (Lm.ecran || 0) : 0);   // v10 : l'écran éclaire la pièce
+    const amb = 0.05 + 0.02 * (p1 + p2) + (GAR ? 0.10 * Lm.l1 : 0) + 0.07 * (Lm.ecran || 0);   // v10 : l'écran éclaire la pièce
     const mur = MURS[MET] || PL.murCouleur;
     plan(1860, () => {
       ctx.fillStyle = css(eclaire(mur, amb + 0.05 * p1)); ctx.fillRect(-300, 560, 1700, 1000);
@@ -481,7 +490,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     poly([[826, SOLB - 0.5, 1478], [1034, SOLB - 0.5, 1478], [1034, SOLB - 0.5, 1500], [826, SOLB - 0.5, 1500]], "rgba(0,0,0,0.55)");
     poly([[836, SOLB - 0.6, 1440], [1024, SOLB - 0.6, 1440], [1024, SOLB - 0.6, 1478], [836, SOLB - 0.6, 1478]], css(eclaire("#4A3324", kB * 0.25)));
     (OBJ[MET] || PL.objets)(t, Lm);
-    if (GAR) tabletteAccueil(t, Lm);
+    tabletteAccueil(t, Lm);                                  // la tablette de l'accueil (tous les métiers de la déclinaison)
     if (PL && PL.plafond) PL.plafond(t, Lm);
     else if (GAR) { reglettes(Lm.l1); suspension(SUSP1, p1); }   // garage : une suspension d'atelier, la source du point solaire de la fin
     else { suspension(SUSP1, p1); suspension(SUSP2, p2); }
@@ -500,6 +509,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // v9 : rien ne disparaît quand le calque DOM prend le relais (pied, cadre, lumière : un seul modèle, toujours dessiné)
     plan(1860, () => {
       halo(945, 1120, 620, ECRAN_T, 0.55 * e, 0.6, 0.9);                            // sur le mur du fond (v10 : porte plus loin)
+      if (GAR) {
       // v9 (audit : « l'intérieur ne se lit pas comme un garage ») : le tableau des clés des voitures confiées, au
       // mur derrière le comptoir, éclairé par l'écran de la tablette (seule source allumée)
       const kc = 0.16 + 0.34 * e, lum = (c, k) => css(eclaire(c, k));
@@ -516,6 +526,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       }
       ctx.restore();
       halo(735, 1012, 140, ECRAN_T, 0.10 * e, 0.5, 0.7);
+      }
     });
     plan(Z, () => {
       ctx.fillStyle = css(eclaire("#2A2B30", 0.3 + 0.3 * e)); ctx.fillRect(941, y1, 8, 1240 - y1);   // pied
@@ -1013,7 +1024,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       ctx.restore();
       ctx.strokeStyle = `rgba(210,190,150,${0.10 + 0.14 * Lm.ens})`; ctx.lineWidth = 2; ctx.strokeRect(62, 702, 956, 88);
       ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = `rgba(231,221,198,${0.22 + 0.70 * Lm.ens})`;
+      ctx.fillStyle = `rgba(231,221,198,${Math.min(0.92, 0.22 + 0.70 * Lm.ens + 0.55 * JOUR_)})`;   // de jour, les lettres peintes restent lisibles
       // VERSION ASSISTANTE : « GARAGE DU ROND-POINT » (20 signes) : corps et interlettrage réduits jusqu'à tenir dans
       // 700 px (x 190-890 : lisible en plein écran iPhone, rognage de 100 px de chaque côté)
       if (GAR || (PL && PL.enseigne.capitales)) { ctx.save(); let ce = 50, es = 12; const nomE = FI.nom.toUpperCase();
@@ -1590,10 +1601,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   legende("encaisse", FI.agenda[0], FI.agenda[1]);
   legende("deuxh", "", "");
   FI.dialogue.forEach((l, k) => {
-    legende(`dlg${k}`, l[0], l[1]);
-    // v11 : qui parle se voit sans le son : le client en romain, l'assistante en italique (la 2e ligne de la série)
+    // v11 : qui parle se voit sans le son : le client en romain, l'assistante en italique (la 2e ligne de la série) ;
+    // déclinaisons : 2 ou 3 lignes
     const el = document.getElementById(`dlg${k}`), vk = (FI.dialogue_qui || [])[k] === "vokio";
-    el.querySelectorAll(".l").forEach(x => x.classList.toggle("it", vk));
+    el.innerHTML = l.map(x => `<span class="l${vk ? " it" : ""}">${mots_(x)}</span>`).join("");
   });
   const resEl = document.getElementById("res");
   resEl.style.fontSize = "100px";   // v9 : la scène du matin remontée de 200 px, la phrase reste au-dessus des appliques
@@ -1603,12 +1614,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   // le SMS mot pour mot (gabarit n8n « Programmer SMS ») ; espace insécable devant « : » (la ligne ne commence jamais
   // par « : ») ; la date et l'heure soulignées comme le fait Messages d'iOS (détection des dates)
   {
-    const sms = FI.sms, dt = "vendredi 18 décembre à 08:00", i = sms.indexOf(dt);
+    const sms = FI.sms, dt = FI.sms_date || "vendredi 18 décembre à 08:00", i = sms.indexOf(dt);
     const echap = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/ :/g, "&nbsp;:");
     document.getElementById("bulle").innerHTML = i < 0 ? echap(sms)
       : echap(sms.slice(0, i)) + `<span class="date-ios">${echap(dt)}</span>` + echap(sms.slice(i + dt.length));
   }
   document.getElementById("web").style.display = "none";
+  document.getElementById("a-nom").textContent = FI.nom;                 // l'établissement qu'on entend dans l'enregistrement
+  if (FI.jour_lendemain) resEl.style.textShadow = "0 2px 14px rgba(5,5,10,.85), 0 0 3px rgba(5,5,10,.6)";   // lisible sur la façade de jour
   document.getElementById("sous-t").textContent = FI.sous;
   document.getElementById("cta").innerHTML = FI.prix.replace(/(\d) €/, "$1&nbsp;€");
   document.getElementById("site").textContent = FI.site;
@@ -1624,7 +1637,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const sort = (sel, t, d = 0.35) => tl.to(sel, { y: -50, opacity: 0, duration: d, ease: P3i }, t);
     ["voisine", "ravies", "encaisse", "deuxh", "res", "dlg0", "dlg1", "dlg2"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
     // v10 : le dialogue réel sous-titré (une réplique à la fois)
-    m.dialogue.forEach((d, k) => { entreL(`dlg${k}`, d.t); sort(`#dlg${k}`, d.sortie); });
+    m.dialogue.forEach((d, k) => { FI.dialogue[k].forEach((_, j) => entre(`#dlg${k} .l:nth-child(${j + 1})`, d.t + 0.12 * j)); sort(`#dlg${k}`, d.sortie); });
 
     // P0 · l'accroche, entière dès l'image 0
     sort("#acc", m.accroche.sortie);
@@ -1653,6 +1666,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.set("#mention", { opacity: 1, top: 596 }, 0);
     tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, A.sortie - 0.1);
     tl.set("#mention", { top: 1840 }, A.sortie + 0.2);
+    if (FI.jour_lendemain) {   // de jour (façade claire), la mention passe en blanc cassé, puis reprend son gris sur l'ivoire
+      tl.set("#mention", { color: "#6F695F" }, 0);
+      tl.to("#mention", { color: "#F4F1EA", duration: 0.3, ease: "sine.inOut" }, m.tel.sortie - 0.4);
+      tl.to("#mention", { color: "#6F695F", duration: 0.3, ease: "sine.inOut" }, m.fin.eclat);
+    }
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, A.sortie + A.descend);
     // P5 · le SMS : le téléphone reste IMMOBILE pendant la lecture (consigne du 24/12 : ≥ 3,5 s, aucun recadrage)
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: T.monte, ease: "sine.inOut", immediateRender: false }, T.tel);
