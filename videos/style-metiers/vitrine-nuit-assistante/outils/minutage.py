@@ -96,7 +96,7 @@ def main():
 
     # v10 (audit v9 : « si ça fait trop IA, simplifier ») : plus de voisin ; l'APPEL dès l'image 0 : l'iPhone du client
     # appelle le Garage du Rond-Point à 19:40, devant le rideau baissé ; « 19:40. Le garage est fermé. » en même temps
-    acc = tenue(mots(*f["accroche"])) - 0.15
+    acc = tenue(mots(*f["accroche"])) - 0.15 + f.get("accroche_plus", 0)   # audit série : institut + 0,1 s
     dec = 1.85                                         # la tonalité (1,5 s, la cadence française) puis le décroché
     M["accroche"] = {"sortie": r(acc)}
     M["voisine"] = {"pan": 999, "pan_fin": 999.5, "l1": 999, "devinez": 999, "sortie": 999, "vie": 999, "tonalite": 999, "bip": 999, "raccroche": 999}
@@ -128,7 +128,8 @@ def main():
             # audit v1 des déclinaisons : la voix part avec son sous-titre (± 0,1 s) et le sous-titre reste tant qu'elle
             # parle ; la réplique suivante attend la fin de celle-ci (en v1, la cliente coupait l'assistante de 0,4 s)
             fin_s = max(fin_s, t0 + 0.02 + voix[k + 1] - 0.1)
-        st.append({"t": r(t0), "sortie": r(fin_s)})
+        # audit série (garage) : sous-titre décalé seul (la voix reste à sa place) pour tomber à ± 0,1 s de l'attaque audible
+        st.append({"t": r(t0 + f.get("st_decal", [0] * 3)[k]), "sortie": r(fin_s)})
         dl.append(r(t0 + (0.05 if C.G else 0.02)))
         note(t0, "sous-titre « %s » (réplique réelle)" % " ".join(lignes), f"{fin_s - p + 0.25:.2f} s", "0,25 s/mot + 0,6")
         t0 = fin_s + SORT
@@ -189,6 +190,10 @@ def main():
           "window.MINUTAGE = /*JSON*/" + json.dumps(M, ensure_ascii=False, indent=1) + "/*FIN*/;\n")
     (C.FILM / "minutage.js").write_text(js)
     (C.FILM / "fiche.js").write_text("window.FICHE = " + json.dumps(f, ensure_ascii=False, indent=1) + ";\n")
+    import base64   # audit série : captures de l'agenda en data URI (canvas lisible par la mention adaptative)
+    cap = C.FILM / "assets" / "captures"
+    du = lambda n: "data:image/png;base64," + base64.b64encode((cap / n).read_bytes()).decode()
+    (C.FILM / "captures.js").write_text("window.CAPTURES = " + json.dumps({"avant": du("agenda-avant.png"), "apres": du("agenda-apres.png")}) + ";\n")
     C.FICHE.write_text(json.dumps(f, ensure_ascii=False, indent=1) + "\n")
     md = [f"# Minutage · {f['nom']} · assistante · {M['duree']:.2f} s", "",
           "Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles sur le MP4 dans CONTROLE.md).", "",

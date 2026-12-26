@@ -1,90 +1,90 @@
 {
  "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/institut.mp4",
- "images": 885,
- "duree_s": 29.5,
+ "images": 895,
+ "duree_s": 29.83,
  "textes": [
   {
    "texte": "accroche « 19:20. L’institut est fermé. »",
    "de": 0.0,
-   "a": 1.6,
-   "lisible_s": 1.6,
+   "a": 1.7,
+   "lisible_s": 1.7,
    "regle_s": 1.6,
    "ok": true
   },
   {
    "texte": "écran d'appel : « Institut Camélia »",
-   "de": 1.0,
-   "a": 4.27,
-   "lisible_s": 3.27,
+   "de": 0.97,
+   "a": 4.37,
+   "lisible_s": 3.4,
    "regle_s": 1.2,
    "ok": true
   },
   {
    "texte": "« À sa place, Vokio décroche. »",
-   "de": 2.27,
-   "a": 4.17,
+   "de": 2.37,
+   "a": 4.27,
    "lisible_s": 1.9,
    "regle_s": 1.85,
    "ok": true
   },
   {
    "texte": "sous-titre 1 « « J’aimerais réserver pour une prestation d’épilation. » »",
-   "de": 5.77,
-   "a": 8.93,
+   "de": 5.87,
+   "a": 9.03,
    "lisible_s": 3.17,
    "regle_s": 2.1,
    "ok": true
   },
   {
    "texte": "sous-titre 2 « « À seize heures, c’est disponible. » »",
-   "de": 9.6,
-   "a": 11.5,
+   "de": 9.7,
+   "a": 11.6,
    "lisible_s": 1.9,
    "regle_s": 1.85,
    "ok": true
   },
   {
    "texte": "sous-titre 3 « « Oui, c’est parfait. » »",
-   "de": 12.17,
-   "a": 13.57,
+   "de": 12.27,
+   "a": 13.67,
    "lisible_s": 1.4,
    "regle_s": 1.35,
    "ok": true
   },
   {
    "texte": "bloc de l'agenda en gros plan (Blandine)",
-   "de": 12.33,
-   "a": 14.1,
+   "de": 12.4,
+   "a": 14.17,
    "lisible_s": 1.77,
    "regle_s": 1.2,
    "ok": true
   },
   {
    "texte": "SMS (texte de la bulle)",
-   "de": 17.57,
-   "a": 22.1,
+   "de": 17.67,
+   "a": 22.2,
    "lisible_s": 4.53,
    "regle_s": 4.5,
    "ok": true
   },
   {
-   "texte": "« 16:00. Le créneau est réservé. »",
-   "de": 23.5,
-   "a": 25.43,
-   "lisible_s": 1.93,
-   "regle_s": 1.85,
+   "texte": "« 15:55. Tout est prêt pour elle. »",
+   "de": 23.6,
+   "a": 25.8,
+   "lisible_s": 2.2,
+   "regle_s": 2.1,
    "ok": true
   },
   {
    "texte": "fin : wordmark, décroche., prix, adresse",
-   "de": 26.53,
-   "a": 29.5,
-   "lisible_s": 2.97,
+   "de": 26.9,
+   "a": 29.83,
+   "lisible_s": 2.93,
    "regle_s": 2.9,
    "ok": true
   }
  ],
  "plus_long_fige_s": 0.43,
- "plus_long_fige_a_s": 3.7,
- "plus_long_fige_fin_s": 0.27
+ "plus_long_fige_a_s": 3.8,
+ "plus_long_fige_fin_s": 0.2
 }

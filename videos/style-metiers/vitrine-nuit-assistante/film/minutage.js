@@ -41,7 +41,7 @@ window.MINUTAGE = /*JSON*/{
  },
  "dialogue": [
   {
-   "t": 5.52,
+   "t": 5.62,
    "sortie": 7.99
   },
   {

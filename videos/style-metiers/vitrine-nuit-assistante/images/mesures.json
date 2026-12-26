@@ -22,21 +22,21 @@
   {
    "texte": "« À sa place, Vokio décroche. »",
    "de": 2.53,
-   "a": 4.43,
-   "lisible_s": 1.9,
+   "a": 4.4,
+   "lisible_s": 1.87,
    "regle_s": 1.85,
    "ok": true
   },
   {
    "texte": "sous-titre 1 « « J’ai un bruit bizarre au freinage. » »",
-   "de": 6.0,
+   "de": 6.1,
    "a": 8.13,
-   "lisible_s": 2.13,
+   "lisible_s": 2.03,
    "regle_s": 2.1,
    "ok": true
   },
   {
-   "texte": "sous-titre 2 « « Je peux vous proposer huit heures. » »",
+   "texte": "sous-titre 2 « « Je peux vous proposer huit heures ? » »",
    "de": 8.8,
    "a": 10.97,
    "lisible_s": 2.17,

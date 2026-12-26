@@ -1,4 +1,4 @@
-# Minutage · Salon Marchand · assistante · 29.92 s
+# Minutage · Salon Marchand · assistante · 29.67 s
 
 Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles sur le MP4 dans CONTROLE.md).
 
@@ -15,7 +15,7 @@ Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles 
 | 12.38 | le bloc « Camille · 10:00 · Balayage » monte et se pose (0,3 s) |  |  |
 | 14.13 | SORTIE : de l'écran à la rue par la porte (plateau) | 2.9 s |  |
 | 17.33 | l'iPhone remonte, le SMS déjà affiché (jamais d'écran vide) | 0,7 s |  |
-| 18.03 | lecture : très lente poussée continue vers « samedi 19 décembre à 10:00 » | 4.4 s | 4,5 à 5 s |
+| 18.03 | lecture : très lente poussée continue vers « samedi 16 janvier à 10:00 » | 4.4 s | 4,5 à 5 s |
 | 22.98 | l'iPhone est sorti ; le jour se lève sous le flou, les lumières de la boutique avec lui | 0,4 s |  |
-| 23.43 | « 10:00. Le fauteuil est réservé. » ; en plein jour, boutique ouverte, porte immobile ; lente poussée | 1.85 s | 0,25 s/mot + 0,6 |
-| 26.62 | wordmark, « décroche. », « Dès 59 € par mois, sans engagement », « vokio.fr/coiffure » | 3.30 s | ≥ 2,9 s lisibles |
+| 23.43 | « 09:55. Son fauteuil l’attend. » ; en plein jour, boutique ouverte, porte immobile ; lente poussée | 1.60 s | 0,25 s/mot + 0,6 |
+| 26.37 | wordmark, « décroche. », « Dès 59 € par mois, sans engagement », « vokio.fr/coiffure » | 3.30 s | ≥ 2,9 s lisibles |

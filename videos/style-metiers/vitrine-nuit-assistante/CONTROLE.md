@@ -101,6 +101,48 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Série (26/12/2026) : garage v14, institut v4, coiffure v4 après l'audit de la série (6 / 7 / 7,5)
+
+Audit : `AUDIT-serie-v1.md`. Archivées : `archives/garage-v13.mp4`, `archives/institut-v3.mp4`, `archives/coiffure-v3.mp4`.
+
+## Garage (md5 ddf09bdbe41303e7dd363739f9f36f69, 882 images, −13,8 LUFS, aucun flash)
+
+- **G1 fin coupée** : extrait 66,80-67,735 s (v12/v13 : 67,76). « ça » = 67,66-67,71 s (horodatage whisper par jeton),
+  « pour » commence à 67,82 s. Film : « ça » 12,07-12,11 s, fondu 12,095-12,135 s, plus rien au-dessus de −60 dB après
+  12,135 s (v13 : 12,160 s). Transcription du film 11,3-13,0 s : v13 « Parfait, je vous nage ça pour… » ; v14
+  « Parfait, je vous n'aide pas. » (plus de « pour » ; « note ça » reste mal transcrit par le petit modèle).
+- **G2 « proposer / huit heures »** : c'est un seul extrait de la voix d'origine, qui marque une pause de 0,18 s
+  (61,85-62,03 s, jusqu'à −66 dB). v14 : la pause est raccourcie de 0,10 s (60,56-61,895 + 61,995-62,355 s), raccord en
+  fondu croisé de 20 ms (aucun trou) ; creux le plus bas entre les deux mots : −47 dB (v13 −66 dB). Transcription du film
+  8,3-10,3 s : « Je peux vous proposer 8 heures ? » (v13 et v14). Sous-titre : « Je peux vous proposer huit heures ? ».
+- **G3** : sous-titre du client décalé de +0,10 s (5,62 s ; la voix ne bouge pas, attaque audible du « J' » à 5,58-5,78 s).
+- **M5 aube** : à 24,6 s, ciel RVB 50/53/66 → 56/62/80, rue 13/12/17 → 21/24/32 ; « 08:00. Il est déjà là. » 9,1:1.
+
+## Les trois films
+
+- **M1 mention** : couleur lue sur l'image même (luminance médiane du fond sous la mention : blanc cassé #F2EFE8 en
+  dessous de 0,20, brun-noir #1E1B18 au-dessus). Captures de l'agenda en data URI (`captures.js`) pour que le canvas
+  reste lisible. Mesure à chaque image où elle est visible (hors iPhone du SMS et changement de place) : contraste
+  minimal garage 4,56:1, institut 3,79:1, coiffure 3,82:1 (médianes 12,6 / 9,8 / 9,8) ; aucune image sous 3:1.
+- **M2 lumière de l'écran** : la lueur de l'écran du décor s'éteint d'abord (largeur projetée 245 → 620 px, courbe
+  cubique), puis le calque net apparaît (560 → 820 px). Surface saturée (> 235) de 90 % à 10 % : v13/v3 en 0 à 1 image ;
+  v14/v4 en 4 à 5 images à l'entrée et 5 images à la sortie (garage 8,13-8,27 / 15,27-15,43 s ; institut 8,00-8,13 /
+  15,40-15,57 s ; coiffure 8,13-8,30 / 15,73-15,90 s) ; luminance moyenne de l'écran : plus forte variation d'une image
+  3,2 à 5,9 niveaux (v13/v3 : 7,0 à 7,6, avec le saut).
+- **M3 heures de l'agenda** : gros plan 20 px plus à droite : heures à x 174 au début du gros plan, 155-156 à la fin de la
+  lente approche (v13/v3 : 154 → 134-135).
+- **Dates (janvier 2027)** : garage, appel jeudi 14 janvier au soir, SMS « le vendredi 15 janvier à 08:00 » ; institut
+  et coiffure, appel vendredi 15 janvier au soir, SMS « le samedi 16 janvier à 16:00 / 10:00 » ; agendas du banc au
+  vendredi 15 / samedi 16 janvier (14/01/2027 jeudi, 15/01 vendredi, 16/01 samedi : vérifié).
+
+## Institut (md5 f177c5312198dd5cada8a801b37127f1, 895 images) et coiffure (md5 e65d304fcca02f9a2daa83f759967ca6, 890 images)
+
+- **M4 chutes** : « 15:55. Tout est prêt pour elle. » (lisible 2,20 s) et « 09:55. Son fauteuil l’attend. » (1,73 s),
+  encre sombre comme en v3.
+- **I2 agenda** : grille cadrée de 12:00 à 19:00 (v3 : 14:00-19:00, 23 % de l'écran vide) ; bloc Blandine 16:00 au milieu.
+- **I3 titre** : lisible 1,70 s (v3 1,60 s ; règle 1,6).
+- Toutes les durées lisibles OK (outils/mesure.py) ; −13,8 LUFS ; aucun flash ; image figée la plus longue 0,43 / 0,47 s.
+
 # Garage v13 (26/12/2026) : le comptoir ne se déplie plus (même correction que les déclinaisons v3)
 
 v12 archivée : `archives/garage-v12.mp4`. Seul changement : la caméra figée à la pose du plan large (z 1130) et le zoom

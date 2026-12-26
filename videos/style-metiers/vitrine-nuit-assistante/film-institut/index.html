@@ -19,6 +19,7 @@
 <script src="fiche.js"></script>
 <script src="minutage.js"></script>
 <script src="metier.js"></script>
+<script src="captures.js"></script>
 <style>
 @font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/GeistMono-Regular.woff2") format("woff2");}
 @font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Geist-Regular.woff2") format("woff2");}
@@ -160,18 +161,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="29.51" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.86" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="29.51" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="29.86" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="29.51" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="29.86" data-track-index="1">
     <p id="mention">Établissements fictifs</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="29.51" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="29.86" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -184,7 +185,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div id="ag"><img id="ag-avant" src="assets/captures/agenda-avant.png" alt=""><img id="ag-apres" src="assets/captures/agenda-apres.png" alt="" style="display:none"><img id="ag-bloc" src="assets/captures/agenda-bloc.png" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="29.51" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="29.86" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r" id="sous-t"></span></span></p>
@@ -194,7 +195,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone du client, une minute plus tard : le SMS de confirmation -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="29.51" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="29.86" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -247,7 +248,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   window.VN = new Proxy({}, { get: (_, k) => eval(String(k)) });   // la fiche du métier (metiers/<metier>.json)
   const W = 1080, H = 1920, FOC = 1000;
   const cv = document.getElementById("toile");
-  const ctx0 = cv.getContext("2d");
+  const ctx0 = cv.getContext("2d", { willReadFrequently: true });
   let ctx = ctx0;                       // contexte courant (le flou de profondeur dessine dans un canvas réduit)
   let BK = 1;                           // échelle du contexte courant (1 = plein cadre, 1/5 = flou)
 
@@ -337,7 +338,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function camera(t) {
     Z2.k = 1; Z2.ox = 0; Z2.oy = 0;
     camera3D(t);
-    if (GAR || !MZ.comptoir) return;
+    if (!MZ.comptoir) return;                                  // garage v13 : même correction que les déclinaisons v3
     const E = MZ.comptoir.entre, S1 = MZ.sortie.recul_fin;
     if (t <= E || t >= S1) return;
     const z = C.z, x = C.x, y = C.y;
@@ -365,8 +366,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const ss = (a, b) => seg(t, a, b, sine), sp = (a, b) => seg(t, a, b, (q) => plat(q, 0.3));
     C.x = 540
         + (XP - 540) * seg(t, r.pousse, r.pousse + 0.7 * (r.pousse_fin - r.pousse), sine)
-        + (928.6 - XP) * ss(E, M_)                                              // v9 : droit au cadrage serré (heures à x 150)
-        + (XP - 928.6) * sp(S0, S0 + 0.6 * (S1 - S0))
+        + (927.3 - XP) * ss(E, M_)                                              // audit série : heures de l'agenda à x ≥ 150 (v9 : 928,6)
+        + (XP - 927.3) * sp(S0, S0 + 0.6 * (S1 - S0))
         - (XP - 540) * cache(t)
         + (500 - 540) * seg(t, f.pousse + 0.5 * (f.pousse_fin - f.pousse), f.pousse_fin, sine);   // vers l'ampoule, une fois dedans
     // la caméra passe la porte BAS (y ≈ 1330, au-dessus du soubassement sablé 1400) : le lettrage des horaires reste hors cadre
@@ -561,7 +562,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       const im = t >= MZ.comptoir.pose + 0.2 ? AG_APRES : AG_AVANT, b = (x1 - x0) * 22 / 896;
       if (im && im.complete) { ctx.save(); ctx.globalAlpha = 0.92; rr(x0 + b, y0 + b, x1 - x0 - 2 * b, y1 - y0 - 2 * b, 3); ctx.clip();
         ctx.drawImage(im, x0 + b, y0 + b, x1 - x0 - 2 * b, y1 - y0 - 2 * b); ctx.restore(); }
-      halo(945, 1166, 170, ECRAN_T, 0.40 * e, 0.5, 0.8);                               // la lumière de l'écran
+      // audit série : la lumière de l'écran du décor s'efface pendant que le calque net de la tablette apparaît (même
+      // fondu, même instant) : plus de saut de lumière en une image à l'entrée ni à la sortie
+      const R = tabletteRect(), vis = t >= cp.entre - 0.05 && t <= MZ.sortie.recul_fin;
+      halo(945, 1166, 170, ECRAN_T, 0.40 * e * Math.pow(1 - (vis ? inv(HALO_FONDU[0], HALO_FONDU[1], R.w / BK) : 0), 3), 0.5, 0.8);                               // la lumière de l'écran
     });
     poly([[860, 1240, 1500], [1030, 1240, 1500], [1030, 1240, 1580], [860, 1240, 1580]], `rgba(235,230,215,${(0.07 * e).toFixed(3)})`);
   }
@@ -1344,8 +1348,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const a0 = MZ.tel.jour !== undefined ? MZ.tel.jour : MZ.tel.sortie - 0.4;   // déclinaisons : après la sortie de l'iPhone
     const aube = lisse(a0, a0 + 0.4, t) * (1 - lisse(MZ.fin.pousse, MZ.fin.pousse + 0.5, t));
     if (aube > 0) { neutre(); const g = ctx.createLinearGradient(0, 0, 0, 1000 * BK);
-      g.addColorStop(0, `rgba(70,96,150,${(0.22 * aube).toFixed(3)})`); g.addColorStop(1, "rgba(70,96,150,0)");
-      ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(0, 0, W * BK, 1000 * BK); ctx.restore(); }
+      g.addColorStop(0, `rgba(70,96,150,${((GAR ? 0.34 : 0.22) * aube).toFixed(3)})`); g.addColorStop(1, "rgba(70,96,150,0)");
+      ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(0, 0, W * BK, 1000 * BK); ctx.restore();
+      if (GAR) {   // audit série : la rue aussi s'éclaircit d'un ton bleuté (le jour se lève), géométrie inchangée
+        const g2 = ctx.createLinearGradient(0, 1250 * BK, 0, 1920 * BK);
+        g2.addColorStop(0, "rgba(90,110,150,0)"); g2.addColorStop(1, `rgba(90,110,150,${(0.16 * aube).toFixed(3)})`);
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g2; ctx.fillRect(0, 1250 * BK, W * BK, 670 * BK); ctx.restore();
+      } }
   }
   // ---------- VERSION ASSISTANTE : la voiture du client, garée devant le garage le lendemain à 8:00 ----------
   // reprise de la voiture-école de vitrine-nuit/composition/metiers/auto-ecole.js (citadine de profil, 3,4 m, plan
@@ -1522,6 +1531,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       halo(x, y, r * 3.2, CHAUD, 0.6 * (1 - p), 0.5);
       ctx.fillStyle = css(c); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
+    mentionCouleur();
+  }
+  // audit de la série : la mention « Établissements fictifs » prend sa couleur d'après le fond réellement dessiné sous
+  // elle (luminance relative médiane) : blanc cassé sur fond sombre, brun-noir sur fond clair ; seuil 0,20 : 3,6:1 pour
+  // le blanc cassé juste en dessous, 4,0:1 pour le brun-noir juste au-dessus
+  const MENTION = document.getElementById("mention"), LIN = new Float32Array(256).map((_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+  function mentionCouleur() {
+    const top = Math.round(parseFloat(MENTION.style.top) || 1840), d = ctx0.getImageData(370, top, 340, 38).data, L = [];
+    for (let i = 0; i < d.length; i += 16) L.push(0.2126 * LIN[d[i]] + 0.7152 * LIN[d[i + 1]] + 0.0722 * LIN[d[i + 2]]);
+    L.sort((a, b) => a - b);
+    MENTION.style.color = L[L.length >> 1] > 0.20 ? "#1E1B18" : "#F2EFE8";
   }
 
   // ---------- le comptoir : la tablette (DOM) et ce qui l'entoure (canvas) montent ensemble depuis le bas, opaques ;
@@ -1543,11 +1563,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     return { R, vis: t >= c.entre - 0.05 && t <= MZ.sortie.recul_fin && C.z > 1000 && R.w > 260, S: R.w / TAB_N.w, X: R.x, Y: R.y };
   }
   const tab = document.getElementById("tablette");
+  const TAB_FONDU = [560, 820];          // largeur projetée de la tablette (px) : le calque net apparaît (≈ 8 images et plus)
+  const HALO_FONDU = [245, 620];         // la lueur de l'écran du décor s'éteint d'abord, progressivement (aucun saut)
   const c_entre = () => MZ.comptoir.entre;
   function comptoir(t) {
     const q = comptoirPos(t);
     tab.style.transform = `translate(${(q.X - TAB_N.x).toFixed(2)}px, ${(q.Y - TAB_N.y).toFixed(2)}px) scale(${q.S.toFixed(5)})`;
     tab.style.visibility = q.vis ? "visible" : "hidden";
+    tab.style.opacity = lisse(TAB_FONDU[0], TAB_FONDU[1], q.R.w).toFixed(3);   // audit série : fondu entre l'écran du décor et le calque net
     return;
     ctx.save();
     // plateau du comptoir (noyer sombre), bord arrière éclairé par la suspension, veinage à graine fixe
@@ -1757,6 +1780,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     window.__VN = { cam: (t) => { camera(t); return { x: C.x, y: C.y, z: C.z }; }, comptoir: (t) => comptoirPos(t), tel: (t) => telDecalage(t) };
   }
 
+  // audit série : les captures de l'agenda en data URI (captures.js, écrit par outils/minutage.py) : le canvas, qui les
+  // dessine, reste lisible par mentionCouleur() (une image file:// le « teinte » et bloque getImageData)
+  if (window.CAPTURES) { document.getElementById("ag-avant").src = CAPTURES.avant; document.getElementById("ag-apres").src = CAPTURES.apres; }
   const img = document.getElementById("ag-avant"), img2 = document.getElementById("ag-bloc");
   Promise.all([
     document.fonts.load('400 172px "Instrument Serif"'), document.fonts.load('italic 82px "Instrument Serif"'),

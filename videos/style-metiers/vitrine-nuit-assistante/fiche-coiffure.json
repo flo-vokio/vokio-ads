@@ -26,8 +26,8 @@
   "Le salon est fermé."
  ],
  "matin": [
-  "10:00.",
-  "Le fauteuil est réservé."
+  "09:55.",
+  "Son fauteuil l’attend."
  ],
  "agenda": [
   "Le rendez-vous",
@@ -36,8 +36,8 @@
  "client": "Camille",
  "heure_appel": "19:25",
  "heure": "19:26",
- "sms": "Bonjour Camille, votre rendez-vous est confirmé : Balayage, le samedi 19 décembre à 10:00, Salon Marchand. Pour annuler, appelez-nous. - Vokio",
- "sms_date": "samedi 19 décembre à 10:00",
+ "sms": "Bonjour Camille, votre rendez-vous est confirmé : Balayage, le samedi 16 janvier à 10:00, Salon Marchand. Pour annuler, appelez-nous. - Vokio",
+ "sms_date": "samedi 16 janvier à 10:00",
  "site": "vokio.fr/coiffure",
  "voix": "/opt/vokio-site/assets/appel-coiffure.mp3",
  "voix_groupes": [
@@ -86,7 +86,7 @@
   ]
  ],
  "agenda_banc": {
-  "jour": "samedi 19 décembre",
+  "jour": "samedi 16 janvier",
   "debut": "9:00",
   "fin": "19:00",
   "haut": "09:00",

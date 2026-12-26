@@ -9,3 +9,4 @@ outils/__pycache__/
 son-*/*.wav
 film-*/assets/fonts/
 film-*/assets/gsap.min.js
+film*/captures.js

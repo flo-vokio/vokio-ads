@@ -110,7 +110,7 @@ window.MINUTAGE = /*JSON*/{
  "resultat": {
   "allume": 22.43,
   "legende": 23.43,
-  "sortie": 25.65,
+  "sortie": 25.4,
   "phares": 999,
   "verrou": 999,
   "rideau": 999,
@@ -124,14 +124,14 @@ window.MINUTAGE = /*JSON*/{
   "mois": 999
  },
  "fin": {
-  "pousse": 25.95,
-  "pousse_fin": 26.95,
-  "eclat": 26.27,
-  "mot": 26.62,
-  "ivoire": 26.92,
-  "sous": 26.72,
-  "prix": 26.82,
-  "site": 26.92
+  "pousse": 25.7,
+  "pousse_fin": 26.7,
+  "eclat": 26.02,
+  "mot": 26.37,
+  "ivoire": 26.67,
+  "sous": 26.47,
+  "prix": 26.57,
+  "site": 26.67
  },
- "duree": 29.92
+ "duree": 29.67
 }/*FIN*/;

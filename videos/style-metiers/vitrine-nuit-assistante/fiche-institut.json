@@ -26,8 +26,8 @@
   "L’institut est fermé."
  ],
  "matin": [
-  "16:00.",
-  "Le créneau est réservé."
+  "15:55.",
+  "Tout est prêt pour elle."
  ],
  "agenda": [
   "Le rendez-vous",
@@ -36,8 +36,8 @@
  "client": "Blandine",
  "heure_appel": "19:20",
  "heure": "19:21",
- "sms": "Bonjour Blandine, votre rendez-vous est confirmé : Épilation, le samedi 19 décembre à 16:00, Institut Camélia. Pour annuler, appelez-nous. - Vokio",
- "sms_date": "samedi 19 décembre à 16:00",
+ "sms": "Bonjour Blandine, votre rendez-vous est confirmé : Épilation, le samedi 16 janvier à 16:00, Institut Camélia. Pour annuler, appelez-nous. - Vokio",
+ "sms_date": "samedi 16 janvier à 16:00",
  "site": "vokio.fr/institut-beaute",
  "voix": "/opt/vokio-site/assets/appel-institut-beaute.mp3",
  "voix_groupes": [
@@ -86,10 +86,10 @@
   ]
  ],
  "agenda_banc": {
-  "jour": "samedi 19 décembre",
+  "jour": "samedi 16 janvier",
   "debut": "9:30",
   "fin": "19:00",
-  "haut": "14:00",
+  "haut": "12:00",
   "rdv": [
    [
     "10:00",
@@ -130,8 +130,9 @@
  },
  "voix_departs": [
   1.85,
-  5.29,
-  9.15,
-  11.72
- ]
+  5.39,
+  9.25,
+  11.82
+ ],
+ "accroche_plus": 0.1
 }

@@ -28,7 +28,7 @@ ICI = Path(__file__).resolve().parent.parent
 SORTIE = C.FILM / "assets" / "captures"
 L, HCSS, DPR = 487, 402, 1.75   # écran de la tablette : 852 × 704 px du film = 487 × 402 px CSS à 1,75× (la date tient sur une ligne)
 HOUR_PX, DEBUT, FIN = 52, 8 * 60, 19 * 60 + 30   # AgendaPro : HOUR_PX 52 ; horaires du garage 8 h à 19 h 30
-JOUR = "vendredi 18 décembre"       # frJour : « vendredi 18 décembre », capitale par first-letter:uppercase
+JOUR = "vendredi 15 janvier"   # audit série : campagne de janvier 2027 (jeudi 14 au soir → vendredi 15)       # frJour : « vendredi 18 décembre », capitale par first-letter:uppercase
 
 # (début en minutes, durée, prénom, prestation, nouveau ?)
 RDV = [(8 * 60, 60, "Karim", "Diagnostic freinage", True),

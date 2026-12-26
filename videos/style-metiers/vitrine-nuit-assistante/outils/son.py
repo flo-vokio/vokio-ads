@@ -88,11 +88,23 @@ def voix(f, duree):
     out = np.zeros(int(duree * SR))
     for depart, morceaux in zip(f["voix_departs"], groupes):
         bouts = []
-        for a, b in morceaux:
-            m = src[int(a * SR):int(b * SR)].copy(); k = int(0.04 * SR)   # 40 ms partout (audit v1 des déclinaisons, puis garage v12)
-            m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
-            bouts += [m, np.zeros(int(0.02 * SR))]
-        g = np.concatenate(bouts); i = int(depart * SR)
+        xf = f.get("voix_fondu_croise")
+        if xf:   # audit série (garage) : morceaux d'une même réplique raccordés en fondu croisé, sans trou ni silence
+            kx, k = int(xf * SR), int(0.04 * SR); g = None
+            for a, b in morceaux:
+                m = src[int(a * SR):int(b * SR)].copy()
+                if g is None:
+                    m[:k] *= np.linspace(0, 1, k); g = m
+                else:
+                    m[:kx] *= np.linspace(0, 1, kx); g[-kx:] *= np.linspace(1, 0, kx); g[-kx:] += m[:kx]; g = np.concatenate([g, m[kx:]])
+            g[-k:] *= np.linspace(1, 0, k)
+        else:
+            for a, b in morceaux:
+                m = src[int(a * SR):int(b * SR)].copy(); k = int(0.04 * SR)   # 40 ms partout (audit v1 des déclinaisons, puis garage v12)
+                m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
+                bouts += [m, np.zeros(int(0.02 * SR))]
+            g = np.concatenate(bouts)
+        i = int(depart * SR)
         out[i:i + len(g)] += g[:len(out) - i]
     return bande_tel(out, 280, 3600)
 
