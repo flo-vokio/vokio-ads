@@ -59,8 +59,8 @@ grands = {0, 1, 4, 9, 10, 14}
 st = ""
 FOND = {1: "sombre", 9: "orange", 14: "sombre"}; COUL = {"sombre": "#262019", "orange": "#EFA424"}   # 10 se pose sur le fond de 9
 for i, c in enumerate(chunks):
-    fin = chunks[i + 1]["a"] - .04 if i + 1 < len(chunks) else T["fin"]
-    if i == 9: fin = chunks[11]["a"] - .04
+    fin = chunks[i + 1]["a"] - .06 if i + 1 < len(chunks) else T["fin"]
+    if i == 9: fin = chunks[11]["a"] - .06
     mots = " ".join(f'<span class="m"><span class="w c{i} {"fort" if w["f"] else ""}{" sur" if i == 10 else ""}" data-t="{w["t"]}">{w["m"]}</span></span>' for w in c["mots"])
     st += sec(f"c{i}", c["a"] - .06, fin, 10 + i % 2 if i not in (9, 10) else (12 if i == 9 else 10), f'<div class="fond {FOND.get(i, "")}" style="background:{COUL.get(FOND.get(i), "transparent")}"><p class="st serif {"grand" if i in grands else ""} p{i}">{mots}</p></div>')
 
@@ -96,12 +96,12 @@ html = f"""<!doctype html>
 #fA{{top:560px}} #fB{{top:880px}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
-""" + sec("s-cit", C[2] - .1, T["tele"] - .02, 0, '<div id="cit"><p class="qui">Planity, en commentaire sur TikTok, décembre 2026</p><p class="q">« Cette évolution de <mark id="m1">2 € par mois</mark> est notamment liée à l\'inflation […]. Elle nous permet de continuer […] à renforcer la visibilité des professionnels, notamment grâce à nos <mark id="m2">campagnes TV</mark>. »</p></div>') \
- + sec("s-tv", T["tele"] - .05, T["google"] - .03, 1, '<div id="tv"><i class="ant" style="left:330px;transform:rotate(-32deg)"></i><i class="ant" style="left:418px;transform:rotate(32deg)"></i><div id="cadre"></div><div id="dalle"><div id="image">+2&nbsp;€<div id="balayage"></div></div></div></div>') \
- + sec("s-google", T["google"] - .05, T["fiches"] - .04, 0, '<div id="champ"><svg viewBox="0 0 24 24" fill="none" stroke="#262019" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span><span id="tape"></span><i id="cur"></i></span></div>') \
+""" + sec("s-cit", C[2] - .1, T["tele"] - .05, 0, '<div id="cit"><p class="qui">Planity, en commentaire sur TikTok, décembre 2026</p><p class="q">« Cette évolution de <mark id="m1">2 € par mois</mark> est notamment liée à l\'inflation […]. Elle nous permet de continuer […] à renforcer la visibilité des professionnels, notamment grâce à nos <mark id="m2">campagnes TV</mark>. »</p></div>') \
+ + sec("s-tv", T["tele"] - .05, T["google"] - .05, 1, '<div id="tv"><i class="ant" style="left:330px;transform:rotate(-32deg)"></i><i class="ant" style="left:418px;transform:rotate(32deg)"></i><div id="cadre"></div><div id="dalle"><div id="image">+2&nbsp;€<div id="balayage"></div></div></div></div>') \
+ + sec("s-google", T["google"] - .05, T["fiches"] - .05, 0, '<div id="champ"><svg viewBox="0 0 24 24" fill="none" stroke="#262019" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span><span id="tape"></span><i id="cur"></i></span></div>') \
  + sec("s-fiches", T["fiches"] - .05, T["planity"] - .04, 1, '<div class="fiche" id="fA"></div><div class="fiche" id="fB"></div>') \
  + sec("s-form", T["form"] - .05, T["tel"] + .25, 0, '<div class="carte" id="form"><img id="planche" src="assets/captures/saisie-planche.png" alt=""></div>') \
- + sec("s-tel", T["tel"] - .05, T["seul"] - .02, 2, tel) \
+ + sec("s-tel", T["tel"] - .05, C[14] - .06, 2, tel) \
  + sec("s-onde", T["paspub"] - .05, T["fin"], 1, '<div id="onde">' + "<i></i>" * 15 + "</div>") \
  + sec("s-halo", T["fin"] - .05, D, 3, '<div id="halo"></div>') \
  + sec("s-fin", T["fin"] - .02, D, 4, '<div id="fin"><p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p><p id="sous" class="serif"><span class="m"><span class="w r">Réputation</span></span></p><p id="phrase" class="serif"><span class="m"><span class="w p">Garde Planity.</span></span><br><em><span class="m"><span class="w p">Ajoute Google.</span></span></em></p><p class="cta-l"><span id="cta">Dès 19,99 € par mois · 14 jours d\'essai</span></p><p id="site">vokio.fr/avis</p></div>') \
