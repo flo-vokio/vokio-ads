@@ -101,6 +101,36 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Garage v12 (26/12/2026) : le son seul (coupes de voix)
+
+Demande du coordinateur après la v2 des déclinaisons : coupe sèche à 10,17 s (fin de « huit heures », la voix tombait
+d'environ 10 dB en 5 ms sous la musique). v11 archivée : `archives/garage-v11.mp4`.
+
+- **Image inchangée, bit pour bit** : la piste vidéo de la v11 est recopiée telle quelle (`son.py --livrer
+  archives/garage-v11.mp4`). MD5 des images décodées identique (b7dab2ea9d9cf3e748ef4242e389e231), 882 images.
+  `film/minutage.js` est identique à la v11 : la fiche fige la pose du bloc (`voix_fin_pose` 12,01).
+- **Son** : −13,8 LUFS, crête −1,4 dB (v11 : −13,9 / −1,5). Fondus de 40 ms (v11 : 20 ms) ; la musique remonte après
+  la vraie fin de la dernière réplique.
+- **Fins d'extrait** (appel-garage.mp3 ; niveau RMS 10 ms au point de coupe ; niveau 20 ms avant le fondu ; plus forte
+  chute en 5 ms partant d'un niveau ≥ −40 dBFS) :
+
+| Extrait | v11 | v12 |
+|---|---|---|
+| accueil 1 (« Bonjour, ») | 0,700 s · −65 dBFS · aucune chute | inchangé |
+| accueil 2 (« … Garage du Rond-Point ! ») | 3,550 s · −78 dBFS · aucune chute | inchangé |
+| client 1 (« J'ai un… ») | 7,400 s · −17 dBFS · −16 avant · 11 dB/5 ms | 7,815 s · −40 dBFS · −31 avant · 9 dB/5 ms |
+| client 2 (« bruit bizarre au freinage ») | 10,320 s · −33 dBFS · −22 avant · 11 dB/5 ms | 10,430 s · −49 dBFS · −47 avant · aucune chute |
+| assistante (« Je peux vous proposer huit heures ») | 62,400 s · −19 dBFS · 10 dB/5 ms (film 10,17 s) | 62,355 s · −39 dBFS · 9 dB/5 ms (film 10,19 s) |
+| assistante (« Parfait, je vous note ça ») | 67,600 s · −23 dBFS · −14 avant · 13 dB/5 ms (coupait « note ») | 67,760 s · −36 dBFS · −22 avant · 5 dB/5 ms |
+
+- Débuts : client 6,62 s (attaque, v11 6,70 s en pleine syllabe), assistante 60,56 s (creux −64 dBFS, v11 60,62 s).
+- Relues par transcription locale : « J'ai un bruit bizarre au freinage. », « Je peux vous proposer 8 heures. ».
+- Aucun chevauchement : fins 4,50 / 8,02 / 10,18 / 12,17 s, départs suivants 5,57 / 8,39 / 11,21 s.
+- Ce qui ne passe pas la règle ≤ −42 dBFS : trois fins tombent en parole continue, sans creux plus profond, et le texte
+  et les heures des sous-titres sont figés par l'image : 7,815 s (−40), 62,355 s (« neuf heures » suit sans pause, −39),
+  67,76 s (« pour Florian » suit, −36). Ce sont les creux les plus profonds disponibles ; la chute qui reste à 62,355 s
+  est surtout la fin naturelle de « heures » (la source perd 11 dB en 20 ms à cet endroit).
+
 # Déclinaisons v2 (26/12/2026) : institut et coiffure après l'audit v1 (5,5 et 6/10)
 
 Audits : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/AUDIT-institut-v1.md`, `AUDIT-coiffure-v1.md`.

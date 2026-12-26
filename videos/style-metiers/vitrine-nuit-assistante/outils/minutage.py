@@ -134,7 +134,7 @@ def main():
         t0 = fin_s + SORT
     M["dialogue"] = st
     f["voix_departs"] = [dec] + dl
-    voix_fin = dl[-1] + voix[3]
+    voix_fin = f.get("voix_fin_pose", dl[-1] + voix[3])   # garage v12 : la pose du bloc reste où elle était en v11
     M["retour"]["voix_fin"] = r(voix_fin)
     # le rendez-vous se pose quand l'assistante a dit « je vous note ça » ; la phrase de l'agenda suit le sous-titre
     pose = max(entre + MONTE + 0.2, voix_fin + 0.05 if C.G else dl[-1] + 0.5)   # déclinaisons : pendant « Dix heures, c'est bien. »

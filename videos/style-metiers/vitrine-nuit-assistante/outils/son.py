@@ -89,7 +89,7 @@ def voix(f, duree):
     for depart, morceaux in zip(f["voix_departs"], groupes):
         bouts = []
         for a, b in morceaux:
-            m = src[int(a * SR):int(b * SR)].copy(); k = int((0.02 if C.G else 0.04) * SR)   # déclinaisons : 40 ms (audit v1)
+            m = src[int(a * SR):int(b * SR)].copy(); k = int(0.04 * SR)   # 40 ms partout (audit v1 des déclinaisons, puis garage v12)
             m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
             bouts += [m, np.zeros(int(0.02 * SR))]
         g = np.concatenate(bouts); i = int(depart * SR)
@@ -114,7 +114,10 @@ def fabriquer():
     v, r, c, s, T, R, F = m["voisine"], m["retour"], m["comptoir"], m["sortie"], m["tel"], m["resultat"], m["fin"]
     # la musique s'efface sous la voix (-10 dB, rampes de 0,25 s)
     t = np.arange(len(mus)) / SR
-    d0, d1 = r["decroche"] - 0.1, r["voix_fin"] + 0.1
+    # v12 : la musique remonte après la VRAIE fin de la dernière réplique (extraits de la fiche), jamais pendant
+    g = f["voix_groupes"] if "voix_groupes" in f else [f["voix_extraits"][5:6]]
+    fin_reelle = f["voix_departs"][-1] + sum(b - a for a, b in g[-1]) + 0.02 * (len(g[-1]) - 1)
+    d0, d1 = r["decroche"] - 0.1, max(r["voix_fin"], fin_reelle) + 0.1
     creux = 1 - (1 - 10 ** (-10 / 20)) * np.clip((t - d0) / 0.25, 0, 1) * np.clip((d1 - t) / 0.25, 0, 1)
     mus = mus * creux[:, None]
     mono = mus.mean(axis=1)

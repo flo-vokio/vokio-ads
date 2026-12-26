@@ -4,7 +4,7 @@ Calculé par `outils/minutage.py` (durées lisibles PRÉVUES ; mesures réelles 
 
 | Instant (s) | Ce qui entre | Durée lisible prévue | Règle |
 |---|---|---|---|
-| 0.00 | l'iPhone du client appelle (« Garage du Rond-Point », « appel… ») devant le rideau baissé ; « 19:40. Le garage est fermé. » ; tonalité | 1.70 s | lisible image 0 |
+| 0.00 | l'iPhone du client appelle (« Garage du Rond-Point », « appel… ») devant la boutique fermée ; « 19:40. Le garage est fermé. » ; tonalité | 1.70 s | lisible image 0 |
 | 1.85 | déclic : la durée tourne ; l'iPhone remonte de 400 px (0,6 s) ; « À sa place, Vokio décroche. » | 1.85 s | 0,25 s/mot + 0,6 |
 | 4.42 | l'iPhone redescend (l'appel continue au son, sous-titré) | 0,8 s |  |
 | 4.72 | poussée vers la porte, à travers, jusqu'au comptoir (un seul travelling qui freine) | 3.0 s |  |

@@ -42,24 +42,24 @@ window.FICHE = {
    3.55
   ],
   [
-   6.7,
-   7.4
+   6.62,
+   7.815
   ],
   [
    9.2,
-   10.32
+   10.43
   ],
   [
-   60.62,
-   62.4
+   60.56,
+   62.355
   ],
   [
    66.8,
-   67.6
+   67.76
   ]
  ],
  "voix_pauses": null,
- "voix_note": "accueil « Bonjour, … l’assistante vocale du Garage du Rond-Point ! » (0-0,70 + 1,62-3,55 s), le client « j’ai un… bruit bizarre au freinage » (6,70-7,40 + 9,20-10,32 s), l'assistante « je peux vous proposer huit heures » (60,62-62,40 s), puis « Parfait, je vous note ça » (66,80-67,60 s) : appel-garage.mp3 ; chaque réplique part avec son sous-titre (voix_departs, calculés par outils/minutage.py)",
+ "voix_note": "accueil « Bonjour, … l’assistante vocale du Garage du Rond-Point ! » (0-0,70 + 1,62-3,55 s), le client « J’ai un… bruit bizarre au freinage » (6,62-7,815 + 9,20-10,43 s), l'assistante « Je peux vous proposer huit heures » (60,56-62,355 s), puis « Parfait, je vous note ça » (66,80-67,76 s) : appel-garage.mp3 ; v12 : fins d'extrait au creux le plus profond, fondus de 40 ms ; chaque réplique part avec son sous-titre (voix_departs, calculés par outils/minutage.py)",
  "sans_voisin": true,
  "dialogue": [
   [
@@ -85,5 +85,6 @@ window.FICHE = {
   "client",
   "vokio",
   "vokio"
- ]
+ ],
+ "voix_fin_pose": 12.01
 };
