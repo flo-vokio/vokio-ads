@@ -337,7 +337,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function camera(t) {
     Z2.k = 1; Z2.ox = 0; Z2.oy = 0;
     camera3D(t);
-    if (GAR || !MZ.comptoir) return;
+    if (!MZ.comptoir) return;                                  // garage v13 : même correction que les déclinaisons v3
     const E = MZ.comptoir.entre, S1 = MZ.sortie.recul_fin;
     if (t <= E || t >= S1) return;
     const z = C.z, x = C.x, y = C.y;

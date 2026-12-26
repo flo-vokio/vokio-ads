@@ -101,6 +101,23 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Garage v13 (26/12/2026) : le comptoir ne se déplie plus (même correction que les déclinaisons v3)
+
+v12 archivée : `archives/garage-v12.mp4`. Seul changement : la caméra figée à la pose du plan large (z 1130) et le zoom
+uniforme `Z2`, de l'entrée dans l'écran (7,72 s) au retour au plan large pendant le recul, puis reprise de la caméra 3D
+à la même pose (aucun saut). `film/minutage.js` identique à la v11/v12 ; image rendue puis piste son de la v12 recollée
+telle quelle (flux audio copié : MD5 audio identique 92b74829…), 882 images comme la v12.
+
+- **Plateau du comptoir** (profondeur visible du dessus / largeur de l'écran de la tablette, calculée sur la caméra de la
+  composition, une valeur par 0,1 s sur 7,6-9,7 s et 13,7-16,6 s) : v12 de 0 à 0,85 à 8,8 s, 1,59 à 9,0 s, 2,56 au
+  gros plan, 0,93 à 14,4 s ; v13 **0 partout** (le dessus n'est jamais vu : seule reste la tranche avant, 0,07 de la
+  largeur de l'écran, constante). Le socle garde son rapport 30:4.
+- **Contrôle image par image** : entrée 7,7-9,4 s et recul 13,7-16,6 s (v12 contre v13 aux mêmes instants).
+- **Écart avec la v12 hors de ces passages** : 0,00 niveau en moyenne (max 0,12) ; les images ne diffèrent que de 8,10 à
+  15,43 s (max 18,7 niveaux, au gros plan).
+- Vitesses : tablette 7,3 %/i (v12 7,3), sortie 4,4 %/i ; aucun flash ; −13,8 LUFS, crête −1,4 dB ; image figée la plus
+  longue 0,33 s ; md5 dfceb0dda360d77071f4d8ce1b839707.
+
 # Déclinaisons v3 (26/12/2026) : institut et coiffure après l'audit v2 (5 et 6/10)
 
 Audits : `AUDIT-institut-v2.md`, `AUDIT-coiffure-v2.md` (dossier de livraison). v2 archivées : `archives/institut-v2.mp4`,

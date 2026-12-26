@@ -28,7 +28,7 @@
    "ok": true
   },
   {
-   "texte": "sous-titre « J’ai un bruit bizarre au freinage. »",
+   "texte": "sous-titre 1 « « J’ai un bruit bizarre au freinage. » »",
    "de": 6.0,
    "a": 8.13,
    "lisible_s": 2.13,
@@ -36,7 +36,7 @@
    "ok": true
   },
   {
-   "texte": "sous-titre « Je peux vous proposer huit heures. »",
+   "texte": "sous-titre 2 « « Je peux vous proposer huit heures. » »",
    "de": 8.8,
    "a": 10.97,
    "lisible_s": 2.17,
@@ -44,7 +44,7 @@
    "ok": true
   },
   {
-   "texte": "sous-titre « Parfait, je vous note ça. »",
+   "texte": "sous-titre 3 « « Parfait, je vous note ça. » »",
    "de": 11.67,
    "a": 13.53,
    "lisible_s": 1.87,
@@ -52,7 +52,7 @@
    "ok": true
   },
   {
-   "texte": "bloc de l'agenda en gros plan (Karim · 08:00 · Diagnostic freinage)",
+   "texte": "bloc de l'agenda en gros plan (Karim)",
    "de": 12.17,
    "a": 14.03,
    "lisible_s": 1.87,
