@@ -37,7 +37,7 @@ def instants(M):
     D = M["dialogue"]
     return [("accroche (l'appel)", 0.4), ("décroche", r["legende"] + 0.9), ("sous-titre 1", D[0]["t"] + 1.0), ("sous-titre 2", D[1]["t"] + 1.0),
             ("bloc posé", c["pose"] + 0.8), ("sous-titre 3", D[2]["t"] + 1.0), ("SMS", T["tel"] + 2.5),
-            ("08:00", R["legende"] + 1.2), (("rideau", R["rideau_fin"]) if C.G else ("la porte bat", so["porte"] + 0.4)), ("fin", M["duree"] - 0.3)]
+            ("08:00", R["legende"] + 1.2), (("rideau", R["rideau_fin"]) if C.G else ("iPhone sorti, jour net", T["net"] + 0.45)), ("fin", M["duree"] - 0.3)]
 
 
 def main(film):

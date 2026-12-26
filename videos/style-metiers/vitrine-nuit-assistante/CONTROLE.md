@@ -101,6 +101,74 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Déclinaisons v2 (26/12/2026) : institut et coiffure après l'audit v1 (5,5 et 6/10)
+
+Audits : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/AUDIT-institut-v1.md`, `AUDIT-coiffure-v1.md`.
+v1 archivées : `archives/institut-v1.mp4`, `archives/coiffure-v1.mp4`. Relancer : `bash outils/produire.sh institut|coiffure`.
+
+## Commun aux deux films
+
+- **Porte fantôme (bloquant)** : la porte ne bouge plus (`sortie.porte/clochette/loquet` = 999, `anglePorte` = 0), plus de
+  clochette ni de loquet au son. Le lendemain est une vitrine de jour immobile, lumières allumées avec le jour, lente
+  poussée puis poussée finale vers l'ampoule. Phrases factuelles, sans arrivée promise : « 16:00. Le créneau est pris. »,
+  « 10:00. Le fauteuil est réservé. » (le fauteuil se voit dans la vitrine). Contrôle image par image (porte recadrée à
+  10 i/s sur tout le lendemain) : battant, poignée, vinyle et reflets suivent le seul travelling, aucune déformation.
+- **iPhone du SMS sur la vitrine de jour** : l'iPhone descend (0,8 s) sur la nuit floue ; le jour se lève ensuite
+  (`tel.jour` = sortie + 0,55 → + 0,95 s, sous le flou) ; le monde redevient net quand l'iPhone a quitté le cadre
+  (`tel.net` = sortie + 0,8). Vérifié à 10 i/s : aucune image avec l'iPhone et la façade de jour nette ensemble.
+- **Mention « Établissements fictifs »** sur l'accroche : #A8A296 (v1 #6F695F) : contraste 4,2 à 4,3:1 sur le fond
+  (luminance relative 0,048-0,051 ; v1 2,0:1 à ma mesure, 2,3:1 à celle de l'audit) ; blanc cassé de jour, gris sur
+  l'ivoire de fin.
+- **Voix** : fondus de 40 ms (v1 20 ms) ; chaque coupe de fin tombe dans un creux (≤ −42 dB sous la crête locale) ; une
+  réplique ne part qu'après la fin de la précédente ; la voix part 0,02 s après son sous-titre, et le sous-titre reste
+  tant qu'elle parle. Chaque extrait relu par transcription (whisper.cpp small, local, gratuit).
+
+## Institut · `institut.mp4` (md5 `a85dd31ea9bf640176a19c4784c49123`, 882 images = 29,40 s)
+
+- « mm » à 9,80-10,17 s (audit) : **absent de l'institut v1**. Sa piste voix est numériquement muette de 9,46 à 10,72 s,
+  et les bruitages aussi ; le mix n'y contient que la musique. Le son entendu vient de `garage.mp4`, que l'audit a
+  soustrait comme référence : la 3e réplique du garage (extrait 60,62-62,40 s posé à 8,39 s) s'arrête à 10,17 s, à
+  −12 dB sous sa crête puis −101 dB en 12 ms. **C'est une coupe réelle du garage** (non retouché ici). En v2, la piste
+  voix de l'institut ne contient aucune coupe hors creux.
+- 1re réplique : un seul extrait continu 6,33-9,82 s (v1 : trois morceaux, dont une coupe à −12 dB à 6,76 s ; whisper
+  entendait « défilé à science ») : relu « J'aimerais réserver pour une prestation d'épilation. » ; sous-titre 3,07 s.
+- Adresse de fin : 40 px, interlettrage .10em (au lieu de 44 px / .14em) : x 169-864 (v1 112-918).
+- « demi-jambes » : le motif de l'agenda et du SMS devient « Épilation » (gabarit inchangé) : « Bonjour Blandine, votre
+  rendez-vous est confirmé : Épilation, le samedi 19 décembre à 16:00, Institut Camélia. Pour annuler, appelez-nous. - Vokio ».
+- Répliques (enregistrement → film) : accueil 0,00-0,74 + 1,52-3,70 → 1,85 s ; cliente 6,33-9,82 → 5,29 s ; assistante
+  « À seize heures, c'est disponible » 46,60-47,90 → 9,05 s ; cliente « Oui, c'est parfait » 49,55-50,50 → 11,62 s.
+- Mesures : aucun flash ; −13,8 LUFS, crête −1,5 dB ; image figée la plus longue 0,30 s ; accroche 1,60 s ; appel
+  2,87 s ; décroche 1,90 s ; sous-titres 3,07 / 1,90 / 1,40 s ; bloc 1,77 s (posé à 12,12 s, pendant « c'est parfait ») ;
+  SMS 4,53 s ; « 16:00. Le créneau est pris. » 1,87 s ; fin 2,93-2,97 s ; lendemain 0,33 %/i au plus ; sortie 5,8 %/i.
+
+## Coiffure · `coiffure.mp4` (md5 `de3b8a9fbec4afc6e2c20a480b502da8`, 897 images = 29,90 s)
+
+- Sous-titre 2 : « Neuf heures, dix heures / ou onze heures. » (2 lignes), voix réduite à la même phrase (22,42-24,80 s,
+  relue « 9 heures, 10 heures ou 11 heures. ») : lisible 2,53 s ; environ 75 px entre la 2e ligne et le haut de la tablette.
+- « Dix heures, c'est bien. » : la v1 démarrait à 30,62 s, au milieu de « Dix » (la parole commence à 30,40 s), et
+  chevauchait la fin de l'assistante (voix 2 jusqu'à 12,24 s, voix 3 dès 11,81 s). v2 : extrait 30,33-31,45 s, sous-titre
+  à 11,86 s, voix à 11,88 s, parole audible vers 11,95 s (écart ≤ 0,1 s) ; la voix 2 finit à 11,04 s.
+- 1re réplique : 6,66-9,22 s (creux à 6,66 ; la v1 à 6,62 prenait la fin de « bonjour », relue « Je voudrais ») : relue
+  « J'aimerais prendre rendez-vous pour un balayage pour demain. »
+- Agenda : grille visible dès 09:00 ; 9:00-10:00 libre (créneau proposé) ; Camille 10:00-12:00 Balayage ; Inès 13:00,
+  Lou 14:30 (11 h + 2 h ne chevauche plus rien). Mathis 09:00 retiré (il contredisait « neuf heures » proposé).
+- Mesures : aucun flash ; −13,8 LUFS, crête −1,5 dB ; image figée la plus longue 0,43 s ; accroche 1,87 s ; appel 3,07 s ;
+  sous-titres 2,43 / 2,53 / 1,67 s ; bloc 2,00 s ; SMS 4,53 s ; « 10:00. Le fauteuil est réservé. » 1,83 s (grille 1,85,
+  tolérance −0,1) ; fin 2,93 s ; adresse x 232-799.
+
+## Ce qui reste discutable (v2)
+
+- Le lendemain sans personne : il dit un fait (créneau pris, fauteuil réservé) et non une arrivée ; on peut aussi le
+  supprimer (SMS → carte de fin, environ 2,5 s de moins).
+- La coupe de l'institut : la demande de l'heure (« vers seize heures ») reste coupée au montage.
+- Accueil de la coiffure : « du » avalé dans l'enregistrement d'origine (« l'assistante vocale … Salon Marchand ») ;
+  l'enseigne et l'écran d'appel le rattrapent.
+- La coupe sèche à 10,17 s de `garage.mp4` (voir plus haut) : à corriger dans une passe garage si on la confirme à l'oreille.
+- La composition source `film/index.html` est partagée : chaque changement est conditionné aux déclinaisons ; le garage
+  n'a pas été rendu à nouveau.
+
+<details><summary>v1 (archivée)</summary>
+
 # Déclinaisons (26/12/2026) : institut et coiffure, même structure que la v11 du garage
 
 Même composition (`film/index.html`, recopiée dans `film-<métier>/`), mêmes outils lancés avec `VNA_METIER=<métier>`
@@ -159,3 +227,5 @@ entre sans être montrée : la porte s'ouvre et se referme, la clochette sonne.
 - Les prénoms du SMS et de l'agenda sont ceux de l'appel réel (Blandine, Camille), jamais prononcés dans le film.
 - La composition source `film/index.html` a été généralisée (le garage rend la même image : écart moyen 1,3 à 1,9 niveau
   avec le MP4 v11, bruit de compression) ; garage.mp4 n'a pas été rendu à nouveau.
+
+</details>

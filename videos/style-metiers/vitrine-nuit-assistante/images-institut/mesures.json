@@ -1,7 +1,7 @@
 {
  "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/institut.mp4",
- "images": 852,
- "duree_s": 28.4,
+ "images": 882,
+ "duree_s": 29.4,
  "textes": [
   {
    "texte": "accroche « 19:20. L’institut est fermé. »",
@@ -30,56 +30,56 @@
   {
    "texte": "sous-titre 1 « « J’aimerais réserver pour une prestation d’épilation. » »",
    "de": 5.77,
-   "a": 7.9,
-   "lisible_s": 2.13,
+   "a": 8.83,
+   "lisible_s": 3.07,
    "regle_s": 2.1,
    "ok": true
   },
   {
    "texte": "sous-titre 2 « « À seize heures, c’est disponible. » »",
-   "de": 8.57,
-   "a": 10.47,
+   "de": 9.5,
+   "a": 11.4,
    "lisible_s": 1.9,
    "regle_s": 1.85,
    "ok": true
   },
   {
    "texte": "sous-titre 3 « « Oui, c’est parfait. » »",
-   "de": 11.13,
-   "a": 12.53,
+   "de": 12.07,
+   "a": 13.47,
    "lisible_s": 1.4,
    "regle_s": 1.35,
    "ok": true
   },
   {
    "texte": "bloc de l'agenda en gros plan (Blandine)",
-   "de": 11.8,
-   "a": 13.07,
-   "lisible_s": 1.27,
+   "de": 12.23,
+   "a": 14.0,
+   "lisible_s": 1.77,
    "regle_s": 1.2,
    "ok": true
   },
   {
    "texte": "SMS (texte de la bulle)",
-   "de": 16.53,
-   "a": 21.17,
-   "lisible_s": 4.63,
+   "de": 17.47,
+   "a": 22.0,
+   "lisible_s": 4.53,
    "regle_s": 4.5,
    "ok": true
   },
   {
-   "texte": "« 16:00. Elle est à l’heure. »",
-   "de": 22.43,
-   "a": 24.3,
+   "texte": "« 16:00. Le créneau est pris. »",
+   "de": 23.43,
+   "a": 25.3,
    "lisible_s": 1.87,
    "regle_s": 1.85,
    "ok": true
   },
   {
    "texte": "fin : wordmark, décroche., prix, adresse",
-   "de": 25.47,
-   "a": 28.4,
-   "lisible_s": 2.93,
+   "de": 26.43,
+   "a": 29.4,
+   "lisible_s": 2.97,
    "regle_s": 2.9,
    "ok": true
   }

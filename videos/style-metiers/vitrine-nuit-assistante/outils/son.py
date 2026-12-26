@@ -89,7 +89,7 @@ def voix(f, duree):
     for depart, morceaux in zip(f["voix_departs"], groupes):
         bouts = []
         for a, b in morceaux:
-            m = src[int(a * SR):int(b * SR)].copy(); k = int(0.02 * SR)
+            m = src[int(a * SR):int(b * SR)].copy(); k = int((0.02 if C.G else 0.04) * SR)   # déclinaisons : 40 ms (audit v1)
             m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
             bouts += [m, np.zeros(int(0.02 * SR))]
         g = np.concatenate(bouts); i = int(depart * SR)
@@ -174,9 +174,8 @@ def fabriquer():
             poser(VN.inter(), R["reglettes"] + 0.1 * k, "inter", pan=0.2 * (k - 1), plus=-2)
         poser(VN.inter(), R["lampe2"], "inter", pan=0.0, plus=-2)
     else:
-        # déclinaisons : la cliente entre (la porte bat, la clochette, le pêne qui retombe) ; personne n'est dessiné
-        poser(VN.clochette(), s["clochette"], "clochette", pan=0.25)
-        poser(VN.loquet(), s["loquet"], "loquet", pan=0.25)
+        # déclinaisons (audit v1) : la porte ne bouge plus, donc ni clochette ni loquet ; le lendemain n'a que la rue
+        pass
     # P7 · la fin
     lueur = labo.lire(VN.BANQUE_TSE / "lueur-montee.wav")
     poser(lueur, F["pousse"] + 0.25, "lueur")

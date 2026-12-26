@@ -37,20 +37,20 @@ window.MINUTAGE = /*JSON*/{
   "vitre": 5.82,
   "descente_fin": 5.57,
   "evt": 1.85,
-  "voix_fin": 11.66
+  "voix_fin": 12.57
  },
  "dialogue": [
   {
    "t": 5.27,
-   "sortie": 7.74
+   "sortie": 8.68
   },
   {
-   "t": 8.09,
-   "sortie": 10.31
+   "t": 9.03,
+   "sortie": 11.25
   },
   {
-   "t": 10.66,
-   "sortie": 12.38
+   "t": 11.6,
+   "sortie": 13.32
   }
  ],
  "interieur": {
@@ -63,12 +63,12 @@ window.MINUTAGE = /*JSON*/{
   "descend": 0.9,
   "entre": 7.47,
   "legende": 999.0,
-  "pose": 11.71,
+  "pose": 12.12,
   "legende_sortie": 999.0,
-  "zoom": 12.68,
+  "zoom": 13.62,
   "zoom_d": 0.0,
-  "sortie": 12.68,
-  "note": 11.71,
+  "sortie": 13.62,
+  "note": 12.12,
   "bloc": {
    "x": 127,
    "y": 220,
@@ -77,45 +77,46 @@ window.MINUTAGE = /*JSON*/{
   }
  },
  "sortie": {
-  "recul": 12.68,
-  "recul_fin": 15.58,
+  "recul": 13.62,
+  "recul_fin": 16.52,
   "legende": 999,
-  "porte": 22.23,
-  "clochette": 22.28,
-  "loquet": 23.03,
-  "vitre": 14.78,
-  "plafonnier": 15.58,
+  "porte": 999,
+  "clochette": 999,
+  "loquet": 999,
+  "vitre": 15.72,
+  "plafonnier": 16.52,
   "enseigne": 999,
   "rideau": 999
  },
  "tel": {
   "monte": 0.7,
   "descend": 0.8,
-  "flou": 15.38,
-  "tel": 15.88,
-  "bulle": 15.88,
-  "approche": 16.58,
+  "flou": 16.32,
+  "tel": 16.82,
+  "bulle": 16.82,
+  "approche": 17.52,
   "recadre": 999,
   "recadre_d": 0.8,
-  "legende_sortie": 15.88,
-  "sortie": 21.08,
-  "net": 21.23,
+  "legende_sortie": 16.82,
+  "sortie": 21.92,
+  "net": 22.72,
   "toucher": 999,
   "page": 999,
   "etoile5": 999,
   "publier": 999,
-  "cascade": 0.05
+  "cascade": 0.05,
+  "jour": 22.47
  },
  "resultat": {
-  "allume": 21.08,
-  "legende": 21.93,
-  "sortie": 24.15,
+  "allume": 21.92,
+  "legende": 22.92,
+  "sortie": 25.14,
   "phares": 999,
   "verrou": 999,
   "rideau": 999,
   "rideau_fin": 999.5,
   "reglettes": 999,
-  "lampe2": 20.48,
+  "lampe2": 22.47,
   "de": 0,
   "a": 0,
   "compte": 999,
@@ -123,14 +124,14 @@ window.MINUTAGE = /*JSON*/{
   "mois": 999
  },
  "fin": {
-  "pousse": 24.45,
-  "pousse_fin": 25.45,
-  "eclat": 24.77,
-  "mot": 25.12,
-  "ivoire": 25.42,
-  "sous": 25.22,
-  "prix": 25.32,
-  "site": 25.42
+  "pousse": 25.44,
+  "pousse_fin": 26.44,
+  "eclat": 25.76,
+  "mot": 26.11,
+  "ivoire": 26.41,
+  "sous": 26.21,
+  "prix": 26.31,
+  "site": 26.41
  },
- "duree": 28.42
+ "duree": 29.41
 }/*FIN*/;

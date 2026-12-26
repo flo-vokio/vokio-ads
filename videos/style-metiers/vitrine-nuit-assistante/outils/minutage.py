@@ -100,7 +100,7 @@ def main():
     dec = 1.85                                         # la tonalité (1,5 s, la cadence française) puis le décroché
     M["accroche"] = {"sortie": r(acc)}
     M["voisine"] = {"pan": 999, "pan_fin": 999.5, "l1": 999, "devinez": 999, "sortie": 999, "vie": 999, "tonalite": 999, "bip": 999, "raccroche": 999}
-    note(0, "l'iPhone du client appelle (« Garage du Rond-Point », « appel… ») devant le rideau baissé ; « %s %s » ; tonalité" % tuple(f["accroche"]), f"{acc:.2f} s", "lisible image 0")
+    note(0, "l'iPhone du client appelle (« %s », « appel… ») devant la boutique fermée ; « %s %s » ; tonalité" % ((f["nom"],) + tuple(f["accroche"])), f"{acc:.2f} s", "lisible image 0")
     c2 = acc + SORT; pc2 = plein(c2); c2s = pc2 + T(mots(*f["decroche"]))     # la phrase d'ouverture est sortie
     a_sortie = c2s + 0.15
     M["appel"] = {"tel": -1.0, "monte": 0.7, "haut0": 999, "haut1": 999.6, "decroche": dec, "sortie": r(a_sortie), "descend": 0.8, "decal": 280,
@@ -121,9 +121,15 @@ def main():
     voix = [sum(b - a for a, b in g) + 0.02 * (len(g) - 1) for g in voix_groupes(f)]
     st, t0, dl = [], c2s + SORT + 0.5, []
     t0 = max(t0, dec + voix[0] + 0.1, vitre - 0.55)      # v11 : le 1er sous-titre attend que le vitrage (horaires) ait quitté le cadre
+    plus = f.get("tenue_plus", [0] * len(f["dialogue"]))
     for k, lignes in enumerate(f["dialogue"]):
-        p = plein(t0); fin_s = p + T(mots(*lignes)); st.append({"t": r(t0), "sortie": r(fin_s)})
-        dl.append(r(t0 + 0.05))
+        p = plein(t0); fin_s = p + T(mots(*lignes)) + plus[k]
+        if not C.G:
+            # audit v1 des déclinaisons : la voix part avec son sous-titre (± 0,1 s) et le sous-titre reste tant qu'elle
+            # parle ; la réplique suivante attend la fin de celle-ci (en v1, la cliente coupait l'assistante de 0,4 s)
+            fin_s = max(fin_s, t0 + 0.02 + voix[k + 1] - 0.1)
+        st.append({"t": r(t0), "sortie": r(fin_s)})
+        dl.append(r(t0 + (0.05 if C.G else 0.02)))
         note(t0, "sous-titre « %s » (réplique réelle)" % " ".join(lignes), f"{fin_s - p + 0.25:.2f} s", "0,25 s/mot + 0,6")
         t0 = fin_s + SORT
     M["dialogue"] = st
@@ -131,7 +137,7 @@ def main():
     voix_fin = dl[-1] + voix[3]
     M["retour"]["voix_fin"] = r(voix_fin)
     # le rendez-vous se pose quand l'assistante a dit « je vous note ça » ; la phrase de l'agenda suit le sous-titre
-    pose = max(entre + MONTE + 0.2, voix_fin + 0.05)
+    pose = max(entre + MONTE + 0.2, voix_fin + 0.05 if C.G else dl[-1] + 0.5)   # déclinaisons : pendant « Dix heures, c'est bien. »
     # v10 (« retirer plutôt qu'ajouter ») : plus de phrase « Le rendez-vous est dans l'agenda » : la réplique réelle
     # « Parfait, je vous note ça. » et le bloc qui monte dans l'agenda disent la même chose ; la sortie part avec elle
     leg = 999; pleg = 999; leg_s = 999
@@ -140,7 +146,8 @@ def main():
     M["comptoir"] = {"monte": MONTE, "descend": 0.9, "entre": r(entre), "legende": r(leg), "pose": r(pose), "legende_sortie": r(leg_s),
                      "zoom": r(sortie_c), "zoom_d": 0.0, "sortie": r(sortie_c), "note": r(pose),
                      "bloc": json.loads((C.FILM / "assets" / "captures" / "agenda-bloc.json").read_text())}
-    note(pose, "le bloc « Karim · 08:00 · Diagnostic freinage » monte et se pose (0,3 s)", "", "")
+    nv = next((x for x in f.get("agenda_banc", {}).get("rdv", []) if x[4]), None)
+    note(pose, "le bloc « %s » monte et se pose (0,3 s)" % (f"{nv[2]} · {nv[0]} · {nv[3]}" if nv else "Karim · 08:00 · Diagnostic freinage"), "", "")
     # sortie : de l'écran à la rue d'un seul travelling ; l'iPhone remonte, la bulle déjà là
     DS = 2.9                                            # v11 : recul plus lent (≈ 4,5 %/image au plus, référence 3,3)
     recul = sortie_c; recul_fin = recul + DS
@@ -149,21 +156,25 @@ def main():
     note(recul, "SORTIE : de l'écran à la rue par la porte (plateau)", f"{DS:.1f} s", "")
     flou = recul_fin - 0.2; tel = recul_fin + 0.3; bulle = tel     # v11 : 0,3 s de calme avant la montée de l'iPhone
     tsortie = tel + 0.7 + f["sms_tenue"]
+    # déclinaisons (audit v1) : l'iPhone du SMS sort d'abord (0,8 s), le jour se lève ensuite sous le flou (0,55 → 0,95 s),
+    # le monde redevient net quand le téléphone a quitté le cadre (0,8 → 1,2 s)
+    net = tsortie + (0.15 if C.G else 0.8)
     M["tel"] = {"monte": 0.7, "descend": 0.8, "flou": r(flou), "tel": r(tel), "bulle": r(bulle), "approche": r(tel + 0.7),
-                "recadre": 999, "recadre_d": 0.8, "legende_sortie": r(tel), "sortie": r(tsortie), "net": r(tsortie + 0.15),
+                "recadre": 999, "recadre_d": 0.8, "legende_sortie": r(tel), "sortie": r(tsortie), "net": r(net),
                 "toucher": 999, "page": 999, "etoile5": 999, "publier": 999, "cascade": 0.05}
     note(tel, "l'iPhone remonte, le SMS déjà affiché (jamais d'écran vide)", "0,7 s", "")
     note(tel + 0.7, "lecture : très lente poussée continue vers « %s »" % f.get("sms_date", "vendredi 18 décembre à 08:00"), f"{f['sms_tenue']:.1f} s", "4,5 à 5 s")
-    legr = tsortie + 0.8 + 0.05; plegr = plein(legr); res_s = plegr + T(mots(*f["matin"]))
+    legr = tsortie + (0.8 + 0.05 if C.G else 1.0); plegr = plein(legr); res_s = plegr + T(mots(*f["matin"]))
     if not C.G:
-        # déclinaisons : le lendemain en plein jour, boutique ouverte (lumières allumées sous l'iPhone) ; la cliente
-        # entre : la porte s'ouvre (le groom la referme), la clochette sonne ; personne n'est dessiné
-        porte = legr + 0.3                              # la porte bat et se referme pendant la phrase (loquet + 0,8 s)
-        M["sortie"].update({"porte": r(porte), "clochette": r(porte + 0.05), "loquet": r(porte + 0.8)})
+        # déclinaisons (audit v1 : « porte fantôme ») : le lendemain en plein jour, boutique ouverte, lumières allumées
+        # avec le jour (sous le flou) ; la porte NE BOUGE PAS, pas de clochette, personne n'est dessiné ; la phrase dit
+        # un fait visible (« Le fauteuil est réservé. »), pas une arrivée ; lente poussée vers la boutique
+        M["tel"]["jour"] = r(tsortie + 0.55)
         M["resultat"] = {"allume": r(tsortie), "legende": r(legr), "sortie": r(res_s), "phares": 999, "verrou": 999,
-                         "rideau": 999, "rideau_fin": 999.5, "reglettes": 999, "lampe2": r(tsortie - 0.6),
+                         "rideau": 999, "rideau_fin": 999.5, "reglettes": 999, "lampe2": r(tsortie + 0.55),
                          "de": 0, "a": 0, "compte": 999, "compte_fin": 999, "mois": 999}
-        note(legr, "« %s %s » ; en plein jour, la porte s'ouvre, la clochette, la porte se referme" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "")
+        note(tsortie + 0.55, "l'iPhone est sorti ; le jour se lève sous le flou, les lumières de la boutique avec lui", "0,4 s", "")
+        note(legr, "« %s %s » ; en plein jour, boutique ouverte, porte immobile ; lente poussée" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "0,25 s/mot + 0,6")
     else:
       M["resultat"] = {"allume": r(tsortie), "legende": r(legr), "sortie": r(res_s), "phares": r(legr + 0.25), "verrou": r(legr + 0.6),
                      "rideau": r(legr + 0.6), "rideau_fin": r(legr + 1.9), "reglettes": r(legr + 1.85), "lampe2": r(legr + 2.05),   # v11 : rideau 1,3 s

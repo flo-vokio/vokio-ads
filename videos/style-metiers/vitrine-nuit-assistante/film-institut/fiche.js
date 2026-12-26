@@ -10,7 +10,7 @@ window.FICHE = {
  "sans_voisin": true,
  "lumiere_voisin": "neons",
  "voisin_ferme": true,
- "sms_tenue": 4.5,
+ "sms_tenue": 4.4,
  "prix": "Dès 59 € par mois, sans engagement",
  "jour_lendemain": true,
  "dialogue_qui": [
@@ -27,7 +27,7 @@ window.FICHE = {
  ],
  "matin": [
   "16:00.",
-  "Elle est à l’heure."
+  "Le créneau est pris."
  ],
  "agenda": [
   "Le rendez-vous",
@@ -36,7 +36,7 @@ window.FICHE = {
  "client": "Blandine",
  "heure_appel": "19:20",
  "heure": "19:21",
- "sms": "Bonjour Blandine, votre rendez-vous est confirmé : Épilation demi-jambes, le samedi 19 décembre à 16:00, Institut Camélia. Pour annuler, appelez-nous. - Vokio",
+ "sms": "Bonjour Blandine, votre rendez-vous est confirmé : Épilation, le samedi 19 décembre à 16:00, Institut Camélia. Pour annuler, appelez-nous. - Vokio",
  "sms_date": "samedi 19 décembre à 16:00",
  "site": "vokio.fr/institut-beaute",
  "voix": "/opt/vokio-site/assets/appel-institut-beaute.mp3",
@@ -53,16 +53,8 @@ window.FICHE = {
   ],
   [
    [
-    6.31,
-    6.76
-   ],
-   [
-    7.43,
-    8.92
-   ],
-   [
-    9.24,
-    9.86
+    6.33,
+    9.82
    ]
   ],
   [
@@ -124,7 +116,7 @@ window.FICHE = {
     "16:00",
     45,
     "Blandine",
-    "Épilation demi-jambes",
+    "Épilation",
     1
    ],
    [
@@ -138,8 +130,8 @@ window.FICHE = {
  },
  "voix_departs": [
   1.85,
-  5.32,
-  8.14,
-  10.71
+  5.29,
+  9.05,
+  11.62
  ]
 };

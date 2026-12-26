@@ -38,7 +38,7 @@ def mouvements(M):
         ("montée de l'iPhone (le SMS)", T["tel"], T["tel"] + T["monte"]),
         ("lecture du SMS (poussée très douce)", T["tel"] + T["monte"], T["sortie"]),
         ("descente de l'iPhone (le SMS)", T["sortie"], T["sortie"] + T["descend"]),
-        ("le lendemain : rideau qui se lève", R["rideau"], R["rideau_fin"]) if C.G else ("le lendemain : la porte bat", so["porte"], so["loquet"] + 0.3),
+        ("le lendemain : rideau qui se lève", R["rideau"], R["rideau_fin"]) if C.G else ("le lendemain : vitrine de jour, porte immobile", R["legende"], F["pousse"]),
         ("poussée finale dans l'ampoule", F["pousse"], min(F["pousse_fin"], F["eclat"] + 0.25)),
         ("carte de fin", F["mot"] + 0.5, M["duree"] - 0.05),
     ]

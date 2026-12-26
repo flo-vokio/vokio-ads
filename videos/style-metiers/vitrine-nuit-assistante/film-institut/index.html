@@ -160,18 +160,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="28.42" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.41" data-width="1080" data-height="1920">
 
   <!-- le monde : rue, deux vitrines, intérieur, ivoire de la fin (canvas, rendu(t)) -->
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="28.42" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="29.41" data-track-index="0">
     <canvas id="toile" width="1080" height="1920"></canvas>
   </section>
 
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="28.42" data-track-index="1">
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="29.41" data-track-index="1">
     <p id="mention">Établissements fictifs</p>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="28.42" data-track-index="2">
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="29.41" data-track-index="2">
     <p class="txt serif" id="acc"></p>
     <p class="txt serif situ" id="voisine"></p>
     <p class="txt serif situ" id="ravies"></p>
@@ -184,7 +184,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     <div id="tablette"><div id="t-ecran"><div id="ag"><img id="ag-avant" src="assets/captures/agenda-avant.png" alt=""><img id="ag-apres" src="assets/captures/agenda-apres.png" alt="" style="display:none"><img id="ag-bloc" src="assets/captures/agenda-bloc.png" alt=""></div></div></div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="28.42" data-track-index="3">
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="29.41" data-track-index="3">
     <div id="fin">
       <p id="mot" class="serif"><span class="seg" id="mot-a">Vok</span><span class="seg i" id="mot-i">ı<span id="mot-pt"></span></span><span class="seg" id="mot-o">o</span></p>
       <p id="sous" class="serif"><span class="m"><span class="w r" id="sous-t"></span></span></p>
@@ -194,7 +194,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   </section>
 
   <!-- l'iPhone du client, une minute plus tard : le SMS de confirmation -->
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="28.42" data-track-index="4">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="29.41" data-track-index="4">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -406,8 +406,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (!GAR) {
       // DÉCLINAISONS (institut, coiffure) : la boutique fermée le soir (tout éteint sauf l'enseigne et l'écran de la
       // tablette) ; le lendemain, en plein jour (FI.jour_lendemain : 10:00 ou 16:00 en décembre), boutique ouverte,
-      // lumières allumées ; la cliente entre (la porte s'ouvre, la clochette : MZ.sortie.porte / clochette)
-      const jour = FI.jour_lendemain ? lisse(m.tel.sortie - 0.7, m.tel.sortie - 0.1, t) : 0;
+      // lumières allumées. Audit v1 : la porte ne bouge plus (personne n'est dessiné) ; le jour se lève APRÈS la sortie
+      // de l'iPhone du SMS (MZ.tel.jour, monde encore flou), jamais derrière un téléphone qui affiche encore 19:21
+      const j0 = m.tel.jour !== undefined ? m.tel.jour : m.tel.sortie - 0.7;
+      const jour = FI.jour_lendemain ? lisse(j0, j0 + 0.4, t) : 0;
       JOUR_ = jour;
       return { r1: 1, r2: 1, jour, p1, p2: MET === "institut" ? 0 : p1 * 0.8, l1: MET === "institut" ? p1 : 0, l2: 0, ouvert: p1,
         ens: fin * (1 - jour), vie: 0, rideau: 0, ecran: 1 - p1, phares: 0, clig: 0, voiture: 0 };
@@ -1315,7 +1317,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     if (Lm.jour > 0) { ctx.fillStyle = `rgba(226,228,230,${0.20 * Lm.jour})`; ctx.fillRect(0, 0, W * BK, H * BK); }   // le matin : les noirs se lèvent
     if (C.z < 995) lampadaireDevant(t);
     // v9 : le matin (8:00 en décembre, avant le lever du jour), une pointe de bleu d'aube en haut de l'image
-    const aube = lisse(MZ.tel.sortie - 0.4, MZ.tel.sortie, t) * (1 - lisse(MZ.fin.pousse, MZ.fin.pousse + 0.5, t));
+    const a0 = MZ.tel.jour !== undefined ? MZ.tel.jour : MZ.tel.sortie - 0.4;   // déclinaisons : après la sortie de l'iPhone
+    const aube = lisse(a0, a0 + 0.4, t) * (1 - lisse(MZ.fin.pousse, MZ.fin.pousse + 0.5, t));
     if (aube > 0) { neutre(); const g = ctx.createLinearGradient(0, 0, 0, 1000 * BK);
       g.addColorStop(0, `rgba(70,96,150,${(0.22 * aube).toFixed(3)})`); g.addColorStop(1, "rgba(70,96,150,0)");
       ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(0, 0, W * BK, 1000 * BK); ctx.restore(); }
@@ -1625,6 +1628,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   document.getElementById("sous-t").textContent = FI.sous;
   document.getElementById("cta").innerHTML = FI.prix.replace(/(\d) €/, "$1&nbsp;€");
   document.getElementById("site").textContent = FI.site;
+  // audit v1 : une adresse longue (vokio.fr/institut-beaute, 24 signes) sortait de la marge (x 112-918) : corps et
+  // interlettrage réduits pour elle seule (x ≥ 150 ; les adresses courtes gardent 44 px / .14em)
+  if (FI.site.length > 18) Object.assign(document.getElementById("site").style, { fontSize: "40px", letterSpacing: ".10em" });
   // le bloc du nouveau rendez-vous, à sa place dans la capture de l'agenda (outils/agenda_banc.py)
   { const B = MZ.comptoir.bloc, el = document.getElementById("ag-bloc");
     Object.assign(el.style, { left: B.x + "px", top: B.y + "px", width: B.width + "px", height: B.height + "px" }); }
@@ -1666,9 +1672,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.set("#mention", { opacity: 1, top: 596 }, 0);
     tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, A.sortie - 0.1);
     tl.set("#mention", { top: 1840 }, A.sortie + 0.2);
+    if (!GAR) {   // audit v1 des déclinaisons : sur l'accroche nocturne, gris clair (contraste ≥ 3:1, mesuré 2,0:1 avec #6F695F)
+      tl.set("#mention", { color: "#A8A296" }, 0);
+      if (!FI.jour_lendemain) tl.to("#mention", { color: "#6F695F", duration: 0.3, ease: "sine.inOut" }, m.fin.eclat);
+    }
     if (FI.jour_lendemain) {   // de jour (façade claire), la mention passe en blanc cassé, puis reprend son gris sur l'ivoire
-      tl.set("#mention", { color: "#6F695F" }, 0);
-      tl.to("#mention", { color: "#F4F1EA", duration: 0.3, ease: "sine.inOut" }, m.tel.sortie - 0.4);
+      if (GAR) tl.set("#mention", { color: "#6F695F" }, 0);
+      const j0 = m.tel.jour !== undefined ? m.tel.jour : m.tel.sortie - 0.4;
+      tl.to("#mention", { color: "#F4F1EA", duration: 0.4, ease: "sine.inOut" }, j0);
       tl.to("#mention", { color: "#6F695F", duration: 0.3, ease: "sine.inOut" }, m.fin.eclat);
     }
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, A.sortie + A.descend);

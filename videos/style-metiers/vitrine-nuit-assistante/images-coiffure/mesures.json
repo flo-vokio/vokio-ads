@@ -1,7 +1,7 @@
 {
  "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/coiffure.mp4",
- "images": 893,
- "duree_s": 29.77,
+ "images": 897,
+ "duree_s": 29.9,
  "textes": [
   {
    "texte": "accroche « 19:25. Le salon est fermé. »",
@@ -36,55 +36,55 @@
    "ok": true
   },
   {
-   "texte": "sous-titre 2 « « Je peux vous proposer neuf heures, dix heures ou onze heures. » »",
-   "de": 9.23,
-   "a": 11.53,
-   "lisible_s": 2.3,
-   "regle_s": 2.4,
+   "texte": "sous-titre 2 « « Neuf heures, dix heures ou onze heures. » »",
+   "de": 9.13,
+   "a": 11.67,
+   "lisible_s": 2.53,
+   "regle_s": 2.35,
    "ok": true
   },
   {
    "texte": "sous-titre 3 « « Dix heures, c’est bien. » »",
-   "de": 12.2,
-   "a": 13.87,
+   "de": 12.3,
+   "a": 13.97,
    "lisible_s": 1.67,
    "regle_s": 1.6,
    "ok": true
   },
   {
    "texte": "bloc de l'agenda en gros plan (Camille)",
-   "de": 12.8,
-   "a": 14.4,
-   "lisible_s": 1.6,
+   "de": 12.5,
+   "a": 14.5,
+   "lisible_s": 2.0,
    "regle_s": 1.2,
    "ok": true
   },
   {
    "texte": "SMS (texte de la bulle)",
-   "de": 17.9,
+   "de": 18.0,
    "a": 22.53,
-   "lisible_s": 4.63,
+   "lisible_s": 4.53,
    "regle_s": 4.5,
    "ok": true
   },
   {
-   "texte": "« 10:00. Elle est à l’heure. »",
-   "de": 23.8,
-   "a": 25.67,
-   "lisible_s": 1.87,
+   "texte": "« 10:00. Le fauteuil est réservé. »",
+   "de": 23.97,
+   "a": 25.8,
+   "lisible_s": 1.83,
    "regle_s": 1.85,
    "ok": true
   },
   {
    "texte": "fin : wordmark, décroche., prix, adresse",
-   "de": 26.8,
-   "a": 29.77,
-   "lisible_s": 2.97,
+   "de": 26.97,
+   "a": 29.9,
+   "lisible_s": 2.93,
    "regle_s": 2.9,
    "ok": true
   }
  ],
- "plus_long_fige_s": 0.37,
+ "plus_long_fige_s": 0.43,
  "plus_long_fige_a_s": 9.37,
- "plus_long_fige_fin_s": 0.2
+ "plus_long_fige_fin_s": 0.27
 }
