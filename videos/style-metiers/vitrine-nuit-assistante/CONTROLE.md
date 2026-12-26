@@ -101,6 +101,46 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Déclinaisons v3 (26/12/2026) : institut et coiffure après l'audit v2 (5 et 6/10)
+
+Audits : `AUDIT-institut-v2.md`, `AUDIT-coiffure-v2.md` (dossier de livraison). v2 archivées : `archives/institut-v2.mp4`,
+`archives/coiffure-v2.mp4`. Garage non touché (chaque changement est conditionné aux déclinaisons).
+
+- **1. Comptoir qui « se déplie » (bloquant)** : la cause est la caméra 3D qui s'approche à 21 unités du plateau
+  (Y 1240) en restant au-dessus. Le garage a exactement la même géométrie et le même défaut (ses images à 8,0-9,0 s
+  montrent le même plateau qui s'ouvre) : reprendre sa caméra n'aurait rien corrigé. v3 : de l'entrée dans l'écran
+  jusqu'au retour au plan large de l'accueil, la caméra 3D reste à la pose du plan large (z 1130) et l'image est
+  zoomée d'une échelle UNIFORME (`Z2` dans `P()` et `plan()`), calée pour que la tablette suive exactement le même
+  rectangle qu'avant (calque DOM et gros plan de l'agenda inchangés). Le plateau reste une tranche, le socle un trait
+  (rapport 30:4 conservé), le mur et le comptoir grandissent ensemble. Au recul, la vraie caméra 3D reprend quand elle
+  repasse z 1130 (même pose : aucun saut). Contrôlé image par image (institut 7,4-9,2 s et 13,7-16,6 s ; coiffure
+  7,7-9,5 s et 14,1-17,0 s). Vitesses inchangées (tablette 7,2 %/i, sortie 5,8 %/i).
+- **2. Phrase du lendemain** : encre #262019, aucune ombre : contraste 8,0:1 mesuré (texte L 0,012, mur L 0,451 ;
+  v2 1,9:1). 2e ligne ramenée à x ≤ 652 (corps ajusté après chargement des polices) : fin du texte x 645, plaque de rue
+  x 776 : 131 px de marge (les deux films). Institut : « Le créneau est réservé. » (« pris » était ambigu, audit).
+  Mesure de lecture : 1,93 s (institut), 1,97 s (coiffure), règle 1,85 s.
+- **3. Fin de « épilation »** : extrait prolongé de 9,82 à 9,92 s (creux, avant « s'il vous plaît ») : 50 ms avant la fin
+  −44 dB sous la crête de l'enregistrement (v2 −15 dB), 40 ms avant −42 dB (v2 −17 dB).
+- **4. « À seize heures, c'est disponible »** : gardé. L'enregistrement n'a aucun « je peux vous proposer ». La cliente
+  dit bien « Vers seize heures. » (40,88-41,80 s), mais isolé, il est mal compris (la transcription locale entend « vers
+  2 heures ») et l'ajouter (+1 s) pousserait l'institut au-delà de 30 s.
+- **5. Ouverture** : l'iPhone de l'appel pousse dès l'image 0 (échelle 1 → 1,061, départ rapide) : dérive mesurée de 0 à
+  1,5 s : 2,10 % (institut), 1,60 % (coiffure) ; v2 0,08 %. (Le garage mesure 0,02 % sur la même fenêtre : il n'était
+  pas la référence de mouvement.) Image figée la plus longue : 0,43 s / 0,47 s.
+- **6. Accueil non sous-titré** : non fait. Le nom est déjà écrit deux fois à l'écran au même moment (enseigne, écran
+  d'appel) sous « À sa place, Vokio décroche. » ; un sous-titre de plus ferait quatre textes. Les extraits d'accueil sont
+  coupés dans des silences (−60 dB et moins). Pas d'extrait plus propre pour le « j'aimerais » traînant de l'institut :
+  toute coupe dans 6,33-9,92 s casse « d'épilation » (vérifié par transcription).
+- Écran d'appel iOS : inchangé (consigne).
+
+| Film | md5 | Images | Sonie | Flashs |
+|---|---|---|---|---|
+| institut.mp4 | 39f4e8a2fb655c4522fd1de5c15c4517 | 885 (29,50 s) | −13,8 LUFS, −1,5 dB | aucun |
+| coiffure.mp4 | 39b1807ab0a914e24760bd1e9ed37bf1 | 897 (29,90 s) | −13,8 LUFS, −1,5 dB | aucun |
+
+Durées lisibles (toutes OK) : institut accroche 1,60 · appel 3,27 · décroche 1,90 · sous-titres 3,17 / 1,90 / 1,40 · bloc
+1,77 · SMS 4,53 · lendemain 1,93 · fin 2,97 s. Coiffure 1,87 · 3,50 · 1,87 · 2,43 / 2,53 / 1,70 · 2,00 · 4,53 · 1,97 · 2,93 s.
+
 # Garage v12 (26/12/2026) : le son seul (coupes de voix)
 
 Demande du coordinateur après la v2 des déclinaisons : coupe sèche à 10,17 s (fin de « huit heures », la voix tombait

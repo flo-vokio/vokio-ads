@@ -13,9 +13,9 @@
   },
   {
    "texte": "écran d'appel : « Salon Marchand »",
-   "de": 1.43,
+   "de": 1.0,
    "a": 4.5,
-   "lisible_s": 3.07,
+   "lisible_s": 3.5,
    "regle_s": 1.2,
    "ok": true
   },
@@ -46,8 +46,8 @@
   {
    "texte": "sous-titre 3 « « Dix heures, c’est bien. » »",
    "de": 12.3,
-   "a": 13.97,
-   "lisible_s": 1.67,
+   "a": 14.0,
+   "lisible_s": 1.7,
    "regle_s": 1.6,
    "ok": true
   },
@@ -69,9 +69,9 @@
   },
   {
    "texte": "« 10:00. Le fauteuil est réservé. »",
-   "de": 23.97,
-   "a": 25.8,
-   "lisible_s": 1.83,
+   "de": 23.9,
+   "a": 25.87,
+   "lisible_s": 1.97,
    "regle_s": 1.85,
    "ok": true
   },
@@ -84,7 +84,7 @@
    "ok": true
   }
  ],
- "plus_long_fige_s": 0.43,
- "plus_long_fige_a_s": 9.37,
+ "plus_long_fige_s": 0.47,
+ "plus_long_fige_a_s": 3.93,
  "plus_long_fige_fin_s": 0.27
 }

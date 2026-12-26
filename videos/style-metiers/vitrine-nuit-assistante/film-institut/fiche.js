@@ -27,7 +27,7 @@ window.FICHE = {
  ],
  "matin": [
   "16:00.",
-  "Le créneau est pris."
+  "Le créneau est réservé."
  ],
  "agenda": [
   "Le rendez-vous",
@@ -54,7 +54,7 @@ window.FICHE = {
   [
    [
     6.33,
-    9.82
+    9.92
    ]
   ],
   [
@@ -131,7 +131,7 @@ window.FICHE = {
  "voix_departs": [
   1.85,
   5.29,
-  9.05,
-  11.62
+  9.15,
+  11.72
  ]
 };

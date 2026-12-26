@@ -325,7 +325,29 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 
   // ---------- caméra perspective ----------
   const C = { x: 540, y: 960, z: 0 };
+  // DÉCLINAISONS v3 (audit v2 : « le comptoir se déplie ») : pendant l'entrée dans l'écran de la tablette, le gros plan et
+  // le recul jusqu'au plan large de l'accueil, la caméra 3D reste à sa pose du plan large (début de l'entrée) et l'image
+  // est ZOOMÉE d'une échelle uniforme (Z2) : la tablette suit exactement le même rectangle qu'avant (calque DOM inchangé),
+  // le comptoir, son plateau et le pied gardent la géométrie du plan large (le plateau reste une tranche, le socle un trait)
+  const Z2 = { k: 1, ox: 0, oy: 0 };
+  function rectTab(cx, cy, cz) {
+    const s = FOC / Math.max(1, TAB_W[4] - cz);
+    return { x: 540 + s * (TAB_W[0] - cx), y: 960 + s * (TAB_W[1] - cy), w: s * (TAB_W[2] - TAB_W[0]) };
+  }
   function camera(t) {
+    Z2.k = 1; Z2.ox = 0; Z2.oy = 0;
+    camera3D(t);
+    if (GAR || !MZ.comptoir) return;
+    const E = MZ.comptoir.entre, S1 = MZ.sortie.recul_fin;
+    if (t <= E || t >= S1) return;
+    const z = C.z, x = C.x, y = C.y;
+    camera3D(E); const pe = { x: C.x, y: C.y, z: C.z };
+    if (z <= pe.z) { C.x = x; C.y = y; C.z = z; return; }      // le recul a repassé la pose du plan large : vraie caméra 3D
+    const r = rectTab(x, y, z), r0 = rectTab(pe.x, pe.y, pe.z);
+    Z2.k = r.w / r0.w; Z2.ox = r.x - Z2.k * r0.x; Z2.oy = r.y - Z2.k * r0.y;
+    C.x = pe.x; C.y = pe.y; C.z = pe.z;
+  }
+  function camera3D(t) {
     // VERSION ASSISTANTE : mêmes courbes que la série (sinus ; travellings en distance géométrique, dolly()), autre
     // trajet : la poussée vise la PORTE VITRÉE de l'accueil (x 790-1010 : le rideau de l'atelier est baissé) ; la
     // caméra glisse de x 540 à 920 pendant les 70 premiers % de la poussée, passe le verre clair de la porte
@@ -373,12 +395,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const u = ease(inv(a, b, t)), d0 = Zr - z0;
     return d0 - d0 * Math.pow((Zr - z1) / d0, u);
   }
-  const P = (X, Y, Z) => { const s = FOC / Math.max(1, Z - C.z); return [(540 + s * (X - C.x)) * BK, (960 + s * (Y - C.y)) * BK, s * BK]; };
+  const P = (X, Y, Z) => { const s = FOC / Math.max(1, Z - C.z), k = Z2.k;
+    return [(Z2.ox + k * (540 + s * (X - C.x))) * BK, (Z2.oy + k * (960 + s * (Y - C.y))) * BK, k * s * BK]; };
   // dessin dans un plan parallèle aux façades, à la profondeur Z (unités du monde)
   function plan(Z, fn) {
     const d = Z - C.z; if (d < 6) return;
     const s = FOC / d;
-    ctx.save(); ctx.setTransform(s * BK, 0, 0, s * BK, (540 - s * C.x) * BK, (960 - s * C.y) * BK); fn(s); ctx.restore();
+    const k = Z2.k;
+    ctx.save(); ctx.setTransform(k * s * BK, 0, 0, k * s * BK, (Z2.ox + k * (540 - s * C.x)) * BK, (Z2.oy + k * (960 - s * C.y)) * BK); fn(s); ctx.restore();
   }
   // polygone de points du monde (sol, dessus de table) : coupé proprement s'il passe derrière la caméra
   function poly(pts, fill) {
@@ -1624,7 +1648,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   }
   document.getElementById("web").style.display = "none";
   document.getElementById("a-nom").textContent = FI.nom;                 // l'établissement qu'on entend dans l'enregistrement
-  if (FI.jour_lendemain) resEl.style.textShadow = "0 2px 14px rgba(5,5,10,.85), 0 0 3px rgba(5,5,10,.6)";   // lisible sur la façade de jour
+  // audit v2 : de jour, encre sombre sur la façade claire (contraste ≥ 4,5:1), sans ombre par mot (elle dessinait des
+  // rectangles derrière les mots)
+  if (FI.jour_lendemain) { resEl.style.color = "#262019"; resEl.style.textShadow = "none"; }
   document.getElementById("sous-t").textContent = FI.sous;
   document.getElementById("cta").innerHTML = FI.prix.replace(/(\d) €/, "$1&nbsp;€");
   document.getElementById("site").textContent = FI.site;
@@ -1662,7 +1688,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const A = m.appel, T = m.tel;
     tl.set("#tel", { y: A.decal, scale: 1 }, 0);
     tl.set("#tel", { transformOrigin: "300px 700px" }, 0);
-    tl.to("#tel", { scale: 1.035, duration: A.sortie, ease: "sine.inOut" }, 0);   // lente approche pendant l'appel (rien de figé)
+    if (GAR) tl.to("#tel", { scale: 1.035, duration: A.sortie, ease: "sine.inOut" }, 0);   // lente approche pendant l'appel (rien de figé)
+    else tl.to("#tel", { scale: 1.061, duration: A.sortie, ease: "power1.out" }, 0);   // audit v2 : la poussée se voit dès l'image 0 (≈ 2,5 % de l'image en 1,5 s)
     tl.to("#tel", { y: 1450, duration: A.descend, ease: "sine.inOut" }, A.sortie);
     tl.set("#tel", { scale: 1 }, A.sortie + A.descend + 0.05);                 // le SMS : téléphone à l'échelle 1, immobile
     tl.set("#appel", { opacity: 1 }, 0); tl.set("#msg", { opacity: 0 }, 0);
@@ -1713,6 +1740,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.set("#site", { opacity: 0 }, 0);
     tl.to({}, { duration: 0.001 }, D - 0.001);
 
+    // audit v2 (coiffure) : la 2e ligne du lendemain finit à 120 px au moins avant la plaque de rue (x ≥ 772 à l'écran) :
+    // corps réduit si elle dépasse x 652 (mesuré après le chargement des polices)
+    if (FI.jour_lendemain) {
+      const ws = [...resEl.querySelectorAll(".it2 .w")], r0 = document.getElementById("root").getBoundingClientRect();
+      if (ws.length) { const g = Math.min(...ws.map(w => w.getBoundingClientRect().left)) - r0.left, d = Math.max(...ws.map(w => w.getBoundingClientRect().right)) - r0.left;
+        const l2 = resEl.querySelector(".it2"), fs = parseFloat(getComputedStyle(l2).fontSize);
+        if (d > 652) l2.style.fontSize = (fs * (652 - g) / (d - g)).toFixed(1) + "px"; }
+    }
     // position du point du « ı » (pour que l'ampoule s'y pose exactement)
     const r = document.getElementById("mot-pt").getBoundingClientRect(), rr0 = document.getElementById("root").getBoundingClientRect();
     POINT = { x: r.left - rr0.left + r.width / 2, y: r.top - rr0.top + r.height / 2, r: r.width / 2 };

@@ -42,6 +42,15 @@ def present(img, zm, genre):
     près (demi-résolution) : la lente approche (×1,08 sur l'iPhone, ×1,025 sur la tablette) déplace les lettres."""
     if genre == "clair":
         return VN.present(img, zm, genre)
+    if genre == "sombre_jour":             # v3 : encre sombre sur la façade de jour (texte DOM immobile : 1 px de tolérance)
+        (x0, y0, x1, y1), m = zm
+        ok = img[y0:y1, x0:x1].mean(axis=2) < 90
+        for ax in (0, 1):
+            o = ok.copy()
+            for d in range(1, 2):
+                o |= np.roll(ok, d, axis=ax) | np.roll(ok, -d, axis=ax)
+            ok = o
+        return (ok & m).sum() / max(1, m.sum())
     if genre == "clair_mobile":            # texte clair sur un objet qui s'approche lentement (l'écran d'appel ×1,035)
         (x0, y0, x1, y1), m = zm
         ok = img[y0:y1, x0:x1].mean(axis=2) > 185
@@ -79,11 +88,12 @@ def main(film):
          ("sous-titre 3 « %s »" % " ".join(f["dialogue"][2]), (100, 270, 940, 520), "clair", DL[2]["t"] + 1.0, tenue(mots(*f["dialogue"][2]))),
          ("bloc de l'agenda en gros plan (%s)" % f["client"], (290, int(547 + 1.7 * c["bloc"]["y"]), 760, int(547 + 1.7 * c["bloc"]["y"] + min(140, 1.7 * c["bloc"]["height"] - 20))), "sombre", c["pose"] + 0.8, 1.2),
          ("SMS (texte de la bulle)", (190, 860, 800, 1300), "bulle", T["tel"] + 2.5, 4.5),
-         ("« %s %s »" % tuple(f["matin"]), (100, 270, 940, 520), "clair", R["legende"] + 1.2, tenue(mots(*f["matin"]))),
+         ("« %s %s »" % tuple(f["matin"]), (100, 270, 720, 475) if f.get("jour_lendemain") else (100, 270, 940, 520),
+          "sombre_jour" if f.get("jour_lendemain") else "clair", R["legende"] + 1.2, tenue(mots(*f["matin"]))),   # v3 : encre sombre de jour
          ("fin : wordmark, décroche., prix, adresse", (100, 280, 980, 1060), "sombre", M["duree"] - 0.3, 2.9)]
     refs = {}
     for nom, zone, genre, tr, _ in E:
-        refs[nom] = (VN.masque(VN.image(film, tr), zone, "clair" if genre == "clair_mobile" else genre), genre)
+        refs[nom] = (VN.masque(VN.image(film, tr), zone, {"clair_mobile": "clair", "sombre_jour": "sombre"}.get(genre, genre)), genre)
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", film, "-vf", f"scale={W}:{H}", "-f", "rawvideo",
                              "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     scores = {nom: [] for nom in refs}
