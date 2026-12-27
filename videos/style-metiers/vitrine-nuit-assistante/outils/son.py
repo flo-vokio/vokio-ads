@@ -94,14 +94,15 @@ def voix(f, duree):
             for a, b in morceaux:
                 m = src[int(a * SR):int(b * SR)].copy()
                 if g is None:
-                    m[:k] *= np.linspace(0, 1, k); g = m
+                    ki = int(f.get("voix_fondu_entree", 0.04) * SR); m[:ki] *= np.linspace(0, 1, ki); g = m
                 else:
                     m[:kx] *= np.linspace(0, 1, kx); g[-kx:] *= np.linspace(1, 0, kx); g[-kx:] += m[:kx]; g = np.concatenate([g, m[kx:]])
             g[-k:] *= np.linspace(1, 0, k)
         else:
-            for a, b in morceaux:
+            for j, (a, b) in enumerate(morceaux):
                 m = src[int(a * SR):int(b * SR)].copy(); k = int(0.04 * SR)   # 40 ms partout (audit v1 des déclinaisons, puis garage v12)
-                m[:k] *= np.linspace(0, 1, k); m[-k:] *= np.linspace(1, 0, k)
+                ki = int(f.get("voix_fondu_entree", 0.04) * SR) if j == 0 else k   # barbier : attaque de « seize » préservée (20 ms)
+                m[:ki] *= np.linspace(0, 1, ki); m[-k:] *= np.linspace(1, 0, k)
                 bouts += [m, np.zeros(int(0.02 * SR))]
             g = np.concatenate(bouts)
         i = int(depart * SR)

@@ -1658,6 +1658,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // déclinaisons : 2 ou 3 lignes
     const el = document.getElementById(`dlg${k}`), vk = (FI.dialogue_qui || [])[k] === "vokio";
     el.innerHTML = l.map(x => `<span class="l${vk ? " it" : ""}">${mots_(x)}</span>`).join("");
+    if (l.length >= 3) el.style.fontSize = "60px";   // barbier, onglerie : 3 lignes tenues au-dessus du haut de la tablette (y ≥ 500)
   });
   const resEl = document.getElementById("res");
   resEl.style.fontSize = "100px";   // v9 : la scène du matin remontée de 200 px, la phrase reste au-dessus des appliques
@@ -1692,7 +1693,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const m = MZ, P3o = "power3.out", P3i = "power3.in";
     const entre = (sel, t, stag = 0.04) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: stag, immediateRender: false }, t);
     const entreL = (id, t) => { entre(`#${id} .l:first-child`, t); if (document.querySelector(`#${id} .l:nth-child(2)`)) entre(`#${id} .l:nth-child(2)`, t + 0.12); };   // v11 : 2e ligne, qu'elle soit en italique ou non
-    const sort = (sel, t, d = 0.35) => tl.to(sel, { y: -50, opacity: 0, duration: d, ease: P3i }, t);
+    const sort = (sel, t, d = 0.35) => tl.to(sel, { y: FI.mention_haute ? -20 : -50, opacity: 0, duration: d, ease: P3i }, t);   // barbier, onglerie : la mention est juste au-dessus
     ["voisine", "ravies", "encaisse", "deuxh", "res", "dlg0", "dlg1", "dlg2"].forEach(id => tl.set(`#${id} .w`, { yPercent: 160 }, 0));
     // v10 : le dialogue réel sous-titré (une réplique à la fois)
     m.dialogue.forEach((d, k) => { FI.dialogue[k].forEach((_, j) => entre(`#dlg${k} .l:nth-child(${j + 1})`, d.t + 0.12 * j)); sort(`#dlg${k}`, d.sortie); });
@@ -1724,7 +1725,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     // l'appel, puis à sa place habituelle quand l'iPhone est sorti
     tl.set("#mention", { opacity: 1, top: 596 }, 0);
     tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, A.sortie - 0.1);
-    tl.set("#mention", { top: 1840 }, A.sortie + 0.2);
+    tl.set("#mention", { top: FI.mention_haute ? 205 : 1840 }, A.sortie + 0.2);
     if (!GAR) {   // audit v1 des déclinaisons : sur l'accroche nocturne, gris clair (contraste ≥ 3:1, mesuré 2,0:1 avec #6F695F)
       tl.set("#mention", { color: "#A8A296" }, 0);
       if (!FI.jour_lendemain) tl.to("#mention", { color: "#6F695F", duration: 0.3, ease: "sine.inOut" }, m.fin.eclat);
@@ -1746,6 +1747,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     tl.to("#tel", { y: 1450, duration: T.descend, ease: "sine.inOut" }, T.sortie);
     tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel - 0.3);
     tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.sortie + T.descend);
+    if (FI.mention_haute) {   // barbier, onglerie : le comptoir, le socle et le pied de la tablette balaient le bas de l'image
+      // pendant la poussée, le gros plan et le recul : la mention se tient au-dessus des sous-titres (y 205-241, mur nu) de
+      // la fin de l'appel jusqu'au recul, s'efface avant que le haut de la porte n'entre dans cette bande, puis reprend sa
+      // place en bas après le SMS
+      tl.to("#mention", { opacity: 0, duration: 0.2, ease: "power1.out" }, m.sortie.recul_fin - 0.4);
+      tl.set("#mention", { top: 1840 }, T.tel + 0.1);
+    }
     // P6 · le lendemain, 8:00
     const R = m.resultat;
     entreL("res", R.legende); sort("#res", R.sortie);

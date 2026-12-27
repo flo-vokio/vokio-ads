@@ -101,6 +101,59 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Barbier et onglerie v1 (27/12/2026) : même gabarit que institut v4 / coiffure v4
+
+`bash outils/produire.sh barbier|onglerie` ; fiches `fiche-barbier.json`, `fiche-onglerie.json` ; boutiques de la série
+Réputation (dessinées par la composition, rien de modifié dans `../vitrine-nuit/`). Les trois films livrés ne sont pas
+rendus à nouveau (chaque ajout est conditionné : `mention_haute`, sous-titres de 3 lignes, délais de la fiche).
+
+## Barbier du Cours · `barbier.mp4` (md5 1c166581e8f0fc45a56f1da10820c007, 900 images = 30,00 s, −13,7 LUFS)
+
+- Répliques (appel-barbier.mp3 → film) : accueil 0,12-0,61 + 1,285-2,99 s → 1,85 s (sans « Nina ») ; client
+  « Est-ce que vous aurez de la place demain pour une coupe et barbe en fin de journée ? » 5,57-6,98 + 7,50-8,72 +
+  9,03-9,89 s → 5,54 s (« euh » 7,06-7,42 et la pause après « barbe » retirés, fondus croisés de 40 ms, coupe avant
+  « plutôt ») ; assistante « Demain à quinze heures, seize heures ou dix-sept heures. » 14,55-16,91 s → 9,34 s ;
+  client « Seize heures, s’il vous plaît. » 19,27-20,23 s → 12,46 s (après le « euh », attaque de 20 ms).
+- Heures : porte MAR – SAM 9 h – 19 h ; appel vendredi 15 janvier à 19:20, SMS 19:21 ; rendez-vous samedi 16 janvier
+  16:00 « Coupe et barbe » (Théo, jamais prononcé) ; agenda 12:00-19:00, 15 h, 16 h et 17 h libres avant la pose ;
+  lendemain « 15:55. Son fauteuil l’attend. » (8,0:1).
+- SMS : « Bonjour Théo, votre rendez-vous est confirmé : Coupe et barbe, le samedi 16 janvier à 16:00, Barbier du Cours.
+  Pour annuler, appelez-nous. - Vokio ». Fin : « Dès 59 € par mois, sans engagement », vokio.fr/barbier (x 247-783).
+
+## L’Atelier des Ongles · `onglerie.mp4` (md5 45ea8de01b78b03f9c273cad99f9d7fb, 850 images = 28,33 s, −13,8 LUFS)
+
+- Répliques (appel-onglerie.mp3 → film) : accueil 0,12-0,79 + 1,61-3,85 s → 1,85 s (sans « Lola ») ; cliente
+  « Est-ce que vous avez une disponibilité pour demain à onze heures ? » 21,98-24,92 s → 5,29 s (après le « euh ») ;
+  assistante « Oui, c’est possible. » 28,15-29,12 s → 8,50 s ; cliente « Oui, c’est parfait. » 33,86-34,88 s → 10,57 s.
+- Heures : appel vendredi 15 janvier à 19:30, SMS 19:31 ; rendez-vous samedi 16 janvier 11:00 « Pose de
+  semi-permanent » (Blandine) ; agenda 09:00-16:00, 11 h libre avant la pose ; lendemain « 10:55. Sa table est
+  prête. » (8,0:1).
+- SMS (gabarit réel : apostrophe droite après filtrage GSM-7) : « Bonjour Blandine, votre rendez-vous est confirmé : Pose
+  de semi-permanent, le samedi 16 janvier à 11:00, L'Atelier des Ongles. Pour annuler, appelez-nous. - Vokio ». Fin :
+  vokio.fr/onglerie (x 230-801).
+
+## Contrôles (les deux films)
+
+- Texte contre décor, image par image (capture avec et sans les textes au même instant, contours du décor sous le
+  texte) : accroche, décroche, trois sous-titres, lendemain : 0 % partout (étalonnage : le garage v14 donnait 2,03 % à
+  5,79 s). Mention : 0 % (une image sur deux) ; elle se tient au-dessus des sous-titres (y 205-241) de la fin de l'appel
+  au recul, parce que le comptoir, le socle et le pied de la tablette balaient le bas de l'image ; contraste minimal
+  4,18:1 (barbier), 3,78:1 (onglerie), aucune image sous 3:1.
+- Sous-titres de 3 lignes en 60 px : au moins 30 px au-dessus du haut de la tablette. Textes dans x 154-914.
+- Écran de la tablette : surface saturée de 90 % à 10 % en 5 (barbier) / 8 (onglerie) images à l'entrée ; au recul,
+  le calque net s'efface en 3 à 4 images puis la lueur revient en 8 images. Heures de l'agenda à x 155-174.
+- Durées lisibles toutes OK ; SMS 4,53 s ; aucun flash ; image figée la plus longue 0,50 / 0,47 s ; dérive d'ouverture
+  0-1,5 s : 1,5 % (barbier), 4,6 % (onglerie).
+- Transcription locale du film : barbier « Est-ce que vous aurez de la place demain pour une coupée barbe en fin de
+  journée ? », « Demain à 15h, 16h ou 17h. 16h s'il vous plaît. » (« seize heures » isolé est mal compris par le petit
+  modèle à travers la bande téléphone) ; onglerie « Oui c'est possible. », « Oui, c'est parfait. », « …pour demain à 11h ? ».
+
+## Ce qui n'est pas tenu ou reste discutable
+
+- Onglerie : la prestation (« Pose de semi-permanent ») n'est pas dite dans le film (elle est à l'agenda et au SMS).
+- Barbier : 30,00 s pile ; pour tenir, la sortie part avec le dernier sous-titre et le lendemain est resserré.
+- Le « euh » retiré du barbier est coupé en pleine voyelle (« demain-euh ») : fondu croisé de 40 ms.
+
 # Garage v15 (26/12/2026) : les néons ne traversent plus le 1er sous-titre
 
 Contrôle du coordinateur sur la v14 : pendant la poussée (≈ 5,7-6,5 s), les réglettes du plafond passaient sur

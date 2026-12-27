@@ -1,0 +1,156 @@
+[
+ {
+  "mouvement": "accroche et appel : la caméra bouge dès l'image 0",
+  "debut": 0.0,
+  "duree": 4.42,
+  "v_max": 0.4,
+  "zoom_max": 0.09,
+  "depart_v": 0.1,
+  "depart_zoom": 0.02,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 3.5
+ },
+ {
+  "mouvement": "descente de l'iPhone (l'appel)",
+  "debut": 4.42,
+  "duree": 0.8,
+  "v_max": 165.6,
+  "zoom_max": 12.03,
+  "depart_v": 9.1,
+  "depart_zoom": 0.84,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.8
+ },
+ {
+  "mouvement": "poussée : porte puis comptoir (un seul travelling)",
+  "debut": 4.72,
+  "duree": 3.0,
+  "v_max": 165.6,
+  "zoom_max": 12.03,
+  "depart_v": 8.5,
+  "depart_zoom": 0.37,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 3.0
+ },
+ {
+  "mouvement": "  dont le passage de la porte (± 0,4 s)",
+  "debut": 5.67,
+  "duree": 0.8,
+  "v_max": 11.6,
+  "zoom_max": 0.47,
+  "depart_v": 9.6,
+  "depart_zoom": 0.27,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.8
+ },
+ {
+  "mouvement": "travelling dans l'écran de la tablette",
+  "debut": 7.72,
+  "duree": 1.6,
+  "v_max": 6.0,
+  "zoom_max": 7.12,
+  "depart_v": 0.1,
+  "depart_zoom": 0.05,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 1.6
+ },
+ {
+  "mouvement": "pose + lente approche",
+  "debut": 9.32,
+  "duree": 5.34,
+  "v_max": 0.2,
+  "zoom_max": 0.18,
+  "depart_v": 0.0,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 4.53
+ },
+ {
+  "mouvement": "SORTIE : de l'écran à la rue (un seul travelling)",
+  "debut": 14.66,
+  "duree": 2.9,
+  "v_max": 31.9,
+  "zoom_max": 4.46,
+  "depart_v": 0.3,
+  "depart_zoom": 0.02,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 2.87
+ },
+ {
+  "mouvement": "  dont la traversée de la boutique (porte ± 0,5 s)",
+  "debut": 16.26,
+  "duree": 1.3,
+  "v_max": 12.5,
+  "zoom_max": 4.46,
+  "depart_v": 4.3,
+  "depart_zoom": 4.37,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 1.3
+ },
+ {
+  "mouvement": "montée de l'iPhone (le SMS)",
+  "debut": 17.86,
+  "duree": 0.7,
+  "v_max": 108.3,
+  "zoom_max": 0.12,
+  "depart_v": 0.2,
+  "depart_zoom": 0.02,
+  "images_uniformes": 2,
+  "duree_qui_bouge": 0.7
+ },
+ {
+  "mouvement": "lecture du SMS (poussée très douce)",
+  "debut": 18.56,
+  "duree": 4.4,
+  "v_max": 0.1,
+  "zoom_max": 0.04,
+  "depart_v": 0.0,
+  "depart_zoom": 0.0,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 4.17
+ },
+ {
+  "mouvement": "descente de l'iPhone (le SMS)",
+  "debut": 22.96,
+  "duree": 0.8,
+  "v_max": 94.9,
+  "zoom_max": 0.11,
+  "depart_v": 20.9,
+  "depart_zoom": 0.01,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 0.8
+ },
+ {
+  "mouvement": "le lendemain : vitrine de jour, porte immobile",
+  "debut": 23.76,
+  "duree": 2.27,
+  "v_max": 15.6,
+  "zoom_max": 0.37,
+  "depart_v": 11.4,
+  "depart_zoom": 0.21,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 2.17
+ },
+ {
+  "mouvement": "poussée finale dans l'ampoule",
+  "debut": 26.03,
+  "duree": 0.57,
+  "v_max": 32.8,
+  "zoom_max": 7.17,
+  "depart_v": 15.3,
+  "depart_zoom": 1.54,
+  "images_uniformes": 2,
+  "duree_qui_bouge": 0.57
+ },
+ {
+  "mouvement": "carte de fin",
+  "debut": 27.2,
+  "duree": 2.75,
+  "v_max": 0.6,
+  "zoom_max": 0.06,
+  "depart_v": 0.5,
+  "depart_zoom": 0.0,
+  "images_uniformes": 0,
+  "duree_qui_bouge": 2.27
+ }
+]

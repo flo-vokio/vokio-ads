@@ -1,0 +1,90 @@
+{
+ "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/barbier.mp4",
+ "images": 900,
+ "duree_s": 30.0,
+ "textes": [
+  {
+   "texte": "accroche « 19:20. Le barbier est fermé. »",
+   "de": 0.0,
+   "a": 1.9,
+   "lisible_s": 1.9,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "écran d'appel : « Barbier du Cours »",
+   "de": 1.0,
+   "a": 4.5,
+   "lisible_s": 3.5,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "« À sa place, Vokio décroche. »",
+   "de": 2.53,
+   "a": 4.43,
+   "lisible_s": 1.9,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 1 « « Est-ce que vous aurez de la place demain pour une coupe et barbe en fin de journée ? » »",
+   "de": 6.13,
+   "a": 9.13,
+   "lisible_s": 3.0,
+   "regle_s": 2.4,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 2 « « Demain à quinze heures, seize heures ou dix-sept heures. » »",
+   "de": 9.87,
+   "a": 12.23,
+   "lisible_s": 2.37,
+   "regle_s": 2.4,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 3 « « Seize heures, s’il vous plaît. » »",
+   "de": 12.93,
+   "a": 14.8,
+   "lisible_s": 1.87,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "bloc de l'agenda en gros plan (Théo)",
+   "de": 13.07,
+   "a": 15.03,
+   "lisible_s": 1.97,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "SMS (texte de la bulle)",
+   "de": 18.53,
+   "a": 23.07,
+   "lisible_s": 4.53,
+   "regle_s": 4.5,
+   "ok": true
+  },
+  {
+   "texte": "« 15:55. Son fauteuil l’attend. »",
+   "de": 24.2,
+   "a": 25.97,
+   "lisible_s": 1.77,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "fin : wordmark, décroche., prix, adresse",
+   "de": 27.03,
+   "a": 30.0,
+   "lisible_s": 2.97,
+   "regle_s": 2.9,
+   "ok": true
+  }
+ ],
+ "plus_long_fige_s": 0.5,
+ "plus_long_fige_a_s": 3.93,
+ "plus_long_fige_fin_s": 0.17
+}

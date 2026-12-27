@@ -1,0 +1,90 @@
+{
+ "film": "/root/vokio-uploads/videos/style-metiers/vitrine-nuit-assistante/onglerie.mp4",
+ "images": 850,
+ "duree_s": 28.33,
+ "textes": [
+  {
+   "texte": "accroche « 19:30. L’atelier est fermé. »",
+   "de": 0.0,
+   "a": 1.63,
+   "lisible_s": 1.63,
+   "regle_s": 1.6,
+   "ok": true
+  },
+  {
+   "texte": "écran d'appel : « L’Atelier des Ongles »",
+   "de": 1.0,
+   "a": 4.27,
+   "lisible_s": 3.27,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "« À sa place, Vokio décroche. »",
+   "de": 2.27,
+   "a": 4.17,
+   "lisible_s": 1.9,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 1 « « Est-ce que vous avez une disponibilité pour demain à onze heures ? » »",
+   "de": 5.87,
+   "a": 8.3,
+   "lisible_s": 2.43,
+   "regle_s": 2.4,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 2 « « Oui, c’est possible. » »",
+   "de": 8.97,
+   "a": 10.37,
+   "lisible_s": 1.4,
+   "regle_s": 1.35,
+   "ok": true
+  },
+  {
+   "texte": "sous-titre 3 « « Oui, c’est parfait. » »",
+   "de": 11.03,
+   "a": 12.47,
+   "lisible_s": 1.43,
+   "regle_s": 1.35,
+   "ok": true
+  },
+  {
+   "texte": "bloc de l'agenda en gros plan (Blandine)",
+   "de": 11.17,
+   "a": 12.97,
+   "lisible_s": 1.8,
+   "regle_s": 1.2,
+   "ok": true
+  },
+  {
+   "texte": "SMS (texte de la bulle)",
+   "de": 16.43,
+   "a": 20.97,
+   "lisible_s": 4.53,
+   "regle_s": 4.5,
+   "ok": true
+  },
+  {
+   "texte": "« 10:55. Sa table est prête. »",
+   "de": 22.33,
+   "a": 24.33,
+   "lisible_s": 2.0,
+   "regle_s": 1.85,
+   "ok": true
+  },
+  {
+   "texte": "fin : wordmark, décroche., prix, adresse",
+   "de": 25.4,
+   "a": 28.33,
+   "lisible_s": 2.93,
+   "regle_s": 2.9,
+   "ok": true
+  }
+ ],
+ "plus_long_fige_s": 0.47,
+ "plus_long_fige_a_s": 3.7,
+ "plus_long_fige_fin_s": 0.2
+}

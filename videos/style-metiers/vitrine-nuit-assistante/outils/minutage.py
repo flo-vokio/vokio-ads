@@ -142,7 +142,7 @@ def main():
     # v10 (« retirer plutôt qu'ajouter ») : plus de phrase « Le rendez-vous est dans l'agenda » : la réplique réelle
     # « Parfait, je vous note ça. » et le bloc qui monte dans l'agenda disent la même chose ; la sortie part avec elle
     leg = 999; pleg = 999; leg_s = 999
-    sortie_c = st[-1]["sortie"] + 0.3
+    sortie_c = st[-1]["sortie"] + f.get("sortie_delai", 0.3)   # barbier : 0 (la sortie part avec le dernier sous-titre ; ≤ 30 s)
     M["interieur"] = {"legende": r(c2), "sortie": r(c2s), "vie": 999}
     M["comptoir"] = {"monte": MONTE, "descend": 0.9, "entre": r(entre), "legende": r(leg), "pose": r(pose), "legende_sortie": r(leg_s),
                      "zoom": r(sortie_c), "zoom_d": 0.0, "sortie": r(sortie_c), "note": r(pose),
@@ -165,7 +165,7 @@ def main():
                 "toucher": 999, "page": 999, "etoile5": 999, "publier": 999, "cascade": 0.05}
     note(tel, "l'iPhone remonte, le SMS déjà affiché (jamais d'écran vide)", "0,7 s", "")
     note(tel + 0.7, "lecture : très lente poussée continue vers « %s »" % f.get("sms_date", "vendredi 18 décembre à 08:00"), f"{f['sms_tenue']:.1f} s", "4,5 à 5 s")
-    legr = tsortie + (0.8 + 0.05 if C.G else 1.0); plegr = plein(legr); res_s = plegr + T(mots(*f["matin"]))
+    legr = tsortie + (0.8 + 0.05 if C.G else f.get("lendemain_delai", 1.0)); plegr = plein(legr); res_s = plegr + T(mots(*f["matin"]))
     if not C.G:
         # déclinaisons (audit v1 : « porte fantôme ») : le lendemain en plein jour, boutique ouverte, lumières allumées
         # avec le jour (sous le flou) ; la porte NE BOUGE PAS, pas de clochette, personne n'est dessiné ; la phrase dit
@@ -181,7 +181,7 @@ def main():
                      "rideau": r(legr + 0.6), "rideau_fin": r(legr + 1.9), "reglettes": r(legr + 1.85), "lampe2": r(legr + 2.05),   # v11 : rideau 1,3 s
                      "de": 0, "a": 0, "compte": 999, "compte_fin": 999, "mois": 999}
       note(legr, "« %s %s » ; la voiture du client devant le rideau qui se lève" % tuple(f["matin"]), f"{res_s - plegr + 0.25:.2f} s", "")
-    fp = res_s + 0.3; mot = fp + 0.67
+    fp = res_s + f.get("fin_delai", 0.3); mot = fp + 0.67
     M["fin"] = {"pousse": r(fp), "pousse_fin": r(fp + 1.0), "eclat": r(fp + 0.32), "mot": r(mot), "ivoire": r(fp + 0.97),
                 "sous": r(mot + 0.1), "prix": r(mot + 0.2), "site": r(mot + 0.3)}
     note(mot, "wordmark, « %s », « %s », « %s »" % (f["sous"], f["prix"], f["site"]), f"{f['fin_tenue']:.2f} s", "≥ 2,9 s lisibles")
