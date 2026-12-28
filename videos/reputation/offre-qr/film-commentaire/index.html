@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Offre QR code d'avis Google · Vokio Réputation</title>
-<!-- 28/12/2026 · « Votre QR code d'avis Google. Gratuit. » : l'affiche de comptoir RÉELLE de vokio.fr/avis/qr-code/
-     (assets/affiche.png, outils/affiche.py) posée sur le comptoir de l'Institut Camélia (univers « Vitrine de nuit »),
-     un iPhone la scanne, la page d'avis s'ouvre, deux arguments, puis deux fins : commentaire (FIN = "commentaire") ou
-     publicité (FIN = "publicite"), lues dans fin.js. Image = fonction pure du temps (timeline GSAP en pause). Le monde
-     est un seul calque 2D (mur, suspension, affiche, comptoir) déplacé par une échelle UNIFORME : rien ne se déforme. -->
+<!-- v2 (28/12/2026, après l'audit v1) · « Votre QR code d'avis Google. Gratuit. » : l'affiche de comptoir RÉELLE de
+     vokio.fr/avis/qr-code/ (assets/affiche.png et affiche-vide.png, outils/affiche.py) sur le comptoir de l'Institut
+     Camélia (univers « Vitrine de nuit »). Le client la scanne, laisse son avis ; puis la création de l'affiche avec le
+     vrai champ de l'outil (« Votre établissement et sa ville ») ; deux fins lues dans fin.js : commentaire ou publicité.
+     Image = fonction pure du temps (timeline GSAP en pause). Le monde est UN calque 2D (mur, suspension, affiche,
+     comptoir) déplacé par une échelle UNIFORME : rien ne se déforme. Règle v2 : tout élément qui entre en fondu est
+     masqué dès l'image 0 (tl.set à 0), jamais affiché avant son propre fondu (le clignotement P1 de la v1). -->
 <script src="assets/gsap.min.js"></script>
 <script src="fin.js"></script>
 <style>
@@ -23,24 +25,23 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 .scene{position:absolute;inset:0}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 
-/* ── le monde (1 calque, coordonnées du monde = pixels à l'échelle 1) : mur de l'institut, la suspension en laiton (la
-   source de lumière, visible dès l'image 0), l'affiche sur son chevalet acrylique, le comptoir en bois ── */
+/* ── le monde ── */
 .monde{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 .monde > *{position:absolute}
-.mur{left:-1200px;top:-1600px;width:3480px;height:3009px;background:#2A2420}
+.mur{left:-2400px;top:-2400px;width:5880px;height:3809px;background:#2A2420}
 .lueur-mur{left:-300px;top:-200px;width:1600px;height:1700px;
            background:radial-gradient(closest-side at 72% 38%,rgba(255,196,120,.30),rgba(255,196,120,.10) 55%,rgba(255,196,120,0) 100%)}
-.cordon{left:849px;top:-1600px;width:2.4px;height:2026px;background:#0C0B0C}
+.cordon{left:849px;top:-2400px;width:2.4px;height:2826px;background:#0C0B0C}
 .abat{left:814px;top:426px;width:72px;height:40px}
 .ampoule{left:841.5px;top:459.5px;width:17px;height:17px;border-radius:50%;background:#FFF3DA;box-shadow:0 0 14px 6px rgba(255,220,160,.55)}
 .halo-amp{left:690px;top:330px;width:320px;height:320px;border-radius:50%;
           background:radial-gradient(closest-side,rgba(255,214,150,.42),rgba(255,214,150,.10) 55%,rgba(255,214,150,0))}
-.comptoir-haut{left:-1200px;top:1409px;width:3480px;height:30px;background:linear-gradient(180deg,#8A6446,#5E422E)}
-.comptoir-face{left:-1200px;top:1439px;width:3480px;height:1400px;background:linear-gradient(180deg,#3E2B1F,#2A1D15 40%,#1A120D)}   /* face nue : la mention s'y lit sans rien derrière */
+.comptoir-haut{left:-2400px;top:1409px;width:5880px;height:30px;background:linear-gradient(180deg,#8A6446,#5E422E)}
+.comptoir-face{left:-2400px;top:1439px;width:5880px;height:2400px;background:linear-gradient(180deg,#3E2B1F,#2A1D15 30%,#1A120D 60%)}
 .ombre-socle{left:205px;top:1402px;width:670px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
 .affiche{left:240px;top:563px;width:600px;height:846px;border-radius:14px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.45)}
 .affiche img{position:absolute;left:0;top:0;width:600px;height:846px;display:block}
-/* la lumière de la suspension sur l'affiche : plus claire en haut à droite (vers la source), plus sombre en bas à gauche */
+.affiche img.vide{opacity:0}
 .affiche i{position:absolute;inset:0;background:radial-gradient(130% 110% at 92% 0%,rgba(255,236,205,0) 0%,rgba(255,236,205,0) 45%,rgba(20,14,8,.20) 100%)}
 .socle{left:226px;top:1392px;width:628px;height:19px;border-radius:4px;background:linear-gradient(180deg,rgba(235,240,245,.55),rgba(200,210,220,.18));
        box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
@@ -50,15 +51,52 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 .l{display:block}
 .m{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .14em;margin:0 -.06em -.14em}
 .w{display:inline-block}
-#acc{top:282px;font-size:88px;line-height:.98;letter-spacing:-.02em}
+.or{color:#EFA424}
+#acc{top:282px;font-size:112px;line-height:.98;letter-spacing:-.02em}
 #acc .it{font-style:italic}
-.arg{top:285px;font-size:96px;line-height:1.02;letter-spacing:-.02em}
-#com-txt{top:285px;font-size:82px;line-height:1.08;letter-spacing:-.014em}
+.leg{top:285px;font-size:82px;line-height:1.08;letter-spacing:-.014em}
+.leg .it{font-style:italic}
+#tapez{top:285px;font-size:96px;line-height:1.02;letter-spacing:-.02em}
+#tapez .it{font-style:italic;font-size:72px;margin-top:.12em}
+#prete{top:285px;font-size:96px;line-height:1.02;letter-spacing:-.02em}
+#com-txt{top:285px;font-size:80px;line-height:1.08;letter-spacing:-.014em}
 #com-txt .it{font-style:italic}
+#com-txt .l:first-child .m{padding-bottom:.34em;margin-bottom:-.34em}   /* la queue du Q sort du masque tôt : jamais « OR » */
+#gratuite{left:160px;top:282px;font-size:104px;line-height:1.0;letter-spacing:-.02em}
+#gratuite .it{font-style:italic}
 
-/* ── le champ de commentaire (fin « commentaire ») : sobre, neutre, sans logo ni copie d'une application ── */
-#com{position:absolute;left:150px;top:1140px;width:780px;height:104px;border-radius:52px;background:rgba(246,243,236,.96);
-     box-shadow:0 14px 34px rgba(0,0,0,.35);font-family:"Inter",system-ui,sans-serif;opacity:0}
+/* ── le champ réel de l'outil (vokio.fr/avis/qr-code/, version téléphone, × 2,34) : panneau ivoire, « Votre
+   établissement et sa ville », champ blanc (bord solaire au focus), bouton « Trouver » ; puis « Touchez votre
+   établissement : » et la ligne du résultat ── */
+#outil{position:absolute;left:150px;top:470px;width:780px;padding:70px 66px 70px;border-radius:52px;background:#FBF9F2;
+       border:2px solid rgba(38,32,25,.07);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);color:#262019;font-family:"Geist",system-ui,sans-serif}
+#o-label{font-size:35px;font-weight:600;line-height:1.5}
+#o-ligne{display:flex;gap:23px;margin-top:19px}
+#o-champ{flex:1;height:119px;border-radius:28px;border:2.3px solid rgba(38,32,25,.16);background:#fff;padding:0 33px;font-size:37px;line-height:115px;
+         white-space:nowrap;overflow:hidden;color:#262019}
+#o-champ.focus{border:5px solid #EFA424;padding:0 30px;line-height:109px}
+#o-ph{color:#A09A90}
+#o-caret{display:inline-block;width:3px;height:44px;vertical-align:-8px;margin-left:2px;background:#262019}
+#o-trouver{width:248px;height:119px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:35px;font-weight:500;display:flex;align-items:center;justify-content:center;position:relative}
+#o-res{overflow:hidden;height:0}   /* le panneau grandit quand le résultat arrive, comme sur le site */
+#o-etat{font-size:33px;line-height:1.55;margin-top:34px;color:rgba(38,32,25,.75)}
+#o-choix{margin-top:16px;background:#fff;border:2.3px solid rgba(38,32,25,.16);border-radius:28px;padding:26px 33px;position:relative}
+#o-choix.choisi{border:5px solid #EFA424;padding:23px 30px}
+#o-choix b{display:block;font-weight:600;font-size:36px;line-height:1.3}
+#o-choix span{display:block;font-size:31px;opacity:.68;margin-top:5px;line-height:1.3}
+
+/* ── fin publicité : bouton, adresse, Vokio en petit ── */
+#cta-l{position:absolute;left:0;right:0;top:1085px;text-align:center}
+#cta{display:inline-block;padding:20px 46px;border-radius:999px;background:#EFA424;color:#1C150C;font-size:38px;font-weight:500;white-space:nowrap}
+#pied{position:absolute;left:0;right:0;top:1185px;display:flex;justify-content:center;align-items:baseline;gap:26px;color:#F3F1EC}
+#pied-mot{font-size:58px;letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline}
+#pied-mot .i{position:relative}
+#pied-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
+#pied-url{font-family:"Geist Mono",monospace;font-size:30px;letter-spacing:.06em}
+
+/* ── le champ de commentaire (fin « commentaire ») : sobre, neutre, sans logo ── */
+#com{position:absolute;left:150px;top:1150px;width:780px;height:104px;border-radius:52px;background:rgba(246,243,236,.96);
+     box-shadow:0 14px 34px rgba(0,0,0,.35);font-family:"Inter",system-ui,sans-serif}
 #com-av{position:absolute;left:22px;top:22px;width:60px;height:60px;border-radius:50%;background:#C9C2B6}
 #com-ph{position:absolute;left:104px;top:31px;font-size:36px;line-height:42px;color:#8E8A82}
 #com-tx{position:absolute;left:104px;top:31px;font-size:36px;line-height:42px;color:#1C1A17;font-weight:500;white-space:pre}
@@ -66,8 +104,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 #com-env{position:absolute;right:20px;top:20px;width:64px;height:64px;border-radius:50%;background:#D8D2C8;display:flex;align-items:center;justify-content:center}
 #com-env svg{width:30px;height:30px}
 
-/* ── l'iPhone : le VRAI iPhone des films Réputation (15/16 Pro × K 1,9), appareil photo d'iOS puis la page d'avis
-   (celle de outils/iphone_avis.py : nom de l'établissement, compte de la cliente, 5 étoiles, champ, Publier) ── */
+/* le toucher : le disque gris d'iOS (« afficher les touchers »), centré sur le point touché */
+.doigt{position:absolute;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;background:rgba(60,60,67,.30);
+       box-shadow:0 0 0 3px rgba(255,255,255,.55) inset;opacity:0;z-index:4;pointer-events:none}
+#tel .doigt{width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);margin:calc(-21 * var(--k) * 1px) 0 0 calc(-21 * var(--k) * 1px)}
+
+/* ── l'iPhone : le VRAI iPhone des films Réputation (15/16 Pro × K 1,9) : appareil photo d'iOS puis la page d'avis
+   de outils/iphone_avis.py ── */
 #tel{--k:1.9;position:absolute;left:128px;top:530px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
      border-radius:calc(71 * var(--k) * 1px);
      background:linear-gradient(90deg,#3B3936 0%,#8C8983 1.2%,#5A5752 3%,#4A4743 50%,#5A5752 97%,#8C8983 98.8%,#3B3936 100%);
@@ -81,19 +124,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 #web, #appareil{inset:0}
 #ile{left:calc(133.5 * var(--k) * 1px);top:calc(11 * var(--k) * 1px);width:calc(126 * var(--k) * 1px);height:calc(37 * var(--k) * 1px);
      border-radius:calc(18.5 * var(--k) * 1px);background:#000;z-index:3}
+#barre{left:0;right:0;top:0;height:calc(54 * var(--k) * 1px);z-index:3}
+#barre > *{position:absolute}
 #heure{left:calc(30 * var(--k) * 1px);width:calc(72 * var(--k) * 1px);top:calc(17 * var(--k) * 1px);text-align:center;color:#fff;
-       font-size:calc(17 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3;z-index:3}
-#etat{right:calc(26 * var(--k) * 1px);top:calc(21 * var(--k) * 1px);height:calc(13 * var(--k) * 1px);display:flex;align-items:center;gap:calc(5 * var(--k) * 1px);z-index:3;filter:invert(1)}
+       font-size:calc(17 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+#etat{right:calc(26 * var(--k) * 1px);top:calc(21 * var(--k) * 1px);height:calc(13 * var(--k) * 1px);display:flex;align-items:center;gap:calc(5 * var(--k) * 1px);filter:invert(1)}
 #etat svg{height:100%;width:auto;display:block}
-/* l'appareil photo d'iOS (mode PHOTO, 4:3) : bandeaux noirs, viseur, déclencheur ; le viseur montre le monde (même
-   calque, cloné) cadré sur l'affiche ; quand le QR code est reconnu : cadre jaune autour du code et pastille jaune du lien */
 #appareil{background:#000}
 #viseur{left:0;top:calc(118 * var(--k) * 1px);width:calc(393 * var(--k) * 1px);height:calc(524 * var(--k) * 1px);overflow:hidden;background:#2A2420}
-#cadre-qr{position:absolute;border:calc(3 * var(--k) * 1px) solid #FFD60A;border-radius:calc(14 * var(--k) * 1px);opacity:0;
-          -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-#pastille{position:absolute;left:50%;top:calc(452 * var(--k) * 1px);transform:translateX(-50%);display:flex;align-items:center;gap:calc(6 * var(--k) * 1px);
+#cadre-qr{position:absolute;border:calc(3 * var(--k) * 1px) solid #FFD60A;border-radius:calc(14 * var(--k) * 1px);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+#pastille{position:absolute;left:50%;top:calc(470 * var(--k) * 1px);transform:translateX(-50%);display:flex;align-items:center;gap:calc(6 * var(--k) * 1px);
           padding:calc(7 * var(--k) * 1px) calc(13 * var(--k) * 1px);border-radius:999px;background:#FFD60A;color:#1C1A12;
-          font-size:calc(15 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.2;opacity:0;white-space:nowrap}
+          font-size:calc(15 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
 #pastille svg{width:calc(17 * var(--k) * 1px);height:calc(17 * var(--k) * 1px);display:block}
 #modes{left:0;right:0;top:calc(662 * var(--k) * 1px);display:flex;justify-content:center;gap:calc(26 * var(--k) * 1px);
        font-size:calc(13 * var(--k) * 1px);font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.62)}
@@ -101,10 +143,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 #declencheur{left:50%;top:calc(700 * var(--k) * 1px);width:calc(76 * var(--k) * 1px);height:calc(76 * var(--k) * 1px);margin-left:calc(-38 * var(--k) * 1px);
              border-radius:50%;border:calc(4 * var(--k) * 1px) solid #fff;padding:calc(4 * var(--k) * 1px)}
 #declencheur::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff}
-.doigt{position:absolute;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);margin:calc(-21 * var(--k) * 1px) 0 0 calc(-21 * var(--k) * 1px);
-       border-radius:50%;background:rgba(60,60,67,.30);box-shadow:0 0 0 calc(1.5 * var(--k) * 1px) rgba(255,255,255,.55) inset;opacity:0;z-index:4}
 #doigt-lien{left:50%;top:50%}
-#web{background:#FFFFFF;opacity:0;border-radius:calc(55 * var(--k) * 1px);overflow:hidden;box-shadow:0 0 calc(30 * var(--k) * 1px) rgba(0,0,0,.18)}
+#web{background:#FFFFFF;border-radius:calc(55 * var(--k) * 1px);overflow:hidden}
 #w-fermer{left:calc(18 * var(--k) * 1px);top:calc(70 * var(--k) * 1px);width:calc(22 * var(--k) * 1px);height:calc(22 * var(--k) * 1px)}
 #w-titre{left:calc(58 * var(--k) * 1px);right:calc(18 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);font-size:calc(22 * var(--k) * 1px);
          line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#1F1F1F}
@@ -125,27 +165,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
          font-size:calc(16 * var(--k) * 1px);line-height:1.4;color:#6B6B6B}
 #w-publier{right:calc(20 * var(--k) * 1px);top:calc(440 * var(--k) * 1px);padding:calc(10 * var(--k) * 1px) calc(24 * var(--k) * 1px);
            border-radius:999px;font-size:calc(15 * var(--k) * 1px);font-weight:500;line-height:1.3;background:#E3E3E3;color:#9A9A9A}
+#doigt-publier{left:50%;top:50%}
 
-/* ── la fin « publicité » : la carte ivoire habituelle (wordmark copie du site, point solaire à 63,5 %) ── */
-#ivoire{position:absolute;inset:0;background:#F4F1E8;opacity:0}
-#lueur-fin{position:absolute;inset:0;opacity:0;background:radial-gradient(800px 800px at 540px 640px,rgba(239,164,36,.26),rgba(248,214,155,.20) 34%,rgba(245,198,119,.08) 62%,rgba(251,249,242,0))}
-#fin{position:absolute;inset:0;text-align:center;color:#262019;opacity:0}
-#fin > p{position:absolute;left:0;right:40px}
-#mot{top:330px;font-size:236px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
-#mot .i{position:relative;font-style:normal}
-#mot-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
-#sous{top:575px;font-size:130px;line-height:1;font-style:italic;letter-spacing:-.02em}
-#fin > p.cta-l{top:820px}
-#cta{display:inline-block;padding:24px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:40px;white-space:nowrap}
-#site{top:990px;font-family:"Geist Mono",monospace;font-size:40px;letter-spacing:.10em;color:#262019}
-
-#mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#E6E1D8}
+.mention{position:absolute;left:0;right:0;top:626px;text-align:center;font-size:34px;line-height:1;color:#E6E1D8;text-shadow:0 1px 10px rgba(5,5,10,.6)}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="15.9" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.2" data-width="1080" data-height="1920">
 
-  <section id="s-monde" class="scene clip" data-start="0" data-duration="15.9" data-track-index="0">
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="16.2" data-track-index="0">
     <div class="monde" id="monde">
       <div class="mur"></div>
       <div class="lueur-mur"></div>
@@ -157,21 +185,32 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       <div class="comptoir-haut"></div>
       <div class="comptoir-face"></div>
       <div class="ombre-socle"></div>
-      <div class="affiche"><img src="assets/affiche.png" alt=""><i></i></div>
+      <div class="affiche"><img class="pleine-a" src="assets/affiche.png" alt=""><img class="vide" src="assets/affiche-vide.png" alt=""><i></i></div>
       <div class="socle"></div>
     </div>
   </section>
 
-  <section id="s-textes" class="scene clip" data-start="0" data-duration="15.9" data-track-index="1">
-    <p class="txt serif" id="acc"><span class="l"><span class="m"><span class="w">Votre QR code</span></span></span><span class="l"><span class="m"><span class="w">d’avis Google.</span></span></span><span class="l it"><span class="m"><span class="w">Gratuit.</span></span></span></p>
-    <p class="txt serif arg" id="arg1"><span class="l"><span class="m"><span class="w">Sans inscription.</span></span></span></p>
-    <p class="txt serif arg" id="arg2"><span class="l"><span class="m"><span class="w">Il n’expire jamais.</span></span></span></p>
-    <p class="txt serif" id="com-txt"><span class="l"><span class="m"><span class="w">Commentez QR,</span></span></span><span class="l it"><span class="m"><span class="w">on vous l’envoie.</span></span></span></p>
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="16.2" data-track-index="1">
+    <p class="txt serif" id="acc"><span class="l"><span class="m"><span class="w">Votre QR code</span></span></span><span class="l"><span class="m"><span class="w">d’avis Google.</span></span></span><span class="l it or"><span class="m"><span class="w">Gratuit.</span></span></span></p>
+    <p class="txt serif leg" id="leg1"><span class="l"><span class="m"><span class="w">Votre client scanne.</span></span></span></p>
+    <p class="txt serif leg" id="leg2"><span class="l it"><span class="m"><span class="w">Il laisse son avis.</span></span></span></p>
+    <p class="txt serif" id="tapez"><span class="l"><span class="m"><span class="w">Tapez votre nom.</span></span></span></p>
+    <p class="txt serif" id="prete"><span class="l"><span class="m"><span class="w">Votre affiche est prête.</span></span></span></p>
+    <p class="txt serif" id="com-txt"><span class="l"><span class="m"><span class="w">Commentez «&nbsp;QR&nbsp;»,</span></span></span><span class="l it"><span class="m"><span class="w">on vous envoie le lien.</span></span></span></p>
+    <p class="txt serif" id="gratuite"><span class="l"><span class="m"><span class="w">Votre affiche,</span></span></span><span class="l it or"><span class="m"><span class="w">gratuite.</span></span></span></p>
+    <div id="outil">
+      <p id="o-label">Votre établissement et sa ville</p>
+      <div id="o-ligne"><p id="o-champ"><span id="o-ph">Salon Lumière, Aubagne</span><span id="o-tx"></span></p><span id="o-trouver">Trouver<i class="doigt" id="doigt-trouver" style="left:50%;top:50%"></i></span></div>
+      <div id="o-res"><p id="o-etat">Touchez votre établissement :</p>
+      <p id="o-choix"><b>Institut Camélia</b><span>3 rue du Puits, Marseille</span><i class="doigt" id="doigt-choix" style="left:30%;top:50%"></i></p></div>
+    </div>
     <div id="com"><span id="com-av"></span><span id="com-ph">Ajouter un commentaire…</span><span id="com-tx"></span>
-      <span id="com-env"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <span id="com-env"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><i class="doigt" id="doigt-env" style="left:50%;top:50%"></i></span></div>
+    <p id="cta-l"><span id="cta">Créer la mienne</span></p>
+    <div id="pied"><span id="pied-mot" class="serif"><span>Vok</span><span class="i">ı<span id="pied-pt"></span></span><span>o</span></span><span id="pied-url">vokio.fr/avis/qr-code</span></div>
   </section>
 
-  <section id="s-tel" class="scene clip" data-start="0" data-duration="15.9" data-track-index="2">
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="16.2" data-track-index="2">
     <div id="tel">
       <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
       <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
@@ -192,31 +231,23 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
             <p id="w-public">Publication publique <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#5E5E5E" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#5E5E5E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="#5E5E5E"/></svg></p></div>
           <div id="w-etoiles"></div>
           <p id="w-champ">Partagez des détails sur votre expérience dans cet établissement</p>
-          <p id="w-publier">Publier</p>
+          <p id="w-publier">Publier<i class="doigt" id="doigt-publier"></i></p>
         </div>
+        <div id="barre"><p id="heure">18:42</p>
+          <div id="etat">
+            <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+            <svg viewBox="0 0 16 12"><path stroke="#000" stroke-width=".6" stroke-linejoin="round" d="M8 11.5L6.02 9.52A2.8 2.8 0 0 1 9.98 9.52ZM3.19 6.69A6.8 6.8 0 0 1 12.81 6.69L11.11 8.39A4.4 4.4 0 0 0 4.89 8.39ZM0.29 3.79A10.9 10.9 0 0 1 15.71 3.79L13.94 5.56A8.4 8.4 0 0 0 2.06 5.56Z"/></svg>
+            <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="#000" stroke-opacity=".36"/><rect x="2" y="2" width="16" height="9" rx="2.2"/><path d="M25 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2S25.9 4.6 25 4.3z" fill-opacity=".4"/></svg>
+          </div></div>
         <div id="ile"></div>
-        <p id="heure">18:42</p>
-        <div id="etat">
-          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
-          <svg viewBox="0 0 16 12"><path stroke="#000" stroke-width=".6" stroke-linejoin="round" d="M8 11.5L6.02 9.52A2.8 2.8 0 0 1 9.98 9.52ZM3.19 6.69A6.8 6.8 0 0 1 12.81 6.69L11.11 8.39A4.4 4.4 0 0 0 4.89 8.39ZM0.29 3.79A10.9 10.9 0 0 1 15.71 3.79L13.94 5.56A8.4 8.4 0 0 0 2.06 5.56Z"/></svg>
-          <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="#000" stroke-opacity=".36"/><rect x="2" y="2" width="16" height="9" rx="2.2"/><path d="M25 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2S25.9 4.6 25 4.3z" fill-opacity=".4"/></svg>
-        </div>
       </div>
     </div>
   </section>
 
-  <section id="s-fin" class="scene clip" data-start="0" data-duration="15.9" data-track-index="3">
-    <div id="ivoire"></div><div id="lueur-fin"></div>
-    <div id="fin">
-      <p id="mot" class="serif"><span>Vok</span><span class="i">ı<span id="mot-pt"></span></span><span>o</span></p>
-      <p id="sous" class="serif">Réputation</p>
-      <p class="cta-l"><span id="cta">Créez le vôtre, gratuitement.</span></p>
-      <p id="site">vokio.fr/avis/qr-code</p>
-    </div>
-  </section>
-
-  <section id="s-mention" class="scene clip" data-start="0" data-duration="15.9" data-track-index="4">
-    <p id="mention">Établissement fictif</p>
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="16.2" data-track-index="3">
+    <p class="mention" id="mention-a" style="top:626px">Établissement fictif</p>
+    <p class="mention" id="mention-b" style="top:408px">Établissement fictif</p>
+    <p class="mention" id="mention-c">Établissement fictif</p>
   </section>
 </div>
 
@@ -224,47 +255,64 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 (() => {
   window.__timelines = window.__timelines || {};
   const FIN = (window.FIN && window.FIN.fin) || "publicite", PUB = FIN === "publicite";
-  // ── le minutage (secondes), UNE seule source : lu aussi par outils/son.py (via minutage.json écrit par construire.py) ──
-  const T = window.FIN.minutage, D = T.duree;
-  const lisse = (a, b, v) => { const x = Math.min(1, Math.max(0, (v - a) / (b - a))); return x * x * (3 - 2 * x); };
-  const sine = (a, b, v) => { const x = Math.min(1, Math.max(0, (v - a) / (b - a))); return 0.5 - 0.5 * Math.cos(Math.PI * x); };
+  const T = window.FIN.minutage, D = PUB ? T.duree_publicite : T.duree_commentaire;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const sine = (a, b, v) => 0.5 - 0.5 * Math.cos(Math.PI * clamp((v - a) / (b - a)));
   const lerp = (a, b, k) => a + (b - a) * k;
 
-  // ── la caméra : échelle uniforme s autour du point du monde (fx, fy) ramené au centre de l'image ; elle bouge dès
-  //    l'image 0 (lente poussée continue), la fin « publicité » plonge vers la suspension pendant la montée au blanc ──
+  // ── la caméra : échelle uniforme s autour du point du monde (540, fy) ramené au centre de l'image ──
+  const C0 = { s: 0.865 }, C1 = { s: 0.93 }, CS = { s: 0.95 };      // accroche (dès l'image 0) puis scan, fy 872
+  const CC = { s: 0.62, fy: 240 };                                   // création : l'affiche (vide) sous le champ
+  const CP = { s: 1.02, fy: 1030 };                                  // « Votre affiche est prête. »
+  const CG = { s: 0.58, fy: 1232 };                                  // fin publicité : l'affiche, puis le bouton
+  const CK = { s: 0.68, fy: 1150 };                                  // fin commentaire
   function camera(t) {
-    // l'affiche au plus près sans que son haut touche l'accroche (y ≥ 560) ni que le QR code sorte de la zone sûre (y ≤ 1 248)
-    let s = 1.10 + 0.05 * sine(0, T.tel, t) + 0.01 * sine(T.tel, T.tel_sortie + 0.45, t) + 0.012 * sine(T.tel_sortie + 0.45, T.fin, t);
-    let fx = 540, fy = 908;
-    if (PUB) { const k = sine(T.fin, T.blanc + 0.3, t); s = lerp(s, 2.6, k); fx = lerp(540, 850, k); fy = lerp(908, 470, k); }
-    else {   // fin « commentaire » : la caméra recule (échelle uniforme) pour laisser l'affiche entre la phrase et le champ
-      const k = sine(T.fin, T.fin + 0.55, t); s = lerp(s, 0.72, k) + 0.012 * sine(T.fin + 0.55, D, t); fy = lerp(908, 1195, k);
-    }
-    return { s, fx, fy };
+    let c = { s: lerp(C0.s, C1.s, sine(0, T.acc_sortie, t)), fy: 872 };
+    if (t >= T.acc_sortie) c = { s: lerp(C1.s, CS.s, sine(T.acc_sortie, T.tel_sortie, t)), fy: 872 };
+    if (t >= T.flou_mi) c = { s: lerp(CC.s, CC.s * 1.03, sine(T.flou_mi, T.choisi, t)), fy: CC.fy };   // changement de plan sous le flou
+    if (t >= T.choisi) { const k = sine(T.choisi + 0.55, T.prete + 0.9, t); c = { s: lerp(CC.s * 1.03, CP.s, k) + 0.02 * sine(T.prete + 0.9, T.recul, t), fy: lerp(CC.fy, CP.fy, k) }; }
+    if (t >= T.recul) { const B = PUB ? CG : CK, s0 = CP.s + 0.02, k = sine(T.recul, T.recul + 0.5, t);
+      c = { s: lerp(s0, B.s, k) + 0.015 * sine(T.recul + 0.5, D, t), fy: lerp(CP.fy, B.fy, k) }; }
+    return c;
   }
   const monde = document.getElementById("monde"), mondeV = document.getElementById("monde-viseur");
-  mondeV.innerHTML = monde.innerHTML;          // le viseur montre le même monde (même dessin), cadré sur l'affiche
-  const K = 1.9, VW = 393 * K, VH = 524 * K, QR = { x: 540, y: 1034, c: 251 };   // centre et côté du QR code dans le monde
+  mondeV.innerHTML = monde.innerHTML;
+  const vides = document.querySelectorAll("#monde .affiche img.vide"), K = 1.9, VW = 393 * K, VH = 524 * K, QR = { x: 540, y: 1034, c: 251 };
+  const visV = document.getElementById("viseur");
   function rendu(t) {
     const c = camera(t);
-    monde.style.transform = `translate(${(540 - c.fx * c.s).toFixed(2)}px,${(960 - c.fy * c.s).toFixed(2)}px) scale(${c.s.toFixed(5)})`;
-    // le viseur : le QR code au centre, côté 300 px environ ; la main bouge à peine (dérive lente, jamais figée)
+    monde.style.transform = `translate(${(540 - 540 * c.s).toFixed(2)}px,${(960 - c.fy * c.s).toFixed(2)}px) scale(${c.s.toFixed(5)})`;
+    // le flou du changement de plan (création) : le monde seulement, les textes restent nets
+    const fl = sine(T.flou, T.flou_mi, t) * (1 - sine(T.flou_mi, T.flou_fin, t));
+    monde.style.filter = fl > 0.001 ? `blur(${(26 * fl).toFixed(1)}px) brightness(${(1 - 0.35 * fl).toFixed(3)})` : "none";
+    // l'affiche vide (le modèle de l'outil) pendant la création, puis l'affiche au nom de l'établissement (fondu sur place)
+    const v = t >= T.flou_mi && t < T.choisi + 0.3 ? 1 - clamp((t - T.choisi) / 0.3) : 0;
+    vides.forEach(e => e.style.opacity = v.toFixed(3));
+    // le viseur : le QR code au centre ; pendant la montée il est flou et sombre, la mise au point se fait à l'arrivée
     const sv = 1.18 + 0.03 * sine(T.tel, T.toucher, t), dx = 6 * Math.sin(2 * Math.PI * t / 3.1), dy = 4 * Math.sin(2 * Math.PI * t / 2.3 + 1);
     const cx = VW / 2 + dx, cy = VH / 2 - 30 + dy;
     mondeV.style.transform = `translate(${(cx - QR.x * sv).toFixed(2)}px,${(cy - QR.y * sv).toFixed(2)}px) scale(${sv.toFixed(5)})`;
+    const net = sine(T.tel + 0.6, T.tel + 0.95, t);
+    visV.style.filter = net < 0.999 ? `blur(${(18 * (1 - net)).toFixed(1)}px) brightness(${(0.45 + 0.55 * net).toFixed(3)})` : "none";
     const cq = document.getElementById("cadre-qr"), m = 18, cote = QR.c * sv + 2 * m;
     Object.assign(cq.style, { left: (cx - cote / 2).toFixed(1) + "px", top: (cy - cote / 2).toFixed(1) + "px", width: cote.toFixed(1) + "px", height: cote.toFixed(1) + "px" });
-    // barre d'état : claire sur l'appareil photo (noir), sombre sur la page d'avis (blanche)
-    const web = t >= T.web + 0.05;
+    // barre d'état : claire sur l'appareil photo, sombre une fois la page d'avis ouverte en entier
+    const web = t >= T.web + 0.3;
     document.getElementById("heure").style.color = web ? "#000" : "#fff";
     document.getElementById("etat").style.filter = web ? "none" : "invert(1)";
-    // le champ de commentaire : « QR » tapé lettre à lettre, curseur qui clignote
-    const tx = t >= T.touche2 ? "QR" : t >= T.touche1 ? "Q" : "";
-    document.getElementById("com-tx").innerHTML = tx + (t >= T.com && t < T.envoi + 0.4 && Math.floor((t - T.com) / 0.5) % 2 === 0 ? '<span id="com-caret"></span>' : (tx ? "" : ""));
-    document.getElementById("com-ph").style.opacity = tx ? 0 : 1;
+    // le champ de l'outil : « Institut Camélia » tapé lettre à lettre (focus : bord solaire), curseur qui clignote
+    const NOM = "Institut Camélia", n = Math.max(0, Math.min(NOM.length, Math.floor((t - T.frappe) / T.pas) + 1));
+    const tx = t >= T.frappe ? NOM.slice(0, n) : "";
+    const caret = t >= T.outil + 0.3 && t < T.trouver && (n < NOM.length && t >= T.frappe || Math.floor((t - T.outil) / 0.45) % 2 === 0);
+    document.getElementById("o-tx").innerHTML = tx + (caret ? '<span id="o-caret"></span>' : "");
+    document.getElementById("o-ph").style.display = tx ? "none" : "inline";
+    document.getElementById("o-champ").classList.toggle("focus", t >= T.outil + 0.3 && t < T.trouver);
+    document.getElementById("o-choix").classList.toggle("choisi", t >= T.choisi);
+    // le champ de commentaire : « QR », curseur, flèche solaire quand il y a du texte
+    const ct = t >= T.touche2 ? "QR" : t >= T.touche1 ? "Q" : "";
+    document.getElementById("com-tx").innerHTML = ct + (t >= T.com && t < T.envoi && Math.floor((t - T.com) / 0.5) % 2 === 0 ? '<span id="com-caret"></span>' : "");
+    document.getElementById("com-ph").style.opacity = ct ? 0 : 1;
     document.getElementById("com-env").style.background = t >= T.touche2 ? "#EFA424" : "#D8D2C8";
-    // la mention : clair sur le comptoir sombre, brun sur l'ivoire de la fin
-    document.getElementById("mention").style.color = PUB && t >= T.blanc + 0.15 ? "#6F695F" : "#E6E1D8";
   }
 
   const ETOILE = "M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z";
@@ -275,23 +323,39 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function construire() {
     const tl = gsap.timeline({ paused: true, onUpdate: () => rendu(tl.time()) });
     const P3o = "power3.out", P3i = "power3.in";
-    const entre = (sel, t) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: 0.12, immediateRender: false }, t);
+    // règle v2 : tout ce qui entre en fondu est masqué dès l'image 0
+    ["#outil", "#o-etat", "#o-choix", "#com", "#cta-l", "#pied", "#cadre-qr", "#pastille", "#web", ".doigt"].forEach(s => tl.set(s, { opacity: 0 }, 0));
+    ["#leg1", "#leg2", "#tapez", "#prete", "#com-txt", "#gratuite"].forEach(s => tl.set(`${s} .w`, { yPercent: 160 }, 0));
+    ["#leg1", "#leg2", "#tapez", "#prete", "#com-txt", "#gratuite"].forEach(s => tl.set(`${s} .w`, { opacity: 0 }, 0));
+    const entre = (sel, t) => { tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: 0.12, immediateRender: false }, t);
+      tl.fromTo(`${sel} .w`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.in", stagger: 0.12, immediateRender: false }, t); };   // lettres coupées par le masque : à peine visibles
     const sort = (sel, t) => tl.to(sel, { y: -40, opacity: 0, duration: 0.35, ease: P3i }, t);
-    ["#arg1", "#arg2", "#com-txt"].forEach(s => tl.set(`${s} .w`, { yPercent: 160 }, 0));
+    const appui = (doigt, t) => { tl.fromTo(doigt, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, t - 0.03);
+      tl.to(doigt, { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, t + 0.2); };
     // 1 · l'accroche, entière dès l'image 0
     sort("#acc", T.acc_sortie);
-    // 2 · l'iPhone monte, l'appareil photo cadre l'affiche, le QR code est reconnu, le lien est touché, la page d'avis
+    // la mention « Établissement fictif » : sous le titre (accroche), entre la légende et l'iPhone (scan), sous le titre
+    // (création, « prête », fins) ; elle change de place quand elle est effacée
+    // trois exemplaires à des places fixes, relayés en fondu enchaîné : la mention ne quitte jamais l'écran
+    const fondu = (sel, t, o) => tl.to(sel, { opacity: o, duration: 0.12, ease: "sine.inOut" }, t);
+    tl.set("#mention-a", { opacity: 1 }, 0); tl.set(["#mention-b", "#mention-c"], { opacity: 0 }, 0);
+    tl.set("#mention-c", { top: PUB ? 520 : 484 }, 0);
+    fondu("#mention-a", T.acc_sortie + 0.37, 0); fondu("#mention-b", T.acc_sortie + 0.37, 1);   // l'accroche est partie
+    fondu("#mention-b", T.recul + 0.45, 0); fondu("#mention-c", T.recul + 0.45, 1);
+    // 2 · l'iPhone monte (viseur flou, mise au point à l'arrivée), le QR code est reconnu, le lien est touché
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: P3o, immediateRender: false }, T.tel);
+    entre("#leg1", T.leg1); sort("#leg1", T.leg1_sortie);
     tl.fromTo("#cadre-qr", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.6)", immediateRender: false }, T.reconnu);
     tl.fromTo("#pastille", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: P3o, immediateRender: false }, T.reconnu + 0.15);
-    tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, T.toucher - 0.03);
+    appui("#doigt-lien", T.toucher);
     tl.to("#pastille", { backgroundColor: "#E6BE00", duration: 0.08, ease: "none" }, T.toucher);
-    tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, T.toucher + 0.2);
-    tl.set("#web", { opacity: 1 }, T.web);
-    tl.fromTo("#web", { scale: 0.86 }, { scale: 1, duration: 0.42, ease: P3o, transformOrigin: "50% 45%", immediateRender: false }, T.web);
-    tl.to("#appareil", { opacity: 0, duration: 0.2, ease: "power1.in" }, T.web + 0.12);
+    // la page d'avis s'ouvre DEPUIS la pastille (comme une app iOS), sur 0,5 s
+    tl.set("#web", { opacity: 1, transformOrigin: "50% 59%" }, T.web);
+    tl.fromTo("#web", { scale: 0.12 }, { scale: 1, duration: 0.5, ease: "power3.inOut", immediateRender: false }, T.web);
+    tl.to("#appareil", { opacity: 0, duration: 0.2, ease: "power1.in" }, T.web + 0.3);
+    entre("#leg2", T.leg2); sort("#leg2", T.leg2_sortie);
     const te = T.etoiles, PAS = 68 * K;
-    tl.set("#doigt-etoiles", { x: 0, opacity: 0 }, 0);
+    tl.set("#doigt-etoiles", { x: 0 }, 0);
     tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
     tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, te - 0.02);
     for (let k = 0; k < 5; k++) {
@@ -300,41 +364,41 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     }
     tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
     tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out", immediateRender: false }, te + 0.17 * 4 + 0.1);
+    appui("#doigt-publier", T.publier);                               // l'avis est publié (appui visible)
+    tl.to("#w-publier", { backgroundColor: "#0842A0", duration: 0.08, yoyo: true, repeat: 1, ease: "none" }, T.publier);
     tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, T.tel_sortie);
-    // la mention s'efface sous l'iPhone (comme dans la série), revient quand il est sorti
-    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel + 0.05);
-    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.tel_sortie + 0.45);
-    if (PUB) {   // la plongée vers la suspension balaie le bas de l'image : la mention s'efface, puis revient sur l'ivoire
-      tl.to("#mention", { opacity: 0, duration: 0.2, ease: "power1.out" }, T.fin - 0.2);
-      tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.mot + 0.3);
-    }
-    // 3 · les deux arguments, un à la fois
-    entre("#arg1", T.arg1); sort("#arg1", T.arg1_sortie);
-    entre("#arg2", T.arg2); sort("#arg2", T.arg2_sortie);
+    // 3 · la création de l'affiche : le vrai champ de l'outil, « Institut Camélia », « Trouver », le résultat, l'affiche
+    entre("#tapez", T.tapez); sort("#tapez", T.tapez_sortie);
+    tl.fromTo("#outil", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: P3o, immediateRender: false }, T.outil);
+    appui("#doigt-trouver", T.trouver);
+    tl.to("#o-trouver", { scale: 0.95, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, T.trouver);
+    const hRes = document.getElementById("o-res").scrollHeight;
+    tl.fromTo("#o-res", { height: 0 }, { height: hRes, duration: 0.3, ease: "power2.out", immediateRender: false }, T.resultat);
+    tl.fromTo("#o-etat", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, T.resultat);
+    tl.fromTo("#o-choix", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: P3o, immediateRender: false }, T.resultat + 0.08);
+    appui("#doigt-choix", T.choisi);
+    tl.to("#outil", { opacity: 0, y: -16, duration: 0.28, ease: "power2.in" }, T.choisi + 0.3);   // parti avant que la caméra ne monte
+    entre("#prete", T.prete); sort("#prete", T.fin - 0.05);
     if (!PUB) {
-      // 4a · le champ de commentaire, « QR » qui s'écrit, puis la phrase
+      // 4a · le champ de commentaire et la phrase en même temps ; « QR » ; appui visible sur la flèche d'envoi
       tl.fromTo("#com", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: P3o, immediateRender: false }, T.com);
-      tl.to("#com-env", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, T.envoi);
       entre("#com-txt", T.com_txt);
+      appui("#doigt-env", T.envoi);
+      tl.to("#com-env", { scale: 0.86, duration: 0.09, yoyo: true, repeat: 1, ease: "power1.inOut" }, T.envoi);
     } else {
-      // 4b · montée au blanc progressive (9 images) pendant la plongée vers la suspension, puis la carte ivoire
-      tl.fromTo("#ivoire", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut", immediateRender: false }, T.blanc);
-      tl.fromTo("#lueur-fin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, T.blanc + 0.2);
-      tl.fromTo("#fin", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, T.mot - 0.01);
-      tl.fromTo("#mot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: P3o, immediateRender: false }, T.mot);
-      tl.fromTo("#sous", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: P3o, immediateRender: false }, T.mot + 0.12);
-      tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: P3o, immediateRender: false }, T.mot + 0.24);
-      tl.fromTo("#site", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, T.mot + 0.36);
-      tl.to("#fin", { scale: 1.05, duration: D - T.mot, ease: "sine.inOut", transformOrigin: "50% 38%" }, T.mot);   // la carte respire
+      // 4b · l'affiche reste sur le comptoir : « Votre affiche, gratuite. », le bouton, Vokio et l'adresse
+      entre("#gratuite", T.g_titre);
+      tl.fromTo("#cta-l", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: P3o, immediateRender: false }, T.g_cta);
+      tl.fromTo("#pied", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, T.g_pied);
     }
     tl.to({}, { duration: 0.001 }, D - 0.001);
     tl.seek(0.001); tl.seek(0); rendu(0);
     window.__timelines["main"] = tl;
   }
-  const img = document.querySelector("#monde img");
-  Promise.all([document.fonts.load('400 88px "Instrument Serif"'), document.fonts.load('italic 88px "Instrument Serif"'), document.fonts.load('400 36px "Geist"'),
-    document.fonts.load('400 40px "Geist Mono"'), document.fonts.load('600 30px "Inter"'), img.decode ? img.decode().catch(() => {}) : Promise.resolve()])
-    .then(() => document.fonts.ready).then(construire);
+  const imgs = [...document.querySelectorAll("#monde img")];
+  Promise.all([document.fonts.load('400 112px "Instrument Serif"'), document.fonts.load('italic 112px "Instrument Serif"'), document.fonts.load('400 36px "Geist"'),
+    document.fonts.load('600 36px "Geist"'), document.fonts.load('400 30px "Geist Mono"'), document.fonts.load('600 30px "Inter"'),
+    ...imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())]).then(() => document.fonts.ready).then(construire);
 })();
 </script>
 </body>

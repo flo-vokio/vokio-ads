@@ -1,146 +1,303 @@
 {
- "film": "/root/vokio-uploads/videos/reputation/offre-qr/offre-qr-publicite.mp4",
- "qr": [
-  [
-   0.0,
-   "plein",
-   "https://vokio.fr/avis/qr-code/"
+ "film": "/root/vokio-uploads/videos/reputation/offre-qr/offre-qr-publicite-v2.mp4",
+ "duree": 16.8,
+ "qr": {
+  "lu_juste": [
+   [
+    0.0,
+    "plein"
+   ],
+   [
+    0.0,
+    "iphone"
+   ],
+   [
+    1.0,
+    "plein"
+   ],
+   [
+    1.0,
+    "iphone"
+   ],
+   [
+    1.0,
+    "390px"
+   ],
+   [
+    2.0,
+    "plein"
+   ],
+   [
+    2.0,
+    "iphone"
+   ],
+   [
+    2.0,
+    "390px"
+   ],
+   [
+    3.6,
+    "plein"
+   ],
+   [
+    3.6,
+    "iphone"
+   ],
+   [
+    3.6,
+    "390px"
+   ],
+   [
+    4.0,
+    "plein"
+   ],
+   [
+    4.0,
+    "iphone"
+   ],
+   [
+    4.0,
+    "390px"
+   ],
+   [
+    9.7,
+    "plein"
+   ],
+   [
+    9.7,
+    "iphone"
+   ],
+   [
+    10.4,
+    "plein"
+   ],
+   [
+    10.4,
+    "iphone"
+   ],
+   [
+    10.4,
+    "390px"
+   ],
+   [
+    11.2,
+    "plein"
+   ],
+   [
+    11.2,
+    "iphone"
+   ],
+   [
+    11.2,
+    "390px"
+   ],
+   [
+    12.6,
+    "plein"
+   ],
+   [
+    12.6,
+    "iphone"
+   ],
+   [
+    14.0,
+    "plein"
+   ],
+   [
+    14.0,
+    "iphone"
+   ],
+   [
+    15.5,
+    "plein"
+   ],
+   [
+    15.5,
+    "iphone"
+   ],
+   [
+    16.6,
+    "plein"
+   ],
+   [
+    16.6,
+    "iphone"
+   ]
   ],
-  [
-   0.0,
-   "iphone",
-   "https://vokio.fr/avis/qr-code/"
+  "non_lu": [
+   [
+    0.0,
+    "390px"
+   ],
+   [
+    9.7,
+    "390px"
+   ],
+   [
+    12.6,
+    "390px"
+   ],
+   [
+    14.0,
+    "390px"
+   ],
+   [
+    15.5,
+    "390px"
+   ],
+   [
+    16.6,
+    "390px"
+   ]
   ],
-  [
-   1.0,
-   "plein",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   1.0,
-   "iphone",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   2.0,
-   "plein",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   2.0,
-   "iphone",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   3.6,
-   "plein",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   3.6,
-   "iphone",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   4.0,
-   "plein",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   4.0,
-   "iphone",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   8.0,
-   "plein",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   8.0,
-   "iphone",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   10.0,
-   "plein",
-   "https://vokio.fr/avis/qr-code/"
-  ],
-  [
-   10.0,
-   "iphone",
-   "https://vokio.fr/avis/qr-code/"
-  ]
- ],
- "decor_sous_texte_pct": {
-  "accroche": [
-   0.0,
-   null
-  ],
-  "sans inscription": [
-   0.0,
-   null
-  ],
-  "il n'expire jamais": [
-   0.0,
-   null
-  ],
-  "carte de fin": [
-   2.3,
-   12.85
-  ]
+  "faux": []
  },
- "lisible": {
-  "accroche": [
-   0.0,
-   2.27,
-   2.27
-  ],
-  "sans inscription": [
-   7.47,
-   9.23,
-   1.77
-  ],
-  "il n'expire jamais": [
-   9.67,
-   11.63,
-   1.97
-  ],
-  "carte de fin": [
-   12.65,
-   15.92,
-   3.27
-  ]
- },
- "emprise": {
-  "accroche": [
-   152,
-   542,
-   290,
-   527
-  ],
-  "sans inscription": [
-   158,
-   660,
-   296,
-   385
-  ],
-  "il n'expire jamais": [
-   156,
-   682,
-   295,
-   386
-  ],
-  "carte de fin": [
-   211,
-   827,
-   332,
-   1869
-  ]
+ "clignotement": {},
+ "textes": {
+  "Votre QR code d'avis Google. Gratuit.": {
+   "lisible_de": 0.0,
+   "a": 2.27,
+   "duree": 2.27,
+   "necessaire": 2.1,
+   "emprise_xxyy": [
+    152,
+    647,
+    291,
+    594
+   ],
+   "contraste": 13.56,
+   "decor_sous_texte_pct": [
+    0.0,
+    null
+   ]
+  },
+  "Votre client scanne.": {
+   "lisible_de": 2.82,
+   "a": 4.68,
+   "duree": 1.87,
+   "necessaire": 1.05,
+   "emprise_xxyy": [
+    152,
+    660,
+    296,
+    357
+   ],
+   "contraste": 13.56,
+   "decor_sous_texte_pct": [
+    0.0,
+    null
+   ]
+  },
+  "Il laisse son avis.": {
+   "lisible_de": 5.12,
+   "a": 7.18,
+   "duree": 2.07,
+   "necessaire": 1.4,
+   "emprise_xxyy": [
+    151,
+    607,
+    296,
+    357
+   ],
+   "contraste": 13.56,
+   "decor_sous_texte_pct": [
+    0.0,
+    null
+   ]
+  },
+  "Tapez votre nom.": {
+   "lisible_de": 7.52,
+   "a": 9.38,
+   "duree": 1.87,
+   "necessaire": 1.05,
+   "emprise_xxyy": [
+    155,
+    677,
+    295,
+    385
+   ],
+   "contraste": 13.56,
+   "decor_sous_texte_pct": [
+    0.0,
+    null
+   ]
+  },
+  "Votre affiche est prête.": {
+   "lisible_de": 9.77,
+   "a": 11.73,
+   "duree": 1.97,
+   "necessaire": 1.4,
+   "emprise_xxyy": [
+    152,
+    818,
+    294,
+    385
+   ],
+   "contraste": 12.64,
+   "decor_sous_texte_pct": [
+    0.4,
+    9.97
+   ]
+  },
+  "Votre affiche, gratuite.": {
+   "lisible_de": 12.27,
+   "a": 16.83,
+   "duree": 4.57,
+   "necessaire": 1.05,
+   "emprise_xxyy": [
+    154,
+    590,
+    291,
+    495
+   ],
+   "contraste": 13.56,
+   "decor_sous_texte_pct": [
+    0.0,
+    null
+   ]
+  },
+  "Créer la mienne": {
+   "lisible_de": 12.6,
+   "a": 16.83,
+   "duree": 4.23,
+   "necessaire": 1.05,
+   "emprise_xxyy": [
+    358,
+    721,
+    1085,
+    1173
+   ],
+   "contraste": 6.57,
+   "decor_sous_texte_pct": [
+    0.81,
+    12.8
+   ]
+  },
+  "Vokio vokio.fr/avis/qr-code": {
+   "lisible_de": 12.87,
+   "a": 16.83,
+   "duree": 3.97,
+   "necessaire": 1.0,
+   "emprise_xxyy": [
+    269,
+    805,
+    1190,
+    1237
+   ],
+   "contraste": 12.77,
+   "decor_sous_texte_pct": [
+    0.0,
+    null
+   ]
+  }
  },
  "mention": {
-  "images": 143,
-  "contraste_min": 4.81,
-  "decor_max_pct": 0.0
+  "images_mesurees": 167,
+  "contraste_min": 10.31,
+  "contraste_min_a": 10.3,
+  "decor_max_pct": 0.0,
+  "absente": [],
+  "hors_zone_sure": [],
+  "chevauche": []
  }
 }

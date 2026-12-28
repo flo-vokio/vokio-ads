@@ -10,6 +10,8 @@ L'outil refuse un lien qui n'est pas un lien Google (règle « lienAvisValide »
 QRCode.toString avec exactement ses réglages (marge 0, correction M, #262019 sur blanc), puis on remplit la zone
 #qr-code comme il le fait ; nom et phrase passent par ses vrais champs. Toute requête hors 127.0.0.1 est bloquée (aucun
 beacon, aucune écriture). Écrit assets/affiche.png (capture de #qr-affiche à 3×) et assets/affiche.json (taille, QR).
+v2 : écrit d'abord assets/affiche-vide.png, l'état réel de l'affiche avant toute saisie (« Votre établissement »,
+zone du QR code vide), même cadre et même taille ; le film la montre sous le champ puis la remplit au nom choisi.
 """
 import json
 from pathlib import Path
@@ -23,6 +25,9 @@ with sync_playwright() as p:
     pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1:8765/") else r.abort())
     pg.goto("http://127.0.0.1:8765/avis/qr-code/", wait_until="networkidle")
     pg.wait_for_function("!!window.QRCode", timeout=20000)
+    vide = pg.locator("#qr-affiche"); vide.scroll_into_view_if_needed(); pg.wait_for_timeout(500)
+    vide.screenshot(path=str(ICI / "assets" / "affiche-vide.png"))     # l'état vide, tel que l'outil l'affiche
+    pg.evaluate("document.getElementById('qr-texte').open = true")      # depuis la v2 du site, le nom est dans un volet repliable
     pg.fill("#qr-nom", "Institut Camélia")
     pg.evaluate("""(u) => new Promise((ok, ko) => QRCode.toString(u, {type: 'svg', margin: 0, errorCorrectionLevel: 'M',
         color: {dark: '#262019', light: '#ffffff'}}, (err, svg) => { if (err) return ko(err);

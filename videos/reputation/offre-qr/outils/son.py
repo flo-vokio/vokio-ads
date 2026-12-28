@@ -21,7 +21,7 @@ ECARTS = dict(VN.ECARTS, tel=-6.0, clic=-6.0, touche=-4.0)
 
 
 def fabriquer(fin):
-    m = json.loads((ICI / "minutage.json").read_text()); duree = m["duree"]
+    m = json.loads((ICI / "minutage.json").read_text()); duree = m["duree_" + fin]
     x = labo.lire(VN.MUS); n = int(duree * SR); mus = x[:n].copy(); fd = int(1.0 * SR)
     mus[-fd:] *= np.linspace(1, 0, fd)[:, None] ** 1.5; mus[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))[:, None]
     mono = mus.mean(axis=1); piste = np.zeros_like(mus); journal = []
@@ -36,17 +36,28 @@ def fabriquer(fin):
     touche = VN.cache("single very soft tap on a smartphone touchscreen keyboard, dry, close, very short", 0.5)
     clic = VN.cache("soft satisfying UI button click, clean, short, modern app", 0.5)
     glisse = VN.cache("very soft short airy whoosh, subtle swipe, clean", 0.7)
+    # le scan (commun)
     poser(glisse, m["tel"] - 0.05, "tel")                       # l'iPhone monte
     poser(touche, m["toucher"], "touche", plus=-2)              # le doigt sur la pastille du lien
-    poser(glisse, m["web"], "tel", plus=-6)                     # Safari s'ouvre
+    poser(glisse, m["web"], "tel", plus=-6)                     # la page d'avis s'ouvre depuis la pastille
     poser(B.montee(), m["etoiles"] - 0.02, "etoile", plus=-2)   # les 5 étoiles
+    poser(touche, m["publier"], "touche", plus=-2)              # appui sur « Publier »
     poser(glisse, m["tel_sortie"], "tel", plus=-3)              # il redescend
+    # la création de l'affiche (commun)
+    poser(glisse, m["flou"], "tel", plus=-5)                    # changement de plan sous le flou
+    nom = "Institut Camélia"
+    for i in range(len(nom)):                                   # la frappe, une touche par lettre, très bas
+        if nom[i] != " ":
+            poser(touche, m["frappe"] + i * m["pas"], "touche", pan=(-0.12 if i % 2 else 0.12), plus=-9 - (i % 3))
+    poser(clic, m["trouver"], "clic", plus=-2)                  # « Trouver »
+    poser(clic, m["choisi"], "clic", plus=-1)                   # l'établissement choisi
+    poser(B.scintillement(), m["choisi"] + 0.12, "logo", plus=-4)   # l'affiche se remplit à son nom
     if fin == "commentaire":
         poser(touche, m["touche1"], "touche"); poser(touche, m["touche2"], "touche")
         poser(clic, m["envoi"], "clic")
     else:
-        poser(labo.lire(VN.BANQUE_TSE / "lueur-montee.wav"), m["blanc"] - 0.1, "lueur")
-        poser(B.scintillement(), m["mot"] + 0.1, "logo")
+        poser(glisse, m["recul"], "tel", plus=-6)               # le recul vers la fin
+        poser(clic, m["g_cta"] + 0.05, "clic", plus=-3)         # le bouton « Créer la mienne »
     d = ICI / "son"; d.mkdir(exist_ok=True)
     mix = mus + piste; brut = d / f"{fin}-brut.wav"
     labo.ecrire(brut, mix / max(1.0, np.abs(mix).max() / 0.98)); me = labo.mesurer(brut)
