@@ -1,0 +1,18 @@
+{
+ "url_qr": "https://vokio.fr/avis/qr-code/",
+ "nom": "Institut Camélia",
+ "phrase": "Votre avis compte beaucoup pour nous.",
+ "affiche_css": {
+  "x": 725.828125,
+  "y": 571.28125,
+  "width": 400,
+  "height": 563.796875
+ },
+ "qr_css": {
+  "x": 116.25,
+  "y": 230.265625,
+  "width": 167.484375,
+  "height": 167.484375
+ },
+ "echelle": 3
+}

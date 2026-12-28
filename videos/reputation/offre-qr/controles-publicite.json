@@ -1,0 +1,146 @@
+{
+ "film": "/root/vokio-uploads/videos/reputation/offre-qr/offre-qr-publicite.mp4",
+ "qr": [
+  [
+   0.0,
+   "plein",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   0.0,
+   "iphone",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   1.0,
+   "plein",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   1.0,
+   "iphone",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   2.0,
+   "plein",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   2.0,
+   "iphone",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   3.6,
+   "plein",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   3.6,
+   "iphone",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   4.0,
+   "plein",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   4.0,
+   "iphone",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   8.0,
+   "plein",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   8.0,
+   "iphone",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   10.0,
+   "plein",
+   "https://vokio.fr/avis/qr-code/"
+  ],
+  [
+   10.0,
+   "iphone",
+   "https://vokio.fr/avis/qr-code/"
+  ]
+ ],
+ "decor_sous_texte_pct": {
+  "accroche": [
+   0.0,
+   null
+  ],
+  "sans inscription": [
+   0.0,
+   null
+  ],
+  "il n'expire jamais": [
+   0.0,
+   null
+  ],
+  "carte de fin": [
+   2.3,
+   12.85
+  ]
+ },
+ "lisible": {
+  "accroche": [
+   0.0,
+   2.27,
+   2.27
+  ],
+  "sans inscription": [
+   7.47,
+   9.23,
+   1.77
+  ],
+  "il n'expire jamais": [
+   9.67,
+   11.63,
+   1.97
+  ],
+  "carte de fin": [
+   12.65,
+   15.92,
+   3.27
+  ]
+ },
+ "emprise": {
+  "accroche": [
+   152,
+   542,
+   290,
+   527
+  ],
+  "sans inscription": [
+   158,
+   660,
+   296,
+   385
+  ],
+  "il n'expire jamais": [
+   156,
+   682,
+   295,
+   386
+  ],
+  "carte de fin": [
+   211,
+   827,
+   332,
+   1869
+  ]
+ },
+ "mention": {
+  "images": 143,
+  "contraste_min": 4.81,
+  "decor_max_pct": 0.0
+ }
+}

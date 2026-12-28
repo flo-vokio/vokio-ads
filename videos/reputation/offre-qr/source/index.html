@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Offre QR code d'avis Google · Vokio Réputation</title>
+<!-- 28/12/2026 · « Votre QR code d'avis Google. Gratuit. » : l'affiche de comptoir RÉELLE de vokio.fr/avis/qr-code/
+     (assets/affiche.png, outils/affiche.py) posée sur le comptoir de l'Institut Camélia (univers « Vitrine de nuit »),
+     un iPhone la scanne, la page d'avis s'ouvre, deux arguments, puis deux fins : commentaire (FIN = "commentaire") ou
+     publicité (FIN = "publicite"), lues dans fin.js. Image = fonction pure du temps (timeline GSAP en pause). Le monde
+     est un seul calque 2D (mur, suspension, affiche, comptoir) déplacé par une échelle UNIFORME : rien ne se déforme. -->
+<script src="assets/gsap.min.js"></script>
+<script src="fin.js"></script>
+<style>
+@font-face{font-family:"Geist Mono";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/GeistMono-Regular.woff2") format("woff2");}
+@font-face{font-family:"Geist";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/Geist-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/InstrumentSerif-Regular.woff2") format("woff2");}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:block;src:url("assets/fonts/Inter-Variable-latin.woff2") format("woff2");}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:#0A0B14;color:#F3F1EC;
+      font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-kerning:normal}
+.scene{position:absolute;inset:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* ── le monde (1 calque, coordonnées du monde = pixels à l'échelle 1) : mur de l'institut, la suspension en laiton (la
+   source de lumière, visible dès l'image 0), l'affiche sur son chevalet acrylique, le comptoir en bois ── */
+.monde{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.monde > *{position:absolute}
+.mur{left:-1200px;top:-1600px;width:3480px;height:3009px;background:#2A2420}
+.lueur-mur{left:-300px;top:-200px;width:1600px;height:1700px;
+           background:radial-gradient(closest-side at 72% 38%,rgba(255,196,120,.30),rgba(255,196,120,.10) 55%,rgba(255,196,120,0) 100%)}
+.cordon{left:849px;top:-1600px;width:2.4px;height:2026px;background:#0C0B0C}
+.abat{left:814px;top:426px;width:72px;height:40px}
+.ampoule{left:841.5px;top:459.5px;width:17px;height:17px;border-radius:50%;background:#FFF3DA;box-shadow:0 0 14px 6px rgba(255,220,160,.55)}
+.halo-amp{left:690px;top:330px;width:320px;height:320px;border-radius:50%;
+          background:radial-gradient(closest-side,rgba(255,214,150,.42),rgba(255,214,150,.10) 55%,rgba(255,214,150,0))}
+.comptoir-haut{left:-1200px;top:1409px;width:3480px;height:30px;background:linear-gradient(180deg,#8A6446,#5E422E)}
+.comptoir-face{left:-1200px;top:1439px;width:3480px;height:1400px;background:linear-gradient(180deg,#3E2B1F,#2A1D15 40%,#1A120D)}   /* face nue : la mention s'y lit sans rien derrière */
+.ombre-socle{left:205px;top:1402px;width:670px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
+.affiche{left:240px;top:563px;width:600px;height:846px;border-radius:14px;overflow:hidden;box-shadow:0 18px 36px rgba(0,0,0,.45)}
+.affiche img{position:absolute;left:0;top:0;width:600px;height:846px;display:block}
+/* la lumière de la suspension sur l'affiche : plus claire en haut à droite (vers la source), plus sombre en bas à gauche */
+.affiche i{position:absolute;inset:0;background:radial-gradient(130% 110% at 92% 0%,rgba(255,236,205,0) 0%,rgba(255,236,205,0) 45%,rgba(20,14,8,.20) 100%)}
+.socle{left:226px;top:1392px;width:628px;height:19px;border-radius:4px;background:linear-gradient(180deg,rgba(235,240,245,.55),rgba(200,210,220,.18));
+       box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* ── les textes : Instrument Serif clair, dans la zone sûre (x 154-930, y 270-1248) ── */
+.txt{position:absolute;left:154px;right:150px;color:#F3F1EC;text-shadow:0 2px 18px rgba(5,5,10,.55)}
+.l{display:block}
+.m{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .14em;margin:0 -.06em -.14em}
+.w{display:inline-block}
+#acc{top:282px;font-size:88px;line-height:.98;letter-spacing:-.02em}
+#acc .it{font-style:italic}
+.arg{top:285px;font-size:96px;line-height:1.02;letter-spacing:-.02em}
+#com-txt{top:285px;font-size:82px;line-height:1.08;letter-spacing:-.014em}
+#com-txt .it{font-style:italic}
+
+/* ── le champ de commentaire (fin « commentaire ») : sobre, neutre, sans logo ni copie d'une application ── */
+#com{position:absolute;left:150px;top:1140px;width:780px;height:104px;border-radius:52px;background:rgba(246,243,236,.96);
+     box-shadow:0 14px 34px rgba(0,0,0,.35);font-family:"Inter",system-ui,sans-serif;opacity:0}
+#com-av{position:absolute;left:22px;top:22px;width:60px;height:60px;border-radius:50%;background:#C9C2B6}
+#com-ph{position:absolute;left:104px;top:31px;font-size:36px;line-height:42px;color:#8E8A82}
+#com-tx{position:absolute;left:104px;top:31px;font-size:36px;line-height:42px;color:#1C1A17;font-weight:500;white-space:pre}
+#com-caret{display:inline-block;width:3px;height:40px;margin-left:3px;vertical-align:-7px;background:#1C1A17}
+#com-env{position:absolute;right:20px;top:20px;width:64px;height:64px;border-radius:50%;background:#D8D2C8;display:flex;align-items:center;justify-content:center}
+#com-env svg{width:30px;height:30px}
+
+/* ── l'iPhone : le VRAI iPhone des films Réputation (15/16 Pro × K 1,9), appareil photo d'iOS puis la page d'avis
+   (celle de outils/iphone_avis.py : nom de l'établissement, compte de la cliente, 5 étoiles, champ, Publier) ── */
+#tel{--k:1.9;position:absolute;left:128px;top:530px;width:calc(425 * var(--k) * 1px);height:calc(884 * var(--k) * 1px);
+     border-radius:calc(71 * var(--k) * 1px);
+     background:linear-gradient(90deg,#3B3936 0%,#8C8983 1.2%,#5A5752 3%,#4A4743 50%,#5A5752 97%,#8C8983 98.8%,#3B3936 100%);
+     font-family:"Inter",system-ui,sans-serif;transform:translateY(1450px)}
+#tel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+     background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 6%,rgba(255,255,255,0) 94%,rgba(0,0,0,.12) 100%)}
+.bouton{position:absolute;width:calc(3 * var(--k) * 1px);border-radius:3px;background:linear-gradient(90deg,#3E3B37,#77736D)}
+#verre{position:absolute;inset:calc(6 * var(--k) * 1px);border-radius:calc(65 * var(--k) * 1px);background:#0A0A0B}
+#ecran{position:absolute;inset:calc(16 * var(--k) * 1px);border-radius:calc(55 * var(--k) * 1px);background:#000;overflow:hidden;color:#000}
+#ecran > *, #web > *, #appareil > *{position:absolute}
+#web, #appareil{inset:0}
+#ile{left:calc(133.5 * var(--k) * 1px);top:calc(11 * var(--k) * 1px);width:calc(126 * var(--k) * 1px);height:calc(37 * var(--k) * 1px);
+     border-radius:calc(18.5 * var(--k) * 1px);background:#000;z-index:3}
+#heure{left:calc(30 * var(--k) * 1px);width:calc(72 * var(--k) * 1px);top:calc(17 * var(--k) * 1px);text-align:center;color:#fff;
+       font-size:calc(17 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.3;z-index:3}
+#etat{right:calc(26 * var(--k) * 1px);top:calc(21 * var(--k) * 1px);height:calc(13 * var(--k) * 1px);display:flex;align-items:center;gap:calc(5 * var(--k) * 1px);z-index:3;filter:invert(1)}
+#etat svg{height:100%;width:auto;display:block}
+/* l'appareil photo d'iOS (mode PHOTO, 4:3) : bandeaux noirs, viseur, déclencheur ; le viseur montre le monde (même
+   calque, cloné) cadré sur l'affiche ; quand le QR code est reconnu : cadre jaune autour du code et pastille jaune du lien */
+#appareil{background:#000}
+#viseur{left:0;top:calc(118 * var(--k) * 1px);width:calc(393 * var(--k) * 1px);height:calc(524 * var(--k) * 1px);overflow:hidden;background:#2A2420}
+#cadre-qr{position:absolute;border:calc(3 * var(--k) * 1px) solid #FFD60A;border-radius:calc(14 * var(--k) * 1px);opacity:0;
+          -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+#pastille{position:absolute;left:50%;top:calc(452 * var(--k) * 1px);transform:translateX(-50%);display:flex;align-items:center;gap:calc(6 * var(--k) * 1px);
+          padding:calc(7 * var(--k) * 1px) calc(13 * var(--k) * 1px);border-radius:999px;background:#FFD60A;color:#1C1A12;
+          font-size:calc(15 * var(--k) * 1px);font-weight:600;letter-spacing:-.01em;line-height:1.2;opacity:0;white-space:nowrap}
+#pastille svg{width:calc(17 * var(--k) * 1px);height:calc(17 * var(--k) * 1px);display:block}
+#modes{left:0;right:0;top:calc(662 * var(--k) * 1px);display:flex;justify-content:center;gap:calc(26 * var(--k) * 1px);
+       font-size:calc(13 * var(--k) * 1px);font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.62)}
+#modes b{color:#FFD60A;font-weight:600}
+#declencheur{left:50%;top:calc(700 * var(--k) * 1px);width:calc(76 * var(--k) * 1px);height:calc(76 * var(--k) * 1px);margin-left:calc(-38 * var(--k) * 1px);
+             border-radius:50%;border:calc(4 * var(--k) * 1px) solid #fff;padding:calc(4 * var(--k) * 1px)}
+#declencheur::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+.doigt{position:absolute;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);margin:calc(-21 * var(--k) * 1px) 0 0 calc(-21 * var(--k) * 1px);
+       border-radius:50%;background:rgba(60,60,67,.30);box-shadow:0 0 0 calc(1.5 * var(--k) * 1px) rgba(255,255,255,.55) inset;opacity:0;z-index:4}
+#doigt-lien{left:50%;top:50%}
+#web{background:#FFFFFF;opacity:0;border-radius:calc(55 * var(--k) * 1px);overflow:hidden;box-shadow:0 0 calc(30 * var(--k) * 1px) rgba(0,0,0,.18)}
+#w-fermer{left:calc(18 * var(--k) * 1px);top:calc(70 * var(--k) * 1px);width:calc(22 * var(--k) * 1px);height:calc(22 * var(--k) * 1px)}
+#w-titre{left:calc(58 * var(--k) * 1px);right:calc(18 * var(--k) * 1px);top:calc(66 * var(--k) * 1px);font-size:calc(22 * var(--k) * 1px);
+         line-height:1.3;font-weight:500;letter-spacing:-.01em;color:#1F1F1F}
+#w-qui{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(128 * var(--k) * 1px);height:calc(42 * var(--k) * 1px)}
+#w-avatar{position:absolute;left:0;top:0;width:calc(42 * var(--k) * 1px);height:calc(42 * var(--k) * 1px);border-radius:50%;background:#8E5BC8;
+          color:#fff;font-size:calc(20 * var(--k) * 1px);font-weight:500;display:flex;align-items:center;justify-content:center}
+#w-nom{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(1 * var(--k) * 1px);font-size:calc(16.5 * var(--k) * 1px);font-weight:500;color:#1F1F1F;line-height:1.25}
+#w-public{position:absolute;left:calc(54 * var(--k) * 1px);top:calc(23 * var(--k) * 1px);font-size:calc(13.5 * var(--k) * 1px);color:#5E5E5E;line-height:1.25;
+          display:flex;align-items:center;gap:calc(4 * var(--k) * 1px)}
+#w-public svg{width:calc(14 * var(--k) * 1px);height:calc(14 * var(--k) * 1px);display:block}
+#w-etoiles{left:calc(36.5 * var(--k) * 1px);top:calc(202 * var(--k) * 1px);width:calc(320 * var(--k) * 1px);height:calc(48 * var(--k) * 1px)}
+#w-etoiles svg{position:absolute;top:0;width:calc(48 * var(--k) * 1px);height:calc(48 * var(--k) * 1px);overflow:visible}
+#w-etoiles .vide{fill:none;stroke:#5E5E5E;stroke-width:3.2;stroke-linejoin:round}
+#w-etoiles .pleine{fill:#F6B400;stroke:#F6B400;stroke-width:3.2;stroke-linejoin:round}
+#doigt-etoiles{left:calc(24 * var(--k) * 1px);top:calc(26 * var(--k) * 1px)}
+#w-champ{left:calc(20 * var(--k) * 1px);right:calc(20 * var(--k) * 1px);top:calc(282 * var(--k) * 1px);height:calc(132 * var(--k) * 1px);
+         border:calc(1 * var(--k) * 1px) solid #8E8E8E;border-radius:calc(8 * var(--k) * 1px);padding:calc(14 * var(--k) * 1px) calc(16 * var(--k) * 1px);
+         font-size:calc(16 * var(--k) * 1px);line-height:1.4;color:#6B6B6B}
+#w-publier{right:calc(20 * var(--k) * 1px);top:calc(440 * var(--k) * 1px);padding:calc(10 * var(--k) * 1px) calc(24 * var(--k) * 1px);
+           border-radius:999px;font-size:calc(15 * var(--k) * 1px);font-weight:500;line-height:1.3;background:#E3E3E3;color:#9A9A9A}
+
+/* ── la fin « publicité » : la carte ivoire habituelle (wordmark copie du site, point solaire à 63,5 %) ── */
+#ivoire{position:absolute;inset:0;background:#F4F1E8;opacity:0}
+#lueur-fin{position:absolute;inset:0;opacity:0;background:radial-gradient(800px 800px at 540px 640px,rgba(239,164,36,.26),rgba(248,214,155,.20) 34%,rgba(245,198,119,.08) 62%,rgba(251,249,242,0))}
+#fin{position:absolute;inset:0;text-align:center;color:#262019;opacity:0}
+#fin > p{position:absolute;left:0;right:40px}
+#mot{top:330px;font-size:236px;letter-spacing:-.045em;line-height:.9;display:flex;justify-content:center;align-items:baseline}
+#mot .i{position:relative;font-style:normal}
+#mot-pt{position:absolute;left:63.5%;margin-left:-.055em;top:.13em;width:.11em;height:.11em;border-radius:50%;background:#EFA424}
+#sous{top:575px;font-size:130px;line-height:1;font-style:italic;letter-spacing:-.02em}
+#fin > p.cta-l{top:820px}
+#cta{display:inline-block;padding:24px 44px;border-radius:999px;background:#262019;color:#F4F1E8;font-size:40px;white-space:nowrap}
+#site{top:990px;font-family:"Geist Mono",monospace;font-size:40px;letter-spacing:.10em;color:#262019}
+
+#mention{position:absolute;left:0;right:0;top:1840px;text-align:center;font-size:36px;line-height:1;color:#E6E1D8}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15.6" data-width="1080" data-height="1920">
+
+  <section id="s-monde" class="scene clip" data-start="0" data-duration="15.6" data-track-index="0">
+    <div class="monde" id="monde">
+      <div class="mur"></div>
+      <div class="lueur-mur"></div>
+      <div class="cordon"></div>
+      <div class="halo-amp"></div>
+      <svg class="abat" viewBox="0 0 72 40"><defs><linearGradient id="laiton" x1="0" x2="1"><stop offset="0" stop-color="#6B5232"/><stop offset=".45" stop-color="#C9A266"/><stop offset="1" stop-color="#5A4428"/></linearGradient></defs>
+        <path d="M30 0h12c16 10 30 28 30 38H0C0 28 14 10 30 0z" fill="url(#laiton)"/></svg>
+      <div class="ampoule"></div>
+      <div class="comptoir-haut"></div>
+      <div class="comptoir-face"></div>
+      <div class="ombre-socle"></div>
+      <div class="affiche"><img src="assets/affiche.png" alt=""><i></i></div>
+      <div class="socle"></div>
+    </div>
+  </section>
+
+  <section id="s-textes" class="scene clip" data-start="0" data-duration="15.6" data-track-index="1">
+    <p class="txt serif" id="acc"><span class="l"><span class="m"><span class="w">Votre QR code</span></span></span><span class="l"><span class="m"><span class="w">d’avis Google.</span></span></span><span class="l it"><span class="m"><span class="w">Gratuit.</span></span></span></p>
+    <p class="txt serif arg" id="arg1"><span class="l"><span class="m"><span class="w">Sans inscription.</span></span></span></p>
+    <p class="txt serif arg" id="arg2"><span class="l"><span class="m"><span class="w">Il n’expire jamais.</span></span></span></p>
+    <p class="txt serif" id="com-txt"><span class="l"><span class="m"><span class="w">Commentez QR,</span></span></span><span class="l it"><span class="m"><span class="w">on vous l’envoie.</span></span></span></p>
+    <div id="com"><span id="com-av"></span><span id="com-ph">Ajouter un commentaire…</span><span id="com-tx"></span>
+      <span id="com-env"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  </section>
+
+  <section id="s-tel" class="scene clip" data-start="0" data-duration="15.6" data-track-index="2">
+    <div id="tel">
+      <i class="bouton" style="left:-6px;top:calc(124 * var(--k) * 1px);height:calc(32 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(178 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="left:-6px;top:calc(252 * var(--k) * 1px);height:calc(62 * var(--k) * 1px)"></i>
+      <i class="bouton" style="right:-6px;top:calc(208 * var(--k) * 1px);height:calc(98 * var(--k) * 1px)"></i>
+      <div id="verre"></div>
+      <div id="ecran">
+        <div id="appareil">
+          <div id="viseur"><div class="monde" id="monde-viseur"></div><div id="cadre-qr"></div>
+            <p id="pastille"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#1C1A12" stroke-width="2"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6z" fill="#1C1A12"/></svg>g.page<i class="doigt" id="doigt-lien"></i></p></div>
+          <p id="modes"><span>VIDÉO</span><b>PHOTO</b><span>PORTRAIT</span></p>
+          <span id="declencheur"></span>
+        </div>
+        <div id="web">
+          <svg id="w-fermer" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#444746" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <p id="w-titre">Institut Camélia</p>
+          <div id="w-qui"><span id="w-avatar">C</span><p id="w-nom">Claire Morel</p>
+            <p id="w-public">Publication publique <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#5E5E5E" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#5E5E5E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.25" fill="#5E5E5E"/></svg></p></div>
+          <div id="w-etoiles"></div>
+          <p id="w-champ">Partagez des détails sur votre expérience dans cet établissement</p>
+          <p id="w-publier">Publier</p>
+        </div>
+        <div id="ile"></div>
+        <p id="heure">18:42</p>
+        <div id="etat">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg>
+          <svg viewBox="0 0 16 12"><path stroke="#000" stroke-width=".6" stroke-linejoin="round" d="M8 11.5L6.02 9.52A2.8 2.8 0 0 1 9.98 9.52ZM3.19 6.69A6.8 6.8 0 0 1 12.81 6.69L11.11 8.39A4.4 4.4 0 0 0 4.89 8.39ZM0.29 3.79A10.9 10.9 0 0 1 15.71 3.79L13.94 5.56A8.4 8.4 0 0 0 2.06 5.56Z"/></svg>
+          <svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="#000" stroke-opacity=".36"/><rect x="2" y="2" width="16" height="9" rx="2.2"/><path d="M25 4.3v4.4c.9-.3 1.5-1.2 1.5-2.2S25.9 4.6 25 4.3z" fill-opacity=".4"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-fin" class="scene clip" data-start="0" data-duration="15.6" data-track-index="3">
+    <div id="ivoire"></div><div id="lueur-fin"></div>
+    <div id="fin">
+      <p id="mot" class="serif"><span>Vok</span><span class="i">ı<span id="mot-pt"></span></span><span>o</span></p>
+      <p id="sous" class="serif">Réputation</p>
+      <p class="cta-l"><span id="cta">Créez le vôtre, gratuitement.</span></p>
+      <p id="site">vokio.fr/avis/qr-code</p>
+    </div>
+  </section>
+
+  <section id="s-mention" class="scene clip" data-start="0" data-duration="15.6" data-track-index="4">
+    <p id="mention">Établissement fictif</p>
+  </section>
+</div>
+
+<script>
+(() => {
+  window.__timelines = window.__timelines || {};
+  const FIN = (window.FIN && window.FIN.fin) || "publicite", PUB = FIN === "publicite";
+  // ── le minutage (secondes), UNE seule source : lu aussi par outils/son.py (via minutage.json écrit par construire.py) ──
+  const T = window.FIN.minutage, D = T.duree;
+  const lisse = (a, b, v) => { const x = Math.min(1, Math.max(0, (v - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const sine = (a, b, v) => { const x = Math.min(1, Math.max(0, (v - a) / (b - a))); return 0.5 - 0.5 * Math.cos(Math.PI * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  // ── la caméra : échelle uniforme s autour du point du monde (fx, fy) ramené au centre de l'image ; elle bouge dès
+  //    l'image 0 (lente poussée continue), la fin « publicité » plonge vers la suspension pendant la montée au blanc ──
+  function camera(t) {
+    // l'affiche au plus près sans que son haut touche l'accroche (y ≥ 560) ni que le QR code sorte de la zone sûre (y ≤ 1 248)
+    let s = 1.10 + 0.05 * sine(0, T.tel, t) + 0.01 * sine(T.tel, T.tel_sortie + 0.45, t) + 0.012 * sine(T.tel_sortie + 0.45, T.fin, t);
+    let fx = 540, fy = 908;
+    if (PUB) { const k = sine(T.fin, T.blanc + 0.3, t); s = lerp(s, 2.6, k); fx = lerp(540, 850, k); fy = lerp(908, 470, k); }
+    else {   // fin « commentaire » : la caméra recule (échelle uniforme) pour laisser l'affiche entre la phrase et le champ
+      const k = sine(T.fin, T.fin + 0.55, t); s = lerp(s, 0.72, k) + 0.012 * sine(T.fin + 0.55, D, t); fy = lerp(908, 1195, k);
+    }
+    return { s, fx, fy };
+  }
+  const monde = document.getElementById("monde"), mondeV = document.getElementById("monde-viseur");
+  mondeV.innerHTML = monde.innerHTML;          // le viseur montre le même monde (même dessin), cadré sur l'affiche
+  const K = 1.9, VW = 393 * K, VH = 524 * K, QR = { x: 540, y: 1034, c: 251 };   // centre et côté du QR code dans le monde
+  function rendu(t) {
+    const c = camera(t);
+    monde.style.transform = `translate(${(540 - c.fx * c.s).toFixed(2)}px,${(960 - c.fy * c.s).toFixed(2)}px) scale(${c.s.toFixed(5)})`;
+    // le viseur : le QR code au centre, côté 300 px environ ; la main bouge à peine (dérive lente, jamais figée)
+    const sv = 1.18 + 0.03 * sine(T.tel, T.toucher, t), dx = 6 * Math.sin(2 * Math.PI * t / 3.1), dy = 4 * Math.sin(2 * Math.PI * t / 2.3 + 1);
+    const cx = VW / 2 + dx, cy = VH / 2 - 30 + dy;
+    mondeV.style.transform = `translate(${(cx - QR.x * sv).toFixed(2)}px,${(cy - QR.y * sv).toFixed(2)}px) scale(${sv.toFixed(5)})`;
+    const cq = document.getElementById("cadre-qr"), m = 18, cote = QR.c * sv + 2 * m;
+    Object.assign(cq.style, { left: (cx - cote / 2).toFixed(1) + "px", top: (cy - cote / 2).toFixed(1) + "px", width: cote.toFixed(1) + "px", height: cote.toFixed(1) + "px" });
+    // barre d'état : claire sur l'appareil photo (noir), sombre sur la page d'avis (blanche)
+    const web = t >= T.web + 0.05;
+    document.getElementById("heure").style.color = web ? "#000" : "#fff";
+    document.getElementById("etat").style.filter = web ? "none" : "invert(1)";
+    // le champ de commentaire : « QR » tapé lettre à lettre, curseur qui clignote
+    const tx = t >= T.touche2 ? "QR" : t >= T.touche1 ? "Q" : "";
+    document.getElementById("com-tx").innerHTML = tx + (t >= T.com && t < T.envoi + 0.4 && Math.floor((t - T.com) / 0.5) % 2 === 0 ? '<span id="com-caret"></span>' : (tx ? "" : ""));
+    document.getElementById("com-ph").style.opacity = tx ? 0 : 1;
+    document.getElementById("com-env").style.background = t >= T.touche2 ? "#EFA424" : "#D8D2C8";
+    // la mention : clair sur le comptoir sombre, brun sur l'ivoire de la fin
+    document.getElementById("mention").style.color = PUB && t >= T.blanc + 0.15 ? "#6F695F" : "#E6E1D8";
+  }
+
+  const ETOILE = "M50 4l13.5 28.4 31.1 3.9-22.9 21.4 5.9 30.8L50 73.4 22.4 88.5l5.9-30.8L5.4 36.3l31.1-3.9z";
+  document.getElementById("w-etoiles").innerHTML = [0, 1, 2, 3, 4].map(k =>
+    `<svg viewBox="0 0 100 100" style="left:calc(${k * 68} * var(--k) * 1px)"><path class="vide" d="${ETOILE}"/><path class="pleine" id="we${k}" d="${ETOILE}"/></svg>`).join("") +
+    '<i class="doigt" id="doigt-etoiles"></i>';
+
+  function construire() {
+    const tl = gsap.timeline({ paused: true, onUpdate: () => rendu(tl.time()) });
+    const P3o = "power3.out", P3i = "power3.in";
+    const entre = (sel, t) => tl.fromTo(`${sel} .w`, { yPercent: 160 }, { yPercent: 0, duration: 0.45, ease: P3o, stagger: 0.12, immediateRender: false }, t);
+    const sort = (sel, t) => tl.to(sel, { y: -40, opacity: 0, duration: 0.35, ease: P3i }, t);
+    ["#arg1", "#arg2", "#com-txt"].forEach(s => tl.set(`${s} .w`, { yPercent: 160 }, 0));
+    // 1 · l'accroche, entière dès l'image 0
+    sort("#acc", T.acc_sortie);
+    // 2 · l'iPhone monte, l'appareil photo cadre l'affiche, le QR code est reconnu, le lien est touché, la page d'avis
+    tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: 0.75, ease: P3o, immediateRender: false }, T.tel);
+    tl.fromTo("#cadre-qr", { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.6)", immediateRender: false }, T.reconnu);
+    tl.fromTo("#pastille", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: P3o, immediateRender: false }, T.reconnu + 0.15);
+    tl.fromTo("#doigt-lien", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, T.toucher - 0.03);
+    tl.to("#pastille", { backgroundColor: "#E6BE00", duration: 0.08, ease: "none" }, T.toucher);
+    tl.to("#doigt-lien", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, T.toucher + 0.2);
+    tl.set("#web", { opacity: 1 }, T.web);
+    tl.fromTo("#web", { scale: 0.86 }, { scale: 1, duration: 0.42, ease: P3o, transformOrigin: "50% 45%", immediateRender: false }, T.web);
+    tl.to("#appareil", { opacity: 0, duration: 0.2, ease: "power1.in" }, T.web + 0.12);
+    const te = T.etoiles, PAS = 68 * K;
+    tl.set("#doigt-etoiles", { x: 0, opacity: 0 }, 0);
+    tl.set(".pleine", { scale: 0, opacity: 0, transformOrigin: "50% 55%" }, 0);
+    tl.fromTo("#doigt-etoiles", { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out", immediateRender: false }, te - 0.02);
+    for (let k = 0; k < 5; k++) {
+      if (k) tl.to("#doigt-etoiles", { x: PAS * k, duration: 0.12, ease: "power1.inOut" }, te + 0.17 * k - 0.1);
+      tl.fromTo(`#we${k}`, { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.2)", immediateRender: false }, te + 0.17 * k);
+    }
+    tl.to("#doigt-etoiles", { opacity: 0, scale: 1.15, duration: 0.22, ease: "power1.in" }, te + 0.17 * 4 + 0.18);
+    tl.fromTo("#w-publier", { backgroundColor: "#E3E3E3", color: "#9A9A9A" }, { backgroundColor: "#0B57D0", color: "#FFFFFF", duration: 0.25, ease: "power1.out", immediateRender: false }, te + 0.17 * 4 + 0.1);
+    tl.to("#tel", { y: 1450, duration: 0.45, ease: "power2.in" }, T.tel_sortie);
+    // la mention s'efface sous l'iPhone (comme dans la série), revient quand il est sorti
+    tl.to("#mention", { opacity: 0, duration: 0.25, ease: "power1.out" }, T.tel + 0.05);
+    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.tel_sortie + 0.45);
+    if (PUB) {   // la plongée vers la suspension balaie le bas de l'image : la mention s'efface, puis revient sur l'ivoire
+      tl.to("#mention", { opacity: 0, duration: 0.2, ease: "power1.out" }, T.fin - 0.2);
+      tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, T.mot + 0.3);
+    }
+    // 3 · les deux arguments, un à la fois
+    entre("#arg1", T.arg1); sort("#arg1", T.arg1_sortie);
+    entre("#arg2", T.arg2); sort("#arg2", T.arg2_sortie);
+    if (!PUB) {
+      // 4a · le champ de commentaire, « QR » qui s'écrit, puis la phrase
+      tl.fromTo("#com", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: P3o, immediateRender: false }, T.com);
+      tl.to("#com-env", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, T.envoi);
+      entre("#com-txt", T.com_txt);
+    } else {
+      // 4b · montée au blanc progressive (9 images) pendant la plongée vers la suspension, puis la carte ivoire
+      tl.fromTo("#ivoire", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut", immediateRender: false }, T.blanc);
+      tl.fromTo("#lueur-fin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, T.blanc + 0.2);
+      tl.fromTo("#fin", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, T.mot - 0.01);
+      tl.fromTo("#mot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: P3o, immediateRender: false }, T.mot);
+      tl.fromTo("#sous", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: P3o, immediateRender: false }, T.mot + 0.12);
+      tl.fromTo("#cta", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: P3o, immediateRender: false }, T.mot + 0.24);
+      tl.fromTo("#site", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, T.mot + 0.36);
+      tl.to("#fin", { scale: 1.05, duration: D - T.mot, ease: "sine.inOut", transformOrigin: "50% 38%" }, T.mot);   // la carte respire
+    }
+    tl.to({}, { duration: 0.001 }, D - 0.001);
+    tl.seek(0.001); tl.seek(0); rendu(0);
+    window.__timelines["main"] = tl;
+  }
+  const img = document.querySelector("#monde img");
+  Promise.all([document.fonts.load('400 88px "Instrument Serif"'), document.fonts.load('italic 88px "Instrument Serif"'), document.fonts.load('400 36px "Geist"'),
+    document.fonts.load('400 40px "Geist Mono"'), document.fonts.load('600 30px "Inter"'), img.decode ? img.decode().catch(() => {}) : Promise.resolve()])
+    .then(() => document.fonts.ready).then(construire);
+})();
+</script>
+</body>
+</html>
