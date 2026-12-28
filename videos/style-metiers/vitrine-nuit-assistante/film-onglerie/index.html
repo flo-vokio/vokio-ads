@@ -668,7 +668,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       const kc = 0.10 + 0.55 * p1;
       ctx.save(); ctx.translate(655, 1400); ctx.transform(1, 0, -0.10, 1, 0, 0); ctx.rotate(0.05);
       ctx.fillStyle = css(eclaire("#141114", 1)); ctx.fillRect(-58, 20, 5, 120); ctx.fillRect(52, 20, 5, 120);
-      ctx.fillStyle = css(eclaire("#5A3442", kc * 0.8)); rr(-62, -150, 124, 128, 30); ctx.fill();
+      ctx.fillStyle = css(eclaire("#5A3442", kc * 0.8)); rr(-62, -150, 124, 156, 30); ctx.fill();   // audit : le dossier touche l'assise (il flottait 24 unités au-dessus)
       ctx.fillStyle = css(eclaire("#6C3E50", kc)); rr(-62, -150, 124, 18, 12); ctx.fill();
       ctx.fillStyle = css(eclaire("#4A2C38", kc * 0.8)); rr(-68, 2, 136, 24, 8); ctx.fill();
       ctx.restore();
@@ -758,7 +758,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     plan(1560, () => {
       const k = 0.10 + 0.6 * Lm.p1, chrome = css(eclaire("#A8ADB4", 0.18 + 0.4 * Lm.p1));
       ctx.save(); ctx.translate(90, 0);
-      ctx.fillStyle = chrome; ctx.fillRect(530, 1420, 20, 100); ctx.beginPath(); ctx.ellipse(540, 1528, 80, 12, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = chrome; ctx.fillRect(530, 1405, 20, 115); ctx.beginPath(); ctx.ellipse(540, 1528, 80, 12, 0, 0, Math.PI * 2); ctx.fill();   // audit : colonne sous l'assise
       ctx.fillStyle = css(eclaire("#3A3E44", 0.5)); ctx.beginPath(); ctx.ellipse(540, 1526, 70, 7, 0, Math.PI, 2 * Math.PI); ctx.fill();
       ctx.fillStyle = chrome; ctx.fillRect(470, 1446, 140, 6);
       ctx.fillStyle = css(eclaire("#4A1818", k)); rr(445, 1360, 190, 56, 12); ctx.fill();
@@ -1156,7 +1156,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   // barbier : le poteau tournant à l'angle de la vitrine (tube de verre éclairé de l'intérieur, bandes qui montent)
   function poteauBarbier(t, Lm, xp = 715) {
     const x = xp, y0 = 860, y1 = 1100, r = 21, on = Lm.ens;
-    ctx.fillStyle = "#0A0A0C"; ctx.fillRect(x - 5, 1080, 10, 60);
+    // audit barbier v1 : elle flottait (tige pendante, aucune fixation) : ombre portée sur le mur (comme la plaque « 5 »),
+    // deux pattes murales en haut et en bas (platine vissée + bras jusqu'aux embouts), plus de tige dans le vide
+    ctx.fillStyle = "rgba(0,0,0,0.28)"; rr(x - r - 1, y0 - 40, 2 * r + 10, y1 - y0 + 84, 8); ctx.fill();
+    const fer = css(eclaire("#2A2C30", 0.45 + 0.3 * on)), acier = css(eclaire("#8E939B", 0.35 + 0.35 * on));
+    // [haut de la platine, haut du bras, bas du bras] : en haut, platine 44-34 px au-dessus du corps puis bras jusqu'à
+    // l'embout (y0 - 14) ; en bas, bras depuis l'embout (y1 + 14) puis platine
+    [[y0 - 44, y0 - 34, y0 - 14], [y1 + 34, y1 + 14, y1 + 34]].forEach(([yp, ya, yb]) => {
+      ctx.fillStyle = fer; ctx.fillRect(x - 4, ya, 8, yb - ya);                           // bras jusqu'à l'embout
+      ctx.fillStyle = fer; rr(x - 13, yp, 26, 10, 3); ctx.fill();                         // platine contre le mur
+      ctx.fillStyle = acier; ctx.beginPath(); ctx.arc(x - 7, yp + 5, 1.6, 0, Math.PI * 2); ctx.arc(x + 7, yp + 5, 1.6, 0, Math.PI * 2); ctx.fill();   // vis
+    });
     ctx.save(); ctx.beginPath(); ctx.rect(x - r, y0, 2 * r, y1 - y0); ctx.clip();
     ctx.fillStyle = css(eclaire("#F4F0EA", 0.25 + 0.75 * on)); ctx.fillRect(x - r, y0, 2 * r, y1 - y0);
     const dec = (t * 80) % 60;
@@ -1736,7 +1746,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
       tl.to("#mention", { color: "#F4F1EA", duration: 0.4, ease: "sine.inOut" }, j0);
       tl.to("#mention", { color: "#6F695F", duration: 0.3, ease: "sine.inOut" }, m.fin.eclat);
     }
-    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, A.sortie + A.descend);
+    tl.to("#mention", { opacity: 1, duration: 0.3, ease: "power1.in" }, FI.mention_haute ? Math.max(A.sortie + A.descend, m.dialogue[0].t) : A.sortie + A.descend);   // audit : après les horaires de la porte
     // P5 · le SMS : le téléphone reste IMMOBILE pendant la lecture (consigne du 24/12 : ≥ 3,5 s, aucun recadrage)
     tl.fromTo("#tel", { y: 1450 }, { y: 0, duration: T.monte, ease: "sine.inOut", immediateRender: false }, T.tel);
     // v10 (audit v9) : la bulle est là dès la première image où l'iPhone est visible (jamais d'écran vide ni de fondu),

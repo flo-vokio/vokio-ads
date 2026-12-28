@@ -102,7 +102,7 @@ window.FICHE = {
   "rdv": [
    [
     "12:00",
-    30,
+    45,
     "Mathis",
     "Coupe homme",
     0
@@ -130,7 +130,7 @@ window.FICHE = {
    ],
    [
     "18:00",
-    30,
+    45,
     "Noah",
     "Coupe homme",
     0

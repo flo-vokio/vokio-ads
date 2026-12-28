@@ -101,6 +101,27 @@ dans le dossier de livraison). La v10 reste à réauditer par un agent neuf (pas
 
 ---
 
+# Barbier et onglerie v2 (28/12/2026) : audit `AUDIT-barbier-onglerie-v1.md` (barbier 7/10, onglerie 8,5/10)
+
+v1 archivées (`archives/barbier-v1.mp4`, `archives/onglerie-v1.mp4`) ; son et minutage inchangés (pistes audio de la v1
+recollées, MD5 audio identiques ; `minutage.js` identiques) ; 900 et 850 images.
+
+- **Barbier, agenda (bloquant)** : Mathis 12:00 et Noah 18:00 passés à 45 min ; capture refaite : les deux lignes de chaque
+  bloc sont entières (Mathis, Hugo, Lucas, Théo, Noah) ; 15 h, 16 h et 17 h libres avant la pose ; contrôlé à 12,0 s.
+- **Barbier, enseigne tournante** : ombre portée sur le mur, deux pattes murales (platine vissée + bras jusqu'aux embouts,
+  en haut et en bas), plus de tige dans le vide ; contrôlé de nuit (4,9 s) et de jour (25,0 s).
+- **Barbier, fauteuil** : la colonne monte sous l'assise (plus de vide) ; contrôlé à 5,73 s.
+- **Onglerie, chaise** : le dossier descend jusqu'à l'assise (même dessin à toutes les profondeurs) ; contrôlé à 5,73 s,
+  14,8 s et 23,33 s.
+- **Mention** : elle ne réapparaît en haut qu'au départ du 1er sous-titre (barbier 5,52 s, onglerie 5,27 s), une fois les
+  horaires de la porte sortis du cadre ; plus rien à 5,37 s ni à 5,10 s ; contrôle mention contre décor : 0 % ; contraste
+  sous 3:1 seulement pendant son fondu d'entrée (3-4 images).
+- Contrôles : aucun flash ; −13,7 / −13,8 LUFS ; durées lisibles toutes OK ; md5 barbier 89af4ab8b93fdbb8f7e860bc492d7ded,
+  onglerie c741e97f20d95c0b1d15410983cbbd4b.
+- Série Réputation (`../vitrine-nuit/`, non modifiée) : même code pour l'enseigne tournante (tige pendante, aucune fixation,
+  visible dans `barbier.mp4` à 6,0 s, gros plan de la façade) et pour la chaise (dossier 24 unités au-dessus de l'assise ;
+  dans `onglerie.mp4` la jonction est cachée par la table à 14,5 s et la chaise est lointaine à 1,0 s).
+
 # Barbier et onglerie v1 (27/12/2026) : même gabarit que institut v4 / coiffure v4
 
 `bash outils/produire.sh barbier|onglerie` ; fiches `fiche-barbier.json`, `fiche-onglerie.json` ; boutiques de la série
