@@ -49,7 +49,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
 /* ── les textes : Instrument Serif clair, dans la zone sûre (x 154-930, y 270-1248) ── */
 .txt{position:absolute;left:154px;right:150px;color:#F3F1EC;text-shadow:0 2px 18px rgba(5,5,10,.55)}
 .l{display:block}
-.m{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .14em;margin:0 -.06em -.14em}
+.m{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .2em .14em;margin:0 -.2em -.14em}
 .w{display:inline-block}
 .or{color:#EFA424}
 #acc{top:282px;font-size:112px;line-height:.98;letter-spacing:-.02em}
@@ -286,7 +286,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     const fl = sine(T.flou, T.flou_mi, t) * (1 - sine(T.flou_mi, T.flou_fin, t));
     monde.style.filter = fl > 0.001 ? `blur(${(7 * fl).toFixed(1)}px) brightness(${(1 - 0.12 * fl).toFixed(3)})` : "none";
     // l'affiche vide (le modèle de l'outil) pendant la création, puis l'affiche au nom de l'établissement (fondu sur place)
-    const v = t < T.choisi ? sine(T.flou, T.flou_fin - 0.1, t) : 1 - clamp((t - T.choisi) / 0.3);
+    const v = t < T.choisi ? sine(T.flou, T.flou_fin - 0.1, t) : 1 - clamp((t - T.choisi - 0.12) / 0.07);
     vides.forEach(e => e.style.opacity = v.toFixed(3));
     // le viseur : le QR code au centre ; pendant la montée il est flou et sombre, la mise au point se fait à l'arrivée
     const sv = 1.18 + 0.03 * sine(T.tel, T.toucher, t), dx = 6 * Math.sin(2 * Math.PI * t / 3.1), dy = 4 * Math.sin(2 * Math.PI * t / 2.3 + 1);

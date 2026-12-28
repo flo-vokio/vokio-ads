@@ -98,3 +98,7 @@ sous elle 0 %.
   maintenant en continu, l'affiche vide arrive en fondu pendant le recul.
 - 4,37-4,82 s : la page d'avis part de la pastille (origine calculée sur sa position réelle), sans vignette figée.
 - Mêmes contrôles rejoués sur les deux MP4 : clignotement 0, flash 0, QR jamais faux, mention jamais absente.
+
+## v4 (version livrée)
+Après le second audit (AUDIT-v3.md, aucun bloquant) : le « g » de « gratuite » n'est plus coupé par le masque des titres,
+l'affiche passe du modèle au nom choisi en deux images (plus de noms superposés). Contrôles rejoués, tous bons.
