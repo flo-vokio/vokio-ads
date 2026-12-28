@@ -269,7 +269,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
   function camera(t) {
     let c = { s: lerp(C0.s, C1.s, sine(0, T.acc_sortie, t)), fy: 872 };
     if (t >= T.acc_sortie) c = { s: lerp(C1.s, CS.s, sine(T.acc_sortie, T.tel_sortie, t)), fy: 872 };
-    if (t >= T.flou_mi) c = { s: lerp(CC.s, CC.s * 1.03, sine(T.flou_mi, T.choisi, t)), fy: CC.fy };   // changement de plan sous le flou
+    if (t >= T.flou) { const k = sine(T.flou, T.flou_fin, t); c = { s: lerp(CS.s, CC.s, k) + CC.s * 0.03 * sine(T.flou_fin, T.choisi, t), fy: lerp(872, CC.fy, k) }; }   // recul continu, jamais de saut
     if (t >= T.choisi) { const k = sine(T.choisi + 0.55, T.prete + 0.9, t); c = { s: lerp(CC.s * 1.03, CP.s, k) + 0.02 * sine(T.prete + 0.9, T.recul, t), fy: lerp(CC.fy, CP.fy, k) }; }
     if (t >= T.recul) { const B = PUB ? CG : CK, s0 = CP.s + 0.02, k = sine(T.recul, T.recul + 0.5, t);
       c = { s: lerp(s0, B.s, k) + 0.015 * sine(T.recul + 0.5, D, t), fy: lerp(CP.fy, B.fy, k) }; }
@@ -284,9 +284,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     monde.style.transform = `translate(${(540 - 540 * c.s).toFixed(2)}px,${(960 - c.fy * c.s).toFixed(2)}px) scale(${c.s.toFixed(5)})`;
     // le flou du changement de plan (création) : le monde seulement, les textes restent nets
     const fl = sine(T.flou, T.flou_mi, t) * (1 - sine(T.flou_mi, T.flou_fin, t));
-    monde.style.filter = fl > 0.001 ? `blur(${(26 * fl).toFixed(1)}px) brightness(${(1 - 0.35 * fl).toFixed(3)})` : "none";
+    monde.style.filter = fl > 0.001 ? `blur(${(7 * fl).toFixed(1)}px) brightness(${(1 - 0.12 * fl).toFixed(3)})` : "none";
     // l'affiche vide (le modèle de l'outil) pendant la création, puis l'affiche au nom de l'établissement (fondu sur place)
-    const v = t >= T.flou_mi && t < T.choisi + 0.3 ? 1 - clamp((t - T.choisi) / 0.3) : 0;
+    const v = t < T.choisi ? sine(T.flou, T.flou_fin - 0.1, t) : 1 - clamp((t - T.choisi) / 0.3);
     vides.forEach(e => e.style.opacity = v.toFixed(3));
     // le viseur : le QR code au centre ; pendant la montée il est flou et sombre, la mise au point se fait à l'arrivée
     const sv = 1.18 + 0.03 * sine(T.tel, T.toucher, t), dx = 6 * Math.sin(2 * Math.PI * t / 3.1), dy = 4 * Math.sin(2 * Math.PI * t / 2.3 + 1);
@@ -350,8 +350,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0B14}
     appui("#doigt-lien", T.toucher);
     tl.to("#pastille", { backgroundColor: "#E6BE00", duration: 0.08, ease: "none" }, T.toucher);
     // la page d'avis s'ouvre DEPUIS la pastille (comme une app iOS), sur 0,5 s
-    tl.set("#web", { opacity: 1, transformOrigin: "50% 59%" }, T.web);
-    tl.fromTo("#web", { scale: 0.12 }, { scale: 1, duration: 0.5, ease: "power3.inOut", immediateRender: false }, T.web);
+    const rp = document.getElementById("pastille").getBoundingClientRect(), rw = document.getElementById("web").getBoundingClientRect();
+    tl.set("#web", { transformOrigin: `50% ${(100 * (rp.top + rp.height / 2 - rw.top) / rw.height).toFixed(2)}%` }, 0);
+    tl.fromTo("#web", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, T.web);
+    tl.fromTo("#web", { scale: 0.12 }, { scale: 1, duration: 0.45, ease: "power2.inOut", immediateRender: false }, T.web - 0.03);
     tl.to("#appareil", { opacity: 0, duration: 0.2, ease: "power1.in" }, T.web + 0.3);
     entre("#leg2", T.leg2); sort("#leg2", T.leg2_sortie);
     const te = T.etoiles, PAS = 68 * K;

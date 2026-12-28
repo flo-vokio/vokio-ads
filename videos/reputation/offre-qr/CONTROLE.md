@@ -92,3 +92,9 @@ sous elle 0 %.
 - Regardé image par image autour de chaque transition (2,2-2,9 · 4,3-5,0 · 6,5-7,8 · 8,75-10,1 · 11,3-12,6 ·
   12,9-13,6 s) : corrigé en route le chevauchement « prête » / titre de fin, la mention sur l'accroche puis sur l'iPhone,
   l'affiche qui montait sous le panneau, le « Q » coupé (« Commentez OR »), la mention trop près des titres de fin.
+
+## v3 (28/12/2026, 14 h 42)
+- 6,85-7,35 s : le changement de plan sous le flou faisait sauter l'affiche de taille en une image ; la caméra recule
+  maintenant en continu, l'affiche vide arrive en fondu pendant le recul.
+- 4,37-4,82 s : la page d'avis part de la pastille (origine calculée sur sa position réelle), sans vignette figée.
+- Mêmes contrôles rejoués sur les deux MP4 : clignotement 0, flash 0, QR jamais faux, mention jamais absente.
