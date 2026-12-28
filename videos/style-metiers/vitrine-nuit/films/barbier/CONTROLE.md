@@ -1,6 +1,6 @@
 # Barbier Hélix (barbier) · Vitrine de nuit · contrôle
 
-Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/barbier.mp4` · 27.50 s · 825 images · MD5 f85633911bd0e77f58a840d1930583a5
+Film : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/barbier.mp4` · 27.50 s · 825 images · MD5 b20cac88cf87afe26bed7afffa948cb4
 Planche : `/root/vokio-uploads/videos/style-metiers/vitrine-nuit/barbier-planche.png` · minutage prévu : `minutage-barbier.md` · minutage exécuté : `films/barbier/minutage.js`
 
 ## Durées lisibles MESURÉES sur le MP4 (`outils/mesure.py`, pixels du texte présents ≥ 90 %)
@@ -27,17 +27,17 @@ Corrélation de phase (translation) et Fourier-Mellin (échelle) entre images co
 
 | Mouvement | Durée | Bouge pendant | Vitesse max (px/i) | Zoom max · médian (%/i) | Images à plus de 3,5 %/i | Départ (px/i · %/i) | Images uniformes | Plafond |
 |---|---|---|---|---|---|---|---|---|
-| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.2 · 0.1 | 0 | 27 · 0.0 | 0 | OK |
+| panoramique vers le voisin | 0.60 s | 0.60 s | 102 | 0.1 · 0.1 | 0 | 27 · 0.0 | 0 | OK |
 | retour vers la boutique | 0.60 s | 0.60 s | 105 | 0.3 · 0.1 | 0 | 17 · 0.1 | 0 | OK |
-| poussée à travers la vitrine | 1.30 s | 1.30 s | 49 | 11.5 · 4.2 | 20 | 4 · 1.2 | 0 | OK |
-| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.2 · 0.0 | 0 | 3 · 0.1 | 0 | OK |
+| poussée à travers la vitrine | 1.30 s | 1.30 s | 49 | 11.4 · 4.2 | 20 | 4 · 1.2 | 0 | OK |
+| montée de la tablette | 0.80 s | 0.83 s | 98 | 1.3 · 0.0 | 0 | 3 · 0.1 | 0 | OK |
 | recadrage « C’est noté » | 0.60 s | 0.60 s | 12 | 2.5 · 1.5 | 0 | 3 · 0.5 | 0 | OK |
-| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 2.2 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
+| sortie de la tablette (sortie de cadre) | 0.70 s | 0.70 s | 120 | 2.3 · 0.0 | 0 | 13 · 0.0 | 0 | sortie/entrée de cadre |
 | SORTIE : recul de la caméra | 1.10 s | 1.10 s | 14 | 3.6 · 3.1 | 3 | 1 · 0.1 | 0 | AU-DESSUS |
 | montée de l'iPhone (entrée de cadre) | 0.70 s | 0.70 s | 103 | 0.4 · 0.0 | 0 | 0 · 0.0 | 0 | sortie/entrée de cadre |
-| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 1.0 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
+| descente de l'iPhone (sortie de cadre) | 0.60 s | 0.60 s | 126 | 0.9 · 0.0 | 0 | 35 · 0.0 | 0 | sortie/entrée de cadre |
 | poussée finale dans l'ampoule | 0.57 s | 0.57 s | 54 | 9.2 · 5.7 | 14 | 17 · 1.8 | 1 | OK |
-| carte de fin | 2.50 s | 2.23 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
+| carte de fin | 2.50 s | 2.27 s | 1 | 0.1 · 0.0 | 0 | 0 · 0.0 | 0 | OK |
 
 ## Contrôles
 
@@ -97,3 +97,19 @@ Ce qui reste faible :
 - socle chromé en aplats
 - le carrelage métro reste un motif répété
 - durée 27,50 s : un peu au-dessus de la cible 25-27 s (+0,50 s), non raccourcie davantage : la plupart des textes n'ont plus que 0 à 0,2 s de marge sur leur seuil de lecture mesuré.
+
+## Correctif du 28/12/2026 (accord de Florian) : enseigne tournante et fauteuil
+
+Repris de l'audit de la version « assistante » (même code) : l'enseigne tournante flottait (tige pendante sous l'embout,
+aucune fixation) et l'assise du fauteuil ne touchait pas sa colonne (3 à 6 px de vide). `composition/index.html` et
+`films/barbier/index.html` : ombre portée légère sur le mur, deux pattes murales (platine vissée + bras jusqu'aux
+embouts, en haut et en bas), plus de tige dans le vide (aussi sur l'enseigne du voisin, même fonction) ; colonne du
+fauteuil remontée sous l'assise. Rien d'autre : minutage, textes, SMS, chiffres inchangés ; piste son d'avant recollée
+(MD5 audio identique 77dd9cf1…). Ancien MP4 : `archives/barbier-avant-fixations-281226.mp4`.
+
+Écart ancien / nouveau code, image par image (captures brutes, même navigateur, 825 images) : seulement 0,03-9,96 s
+(enseigne pendant l'accroche, le panoramique et le gros plan de la façade à 6,0 s ; fauteuil 6,7-9,96 s),
+14,15-18,61 s (fauteuil au recul, enseigne derrière l'iPhone) et 19,95-24,41 s (enseigne sur la façade du résultat).
+Aucun écart pendant la tablette (10-14 s) ni sur la carte de fin. Sur les MP4, il s'ajoute un bruit de compression
+épars ailleurs (débit redistribué par l'encodeur) ; l'ancien code rendu aujourd'hui redonne l'ancien MP4 à l'identique
+(9 images à quelques dizaines de pixels près vers 19,1-19,8 s).
